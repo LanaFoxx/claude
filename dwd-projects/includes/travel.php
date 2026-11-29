@@ -158,7 +158,7 @@ function dwdtr_flight_info() {
 		'FI820'  => $f( 'Icelandair', 'RDU', 'Raleigh-Durham', 'KEF', 'Keflavík', 'Sun, Nov 29 · 7:35 PM', 'Mon, Nov 30 · 6:40 AM', '28F', 'BPWAMF', 'work', 'BPWAMF' ),
 		'FI318'  => $f( 'Icelandair', 'KEF', 'Keflavík', 'OSL', 'Oslo', 'Mon, Nov 30 · 7:50 AM', 'Mon, Nov 30 · 11:35 AM', '34F', 'BPWAMF', 'work', 'BPWAMF' ),
 		'WF1355' => $f( 'Widerøe', 'TRD', 'Trondheim', 'TOS', 'Tromsø', 'Sun, Dec 13 · 2:50 PM', 'Sun, Dec 13 · 4:35 PM', '', '', 'personal', '"WF 1355" OR WF1355 OR widerøe OR wideroe' ),
-		'DY381'  => $f( 'Norwegian', 'TOS', 'Tromsø', 'OSL', 'Oslo', 'Tue, Dec 15 · 2:55 PM', 'Tue, Dec 15 · 4:55 PM', '', '', 'personal', '"DY 381" OR DY381 OR norwegian' ),
+		'DY381'  => $f( 'Norwegian', 'TOS', 'Tromsø', 'OSL', 'Oslo', 'Tue, Dec 15 · 2:55 PM', 'Tue, Dec 15 · 4:55 PM', '03F', '', 'personal', '"DY 381" OR DY381 OR norwegian' ),
 		'FI319'  => $f( 'Icelandair', 'OSL', 'Oslo', 'KEF', 'Keflavík', 'Wed, Dec 16 · 1:10 PM', 'Wed, Dec 16 · 3:20 PM', '34F', 'BPWAMF', 'work', 'BPWAMF' ),
 		'FI821'  => $f( 'Icelandair', 'KEF', 'Keflavík', 'RDU', 'Raleigh-Durham', 'Sat, Dec 19 · 4:45 PM', 'Sat, Dec 19 · 6:35 PM', '28F', 'BPWAMF', 'work', 'BPWAMF' ),
 	);
