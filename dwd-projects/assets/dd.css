@@ -1846,3 +1846,14 @@ body:has(.dd-new.open) #dwdc-askfab{display:none !important}
 /* Fitness: short weekday next to each workout title */
 .dd .dd-fit-day h3 small{display:inline !important;margin:0 0 0 8px !important;font-size:12px;vertical-align:middle}
 .dd .dd-fit-mac{align-self:flex-start;font-style:normal;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(245,158,11,.12);color:#f5b44a;font-variant-numeric:tabular-nums}
+/* Calendar: the date nav and view selector stay put while you scroll */
+.dd .dd-calbar{position:sticky;top:var(--dd-topbar-h,56px);z-index:15;background:var(--bg,#0b0d12);padding-top:8px;padding-bottom:8px;margin-top:-8px}
+@media (max-width:767px){.dd .dd-calbar{top:var(--dd-topbar-h,64px)}}
+/* Home tiles: same gap between them as below them */
+@media (max-width:767px){.dd .dd-well{gap:16px !important}}
+/* Calendar on phones: the main column clips sideways without becoming its own scroll box, so the bar can stick */
+@media (max-width:767px){
+body:has(.dd-calbar) .dwdc-main.dd-main{overflow:visible !important;overflow-x:clip !important}
+.dd .dd-calbar{top:56px !important}
+}
+.dd .dd-calbar{box-shadow:0 -12px 0 var(--bg,#0b0d12)}
