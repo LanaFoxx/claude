@@ -3423,7 +3423,7 @@
 	function fitSyncPaint() { var el = document.querySelector('[data-fitsync]'); if (el) { el.textContent = fitSyncText(); el.classList.toggle('pending', !!fitPendN() && (S.fitFailed || !navigator.onLine)); } }
 	// Record an edit: pending first (survives a dead spot or a reload), then memory.
 	function fitWrite(key, body) {
-		var P = fitPend(); P[key] = { b: body, ts: Date.now() + Math.random() / 1000 }; fitPendSave(P);
+		var P = fitPend(), ts = Date.now(); Object.keys(P).forEach(function (k) { if (P[k].ts >= ts) { ts = P[k].ts + 0.001; } }); P[key] = { b: body, ts: ts }; fitPendSave(P); // strictly increasing, so edits go out in the order they were made
 		if (S.fit) { fitOverlay(S.fit); }
 		fitSyncPaint();
 	}
@@ -3529,13 +3529,13 @@
 			var vs = pts.map(function (p) { return p[1]; }).concat(line.map(function (p) { return p[1]; })), lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs); if (hi - lo < 1) { hi += 0.5; lo -= 0.5; }
 			var Y = function (v) { return Math.round((4 + (hi - v) / (hi - lo) * (H - 8)) * 10) / 10; };
 			var path = line.length > 1 ? '<path class="ln" d="' + line.map(function (p, i) { return (i ? 'L' : 'M') + X(p[0]) + ' ' + Y(p[1]); }).join(' ') + '" vector-effect="non-scaling-stroke"/>' : '';
-			return '<div class="dd-fit-chp"><div class="dd-fit-chl"><b>' + esc(label) + '</b><span>low ' + esc(Math.round(lo * 10) / 10) + unit + ' · high ' + esc(Math.round(hi * 10) / 10) + unit + '</span></div><svg viewBox="0 0 100 ' + H + '" preserveAspectRatio="none" style="height:' + H + 'px">' + path + pts.map(function (p) { return dot(X(p[0]), Y(p[1]), solid ? 'dt solid' : 'dt'); }).join('') + '</svg></div>';
+			return '<div class="dd-fit-chp"><div class="dd-fit-chl"><b>' + esc(label) + '</b><span>' + esc(Math.round(Math.min.apply(null, pts.map(function (q) { return q[1]; })) * 10) / 10) + '–' + esc(Math.round(Math.max.apply(null, pts.map(function (q) { return q[1]; })) * 10) / 10) + unit + '</span></div><svg viewBox="0 0 100 ' + H + '" preserveAspectRatio="none" style="height:' + H + 'px">' + path + pts.map(function (p) { return dot(X(p[0]), Y(p[1]), solid ? 'dt solid' : 'dt'); }).join('') + '</svg></div>';
 		};
 		var wp = ds.filter(function (d) { return body[d][0] !== ''; }).map(function (d) { return [d, +body[d][0]]; });
 		var avg = wp.map(function (p) { return [p[0], fitAvg7(body, p[0])]; });
 		var zp = ds.filter(function (d) { return body[d][1] !== ''; }).map(function (d) { return [d, +body[d][1]]; });
 		var dl = function (d) { return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
-		return '<div class="dd-fit-chart">' + (wp.length ? panel(wp, avg, 82, ' lb', 'Weight · 7-day average') : '') + (zp.length ? panel(zp, zp, 46, '"', 'Waist', true) : '') + '<div class="dd-fit-chx"><span>' + esc(dl(ds[0])) + '</span><span>' + esc(dl(ds[ds.length - 1])) + '</span></div></div>';
+		return '<div class="dd-fit-chart">' + (wp.length ? panel(wp, avg, 82, ' lb', 'Weight · line = 7-day avg') : '') + (zp.length ? panel(zp, zp, 46, '"', 'Waist', true) : '') + '<div class="dd-fit-chx"><span>' + esc(dl(ds[0])) + '</span><span>' + esc(dl(ds[ds.length - 1])) + '</span></div></div>';
 	}
 	function fitView() {
 		var F = fitLoad();

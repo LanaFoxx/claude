@@ -1664,3 +1664,4 @@ body:has(.dd-fit-tabs) .dd-main,body:has(.dd-fit-tabs) .dd-view{padding-bottom:9
 .dd .dd-fit-chx{display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-3);border-top:1px solid var(--border);padding-top:6px}
 @media (max-width:767px){.dd .dd-fit-foot .dd-fit-donebtn{width:100%;justify-content:center}.dd .dd-fit-chl span{font-size:11px}}
 .dd .dd-fit-more{margin-top:10px}
+.dd .dd-fit-chl b,.dd .dd-fit-chl span{white-space:nowrap}
