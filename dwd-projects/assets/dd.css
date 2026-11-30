@@ -1707,3 +1707,14 @@ body:has(.dd-new.open) #dwdc-askfab{display:none !important}
 }
 .dd .dd-well{margin-top:16px}
 @media (max-width:767px){.dd-new.open .dd-menu .dd-menu-top{width:100%;box-sizing:border-box}.dd-new.open .dd-menu .dd-menu-top b{white-space:nowrap;flex:1}.dd-new.open .dd-menu .dd-menu-top .dd-ibtn{width:44px;height:44px;display:grid;place-items:center;margin-right:-8px}}
+/* Fitness: a color per workout (Mon blue, Wed purple, Fri teal) */
+.dd .w1{--wc:79,107,255}.dd .w3{--wc:168,85,247}.dd .w5{--wc:20,184,166}
+.dd a.dd-fit-wd.lift{background:rgba(var(--wc),.16);border-color:rgba(var(--wc),.45);color:rgb(var(--wc))}
+.dd a.dd-fit-wd.lift small{color:var(--text)}
+.dd a.dd-fit-wd.lift.done{background:rgba(34,197,94,.16);border-color:rgba(34,197,94,.5);color:#22c55e}
+.dd .dd-fit-up1[class*=" w"]{padding:10px 12px;margin:6px 0;border:0;border-radius:10px;background:rgba(var(--wc),.12);box-shadow:inset 3px 0 0 rgb(var(--wc))}
+.dd .dd-fit-up1[class*=" w"] span{color:rgb(var(--wc));filter:brightness(1.25)}
+.dd .dd-fit-up1.done[class*=" w"]{background:rgba(34,197,94,.1);box-shadow:inset 3px 0 0 #22c55e}
+.dd .dd-fit-day[class*=" w"]{background:rgba(var(--wc),.07);border-color:rgba(var(--wc),.35)}
+.dd .dd-fit-day[class*=" w"] h3{color:rgb(var(--wc));filter:brightness(1.25)}
+@media (max-width:767px){.dd .dd-fit-up1[class*=" w"]{grid-template-columns:auto 1fr auto;gap:10px}.dd .dd-fit-up1 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}

@@ -3643,16 +3643,16 @@
 		var wbase = T < P.start ? fitAdd(P.start, 3) : T, wd0 = new Date(wbase + 'T12:00:00').getDay(), mon = fitAdd(wbase, -((wd0 + 6) % 7)), week = '';
 		for (var i = 0; i < 7; i++) {
 			var d = fitAdd(mon, i), x = fitDay(P, d), inner = '<small>' + new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short' }) + '</small><span>' + (x.kind === 'lift' ? (done[d] ? lu('check', 16) : lu('dumbbell', 16)) : x.kind === 'walk' ? lu('footprints', 16) : '·') + '</span>';
-			week += x.kind === 'lift' ? '<a href="#fitness/' + d + '" class="dd-fit-wd lift' + (d === T ? ' now' : '') + (done[d] ? ' done' : '') + '">' + inner + '</a>' : '<div class="dd-fit-wd' + (d === T ? ' now' : '') + '">' + inner + '</div>';
+			week += x.kind === 'lift' ? '<a href="#fitness/' + d + '" class="dd-fit-wd lift w' + x.w.day + (d === T ? ' now' : '') + (done[d] ? ' done' : '') + '">' + inner + '</a>' : '<div class="dd-fit-wd' + (d === T ? ' now' : '') + '">' + inner + '</div>';
 		}
 		// Upcoming workout days (next 6) and past ones with a log
 		var up = [], dd2 = T < P.start ? P.start : T;
-		for (var j = 0; up.length < 6 && j < 30; j++) { var d2 = fitAdd(dd2, j), x2 = fitDay(P, d2); if (x2.kind === 'lift') { up.push('<a class="dd-fit-up1' + (done[d2] ? ' done' : '') + '" href="#fitness/' + d2 + '"><b>' + esc(dlong(d2)) + '</b><span>' + esc(x2.w.name) + ' workout' + (x2.intro ? ' · 2 sets' : '') + '</span>' + (done[d2] ? lu('check', 16) : lu('chevron-right', 16)) + '</a>'); } }
+		for (var j = 0; up.length < 6 && j < 30; j++) { var d2 = fitAdd(dd2, j), x2 = fitDay(P, d2); if (x2.kind === 'lift') { up.push('<a class="dd-fit-up1 w' + x2.w.day + (done[d2] ? ' done' : '') + '" href="#fitness/' + d2 + '"><b>' + esc(dlong(d2)) + '</b><span>' + esc(x2.w.name) + (x2.intro ? ' · 2 sets' : ' workout') + '</span>' + (done[d2] ? lu('check', 16) : lu('chevron-right', 16)) + '</a>'); } }
 		var head = '<section class="dd-card dd-fit"><header class="dd-fit-h"><div><h2>' + lu('dumbbell', 20) + 'Workout schedule</h2><p>' + esc(P.summary) + '</p></div>' + seg + '</header>'
 			+ '<div class="dd-fit-chips"><span><b>~150 g</b> protein a day</span><span><b>' + (ph === 'cut' ? '2,000–2,200' : '2,250–2,450') + '</b> calories</span><span><b>Mon · Wed · Fri</b> lift</span><span><b>25–30 min</b> walk other days</span></div>'
 			+ '<div class="dd-fit-top">' + today + '<div class="dd-fit-week"><p class="dd-fit-eb">' + (T < P.start ? 'First full week · from ' + esc(dlong(mon)) : 'This week') + '</p><div class="dd-fit-wk">' + week + '</div><p class="dd-fit-leg">' + lu('dumbbell', 14) + 'Lift ' + lu('footprints', 14) + 'Walk 25–30 min ' + lu('check', 14) + 'Done</p><p class="dd-fit-eb dd-fit-upn">Next workouts</p>' + up.join('') + '</div></div></section>';
 		var wk = '<section class="dd-card dd-fit"><h2 class="dd-fit-sub">' + lu('list-checks', 18) + 'The three workouts</h2><div class="dd-fit-days">' + P.workouts.map(function (w) {
-			return '<div class="dd-fit-day' + (td.kind === 'lift' && td.w === w ? ' now' : '') + '"><h3>' + esc(w.name) + '</h3><ol class="dd-fit-ex">' + w.ex.map(function (e) { return '<li><span>' + esc(e[0]) + (e[2] ? '<small>' + esc(e[2]) + '</small>' : '') + '</span><b>' + esc(e[1]) + '</b></li>'; }).join('') + '</ol></div>';
+			return '<div class="dd-fit-day w' + w.day + (td.kind === 'lift' && td.w === w ? ' now' : '') + '"><h3>' + esc(w.name) + '</h3><ol class="dd-fit-ex">' + w.ex.map(function (e) { return '<li><span>' + esc(e[0]) + (e[2] ? '<small>' + esc(e[2]) + '</small>' : '') + '</span><b>' + esc(e[1]) + '</b></li>'; }).join('') + '</ol></div>';
 		}).join('') + '</div><ul class="dd-fit-rules">' + P.rules.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></section>';
 		return tabs + '<div class="dd-fitw">' + head + wk + '</div>';
 	}
