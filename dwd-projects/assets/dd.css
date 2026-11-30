@@ -1750,3 +1750,14 @@ body:has(.dd-new.open) #dwdc-askfab{display:none !important}
 }
 .dd .dd-uwrap .dd-uadd form.dd-tadd.dd-tadd{padding:0 !important;border:0 !important;margin:0 !important;background:none !important}
 @media (max-width:767px){.dd .dd-urow .dd-treset{font-size:0 !important;gap:0 !important;width:34px;padding:0 !important;justify-content:center}.dd .dd-urow .dd-treset .lu{width:15px;height:15px}}
+/* Fitness: meal ideas with recipe links */
+.dd .dd-fit-ih{margin:16px 0 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2)}
+.dd .dd-fit-ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dd .dd-fit-idea{display:flex;flex-direction:column;gap:5px;padding:14px 16px;border:1px solid var(--border);border-radius:12px;color:var(--text);text-decoration:none;transition:border-color .15s}
+.dd .dd-fit-idea:hover{border-color:var(--accent,#4f6bff)}
+.dd .dd-fit-idea b{font-size:15px}
+.dd .dd-fit-idea span{font-size:13.5px;color:var(--text-2);line-height:1.45}
+.dd .dd-fit-idea em{font-style:normal;font-size:12.5px;color:#22c55e;line-height:1.45}
+.dd .dd-fit-idea small{display:flex;align-items:center;gap:5px;margin-top:auto;padding-top:6px;font-size:12px;color:var(--accent,#4f6bff)}
+@media (max-width:1100px){.dd .dd-fit-ideas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){.dd .dd-fit-ideas{grid-template-columns:1fr;gap:8px}.dd .dd-fit-idea{padding:12px 14px}}
