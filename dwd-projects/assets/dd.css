@@ -1581,3 +1581,14 @@ body:has(.dd-fit-tabs) .dd-main,body:has(.dd-fit-tabs) .dd-view{padding-bottom:9
 .dd .dd-fit-bform .dwdc-btn{grid-column:1 / -1}
 }
 .dd .dd-fit-ck input,.dd .dd-fit-gi input{color-scheme:dark}
+/* Fitness: today's weight suggestion */
+.dd .dd-fit-sg{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:10px 0 2px;padding:10px 12px;border-radius:10px;background:rgba(79,107,255,.08);border:1px solid rgba(79,107,255,.25)}
+.dd .dd-fit-sg > span{color:var(--accent,#4f6bff);display:flex}
+.dd .dd-fit-sg b{display:block;font-size:14.5px}
+.dd .dd-fit-sg small{display:block;margin-top:2px;font-size:12.5px;line-height:1.45;color:var(--text-2)}
+.dd .dd-fit-sg.up{background:rgba(34,197,94,.08);border-color:rgba(34,197,94,.3)}
+.dd .dd-fit-sg.up > span,.dd .dd-fit-ex small.sg.up{color:#22c55e}
+.dd .dd-fit-sg.down{background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.3)}
+.dd .dd-fit-sg.down > span,.dd .dd-fit-ex small.sg.down{color:#f59e0b}
+.dd .dd-fit-ex small.sg{color:var(--accent,#4f6bff);font-weight:600}
+@media (max-width:767px){.dd .dd-fit-sg{grid-template-columns:auto 1fr}.dd .dd-fit-sg .dd-btn{grid-column:1 / -1;justify-self:start}}

@@ -756,6 +756,8 @@
 	/* ================= Dream Desk 1c shell (design handoff): tokens, sidebar, top bar, Home ================= */
 	var LU = {
 		dumbbell: '<path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/>',
+		'arrow-down': '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
+		target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
 		scale: '<circle cx="12" cy="5" r="3"/><path d="M6.5 8a2 2 0 0 0-1.905 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.925-2.54L19.4 9.5A2 2 0 0 0 17.48 8Z"/>',
 		pencil: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
 		'trending-up': '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
@@ -3334,6 +3336,28 @@
 	// The last logged session of an exercise before a date: { d, s: [[w, r]], n }.
 	function fitLast(L, key, before) { var ds = Object.keys(L || {}).filter(function (d) { return d < before && L[d][key] && (L[d][key].s || []).some(function (x) { return x[0] !== '' || x[1] !== ''; }); }).sort(); var d = ds[ds.length - 1]; return d ? { d: d, s: L[d][key].s, n: L[d][key].n } : null; }
 	function fitSets(s) { return (s || []).filter(function (x) { return x[0] !== '' || x[1] !== ''; }).map(function (x) { return (x[0] !== '' ? x[0] : '–') + '×' + (x[1] !== '' ? x[1] : '–'); }).join(' · '); }
+	// How much to add when it's time to go up: lower-body compound lifts move in 10s, the rest in 5s (or the next pin).
+	function fitStep(name) { return /hip thrust|leg press|romanian|deadlift/i.test(name) ? 10 : 5; }
+	// Today's suggestion for one exercise, from the sessions logged before this date.
+	// Returns { w: suggested weight or '', reps: target text, why: one line, kind: 'up' | 'same' | 'down' | 'new' | 'bw' }.
+	function fitSuggest(name, R, L, before) {
+		var k = fitKey(name), ds = Object.keys(L || {}).filter(function (d) { return d < before && L[d][k] && (L[d][k].s || []).some(function (x) { return x[1] !== ''; }); }).sort();
+		var range = R.lo + '–' + R.hi;
+		if (!ds.length) { return { w: '', reps: range, kind: 'new', why: 'First time: pick a weight you could do for about ' + (R.hi + 3) + ' reps, so you stop at ' + range + ' with about 3 left. Log it and I’ll take it from there.' }; }
+		var s = L[ds[ds.length - 1]][k].s.filter(function (x) { return x[1] !== ''; }), reps = s.map(function (x) { return +x[1]; });
+		var ws = s.map(function (x) { return x[0] === '' ? null : +x[0]; }).filter(function (x) { return x !== null; });
+		var w = ws.length ? Math.max.apply(null, ws) : null, step = fitStep(name), all = reps.length >= Math.min(R.n, 2) && reps.every(function (r) { return r >= R.hi; });
+		if (w === null) { // bodyweight (knee raise)
+			return all ? { w: '', reps: range, kind: 'up', why: 'You hit ' + R.hi + ' on every set. Make it harder: lower slower (3 seconds), or hold a light dumbbell between your feet.' } : { w: '', reps: range, kind: 'same', why: 'Beat last time: ' + reps.map(function (r) { return Math.min(r + 1, R.hi); }).join(' · ') + ' reps.' };
+		}
+		if (all) { return { w: w + step, reps: R.lo + '–' + Math.min(R.lo + 2, R.hi), kind: 'up', why: 'You hit ' + R.hi + ' on every set at ' + w + ' lb. Go up to ' + (w + step) + ' lb' + (step === 5 ? ' (or the next pin)' : '') + '. Expect fewer reps. That’s normal.' }; }
+		// Under the range two sessions running at the same weight: back off ~10% and build up again.
+		var prev = ds.length > 1 ? L[ds[ds.length - 2]][k].s.filter(function (x) { return x[1] !== ''; }) : [];
+		var under = function (ss) { return ss.length && ss.some(function (x) { return +x[1] < R.lo; }); };
+		var prevW = prev.length ? Math.max.apply(null, prev.map(function (x) { return x[0] === '' ? 0 : +x[0]; })) : null;
+		if (under(s) && under(prev) && prevW === w) { var dw = Math.max(step, Math.round(w * 0.9 / step) * step); return { w: dw, reps: range, kind: 'down', why: 'Under ' + R.lo + ' reps two times in a row at ' + w + ' lb. Drop to ' + dw + ' lb, get back to ' + R.hi + ', then go up again.' }; }
+		return { w: w, reps: reps.map(function (r) { return Math.min(r + 1, R.hi); }).join(' · '), kind: 'same', why: 'Stay at ' + w + ' lb and beat last time by a rep: aim for ' + reps.map(function (r) { return Math.min(r + 1, R.hi); }).join(' · ') + '. When every set hits ' + R.hi + ', go up.' };
+	}
 	function fitView() {
 		var F = fitLoad();
 		if (!F) { return '<section class="dd-card dd-fit"><p class="dd-help">Loading…</p></section>'; }
@@ -3348,20 +3372,20 @@
 			if (dx.kind !== 'lift') { return tabs + '<section class="dd-card dd-fit"><p class="dd-help">No workout on ' + esc(dlong(arg)) + '. <a href="#fitness">Back to the schedule</a></p></section>'; }
 			var DL = L[arg] || {}, dn = !!done[arg];
 			var rows = dx.w.ex.map(function (e) {
-				var k = fitKey(e[0]), R = fitRange(dx.intro ? e[1].replace(/^\d+×/, '2×') : e[1]), cur = DL[k] || { s: [], n: '' }, last = fitLast(L, k, arg);
+				var k = fitKey(e[0]), R = fitRange(dx.intro ? e[1].replace(/^\d+×/, '2×') : e[1]), cur = DL[k] || { s: [], n: '' }, last = fitLast(L, k, arg), sg = fitSuggest(e[0], R, L, arg);
 				var up = last && last.s.length >= R.n && last.s.slice(0, R.n).every(function (x) { return +x[1] >= R.hi; });
 				var sets = '';
 				for (var i = 0; i < R.n; i++) {
 					var c = cur.s[i] || ['', ''], ls = last && last.s[i] ? last.s[i] : null;
-					sets += '<div class="dd-fit-set"><small>Set ' + (i + 1) + '</small><label><input type="number" inputmode="decimal" step="any" min="0" name="w" value="' + esc(c[0]) + '" placeholder="' + esc(ls && ls[0] !== '' ? ls[0] : '') + '"><span>lb</span></label><i>×</i><label><input type="number" inputmode="numeric" min="0" name="r" value="' + esc(c[1]) + '" placeholder="' + esc(ls && ls[1] !== '' ? ls[1] : '') + '"><span>reps</span></label></div>';
+					sets += '<div class="dd-fit-set"><small>Set ' + (i + 1) + '</small><label><input type="number" inputmode="decimal" step="any" min="0" name="w" value="' + esc(c[0]) + '" placeholder="' + esc(sg.w !== '' ? sg.w : (ls && ls[0] !== '' ? ls[0] : '')) + '"><span>lb</span></label><i>×</i><label><input type="number" inputmode="numeric" min="0" name="r" value="' + esc(c[1]) + '" placeholder="' + esc(sg.kind === 'same' && ls && ls[1] !== '' ? Math.min(+ls[1] + 1, R.hi) : '') + '"><span>reps</span></label></div>';
 				}
 				return '<div class="dd-fit-log" data-fitex="' + esc(e[0]) + '" data-fitdate="' + arg + '"><div class="dd-fit-logh"><h3>' + esc(e[0]) + '</h3><b>' + esc(dx.intro ? e[1].replace(/^\d+×/, '2×') : e[1]) + '</b></div>' + (e[2] ? '<p class="dd-fit-tip">' + esc(e[2]) + '</p>' : '')
 					+ (last ? '<p class="dd-fit-last">Last time (' + esc(dlong(last.d)) + '): ' + esc(fitSets(last.s)) + (last.n ? ' · “' + esc(last.n) + '”' : '') + '</p>' : '<p class="dd-fit-last">First time logging this one.</p>')
-					+ (up ? '<p class="dd-fit-up">' + lu('arrow-up', 14) + 'You hit ' + R.hi + ' reps on every set last time. Add a little weight today.</p>' : '')
+					+ '<div class="dd-fit-sg ' + sg.kind + '"><span>' + lu(sg.kind === 'up' ? 'arrow-up' : sg.kind === 'down' ? 'arrow-down' : sg.kind === 'new' ? 'sparkles' : 'target', 15) + '</span><div><b>' + (sg.w !== '' ? 'Today: ' + sg.w + ' lb × ' + esc(sg.reps) : 'Today: ' + esc(sg.reps) + ' reps') + '</b><small>' + esc(sg.why) + '</small></div>' + (sg.w !== '' ? '<button type="button" class="dd-btn secondary sm" data-fitusew="' + sg.w + '">Use ' + sg.w + ' lb</button>' : '') + '</div>'
 					+ '<div class="dd-fit-sets">' + sets + '</div><textarea name="n" rows="1" placeholder="Notes: how it felt, form, settings">' + esc(cur.n || '') + '</textarea></div>';
 			}).join('');
 			var lifts = Object.keys(L).filter(function (d) { return d !== arg && fitDay(P, d).kind === 'lift'; });
-			return tabs + '<section class="dd-card dd-fit"><a class="dd-fit-back" href="#fitness">' + lu('chevron-left', 16) + 'Workout schedule</a><header class="dd-fit-h"><div><p class="dd-fit-eb">' + lu('dumbbell', 15) + esc(dlong(arg)) + (dx.intro ? ' · first two weeks: 2 sets, stop about 3 reps short' : '') + '</p><h2>' + esc(dx.w.name) + ' workout</h2><p>Log the weight and reps for each set. It saves as you type. Grey numbers are what you did last time.</p></div>'
+			return tabs + '<section class="dd-card dd-fit"><a class="dd-fit-back" href="#fitness">' + lu('chevron-left', 16) + 'Workout schedule</a><header class="dd-fit-h"><div><p class="dd-fit-eb">' + lu('dumbbell', 15) + esc(dlong(arg)) + (dx.intro ? ' · first two weeks: 2 sets, stop about 3 reps short' : '') + '</p><h2>' + esc(dx.w.name) + ' workout</h2><p>Log the weight and reps for each set. It saves as you type. Grey numbers are today’s targets.</p></div>'
 				+ '<button type="button" class="dwdc-btn dd-fit-donebtn' + (dn ? ' is-done' : '') + '" data-fitdone="' + arg + '">' + lu('circle-check', 16) + (dn ? 'Done · tap to undo' : 'Mark workout done') + '</button></header>' + rows + '</section>';
 		}
 		// ---- Meal prep ----
@@ -3412,7 +3436,7 @@
 			var left = Math.round((new Date(P.start + 'T12:00:00') - new Date(T + 'T12:00:00')) / 864e5);
 			today = '<div class="dd-fit-today"><p class="dd-fit-eb">' + lu('dumbbell', 15) + 'Starts ' + esc(dlong(P.start)) + ' · ' + left + ' day' + (left === 1 ? '' : 's') + ' to go</p><h3>First workout: ' + esc(P.workouts[0].name) + '’s</h3>' + exList(P.workouts[0], true) + '<a class="dwdc-btn" href="#fitness/' + P.start + '">' + lu('pencil', 16) + 'Open the Jan 1 log</a></div>';
 		} else if (td.kind === 'lift') {
-			today = '<div class="dd-fit-today"><p class="dd-fit-eb">' + lu('dumbbell', 15) + 'Today · ' + esc(td.w.name) + ' workout' + (td.intro ? ' · 2 sets each' : '') + (done[T] ? ' · done ✓' : '') + '</p>' + exList(td.w, td.intro) + '<a class="dwdc-btn" href="#fitness/' + T + '">' + lu('pencil', 16) + 'Log today’s workout</a></div>';
+			today = '<div class="dd-fit-today"><p class="dd-fit-eb">' + lu('dumbbell', 15) + 'Today · ' + esc(td.w.name) + ' workout' + (td.intro ? ' · 2 sets each' : '') + (done[T] ? ' · done ✓' : '') + '</p><ol class="dd-fit-ex">' + td.w.ex.map(function (e) { var rr = td.intro ? e[1].replace(/^\d+×/, '2×') : e[1], g = fitSuggest(e[0], fitRange(rr), L, T); return '<li><span>' + esc(e[0]) + (g.w !== '' ? '<small class="sg ' + g.kind + '">' + (g.kind === 'up' ? '↑ ' : g.kind === 'down' ? '↓ ' : '') + g.w + ' lb today</small>' : '') + '</span><b>' + esc(rr) + '</b></li>'; }).join('') + '</ol>' + '<a class="dwdc-btn" href="#fitness/' + T + '">' + lu('pencil', 16) + 'Log today’s workout</a></div>';
 		} else {
 			today = '<div class="dd-fit-today"><p class="dd-fit-eb">' + lu('footprints', 15) + 'Today · no lifting</p><h3>Take a 25–30 minute walk</h3></div>';
 		}
@@ -5015,6 +5039,7 @@
 		}
 		if ((el = t.closest('[data-fitphase]'))) { if (S.fit) { S.fit.state.phase = el.getAttribute('data-fitphase'); render(); } fitPost({ phase: el.getAttribute('data-fitphase') }); return; }
 		if ((el = t.closest('[data-fitdone]'))) { var fdd = el.getAttribute('data-fitdone'), fon = !(S.fit && S.fit.state.done && S.fit.state.done[fdd]); fitPost({ done: fdd, on: fon ? 1 : 0 }); if (fon) { toast('Workout done 💪'); } return; }
+		if ((el = t.closest('[data-fitusew]'))) { var ubox = el.closest('.dd-fit-log'); [].forEach.call(ubox.querySelectorAll('[name=w]'), function (i) { if (i.value === '') { i.value = el.getAttribute('data-fitusew'); } }); fitSave(ubox); return; }
 		if (t.closest('[data-fitgclear]')) { fitPost({ grocClear: 1 }); return; }
 		if ((el = t.closest('[data-fitbodydel]'))) { fitPost({ body: el.getAttribute('data-fitbodydel'), wt: '', ws: '' }); return; }
 		if (!t.closest('.dwdc-del') && (el = t.closest('[data-trfl],[data-trflc]'))) {
