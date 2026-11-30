@@ -1736,14 +1736,18 @@
 			+ '<h2>' + period + '</h2><span class="dd-sp"></span><div class="dd-seg">' + (phone ? vbtn('list', 'All') : '') + vbtn('month', 'Month') + vbtn('week', phone ? '3 days' : 'Week') + vbtn('day', 'Day') + '</div></div>';
 		var main = '';
 		if (view === 'list') { // phones: every scheduled thing this month, day by day, with times
-			var dimL = new Date(cy, cmo, 0).getDate(), out = '';
+			var dimL = new Date(cy, cmo, 0).getDate(), out = '', pastOut = '', pastDays = 0, pastItems = 0;
 			for (var li = 1; li <= dimL; li++) {
 				var lds = cm + '-' + ('0' + li).slice(-2), lit = calItems(D, lds), ld = calD(lds);
 				if (!lit.length) { continue; }
-				var lshut = lds < T && !(S.ldOpen || {})[lds];
-				out += '<section class="dd-lday' + (lds === T ? ' today' : '') + (lds < T ? ' past' : '') + (lshut ? ' shut' : '') + '"><header' + (lds < T ? ' data-ldtog="' + lds + '" role="button" tabindex="0"' : '') + '><span class="dd-stile"><small>' + ld.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase() + '</small><b>' + li + '</b></span><span class="t">' + (lds === T ? 'Today' : lds === calAdd(T, 1) ? 'Tomorrow' : ld.toLocaleDateString('en-US', { weekday: 'long' })) + '<small>' + ld.toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) + '</small></span><em>' + lit.length + '</em></header>'
+				var lshut = false, lpast = lds < T;
+				if (lpast) { pastDays++; pastItems += lit.length; }
+				var lhtml = '<section class="dd-lday' + (lds === T ? ' today' : '') + (lpast ? ' past' : '') + '"><header><span class="dd-stile"><small>' + ld.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase() + '</small><b>' + li + '</b></span><span class="t">' + (lds === T ? 'Today' : lds === calAdd(T, 1) ? 'Tomorrow' : ld.toLocaleDateString('en-US', { weekday: 'long' })) + '<small>' + ld.toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) + '</small></span><em>' + lit.length + '</em></header>'
 					+ (lshut ? '' : lit.map(function (x) { return '<div class="dd-litem ' + x.tint + (x.done ? ' done' : '') + '"' + calOpen(x) + ' role="button" tabindex="0"><span class="tm">' + esc(x.time ? calShort(x.time) : 'All day') + '</span><i class="bar"></i><span class="tx"><b>' + esc(x.text) + '</b><small>' + esc(x.src) + '</small></span></div>'; }).join('')) + '</section>';
+				if (lpast) { pastOut += lhtml; } else { out += lhtml; }
 			}
+			// Earlier days this month: one group, collapsed until opened.
+			if (pastDays) { var pOpen2 = !!S.lPastOpen; out = '<section class="dd-lday dd-lpast' + (pOpen2 ? '' : ' shut') + '"><header data-lpast role="button" tabindex="0" aria-expanded="' + pOpen2 + '"><span class="dd-stile">' + lu('history', 18) + '</span><span class="t">Earlier this month<small>' + pastDays + ' day' + (pastDays === 1 ? '' : 's') + ' · ' + pastItems + ' item' + (pastItems === 1 ? '' : 's') + '</small></span><em>' + lu('chevron-down', 16) + '</em></header></section>' + (pOpen2 ? '<div class="dd-lpastl">' + pastOut + '</div>' : '') + out; }
 			main = '<div class="dd-list">' + (out || '<div class="dd-card"><p class="dd-empty-l">Nothing scheduled in ' + CAL_MF[cmo - 1] + '.</p></div>') + '</div>';
 		} else if (view === 'month') {
 			var first = new Date(cy, cmo - 1, 1), start = new Date(first); start.setDate(1 - ((first.getDay() + 6) % 7));
@@ -5813,6 +5817,7 @@
 		if (t.closest('[data-wlinknew]')) { if (confirm('Make a new widget link? The old link stops working, so you will paste the new one into the app.')) { api('/widget-link', 'POST', {}).then(function (x) { S.wlink = x; render(); toast('New link made. Copy it into the app.'); }).catch(fail); } return; }
 		if (t.closest('[data-apcoll]')) { ddSet('dreamdesk-ap-collapsed', ddGet('dreamdesk-ap-collapsed', '0') === '1' ? '0' : '1'); render(); return; }
 		if ((el = t.closest('[data-trvgo]'))) { S.trFocus = el.getAttribute('data-trvgo'); S.modal = null; if (location.hash === '#travel') { render(); } else { location.hash = 'travel'; } return; }
+		if (t.closest('[data-lpast]')) { S.lPastOpen = !S.lPastOpen; render(); return; }
 		if ((el = t.closest('[data-ldtog]'))) { S.ldOpen = S.ldOpen || {}; var ldk = el.getAttribute('data-ldtog'); S.ldOpen[ldk] = !S.ldOpen[ldk]; render(); return; }
 		if (t.closest('[data-zoommodal]')) { S.newOpen = false; S.modal = { type: 'zoom' }; render(); return; }
 		if (t.closest('[data-troutines]')) { S.tdRoutines = !S.tdRoutines; render(); return; }
