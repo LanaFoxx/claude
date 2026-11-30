@@ -900,7 +900,7 @@
 			+ '<label class="dd-search dwdc-ssearch">' + lu('search') + '<input type="search" name="dwdc-find" placeholder="Search" aria-label="Search" value="" autocomplete="off" readonly data-lpignore="true" data-1p-ignore data-form-type="other"><kbd>⌘K</kbd></label>'
 			+ '<div class="dd-new dwdc-ph-menu' + (open ? ' open' : '') + '"><button type="button" class="dd-btn primary" data-newmenu aria-haspopup="menu" aria-expanded="' + open + '">' + lu('plus') + '<span>New</span>' + lu('chevron-down', 14) + '</button>'
 			+ '<ul role="menu" class="dd-menu"><li class="dd-menu-top"><b>Add new</b><button type="button" class="dd-ibtn" data-newmenu aria-label="Close">' + lu('x', 20) + '</button></li>'
-			+ '<li class="dd-menu-sec">Work</li><li><button role="menuitem" type="button" data-act="job">' + lu('play') + 'Project</button></li><li><button role="menuitem" type="button" data-act="lead">' + lu('user-plus') + 'Lead</button></li><li><button role="menuitem" type="button" data-act="newclient">' + lu('users') + 'Client</button></li><li><button role="menuitem" type="button" data-act="hosting">' + lu('cloud') + 'Website hosting</button></li><li class="dd-mob"><button role="menuitem" type="button" data-act="pay">' + lu('credit-card') + 'Log payment</button></li>'
+			+ '<li class="dd-menu-sec">Work</li><li><button role="menuitem" type="button" data-act="job">' + lu('play') + 'Project</button></li><li><button role="menuitem" type="button" data-act="lead">' + lu('user-plus') + 'Lead</button></li><li><button role="menuitem" type="button" data-act="newclient">' + lu('users') + 'Client</button></li><li><button role="menuitem" type="button" data-act="hosting">' + lu('cloud') + 'Website hosting</button></li><li class="dd-mob"><button role="menuitem" type="button" data-act="pay">' + lu('credit-card') + 'Log payment</button></li><li><button role="menuitem" type="button" data-zoommodal>' + lu('video') + 'Zoom meeting</button></li>'
 			+ '<li class="dd-menu-sec">Personal</li><li><button role="menuitem" type="button" data-addtask="smart">' + lu('mic') + 'To-do or reminder</button></li><li><a role="menuitem" href="#mindfulness">' + lu('leaf') + 'Meditation session</a></li><li><a role="menuitem" href="#fitness/' + (S.fit && fitDay(S.fit.plan, DWDC.today).kind === 'lift' ? DWDC.today : '') + '">' + lu('dumbbell') + 'Log a workout</a></li><li><a role="menuitem" href="#fitness/progress">' + lu('scale') + 'Weigh-in</a></li></ul></div>'
 			+ '<button type="button" class="dd-btn secondary dd-logpay" data-act="pay">' + lu('credit-card') + 'Log payment</button>'
 			+ '<span class="dd-div"></span>'
@@ -1582,7 +1582,7 @@
 		};
 		var todos = '<section class="dd-card"><header class="dd-ch"><div class="dd-ch-t"><h2>To-dos</h2></div><div class="dd-ch-a"><button type="button" class="dd-hadd-btn" data-haddtog>' + lu('plus', 14) + 'Add</button><a href="#todos">All ' + all.length + '</a></div></header>'
 			+ (S.homeAdd ? '<form class="dd-hadd"><input name="text" placeholder="New to-do… e.g. Call Shane next Thursday at 4" autocomplete="off" required data-lpignore="true" data-1p-ignore><button class="dd-btn primary">Add</button></form>' : '') + (rows.length ? rows.map(trow).join('') : '<p class="dd-empty-l">Nothing overdue or due today.</p>') + '</section>';
-		return wellStrip() + '<div class="dd-home"><div class="dd-home-l">' + waitBox() + sched + act + homeIncomeBox() + '</div><div class="dd-home-r">' + (S.health && S.health.ok && !S.health.setup ? '' : healthStrip()) + stats + homeMailBox() + zoomBox('home') + '</div></div>';
+		return wellStrip() + '<div class="dd-home"><div class="dd-home-l">' + waitBox() + sched + act + homeIncomeBox() + '</div><div class="dd-home-r">' + (S.health && S.health.ok && !S.health.setup ? '' : healthStrip()) + stats + homeMailBox() + '</div></div>';
 	}
 	// All clients (design 4.2): toolbar, chips, grouped table; rows stack on phones.
 	var DD_TONE = { Project: 'info', Hosting: 'success', Lead: 'warning', 'Past client': 'neutral' };
@@ -4870,7 +4870,10 @@
 			return '<div class="dwdc-overlay" data-close-modal></div><div class="dwdc-modal wide dd-sg-mod">' + head(esc(sxp[0]), esc(sxp.slice(1).join(' · ')), '') + sxb + '</div>';
 		}
 		// Remove a payment: was it a duplicate (owed stays) or money that didn't come through (back to owed)?
-			if (m.type === 'trfl') {
+			if (m.type === 'zoom') {
+			return '<div class="dwdc-overlay" data-close-modal></div><div class="dwdc-modal dd-zmodal" role="dialog"><button type="button" class="dwdc-mx" data-close-modal>' + ic('x', 20) + '</button>' + zoomBox('home') + '</div>';
+		}
+		if (m.type === 'trfl') {
 			var FI = ((S.travel || {}).finfo || {})[m.code] || {}, ff = m.f || {}, Gm = DWDC.gmail || {};
 			var macct = FI.acct === 'work' ? Gm.work : (Gm.personal || Gm.work), oacct = macct === Gm.work ? Gm.personal : Gm.work;
 			var mq = FI.q || (m.code ? '"' + m.code.replace(/^([A-Z]{2})/, '$1 ') + '" OR ' + m.code : 'flight');
@@ -5772,6 +5775,7 @@
 		if ((el = t.closest('[data-tfilt]'))) { ddSet('dreamdesk-todos-filter', el.getAttribute('data-tfilt')); render(); return; }
 		if (t.closest('[data-wlinkcopy]')) { var wl = app.querySelector('[data-wlinkval]'); if (wl) { (navigator.clipboard ? navigator.clipboard.writeText(wl.value) : Promise.reject()).then(function () { toast('Link copied'); }, function () { wl.select(); document.execCommand('copy'); toast('Link copied'); }); } return; }
 		if (t.closest('[data-wlinknew]')) { if (confirm('Make a new widget link? The old link stops working, so you will paste the new one into the app.')) { api('/widget-link', 'POST', {}).then(function (x) { S.wlink = x; render(); toast('New link made. Copy it into the app.'); }).catch(fail); } return; }
+		if (t.closest('[data-zoommodal]')) { S.newOpen = false; S.modal = { type: 'zoom' }; render(); return; }
 		if (t.closest('[data-troutines]')) { S.tdRoutines = !S.tdRoutines; render(); return; }
 		if ((el = t.closest('[data-taddlane]'))) { var tl = el.getAttribute('data-taddlane'), tin = app.querySelector('.dd-uadd [name=text]'), tkeep = tin ? tin.value : ''; ddSet('dreamdesk-add-lane', tl); render(); var tin2 = app.querySelector('.dd-uadd [name=text]'); if (tin2) { tin2.value = tkeep; tin2.focus(); } return; }
 		if ((el = t.closest('[data-tddone]'))) { S.tdDone = S.tdDone || {}; var dk = el.getAttribute('data-tddone'); S.tdDone[dk] = !S.tdDone[dk]; render(); return; }

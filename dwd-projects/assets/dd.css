@@ -1825,3 +1825,9 @@ body:has(.dd-new.open) #dwdc-askfab{display:none !important}
 .dd .dd-well-t{gap:10px !important;padding:12px 11px 13px !important}
 }
 .dd .dd-well.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.dd .dd-well.n1{grid-template-columns:1fr}
+/* Zoom meeting pop-up (from the + menu) */
+.dd-zmodal{max-width:520px;padding:8px !important}
+.dd-zmodal .dd-card.dd-zoom{border:0 !important;box-shadow:none !important;margin:0 !important;background:transparent !important}
+.dd-zmodal .dwdc-mx{z-index:2}
+@media (max-width:767px){.dd-new.open .dd-menu [data-zoommodal]{--c:45,140,255}}
+.dd-zmodal h2{text-transform:none !important;letter-spacing:0 !important;font-size:18px !important}
