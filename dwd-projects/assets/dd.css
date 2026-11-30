@@ -1592,3 +1592,5 @@ body:has(.dd-fit-tabs) .dd-main,body:has(.dd-fit-tabs) .dd-view{padding-bottom:9
 .dd .dd-fit-sg.down > span,.dd .dd-fit-ex small.sg.down{color:#f59e0b}
 .dd .dd-fit-ex small.sg{color:var(--accent,#4f6bff);font-weight:600}
 @media (max-width:767px){.dd .dd-fit-sg{grid-template-columns:auto 1fr}.dd .dd-fit-sg .dd-btn{grid-column:1 / -1;justify-self:start}}
+.dd .dd-fit-log textarea{min-height:64px !important;line-height:1.5;padding:12px 14px !important}@media (max-width:767px){.dd .dd-fit-log textarea{min-height:88px !important}}
+.dd .dd-fit-h .dd-fit-eb + h2{margin-top:14px !important}.dd .dd-fit-h .dd-fit-eb{margin-top:6px}

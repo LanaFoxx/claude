@@ -58,16 +58,16 @@ function dwdfit_plan() {
 			array( 'Protein and dairy', array( '2 dozen eggs', '3 × 16 oz cartons liquid egg whites', '16 oz cheddar', '2 × 32 oz tubs plain nonfat Greek yogurt', 'About 3 lb raw salmon', '1 lb raw chicken breast' ) ),
 			array( 'Beans and grains', array( '5 × 16 oz cans refried beans', '1 pack large tortillas (at least 7)', '1 bag rice (2 lb)', 'Rolled oats (once you’re building)' ) ),
 			array( 'Produce', array( '7 bananas', '7 apples', 'About 2 lb asparagus', 'Hibachi veggies (or zucchini, mushrooms and onion)' ) ),
-			array( 'Pantry', array( '1 bag almonds (at least 7 oz)', 'Cooking oil', 'Blackening seasoning', 'Soy sauce or hibachi sauce' ) ),
+			array( 'Pantry', array( 'Whey protein powder (for shake days)', '1 bag almonds (at least 7 oz)', 'Cooking oil', 'Blackening seasoning', 'Soy sauce or hibachi sauce' ) ),
 		),
 		// Can't do lunch (or breakfast)? Each swap lands near the same protein. Calories are approximate; check your labels.
 		'shakes'  => array(
-			array( 'Ready-to-drink + snack', 'Fairlife Core Power Elite (42 g protein), a banana and 1 oz almonds.', '~50 g protein · ~500 cal' ),
-			array( 'Blender shake', '1½ scoops whey, 1 cup skim milk, ½ cup Greek yogurt, 1 banana, 1 tbsp peanut butter.', '~55 g protein · ~600 cal' ),
-			array( 'Two quick shakes', 'Two Premier Protein shakes (30 g each) and an apple.', '~60 g protein · ~420 cal' ),
-			array( 'Gas station / airport', 'Any 30 g+ protein shake, a Greek yogurt cup and a cheese stick.', '~50 g protein · ~400 cal' ),
+			array( 'Lean shake (cutting)', '2 scoops whey blended with 1 cup skim milk and ice. An apple on the side.', '~56 g protein · ~425 cal' ),
+			array( 'Shaker bottle on the go', '2 scoops whey with water in a shaker bottle. A banana and 1 oz almonds on the side.', '~54 g protein · ~510 cal' ),
+			array( 'Blender shake', '1½ scoops whey, 1 cup skim milk, ½ cup Greek yogurt, 1 banana, 1 tbsp peanut butter.', '~55 g protein · ~550 cal' ),
+			array( 'Oat shake (building)', '1½ scoops whey, 1 cup skim milk, ½ cup dry oats, 1 tbsp peanut butter, ice.', '~53 g protein · ~515 cal' ),
 		),
-		'shakenote' => 'Use these when you can’t make the burrito. While cutting, the lighter options are fine; while building, pick the blender shake.',
+		'shakenote' => 'Protein powder only. Use these when you can’t make the burrito. While cutting, pick the lean shake or the shaker bottle; while building, the blender or oat shake. Numbers assume about 24 g protein and 120 calories per scoop, so check your tub.',
 		// Progress checkpoints (Michael's plan for Dec 2027: smaller waist, bigger arms and glutes).
 		'goal'    => 'By December 2027: a noticeably smaller waist, and bigger arms and glutes.',
 		'checks'  => array(
