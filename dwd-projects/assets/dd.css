@@ -1878,3 +1878,4 @@ body:has(.dd-calbar) .dwdc-main.dd-main{overflow:visible !important;overflow-x:c
 .dd .dd-lday.past.shut > header{cursor:pointer;opacity:.6;border-bottom:0}
 .dd .dd-lday.past > header{cursor:pointer}
 .dd .dd-lday.past.shut{margin-bottom:8px}
+@media (max-width: 767px) { .dd-home .dd-ap { order: 2 !important; } .dd-home .dd-stats { order: 3 !important; } }
