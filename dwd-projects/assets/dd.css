@@ -1540,3 +1540,44 @@ body:has(.dwdc-modal) #dwdc-askfab{display:none !important}
 .dd .dd-fit-log textarea{font-size:15px}
 }
 @media (max-width:767px){.dd .dd-fit-log textarea{min-height:48px}}
+/* Fitness v3: tips, shakes, checkpoints, weigh-ins, tab bar */
+.dd .dd-fit-tip{margin:6px 0 0;font-size:13px;color:var(--text-2);line-height:1.45}
+.dd .dd-fit-ex li span small{display:block;margin-top:3px;font-size:12.5px;color:var(--text-3);line-height:1.4}
+.dd .dd-fit-shakes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.dd .dd-fit-shake{border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;flex-direction:column}
+.dd .dd-fit-shake h3{margin:0 0 6px;font-size:15px}
+.dd .dd-fit-shake p{margin:0 0 10px;font-size:14px;line-height:1.5;flex:1}
+.dd .dd-fit-shake b{font-size:13px;color:#22c55e}
+.dd .dd-fit-cks{display:flex;flex-direction:column;margin:8px 0 12px}
+.dd .dd-fit-ck{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.dd .dd-fit-ck input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--accent,#4f6bff)}
+.dd .dd-fit-ck small{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text-3);margin-bottom:3px}
+.dd .dd-fit-ck.next small{color:var(--accent,#4f6bff)}
+.dd .dd-fit-ck b{display:block;font-size:15px;font-weight:600}
+.dd .dd-fit-ck em{display:block;font-style:normal;margin-top:4px;font-size:13.5px;line-height:1.5;color:var(--text-2)}
+.dd .dd-fit-ck.ph b{font-weight:500;color:var(--text-2)}
+.dd .dd-fit-ck.on b,.dd .dd-fit-ck.on em{text-decoration:line-through;color:var(--text-3)}
+.dd .dd-fit-bform{display:grid;grid-template-columns:150px 1fr 1fr auto;gap:10px;margin-bottom:14px;max-width:620px}
+.dd .dd-fit-bform input{height:44px;border:1px solid var(--border-strong,var(--border));border-radius:10px;background:transparent;color:var(--text);padding:0 12px;font:500 15px Inter,sans-serif;width:100%;box-sizing:border-box}
+.dd .dd-fit-bform label{position:relative}
+.dd .dd-fit-bform label span{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--text-3)}
+.dd .dd-fit-bform .dwdc-btn{height:44px}
+.dd .dd-fit-prog i{font-style:normal;font-size:12.5px;font-weight:600;margin-left:4px}
+.dd .dd-fit-prog i.neg{color:#22c55e}.dd .dd-fit-prog i.up{color:var(--text-3)}
+/* tabs: sticky on desktop, a fixed bar at the bottom on phones */
+.dd .dd-fit-tabs{position:sticky;top:56px;z-index:20;background:var(--bg,#0b0d12)}
+@media (max-width:1100px){.dd .dd-fit-shakes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){
+.dd .dd-fit-tabs{position:fixed;left:0;right:0;bottom:0;top:auto;margin:0;z-index:60;border-top:1px solid var(--border);border-bottom:0;background:var(--surface,#12151c);display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));overflow:visible;box-shadow:0 -8px 24px rgba(0,0,0,.25)}
+.dd .dd-fit-tabs a{flex-direction:column;gap:4px;padding:6px 2px;margin:0;border:0;font-size:11.5px;justify-content:center;border-radius:10px}
+.dd .dd-fit-tabs a .lu{width:22px;height:22px}
+.dd .dd-fit-tabs a.on{color:var(--accent,#4f6bff);background:rgba(79,107,255,.1)}
+body:has(.dd-fit-tabs) #dwdc-askfab{bottom:calc(84px + env(safe-area-inset-bottom)) !important}
+body:has(.dd-fit-tabs) .dd-main,body:has(.dd-fit-tabs) .dd-view{padding-bottom:90px !important}
+.dd .dd-fitw,.dd .dd-fit{margin-bottom:0}
+.dd .dd-fit-shakes{grid-template-columns:1fr}
+.dd .dd-fit-bform{grid-template-columns:1fr 1fr;max-width:none}
+.dd .dd-fit-bform input[type=date]{grid-column:1 / -1}
+.dd .dd-fit-bform .dwdc-btn{grid-column:1 / -1}
+}
+.dd .dd-fit-ck input,.dd .dd-fit-gi input{color-scheme:dark}

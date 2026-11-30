@@ -20,10 +20,33 @@ function dwdfit_plan() {
 		'dinners' => 'Blackened salmon five nights, homemade hibachi chicken two nights. Swap the order whenever you want.',
 		'cutnote' => 'About 2,000–2,200 calories and 150 g protein a day. Count any extra oil or hibachi sauce. Waist shrinking? Keep the portions. No change in waist or weekly average weight after three consistent weeks? Take out 100–150 calories a day: extra oil, sauce, or a smaller rice portion first.',
 		'buildnote' => 'The oats and extra rice add about 250 calories a day. If your weight is steady and your lifts keep improving, stay there. No need to force a bulk.',
+		// Planet Fitness machines (Smith machine, cables and selectorized machines). Third item: a setup tip.
 		'workouts' => array(
-			array( 'day' => 1, 'name' => 'Monday', 'ex' => array( array( 'Hip thrust', '3×8–12' ), array( 'Dumbbell bench press', '3×8–12' ), array( 'Lat pulldown', '3×8–12' ), array( 'Dumbbell curl', '3×10–15' ), array( 'Triceps pushdown', '3×10–15' ) ) ),
-			array( 'day' => 3, 'name' => 'Wednesday', 'ex' => array( array( 'Romanian deadlift', '3×8–10' ), array( 'Bulgarian split squat', '2×8–12 per leg' ), array( 'Seated cable row', '3×8–12' ), array( 'Dumbbell shoulder press', '2×8–12' ), array( 'Hammer curl', '2×10–15' ), array( 'Overhead cable triceps extension', '2×10–15' ), array( 'Dead bug', '2×8–12 per side' ) ) ),
-			array( 'day' => 5, 'name' => 'Friday', 'ex' => array( array( 'Leg press', '3×10–15' ), array( 'Hip thrust', '2×10–15' ), array( 'Incline dumbbell press', '3×8–12' ), array( 'Lat pulldown', '2×8–12' ), array( 'Cable curl', '3×10–15' ), array( 'Triceps pushdown', '3×10–15' ), array( 'Reverse crunch', '2×10–15' ) ) ),
+			array( 'day' => 1, 'name' => 'Monday', 'ex' => array(
+				array( 'Smith machine hip thrust', '3×8–12', 'Back on a bench, pad on the bar across your hips. No Smith free? Use the glute machine.' ),
+				array( 'Chest press machine', '3×8–12', 'Handles at mid-chest height.' ),
+				array( 'Lat pulldown machine', '3×8–12', 'Pull the bar to your upper chest, elbows down.' ),
+				array( 'Biceps curl machine', '3×10–15', 'Elbows lined up with the machine’s pivot.' ),
+				array( 'Cable triceps pushdown', '3×10–15', 'Rope or straight bar, elbows pinned at your sides.' ),
+			) ),
+			array( 'day' => 3, 'name' => 'Wednesday', 'ex' => array(
+				array( 'Smith machine Romanian deadlift', '3×8–10', 'Soft knees, push your hips back until you feel your hamstrings.' ),
+				array( 'Smith machine split squat', '2×8–12 per leg', 'Long stance, front heel planted.' ),
+				array( 'Seated row machine', '3×8–12', 'Chest on the pad, squeeze your shoulder blades.' ),
+				array( 'Shoulder press machine', '2×8–12', 'Handles start around chin height.' ),
+				array( 'Cable rope hammer curl', '2×10–15', 'Rope on the low pulley, thumbs up.' ),
+				array( 'Cable overhead triceps extension', '2×10–15', 'Rope on the low pulley, face away, elbows up.' ),
+				array( 'Ab crunch machine', '2×10–15', 'Curl your ribs toward your hips, don’t pull with your arms.' ),
+			) ),
+			array( 'day' => 5, 'name' => 'Friday', 'ex' => array(
+				array( 'Leg press', '3×10–15', 'Feet high and wide on the platform for more glutes.' ),
+				array( 'Hip abductor machine', '2×12–20', 'Lean forward slightly for more glute.' ),
+				array( 'Smith machine incline press', '3×8–12', 'Incline bench under the Smith bar. Or the incline press machine.' ),
+				array( 'Lat pulldown machine (close grip)', '2×8–12', 'Use the V-handle if there is one.' ),
+				array( 'Cable curl', '3×10–15', 'Straight bar on the low pulley.' ),
+				array( 'Cable triceps pushdown', '3×10–15', 'Rope or straight bar, elbows pinned at your sides.' ),
+				array( 'Captain’s chair knee raise', '2×10–15', 'Slow on the way down. Or the ab crunch machine.' ),
+			) ),
 		),
 		'rules'   => array(
 			'Fri, Jan 1: do the Monday workout. The normal schedule starts Mon, Jan 4.',
@@ -37,6 +60,25 @@ function dwdfit_plan() {
 			array( 'Produce', array( '7 bananas', '7 apples', 'About 2 lb asparagus', 'Hibachi veggies (or zucchini, mushrooms and onion)' ) ),
 			array( 'Pantry', array( '1 bag almonds (at least 7 oz)', 'Cooking oil', 'Blackening seasoning', 'Soy sauce or hibachi sauce' ) ),
 		),
+		// Can't do lunch (or breakfast)? Each swap lands near the same protein. Calories are approximate; check your labels.
+		'shakes'  => array(
+			array( 'Ready-to-drink + snack', 'Fairlife Core Power Elite (42 g protein), a banana and 1 oz almonds.', '~50 g protein · ~500 cal' ),
+			array( 'Blender shake', '1½ scoops whey, 1 cup skim milk, ½ cup Greek yogurt, 1 banana, 1 tbsp peanut butter.', '~55 g protein · ~600 cal' ),
+			array( 'Two quick shakes', 'Two Premier Protein shakes (30 g each) and an apple.', '~60 g protein · ~420 cal' ),
+			array( 'Gas station / airport', 'Any 30 g+ protein shake, a Greek yogurt cup and a cheese stick.', '~50 g protein · ~400 cal' ),
+		),
+		'shakenote' => 'Use these when you can’t make the burrito. While cutting, the lighter options are fine; while building, pick the blender shake.',
+		// Progress checkpoints (Michael's plan for Dec 2027: smaller waist, bigger arms and glutes).
+		'goal'    => 'By December 2027: a noticeably smaller waist, and bigger arms and glutes.',
+		'checks'  => array(
+			array( 'id' => 'base', 'date' => '2027-01-01', 'title' => 'Day one: weigh in, measure your waist, take photos', 'detail' => 'Front, side and back photos in the same spot and light. This is what everything gets compared to.' ),
+			array( 'id' => 'm1', 'date' => '2027-02-01', 'title' => 'One-month check-in + photos', 'detail' => 'Getting most of your three workouts in? Is your waist starting to trend down? If neither your waist nor your average weight has moved after three consistent weeks, trim 100–150 calories a day.' ),
+			array( 'id' => 'apr', 'date' => '2027-04-01', 'title' => 'April check-in + photos: compare to January', 'detail' => 'Keep lifting while you cut. Happy with your waist? Switch to Building (add the oats and extra rice) and see where your weight settles. You don’t have to wait until April if you’re happy sooner.' ),
+			array( 'id' => 'mid', 'date' => '2027-07-01', 'title' => 'Mid-year check-in + photos: are your lifts going up?', 'detail' => 'Hip thrusts, curls and triceps should be stronger than in January while your waist stays roughly where you want it.' ),
+			array( 'id' => 'dec', 'date' => '2027-12-01', 'title' => 'December 2027 + photos: compare to day one', 'detail' => 'Waist, photos and your strength numbers against January.' ),
+		),
+		'photos'  => 'Take photos on the 1st of every month. They show changes the scale won’t.',
+		'mindset' => 'Three days you can keep doing beats a perfect plan. A two-workout week doesn’t reset anything, and there’s no need to add a fourth day just to make it feel more serious.',
 		'prep'    => 'Portion the cheese and almonds into 1 oz servings, cook a batch of rice, and freeze the salmon you won’t cook in the next couple of days.',
 	);
 }
@@ -125,6 +167,15 @@ function dwdfit_sync_todos( $force = false ) {
 		$made[]  = $id;
 		$changed = true;
 	}
+	foreach ( dwdfit_checks() as $c ) {
+		$id = 'fitp' . $c['id'];
+		if ( $c['date'] < $today || $c['date'] > gmdate( 'Y-m-d', strtotime( $today . ' +7 days' ) ) || in_array( $id, $made, true ) || in_array( $id, $ids, true ) ) {
+			continue;
+		}
+		$all['todos'][] = dwdpe_clean( 'todos', array( 'id' => $id, 'text' => $c['title'], 'note' => $c['detail'], 'due' => $c['date'], 'done' => false, 'tag' => 'health', 'source' => 'Fitness', 'dirty' => false ) );
+		$made[]         = $id;
+		$changed        = true;
+	}
 	if ( $changed ) {
 		update_option( 'dwdpe_data', $all, false );
 		update_option( 'dwdfit_made', array_slice( $made, -300 ), false );
@@ -167,6 +218,39 @@ function dwdfit_done_map() {
 	return $done;
 }
 
+
+/** Progress items: the checkpoints plus a photo day on the 1st of each month through Dec 2027. */
+function dwdfit_checks() {
+	$P   = dwdfit_plan();
+	$out = $P['checks'];
+	$have = array_column( $out, 'date' );
+	for ( $m = 2; $m <= 12; $m++ ) {
+		$d = sprintf( '2027-%02d-01', $m );
+		if ( in_array( $d, $have, true ) ) {
+			continue; // that checkpoint already includes the photos
+		}
+		$out[] = array( 'id' => 'ph' . $m, 'date' => $d, 'title' => 'Monthly photos, weight and waist', 'detail' => 'Same spot, same light, same time of day.', 'photo' => 1 );
+	}
+	usort( $out, function ( $a, $b ) { return strcmp( $a['date'], $b['date'] ); } );
+	return $out;
+}
+/** Checked off here, or the matching to-do ticked on the list. */
+function dwdfit_chk_map() {
+	$s   = (array) get_option( 'dwdfit_state', array() );
+	$c   = (array) ( $s['chk'] ?? array() );
+	$all = get_option( 'dwdpe_data', array() );
+	foreach ( (array) ( $all['todos'] ?? array() ) as $t ) {
+		if ( preg_match( '/^fitp([a-z0-9]+)$/', (string) ( $t['id'] ?? '' ), $m ) ) {
+			if ( ! empty( $t['done'] ) ) {
+				$c[ $m[1] ] = 1;
+			} else {
+				unset( $c[ $m[1] ] );
+			}
+		}
+	}
+	return $c;
+}
+
 function dwdfit_state() {
 	$s = get_option( 'dwdfit_state', array() );
 	$s = is_array( $s ) ? $s : array();
@@ -175,12 +259,14 @@ function dwdfit_state() {
 		'groc'  => (object) ( is_array( $s['groc'] ?? null ) ? $s['groc'] : array() ),
 		'done'  => (object) dwdfit_done_map(),
 		'log'   => (object) ( is_array( get_option( 'dwdfit_log' ) ) ? get_option( 'dwdfit_log' ) : array() ),
+		'chk'   => (object) dwdfit_chk_map(),
+		'body'  => (object) ( is_array( $s['body'] ?? null ) ? $s['body'] : array() ),
 	);
 }
 
 add_action( 'rest_api_init', function () {
 	$can  = function () { return current_user_can( 'manage_options' ); };
-	$resp = function () { dwdfit_sync_todos(); return array( 'plan' => dwdfit_plan(), 'state' => dwdfit_state(), 'today' => wp_date( 'Y-m-d' ) ); };
+	$resp = function () { dwdfit_sync_todos(); return array( 'plan' => dwdfit_plan(), 'checks' => dwdfit_checks(), 'state' => dwdfit_state(), 'today' => wp_date( 'Y-m-d' ) ); };
 	register_rest_route( 'dwd/v1', '/crm/fitness', array(
 		array( 'methods' => 'GET', 'permission_callback' => $can, 'callback' => $resp ),
 		// One change at a time: phase, a grocery check, clear all grocery checks, or a workout done/undone.
@@ -213,6 +299,37 @@ add_action( 'rest_api_init', function () {
 				ksort( $d );
 				$s['done'] = array_slice( $d, -400, null, true );
 				dwdfit_set_done( $p['done'], ! empty( $p['on'] ) );
+			}
+			if ( isset( $p['chk'] ) ) {
+				$k = substr( sanitize_key( (string) $p['chk'] ), 0, 20 );
+				$c = (array) ( $s['chk'] ?? array() );
+				if ( ! empty( $p['on'] ) ) {
+					$c[ $k ] = 1;
+				} else {
+					unset( $c[ $k ] );
+				}
+				$s['chk'] = $c;
+				$all      = get_option( 'dwdpe_data', array() );
+				foreach ( (array) ( $all['todos'] ?? array() ) as $i => $tt ) {
+					if ( ( $tt['id'] ?? '' ) === 'fitp' . $k ) {
+						$all['todos'][ $i ]['done']    = ! empty( $p['on'] );
+						$all['todos'][ $i ]['done_at'] = ! empty( $p['on'] ) ? current_time( 'mysql' ) : '';
+						update_option( 'dwdpe_data', $all, false );
+					}
+				}
+			}
+			// A weigh-in: weight (lb) and waist (in) for a date. Both empty removes it.
+			if ( isset( $p['body'] ) && preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) $p['body'] ) ) {
+				$b  = (array) ( $s['body'] ?? array() );
+				$wt = '' === (string) ( $p['wt'] ?? '' ) ? '' : round( (float) $p['wt'], 1 );
+				$ws = '' === (string) ( $p['ws'] ?? '' ) ? '' : round( (float) $p['ws'], 2 );
+				if ( '' === $wt && '' === $ws ) {
+					unset( $b[ $p['body'] ] );
+				} else {
+					$b[ $p['body'] ] = array( $wt, $ws );
+				}
+				ksort( $b );
+				$s['body'] = $b;
 			}
 			// One exercise on one day: the sets (weight × reps) and a note.
 			if ( isset( $p['log'], $p['ex'] ) && preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) $p['log'] ) ) {

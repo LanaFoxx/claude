@@ -756,6 +756,7 @@
 	/* ================= Dream Desk 1c shell (design handoff): tokens, sidebar, top bar, Home ================= */
 	var LU = {
 		dumbbell: '<path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/>',
+		scale: '<circle cx="12" cy="5" r="3"/><path d="M6.5 8a2 2 0 0 0-1.905 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.925-2.54L19.4 9.5A2 2 0 0 0 17.48 8Z"/>',
 		pencil: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
 		'trending-up': '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
 		footprints: '<path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/>',
@@ -3056,7 +3057,9 @@
 	document.addEventListener('change', function (e) { var fb = e.target && e.target.closest && e.target.closest('.dd-fit-log'); if (fb) { fitSave(fb); } });
 	document.addEventListener('input', function (e) { var ta = e.target; if (ta && ta.matches && ta.matches('.dd-fit-log textarea')) { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; } });
 	// Workout days on the to-do list open that day's log on the Fitness page.
-	document.addEventListener('click', function (e) { var t = e.target; if (!t.closest) { return; } var el = t.closest('[data-ptask],[data-schedtask]'); if (!el || t.closest('[data-ptoggle],[data-toggle],[data-ptog],[data-ptodotog],.dd-tl-chk,input,[data-treset]')) { return; } var id = el.getAttribute('data-ptask') || String(el.getAttribute('data-schedtask') || '').replace(/^p:/, ''), m = /^fit(\d{4})(\d\d)(\d\d)$/.exec(id); if (m) { e.preventDefault(); e.stopPropagation(); S.modal = null; location.hash = 'fitness/' + m[1] + '-' + m[2] + '-' + m[3]; } }, true);
+	document.addEventListener('click', function (e) { var t = e.target; if (!t.closest) { return; } var el = t.closest('[data-ptask],[data-schedtask]'); if (!el || t.closest('[data-ptoggle],[data-toggle],[data-ptog],[data-ptodotog],.dd-tl-chk,input,[data-treset]')) { return; } var id = el.getAttribute('data-ptask') || String(el.getAttribute('data-schedtask') || '').replace(/^p:/, ''), m = /^fit(\d{4})(\d\d)(\d\d)$/.exec(id); if (/^fitp[a-z0-9]+$/.test(id)) { e.preventDefault(); e.stopPropagation(); S.modal = null; location.hash = 'fitness/progress'; return; } if (m) { e.preventDefault(); e.stopPropagation(); S.modal = null; location.hash = 'fitness/' + m[1] + '-' + m[2] + '-' + m[3]; } }, true);
+	document.addEventListener('submit', function (e) { var f = e.target; if (!f.matches || !f.matches('[data-fitbody]')) { return; } e.preventDefault(); e.stopPropagation(); var d = f.querySelector('[name=d]').value, wt = f.querySelector('[name=wt]').value, ws = f.querySelector('[name=ws]').value; if (!d || (wt === '' && ws === '')) { return; } fitPost({ body: d, wt: wt, ws: ws }).then(function () { toast('Weigh-in saved'); }); }, true);
+	document.addEventListener('change', function (e) { var ck = e.target && e.target.getAttribute && e.target.getAttribute('data-fitchk'); if (ck) { fitPost({ chk: ck, on: e.target.checked ? 1 : 0 }); } });
 	document.addEventListener('change', function (e) { var gk = e.target && e.target.getAttribute && e.target.getAttribute('data-fitgroc'); if (gk) { if (S.fit) { S.fit.state.groc[gk] = e.target.checked ? 1 : undefined; if (!e.target.checked) { delete S.fit.state.groc[gk]; } } e.target.closest('label').classList.toggle('on', e.target.checked); fitPost({ groc: gk, on: e.target.checked ? 1 : 0 }); return; } });
 	document.addEventListener('change', function (e) { var d = e.target; if (d && d.matches && d.matches('.dd-tr-add input[type=date]')) { d.classList.toggle('has', !!d.value); d.title = d.value ? 'Due ' + d.value : 'Pick a due date'; } });
 	/* Floating "Ask" launcher, bottom-left on every Dream Desk page. */
@@ -3337,7 +3340,7 @@
 		var P = F.plan, st = F.state, T = F.today, ph = st.phase, done = st.done || {}, groc = st.groc || {}, L = st.log || {}, arg = route().arg || '';
 		var dlong = function (d) { return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); };
 		var exList = function (w, intro) { return '<ol class="dd-fit-ex">' + w.ex.map(function (e) { return '<li><span>' + esc(e[0]) + '</span><b>' + esc(intro ? e[1].replace(/^\d+×/, '2×') : e[1]) + '</b></li>'; }).join('') + '</ol>'; };
-		var tabs = '<nav class="dd-fit-tabs">' + [['', 'dumbbell', 'Workouts'], ['meals', 'utensils', 'Meal prep'], ['groceries', 'cart', 'Groceries']].map(function (x) { var on = x[0] === arg || (!/^(meals|groceries)$/.test(arg) && !x[0]); return '<a href="#fitness' + (x[0] ? '/' + x[0] : '') + '" class="' + (on ? 'on' : '') + '">' + lu(x[1], 16) + x[2] + '</a>'; }).join('') + '</nav>';
+		var tabs = '<nav class="dd-fit-tabs">' + [['', 'dumbbell', 'Workouts'], ['meals', 'utensils', 'Meals'], ['groceries', 'cart', 'Groceries'], ['progress', 'trending-up', 'Progress']].map(function (x) { var on = x[0] === arg || (!/^(meals|groceries|progress)$/.test(arg) && !x[0]); return '<a href="#fitness' + (x[0] ? '/' + x[0] : '') + '" class="' + (on ? 'on' : '') + '">' + lu(x[1], 16) + x[2] + '</a>'; }).join('') + '</nav>';
 		var seg = '<div class="dd-fit-seg" role="group" aria-label="Phase"><button type="button" class="' + (ph === 'cut' ? 'on' : '') + '" data-fitphase="cut">Cutting</button><button type="button" class="' + (ph === 'build' ? 'on' : '') + '" data-fitphase="build">Building</button></div>';
 		// ---- One workout day: log each exercise (weight × reps per set, plus a note) ----
 		if (/^\d{4}-\d{2}-\d{2}$/.test(arg)) {
@@ -3352,7 +3355,7 @@
 					var c = cur.s[i] || ['', ''], ls = last && last.s[i] ? last.s[i] : null;
 					sets += '<div class="dd-fit-set"><small>Set ' + (i + 1) + '</small><label><input type="number" inputmode="decimal" step="any" min="0" name="w" value="' + esc(c[0]) + '" placeholder="' + esc(ls && ls[0] !== '' ? ls[0] : '') + '"><span>lb</span></label><i>×</i><label><input type="number" inputmode="numeric" min="0" name="r" value="' + esc(c[1]) + '" placeholder="' + esc(ls && ls[1] !== '' ? ls[1] : '') + '"><span>reps</span></label></div>';
 				}
-				return '<div class="dd-fit-log" data-fitex="' + esc(e[0]) + '" data-fitdate="' + arg + '"><div class="dd-fit-logh"><h3>' + esc(e[0]) + '</h3><b>' + esc(dx.intro ? e[1].replace(/^\d+×/, '2×') : e[1]) + '</b></div>'
+				return '<div class="dd-fit-log" data-fitex="' + esc(e[0]) + '" data-fitdate="' + arg + '"><div class="dd-fit-logh"><h3>' + esc(e[0]) + '</h3><b>' + esc(dx.intro ? e[1].replace(/^\d+×/, '2×') : e[1]) + '</b></div>' + (e[2] ? '<p class="dd-fit-tip">' + esc(e[2]) + '</p>' : '')
 					+ (last ? '<p class="dd-fit-last">Last time (' + esc(dlong(last.d)) + '): ' + esc(fitSets(last.s)) + (last.n ? ' · “' + esc(last.n) + '”' : '') + '</p>' : '<p class="dd-fit-last">First time logging this one.</p>')
 					+ (up ? '<p class="dd-fit-up">' + lu('arrow-up', 14) + 'You hit ' + R.hi + ' reps on every set last time. Add a little weight today.</p>' : '')
 					+ '<div class="dd-fit-sets">' + sets + '</div><textarea name="n" rows="1" placeholder="Notes: how it felt, form, settings">' + esc(cur.n || '') + '</textarea></div>';
@@ -3365,7 +3368,8 @@
 		if (arg === 'meals') {
 			return tabs + '<section class="dd-card dd-fit"><header class="dd-fit-h"><div><h2>' + lu('utensils', 20) + 'Meal prep · ' + (ph === 'cut' ? 'cutting' : 'building') + '</h2><p>About 150 g protein a day · ' + (ph === 'cut' ? '2,000–2,200' : '2,250–2,450') + ' calories.</p></div>' + seg + '</header><div class="dd-fit-meals">' + P.meals.map(function (m) {
 				return '<div class="dd-fit-meal"><small>' + esc(m.name) + '</small><p>' + esc(m.cut) + '</p>' + (ph === 'build' && m.add ? '<em>' + esc(m.add) + '</em>' : '') + '</div>';
-			}).join('') + '</div><div class="dd-fit-prep"><h3>' + lu('list-checks', 16) + 'Prep once a week</h3><p>' + esc(P.prep) + '</p><p>' + esc(P.dinners) + '</p></div><p class="dd-fit-note">' + esc(ph === 'cut' ? P.cutnote : P.buildnote) + '</p></section>';
+			}).join('') + '</div><div class="dd-fit-prep"><h3>' + lu('list-checks', 16) + 'Prep once a week</h3><p>' + esc(P.prep) + '</p><p>' + esc(P.dinners) + '</p></div><p class="dd-fit-note">' + esc(ph === 'cut' ? P.cutnote : P.buildnote) + '</p></section>'
+				+ '<section class="dd-card dd-fit"><h2 class="dd-fit-sub">' + lu('zap', 18) + 'Can’t do lunch? Shake swaps</h2><p class="dd-fit-note" style="margin:0 0 12px">' + esc(P.shakenote) + '</p><div class="dd-fit-shakes">' + (P.shakes || []).map(function (s) { return '<div class="dd-fit-shake"><h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p><b>' + esc(s[2]) + '</b></div>'; }).join('') + '</div></section>';
 		}
 		// ---- Groceries ----
 		if (arg === 'groceries') {
@@ -3378,7 +3382,31 @@
 			}).join('');
 			return tabs + '<section class="dd-card dd-fit"><header class="dd-fit-gh"><h2 class="dd-fit-sub">' + lu('cart', 20) + 'Grocery list · one week</h2>' + (nC ? '<button type="button" class="dd-btn secondary sm" data-fitgclear>Clear ' + nC + ' of ' + nG + '</button>' : '') + '</header><div class="dd-fit-groc">' + gl + '</div><p class="dd-fit-note">' + esc(P.prep) + '</p></section>';
 		}
+		// ---- Progress: checkpoints, weigh-ins and strength ----
+		if (arg === 'progress') {
+			var CK = F.checks || [], chk = st.chk || {}, body = st.body || {}, bd = Object.keys(body).sort();
+			var nextI = -1; CK.forEach(function (c, i) { if (nextI < 0 && !chk[c.id]) { nextI = i; } });
+			var ckl = CK.map(function (c, i) { var on = !!chk[c.id]; return '<label class="dd-fit-ck' + (on ? ' on' : '') + (i === nextI ? ' next' : '') + (c.photo ? ' ph' : '') + '"><input type="checkbox" data-fitchk="' + esc(c.id) + '"' + (on ? ' checked' : '') + '><span><small>' + esc(dlong(c.date)) + (i === nextI ? ' · up next' : '') + '</small><b>' + esc(c.title) + '</b>' + (c.photo ? '' : '<em>' + esc(c.detail) + '</em>') + '</span></label>'; }).join('');
+			var b0 = bd.length ? body[bd[0]] : null;
+			var bodyRows = bd.slice().reverse().map(function (d) { var x = body[d], dw = b0 && x[0] !== '' && b0[0] !== '' ? Math.round((x[0] - b0[0]) * 10) / 10 : null, dz = b0 && x[1] !== '' && b0[1] !== '' ? Math.round((x[1] - b0[1]) * 100) / 100 : null;
+				return '<tr><td>' + esc(dlong(d)) + '</td><td>' + (x[0] !== '' ? esc(x[0]) + ' lb' : '–') + (dw ? ' <i class="' + (dw < 0 ? 'neg' : 'up') + '">' + (dw > 0 ? '+' : '') + dw + '</i>' : '') + '</td><td>' + (x[1] !== '' ? esc(x[1]) + '"' : '–') + (dz ? ' <i class="' + (dz < 0 ? 'neg' : 'up') + '">' + (dz > 0 ? '+' : '') + dz + '"</i>' : '') + '</td><td><button type="button" class="dwdc-del" data-fitbodydel="' + d + '" title="Remove">' + ic('x', 14) + '</button></td></tr>'; }).join('');
+			var seenP = {}, progR = [];
+			P.workouts.forEach(function (w) { w.ex.forEach(function (e) { var k = fitKey(e[0]); if (seenP[k]) { return; } seenP[k] = 1;
+				var ds = Object.keys(L).filter(function (d) { return L[d][k] && (L[d][k].s || []).some(function (s) { return s[0] !== ''; }); }).sort();
+				if (!ds.length) { return; }
+				var top = function (d) { var b = null; (L[d][k].s || []).forEach(function (s) { if (s[0] !== '' && (!b || +s[0] > +b[0] || (+s[0] === +b[0] && +s[1] > +b[1]))) { b = s; } }); return b; };
+				var f = top(ds[0]), l = top(ds[ds.length - 1]), ch = +l[0] - +f[0];
+				progR.push('<tr><td>' + esc(e[0]) + '</td><td>' + esc(f[0] + ' lb × ' + (f[1] || '–')) + '</td><td>' + esc(l[0] + ' lb × ' + (l[1] || '–')) + '</td><td class="' + (ch > 0 ? 'pos' : '') + '">' + (ds.length > 1 ? (ch > 0 ? '+' : '') + ch + ' lb' : '–') + '</td><td>' + ds.length + '</td></tr>');
+			}); });
+			return tabs + '<div class="dd-fitw"><section class="dd-card dd-fit"><header class="dd-fit-h"><div><h2>' + lu('trending-up', 20) + 'Progress</h2><p>' + esc(P.goal) + '</p></div></header>'
+				+ '<div class="dd-fit-cks">' + ckl + '</div><p class="dd-fit-note">' + esc(P.photos) + ' ' + esc(P.mindset) + '</p></section>'
+				+ '<section class="dd-card dd-fit"><h2 class="dd-fit-sub">' + lu('scale', 18) + 'Weigh-ins</h2><p class="dd-fit-note" style="margin:0 0 12px">Once a week, same morning routine. Your waist is the number that matters most.</p>'
+				+ '<form class="dd-fit-bform" data-fitbody><input type="date" name="d" value="' + T + '"><label><input type="number" inputmode="decimal" step="any" name="wt" placeholder="Weight"><span>lb</span></label><label><input type="number" inputmode="decimal" step="any" name="ws" placeholder="Waist"><span>in</span></label><button class="dwdc-btn">Save</button></form>'
+				+ (bd.length ? '<div class="dd-fit-tw"><table class="dd-fit-prog"><thead><tr><th>Date</th><th>Weight</th><th>Waist</th><th></th></tr></thead><tbody>' + bodyRows + '</tbody></table></div>' : '<p class="dd-help">No weigh-ins yet. Your first one is on Jan 1.</p>') + '</section>'
+				+ '<section class="dd-card dd-fit"><h2 class="dd-fit-sub">' + lu('dumbbell', 18) + 'Strength</h2>' + (progR.length ? '<div class="dd-fit-tw"><table class="dd-fit-prog"><thead><tr><th>Exercise</th><th>First</th><th>Latest</th><th>Change</th><th>Sessions</th></tr></thead><tbody>' + progR.join('') + '</tbody></table></div>' : '<p class="dd-help">Once you log your workouts, each exercise shows its heaviest set the first time and the latest time, so you can see it go up.</p>') + '</section></div>';
+		}
 		// ---- Workouts (default) ----
+
 		var td = fitDay(P, T), today;
 		if (td.kind === 'pre') {
 			var left = Math.round((new Date(P.start + 'T12:00:00') - new Date(T + 'T12:00:00')) / 864e5);
@@ -3410,9 +3438,9 @@
 			+ '<div class="dd-fit-top">' + today + '<div class="dd-fit-week"><p class="dd-fit-eb">' + (T < P.start ? 'First full week · from ' + esc(dlong(mon)) : 'This week') + '</p><div class="dd-fit-wk">' + week + '</div><p class="dd-fit-leg">' + lu('dumbbell', 14) + 'Lift ' + lu('footprints', 14) + 'Walk 25–30 min ' + lu('check', 14) + 'Done</p><p class="dd-fit-eb dd-fit-upn">Next workouts</p>' + up.join('') + '</div></div></section>';
 		var progCard = '<section class="dd-card dd-fit"><h2 class="dd-fit-sub">' + lu('trending-up', 18) + 'Progress</h2>' + (prog.length ? '<div class="dd-fit-tw"><table class="dd-fit-prog"><thead><tr><th>Exercise</th><th>First</th><th>Latest</th><th>Change</th><th>Sessions</th></tr></thead><tbody>' + prog.join('') + '</tbody></table></div>' : '<p class="dd-help">Once you log your workouts, each exercise shows its heaviest set the first time and the latest time, so you can see your strength go up.</p>') + '</section>';
 		var wk = '<section class="dd-card dd-fit"><h2 class="dd-fit-sub">' + lu('list-checks', 18) + 'The three workouts</h2><div class="dd-fit-days">' + P.workouts.map(function (w) {
-			return '<div class="dd-fit-day' + (td.kind === 'lift' && td.w === w ? ' now' : '') + '"><h3>' + esc(w.name) + '</h3>' + exList(w, false) + '</div>';
+			return '<div class="dd-fit-day' + (td.kind === 'lift' && td.w === w ? ' now' : '') + '"><h3>' + esc(w.name) + '</h3><ol class="dd-fit-ex">' + w.ex.map(function (e) { return '<li><span>' + esc(e[0]) + (e[2] ? '<small>' + esc(e[2]) + '</small>' : '') + '</span><b>' + esc(e[1]) + '</b></li>'; }).join('') + '</ol></div>';
 		}).join('') + '</div><ul class="dd-fit-rules">' + P.rules.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></section>';
-		return tabs + '<div class="dd-fitw">' + head + progCard + wk + '</div>';
+		return tabs + '<div class="dd-fitw">' + head + wk + '</div>';
 	}
 	function travelView() {
 		var T = trLoad();
@@ -4988,6 +5016,7 @@
 		if ((el = t.closest('[data-fitphase]'))) { if (S.fit) { S.fit.state.phase = el.getAttribute('data-fitphase'); render(); } fitPost({ phase: el.getAttribute('data-fitphase') }); return; }
 		if ((el = t.closest('[data-fitdone]'))) { var fdd = el.getAttribute('data-fitdone'), fon = !(S.fit && S.fit.state.done && S.fit.state.done[fdd]); fitPost({ done: fdd, on: fon ? 1 : 0 }); if (fon) { toast('Workout done 💪'); } return; }
 		if (t.closest('[data-fitgclear]')) { fitPost({ grocClear: 1 }); return; }
+		if ((el = t.closest('[data-fitbodydel]'))) { fitPost({ body: el.getAttribute('data-fitbodydel'), wt: '', ws: '' }); return; }
 		if (!t.closest('.dwdc-del') && (el = t.closest('[data-trfl],[data-trflc]'))) {
 			var trf = el.hasAttribute('data-trfl') ? ((S.travel || {}).flights || [])[+el.getAttribute('data-trfl')] : null;
 			S.modal = { type: 'trfl', code: trf ? trf.code : el.getAttribute('data-trflc'), f: trf }; render(); return;
