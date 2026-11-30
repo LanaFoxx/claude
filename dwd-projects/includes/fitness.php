@@ -119,10 +119,10 @@ function dwdfit_sync_todos( $force = false ) {
 		return;
 	}
 	$today = wp_date( 'Y-m-d' );
-	if ( ! $force && get_option( 'dwdfit_gen2' ) === $today ) {
+	if ( ! $force && get_option( 'dwdfit_gen3' ) === $today ) {
 		return;
 	}
-	update_option( 'dwdfit_gen2', $today, false );
+	update_option( 'dwdfit_gen3', $today, false );
 	$P    = dwdfit_plan();
 	$made = (array) get_option( 'dwdfit_made', array() );
 	$all  = get_option( 'dwdpe_data', array() );
@@ -133,9 +133,9 @@ function dwdfit_sync_todos( $force = false ) {
 	$ids          = array_column( $all['todos'], 'id' );
 	$from         = $today;
 	$changed      = false;
-	// Workouts in the next week only, so the to-do count isn't padded with ones weeks away.
+	// Workouts and check-ins for the next six weeks (future ones aren't counted in the to-do badge).
 	foreach ( $all['todos'] as $i => $tt ) {
-		if ( preg_match( '/^fit(\d{4})(\d{2})(\d{2})$/', (string) ( $tt['id'] ?? '' ), $m ) && empty( $tt['done'] ) && $m[1] . '-' . $m[2] . '-' . $m[3] > gmdate( 'Y-m-d', strtotime( $today . ' +7 days' ) ) ) {
+		if ( preg_match( '/^fit(\d{4})(\d{2})(\d{2})$/', (string) ( $tt['id'] ?? '' ), $m ) && empty( $tt['done'] ) && $m[1] . '-' . $m[2] . '-' . $m[3] > gmdate( 'Y-m-d', strtotime( $today . ' +42 days' ) ) ) {
 			unset( $all['todos'][ $i ] );
 			$made    = array_values( array_diff( $made, array( $tt['id'] ) ) );
 			$changed = true;
@@ -143,7 +143,7 @@ function dwdfit_sync_todos( $force = false ) {
 	}
 	$all['todos'] = array_values( $all['todos'] );
 	$ids          = array_column( $all['todos'], 'id' );
-	for ( $i = 0; $i < 8; $i++ ) {
+	for ( $i = 0; $i < 43; $i++ ) {
 		$d = gmdate( 'Y-m-d', strtotime( $from . ' +' . $i . ' days' ) );
 		$w = dwdfit_workout_on( $d );
 		if ( ! $w ) {
@@ -169,7 +169,7 @@ function dwdfit_sync_todos( $force = false ) {
 	}
 	foreach ( dwdfit_checks() as $c ) {
 		$id = 'fitp' . $c['id'];
-		if ( $c['date'] < $today || $c['date'] > gmdate( 'Y-m-d', strtotime( $today . ' +7 days' ) ) || in_array( $id, $made, true ) || in_array( $id, $ids, true ) ) {
+		if ( $c['date'] < $today || $c['date'] > gmdate( 'Y-m-d', strtotime( $today . ' +42 days' ) ) || in_array( $id, $made, true ) || in_array( $id, $ids, true ) ) {
 			continue;
 		}
 		$all['todos'][] = dwdpe_clean( 'todos', array( 'id' => $id, 'text' => $c['title'], 'note' => $c['detail'], 'due' => $c['date'], 'done' => false, 'tag' => 'health', 'source' => 'Fitness', 'dirty' => false ) );

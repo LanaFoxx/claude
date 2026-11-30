@@ -864,7 +864,7 @@
 		var cur = r.view === 'client' || r.view === 'cl' ? S.back : r.view + (r.arg ? '/' + r.arg : '');
 		if (cur === 'projects' || cur === 'projects/all') { cur = 'projects/active'; }
 		var shut = []; try { shut = JSON.parse(ddGet('dreamdesk-nav-collapsed', '[]')) || []; } catch (e) { shut = []; }
-		var pOpen = S.pers ? S.pers.todos.filter(function (x) { return !x.done && !x.gevent; }).length : 0;
+		var pOpen = S.pers ? S.pers.todos.filter(function (x) { return !x.done && !x.gevent && !(x.source === 'Fitness' && x.due > DWDC.today); }).length : 0;
 		var item = function (h, icon, label, count) { var on = cur === h; return '<a class="dd-nav' + (on ? ' on' : '') + '" href="#' + h + '" data-tip="' + esc(label) + (count ? ' · ' + count : '') + '">' + lu(icon) + '<span class="dd-nav-l">' + label + '</span>' + (count ? '<em>' + count + '</em>' : '') + '</a>'; };
 		var group = function (id, label, items) { var closed = shut.indexOf(id) > -1; return '<div class="dd-grp' + (closed ? ' closed' : '') + '"><button type="button" class="dd-grp-h" data-ddgrp="' + id + '"><span>' + label + '</span>' + lu('chevron-down', 12) + '</button><div class="dd-grp-b">' + items + '</div></div>'; };
 		return '<aside class="dd-side">'
@@ -2362,7 +2362,7 @@
 			+ '<a class="dwdc-brand" href="#home"><span class="dwdc-mark"><img src="' + esc(DWDC.mark) + '" alt=""></span><span><strong>Dream Desk</strong><small>Dream Web Digital</small></span></a>'
 			+ (true ? '' : '<label class="dwdc-ssearch">' + ic('search', 16) + '<input type="search" placeholder="Search..." value="' + esc(S.q) + '"><kbd>Ctrl K</kbd></label>')
 			+ '<nav>' + nav('home', 'home', 'Home')
-			+ '<div class="dwdc-navh"><i class="b1"></i>Plan</div>' + nav('personal/calendar', 'clock', 'Calendar') + nav('todos', 'todo', 'To-Dos', openTasks().length + (S.pers ? S.pers.todos.filter(function (x) { return !x.done && !x.gevent; }).length : 0)) + nav('fitness', 'todo', 'Fitness') + nav('travel', 'todo', 'Travel')
+			+ '<div class="dwdc-navh"><i class="b1"></i>Plan</div>' + nav('personal/calendar', 'clock', 'Calendar') + nav('todos', 'todo', 'To-Dos', openTasks().length + (S.pers ? S.pers.todos.filter(function (x) { return !x.done && !x.gevent && !(x.source === 'Fitness' && x.due > DWDC.today); }).length : 0)) + nav('fitness', 'todo', 'Fitness') + nav('travel', 'todo', 'Travel')
 			+ '<div class="dwdc-navh"><i class="b1"></i>Projects</div>'
 			+ nav('projects/active', 'bolt', 'Active', by('active').length) + nav('leads', 'user', 'Leads', leadList().length) + nav('onboarding', 'filter', 'Onboarding', onboardList().length)
 			+ nav('projects/paused', 'pause', 'Paused', by('hold').length + by('limbo').length) + nav('projects/complete', 'done', 'Completed', by('complete').length)
@@ -2411,7 +2411,7 @@
 		if (!menu) { return; }
 		var cur = r.view === 'client' || r.view === 'cl' ? S.back : r.view + (r.arg ? '/' + r.arg : '');
 		if (cur === 'projects' || cur === 'projects/all') { cur = 'projects/active'; }
-		var counts = { todos: openTasks().length + (S.pers ? S.pers.todos.filter(function (x) { return !x.done && !x.gevent; }).length : 0), 'projects/paused': by('hold').length + by('limbo').length, 'projects/active': by('active').length, 'projects/hold': by('hold').length, 'projects/limbo': by('limbo').length, 'projects/complete': by('complete').length, onboarding: onboardList().length, hosting: hosting().length, leads: leadList().length, clients: S.clients.length };
+		var counts = { todos: openTasks().length + (S.pers ? S.pers.todos.filter(function (x) { return !x.done && !x.gevent && !(x.source === 'Fitness' && x.due > DWDC.today); }).length : 0), 'projects/paused': by('hold').length + by('limbo').length, 'projects/active': by('active').length, 'projects/hold': by('hold').length, 'projects/limbo': by('limbo').length, 'projects/complete': by('complete').length, onboarding: onboardList().length, hosting: hosting().length, leads: leadList().length, clients: S.clients.length };
 		var home = document.getElementById('toplevel_page_client-desk');
 		if (home) { var onHome = cur === 'home' || cur === ''; home.classList.toggle('current', onHome); home.classList.toggle('wp-has-current-submenu', onHome); var ha = home.querySelector('a.menu-top'); if (ha) { ha.classList.toggle('current', onHome); ha.classList.toggle('wp-has-current-submenu', onHome); } }
 		menu.querySelectorAll('li.dwd-dd').forEach(function (li) {
