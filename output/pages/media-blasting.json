@@ -4,7 +4,7 @@
  "type": "page",
  "content": [
   {
-   "id": "dd55c3d",
+   "id": "1592fd5",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -82,7 +82,7 @@
    },
    "elements": [
     {
-     "id": "d738335",
+     "id": "321ba4c",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -189,7 +189,7 @@
      },
      "elements": [
       {
-       "id": "7a24b2c",
+       "id": "b4c2cc1",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -241,7 +241,7 @@
        },
        "elements": [
         {
-         "id": "508e79e",
+         "id": "8d02487",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -272,7 +272,7 @@
          "elements": []
         },
         {
-         "id": "316ef2d",
+         "id": "f21d59b",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -320,7 +320,7 @@
          "elements": []
         },
         {
-         "id": "6581ebc",
+         "id": "63b8750",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -365,7 +365,7 @@
          "elements": []
         },
         {
-         "id": "ac99258",
+         "id": "19662f3",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -418,7 +418,7 @@
          },
          "elements": [
           {
-           "id": "a43628f",
+           "id": "e6c6216",
            "elType": "widget",
            "widgetType": "button",
            "isInner": false,
@@ -470,7 +470,7 @@
            "elements": []
           },
           {
-           "id": "b4f5373",
+           "id": "5006b2b",
            "elType": "widget",
            "widgetType": "button",
            "isInner": false,
@@ -539,11 +539,11 @@
        ]
       },
       {
-       "id": "e53a5eb",
+       "id": "8d70f3e",
        "elType": "container",
        "isInner": true,
        "settings": {
-        "_title": "Page Header / Photo",
+        "_title": "Page Header / Photo (rotating)",
         "content_width": "full",
         "flex_direction": "column",
         "flex_gap": {
@@ -582,18 +582,36 @@
         "padding": {
          "unit": "px",
          "top": "0",
-         "right": "20",
-         "bottom": "18",
-         "left": "20",
-         "isLinked": false
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
         },
-        "background_background": "classic",
+        "background_background": "slideshow",
+        "background_slideshow_gallery": [
+         {
+          "id": 2748,
+          "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-media-blasting-log-wall.jpg"
+         },
+         {
+          "id": 2841,
+          "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-log-before-after-1.jpg"
+         },
+         {
+          "id": 2842,
+          "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-log-before-after-2.jpg"
+         }
+        ],
+        "background_slideshow_loop": "yes",
+        "background_slideshow_slide_duration": 5000,
+        "background_slideshow_slide_transition": "fade",
+        "background_slideshow_transition_duration": 1200,
+        "background_slideshow_background_size": "cover",
+        "background_slideshow_background_position": "center center",
+        "background_slideshow_lazyload": "",
         "background_color": "#33261C",
-        "background_position": "center center",
-        "background_size": "cover",
-        "background_repeat": "no-repeat",
-        "flex_justify_content": "flex-end",
         "css_classes": "tn-photo",
+        "_attributes": "role|img\naria-label|Crew media blasting a log wall / Log home before and after restaining / Log home before and after restaining",
         "min_height": {
          "unit": "px",
          "size": 480,
@@ -613,13 +631,6 @@
          "unit": "px",
          "size": 280,
          "sizes": []
-        },
-        "background_image": {
-         "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-media-blasting-log-wall.jpg",
-         "id": 2748,
-         "size": "",
-         "alt": "Crew media blasting a log wall",
-         "source": "library"
         }
        },
        "elements": []
@@ -629,7 +640,7 @@
    ]
   },
   {
-   "id": "d1dc73d",
+   "id": "42e03ce",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -707,7 +718,7 @@
    },
    "elements": [
     {
-     "id": "19994f4",
+     "id": "875371c",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -814,7 +825,7 @@
      },
      "elements": [
       {
-       "id": "8ba07ed",
+       "id": "50fc7f1",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -865,7 +876,7 @@
        },
        "elements": [
         {
-         "id": "89d762c",
+         "id": "8b0dc70",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -913,7 +924,7 @@
          "elements": []
         },
         {
-         "id": "e9f0d7f",
+         "id": "df176b3",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -945,7 +956,7 @@
        ]
       },
       {
-       "id": "13024fa",
+       "id": "d1453db",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1038,7 +1049,7 @@
        },
        "elements": [
         {
-         "id": "66b817f",
+         "id": "e625fe9",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1069,7 +1080,7 @@
          "elements": []
         },
         {
-         "id": "f3a19ce",
+         "id": "6dbe75b",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1106,7 +1117,7 @@
    ]
   },
   {
-   "id": "9e469e6",
+   "id": "924b46c",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -1184,7 +1195,7 @@
    },
    "elements": [
     {
-     "id": "6e933f9",
+     "id": "b53c952",
      "elType": "widget",
      "widgetType": "heading",
      "isInner": false,
@@ -1232,7 +1243,7 @@
      "elements": []
     },
     {
-     "id": "24388e0",
+     "id": "b941c30",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -1339,7 +1350,7 @@
      },
      "elements": [
       {
-       "id": "b922190",
+       "id": "e79d81c",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1390,7 +1401,7 @@
        },
        "elements": [
         {
-         "id": "4849791",
+         "id": "6e1736f",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1416,12 +1427,12 @@
          "elements": []
         },
         {
-         "id": "b2e2997",
+         "id": "560cee0",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
          "settings": {
-          "title": "Walkthrough &amp; written estimate",
+          "title": "Seal &amp; protect",
           "header_size": "h3",
           "title_color": "#F2ECE3",
           "typography_typography": "custom",
@@ -1442,12 +1453,12 @@
          "elements": []
         },
         {
-         "id": "2eef616",
+         "id": "9325ae9",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>We look at the work in person, talk through colors and products, and give you a clear written estimate with no hidden charges.</p>",
+          "editor": "<p>Windows, doors, vents and landscaping are covered and sealed, and the interior is protected so nothing gets inside.</p>",
           "text_color": "#C9D1C4",
           "paragraph_spacing": {
            "unit": "px",
@@ -1474,7 +1485,7 @@
        ]
       },
       {
-       "id": "148dc23",
+       "id": "47e2214",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1525,7 +1536,7 @@
        },
        "elements": [
         {
-         "id": "ea159d4",
+         "id": "cb6de8f",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1551,12 +1562,12 @@
          "elements": []
         },
         {
-         "id": "54c5dd2",
+         "id": "76618c3",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
          "settings": {
-          "title": "Protect &amp; prepare",
+          "title": "Blast",
           "header_size": "h3",
           "title_color": "#F2ECE3",
           "typography_typography": "custom",
@@ -1577,12 +1588,12 @@
          "elements": []
         },
         {
-         "id": "639cf42",
+         "id": "5dd75f6",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>Floors, furnishings, fixtures and landscaping are covered. Surfaces are cleaned, repaired and prepped to the manufacturer's specifications.</p>",
+          "editor": "<p>The old, failing finish is removed down to clean, bare wood.</p>",
           "text_color": "#C9D1C4",
           "paragraph_spacing": {
            "unit": "px",
@@ -1609,7 +1620,7 @@
        ]
       },
       {
-       "id": "8506e7d",
+       "id": "792e086",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1660,7 +1671,7 @@
        },
        "elements": [
         {
-         "id": "d79f065",
+         "id": "a4ed1f6",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1686,12 +1697,12 @@
          "elements": []
         },
         {
-         "id": "458fb7f",
+         "id": "1ddf3e1",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
          "settings": {
-          "title": "Apply the finish",
+          "title": "Clean up &amp; prep",
           "header_size": "h3",
           "title_color": "#F2ECE3",
           "typography_typography": "custom",
@@ -1712,12 +1723,12 @@
          "elements": []
         },
         {
-         "id": "da6e3fc",
+         "id": "e09fe29",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>Premium coatings applied the right way, with enough coats for our dry, high-altitude climate. When we spray, we back-brush for a proper bond.</p>",
+          "editor": "<p>Blasting media is cleaned up, and the wood is brightened and sanded where needed.</p>",
           "text_color": "#C9D1C4",
           "paragraph_spacing": {
            "unit": "px",
@@ -1744,7 +1755,7 @@
        ]
       },
       {
-       "id": "b152cfd",
+       "id": "c8d92d9",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1795,7 +1806,7 @@
        },
        "elements": [
         {
-         "id": "93d335a",
+         "id": "ece937e",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1821,12 +1832,12 @@
          "elements": []
         },
         {
-         "id": "56e3897",
+         "id": "2086a15",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
          "settings": {
-          "title": "Clean up &amp; walk through",
+          "title": "Stain promptly",
           "header_size": "h3",
           "title_color": "#F2ECE3",
           "typography_typography": "custom",
@@ -1847,12 +1858,12 @@
          "elements": []
         },
         {
-         "id": "af71810",
+         "id": "c9d3fbd",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>We clean up every day, then walk the finished job with you before we call it done. Your project lead is your contact the whole way.</p>",
+          "editor": "<p>Preservative, stain and topcoat go on soon after blasting, so the fresh wood isn't left exposed to sun and weather.</p>",
           "text_color": "#C9D1C4",
           "paragraph_spacing": {
            "unit": "px",
@@ -1883,7 +1894,7 @@
    ]
   },
   {
-   "id": "d4d92cd",
+   "id": "eba6f47",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -1961,7 +1972,7 @@
    },
    "elements": [
     {
-     "id": "99f95cc",
+     "id": "d40e949",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -2013,7 +2024,7 @@
      },
      "elements": [
       {
-       "id": "c14358c",
+       "id": "be9b41b",
        "elType": "widget",
        "widgetType": "heading",
        "isInner": false,
@@ -2056,7 +2067,7 @@
        "elements": []
       },
       {
-       "id": "400a006",
+       "id": "9842f8b",
        "elType": "widget",
        "widgetType": "heading",
        "isInner": false,
@@ -2087,7 +2098,7 @@
    ]
   },
   {
-   "id": "bc53184",
+   "id": "633996d",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -2165,7 +2176,7 @@
    },
    "elements": [
     {
-     "id": "ab2831e",
+     "id": "a8885a6",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -2272,7 +2283,7 @@
      },
      "elements": [
       {
-       "id": "2878c0b",
+       "id": "8b8b7da",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2323,7 +2334,7 @@
        },
        "elements": [
         {
-         "id": "12eaa91",
+         "id": "5c716f5",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -2373,7 +2384,7 @@
        ]
       },
       {
-       "id": "44d4b99",
+       "id": "95bed1d",
        "elType": "widget",
        "widgetType": "icon-list",
        "isInner": false,
@@ -2387,7 +2398,7 @@
         "text_color_hover": "#D9A66B",
         "icon_list": [
          {
-          "_id": "37e447b",
+          "_id": "adcd0c9",
           "text": "Log Home Staining &amp; Restoration",
           "link": {
            "url": "/log-home-staining-restoration/",
@@ -2400,7 +2411,7 @@
           }
          },
          {
-          "_id": "6479cbe",
+          "_id": "2739508",
           "text": "Chinking &amp; Check Sealing",
           "link": {
            "url": "/chinking-check-sealing/",
@@ -2413,7 +2424,7 @@
           }
          },
          {
-          "_id": "482ae16",
+          "_id": "ea61785",
           "text": "Rot Repair &amp; Prevention",
           "link": {
            "url": "/rot-repair-prevention/",
@@ -2426,7 +2437,7 @@
           }
          },
          {
-          "_id": "86a5920",
+          "_id": "927761f",
           "text": "Deck Staining",
           "link": {
            "url": "/deck-staining/",
@@ -2470,7 +2481,7 @@
    ]
   },
   {
-   "id": "c63a6bc",
+   "id": "23fc42e",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -2566,7 +2577,7 @@
    },
    "elements": [
     {
-     "id": "7ac3124",
+     "id": "3e608e3",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -2618,7 +2629,7 @@
      },
      "elements": [
       {
-       "id": "3bb8159",
+       "id": "8d3e7a2",
        "elType": "widget",
        "widgetType": "heading",
        "isInner": false,
@@ -2667,12 +2678,12 @@
        "elements": []
       },
       {
-       "id": "c49cb06",
+       "id": "616438f",
        "elType": "widget",
        "widgetType": "text-editor",
        "isInner": false,
        "settings": {
-        "editor": "<p>Free written estimates across the Vail, Roaring Fork and Eagle valleys. We'll call within one business day to set up a walkthrough.</p>",
+        "editor": "<p>Free written estimates across the Vail, Roaring Fork and Grand valleys. We'll call within one business day to set up a walkthrough.</p>",
         "text_color": "#D7CFC4",
         "paragraph_spacing": {
          "unit": "px",
@@ -2698,7 +2709,7 @@
        "elements": []
       },
       {
-       "id": "a14fe82",
+       "id": "6c2e282",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2752,7 +2763,7 @@
        },
        "elements": [
         {
-         "id": "5f37fdf",
+         "id": "b91a562",
          "elType": "widget",
          "widgetType": "button",
          "isInner": false,
@@ -2804,7 +2815,7 @@
          "elements": []
         },
         {
-         "id": "2593845",
+         "id": "66f0a1e",
          "elType": "widget",
          "widgetType": "button",
          "isInner": false,

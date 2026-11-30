@@ -404,3 +404,25 @@ Container `Seasonal Offer`: change the H2 to **Talk to us about your project** a
   - Page sections: intro, the value statement with its three outcomes, six value cards (title, subtitle, paragraph, three bullets), and "Why we hire for culture".
   - Buttons: View Careers → topnotch-logworks.com/career-opportunities/, and Contact Us → /#estimate.
   - The only heading I added is "Six values, one team" above his intro paragraph.
+
+## Round 3 (Nov 30)
+- New photos from the Logworks gallery (media 3091–3093): `tn-log-home-snow` (Away section), `tn-log-home-finished-windows` (Who We Are), `tn-log-interior-painted-walls` (Interior hero). Chinking hero → `tn-log-cabin-chinked`.
+- `slideshow_slot()`: page headers whose photo is a list of keys rotate (Deck, Media Blasting, Specialty).
+- Page-specific "How we work" steps on Chinking, Deck, Media Blasting and Specialty. Chinking has a 7-question FAQ. `service()` accepts `faqs`.
+- Financing: hero photo plus a 3-step "How it works".
+- Commercial & HOA and For Builders rebuilt with the new blocks:
+  - `trust_strip`, `photo_tiles`, `photo_band`, `featured_project`.
+  - `review_carousel`: add review keys to grow it. One card is centred, and arrows show only when the cards overflow.
+  - For Builders' hero button is "Request a Bid" (#bid). The bid form has a plans/specs upload and "How did you hear about us?". The closing link goes to topnotch-logworks.com.
+- Forms:
+  - Town lists gain Telluride and Grand Valley.
+  - The estimate page adds the message box, a photo upload and "How did you hear about us?".
+  - The homepage form also gets "How did you hear about us?".
+- Wording: the CTA and Our Work now say "the Vail, Roaring Fork and Grand valleys". The footer town list adds Telluride and the Grand Valley.
+- Homepage: new hero subline, Featured Projects order (log restain, exterior, popcorn ceiling), the Away photo and the Craftsmanship photo.
+- Core Values: View Careers → /#estimate.
+- Reviews page: David M. (Aspen Construction) added.
+- Tab titles: site title is "Top Notch Painting". The Yoast page title is `%%sitename%% %%sep%% %%title%%` with a "|" separator. The home page post is titled "Fine Painting & Log Home Staining".
+- Project Stories: the page (2591) is a draft. Its menu items (ids 2113 main, 2131 mobile) were deleted and the Our Work link removed. Story photos are set for later. To publish, set the status back to publish and re-add the menu items.
+- Still waiting on: the yard photo (Our Story, Builders first), the team photo (Core Values intro, Our Story, Employee owned) and the hotel beam photo (Commercial hero, Builders tile and photo band lead). These are placeholder slots labelled "(coming)".
+- Google reviews: Google, HomeAdvisor and Angi block automated access, so the client needs to paste the reviews they want.

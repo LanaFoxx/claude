@@ -4,7 +4,7 @@
  "type": "page",
  "content": [
   {
-   "id": "373210d",
+   "id": "ee7c8fd",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -82,7 +82,7 @@
    },
    "elements": [
     {
-     "id": "c46ef08",
+     "id": "40facd5",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -189,7 +189,7 @@
      },
      "elements": [
       {
-       "id": "9d2292d",
+       "id": "90d5de4",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -241,7 +241,7 @@
        },
        "elements": [
         {
-         "id": "ad80268",
+         "id": "e120ce5",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -272,7 +272,7 @@
          "elements": []
         },
         {
-         "id": "c9e5113",
+         "id": "51d9acb",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -320,7 +320,7 @@
          "elements": []
         },
         {
-         "id": "9a020c5",
+         "id": "642a617",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -365,7 +365,7 @@
          "elements": []
         },
         {
-         "id": "ab556bf",
+         "id": "39ef7ab",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -418,7 +418,7 @@
          },
          "elements": [
           {
-           "id": "4065cf7",
+           "id": "d1bad5e",
            "elType": "widget",
            "widgetType": "button",
            "isInner": false,
@@ -470,7 +470,7 @@
            "elements": []
           },
           {
-           "id": "36e8ffd",
+           "id": "1730c35",
            "elType": "widget",
            "widgetType": "button",
            "isInner": false,
@@ -543,7 +543,7 @@
    ]
   },
   {
-   "id": "96cdbae",
+   "id": "37af415",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -621,7 +621,7 @@
    },
    "elements": [
     {
-     "id": "eb0102d",
+     "id": "7823c7a",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -728,7 +728,7 @@
      },
      "elements": [
       {
-       "id": "176467e",
+       "id": "f355a10",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -802,66 +802,19 @@
          "unit": "px",
          "size": 280,
          "sizes": []
+        },
+        "background_image": {
+         "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-log-before-after-1.jpg",
+         "id": 2841,
+         "size": "",
+         "alt": "Log home before and after restaining",
+         "source": "library"
         }
        },
-       "elements": [
-        {
-         "id": "46fffed",
-         "elType": "widget",
-         "widgetType": "icon-list",
-         "isInner": false,
-         "settings": {
-          "icon_list": [
-           {
-            "_id": "abfeb0c",
-            "text": "Photo: log home refinish",
-            "selected_icon": {
-             "value": {
-              "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/camera.svg",
-              "id": 1433
-             },
-             "library": "svg"
-            }
-           }
-          ],
-          "icon_color": "#F2ECE399",
-          "text_color": "#F2ECE399",
-          "icon_size": {
-           "unit": "px",
-           "size": 14,
-           "sizes": []
-          },
-          "text_indent": {
-           "unit": "px",
-           "size": 8,
-           "sizes": []
-          },
-          "space_between": {
-           "unit": "px",
-           "size": 0,
-           "sizes": []
-          },
-          "icon_typography_typography": "custom",
-          "icon_typography_font_family": "Manrope",
-          "icon_typography_font_size": {
-           "unit": "px",
-           "size": 12,
-           "sizes": []
-          },
-          "icon_typography_font_weight": "400",
-          "icon_typography_line_height": {
-           "unit": "em",
-           "size": 1.4,
-           "sizes": []
-          },
-          "_title": "Photo label (delete when photo added)"
-         },
-         "elements": []
-        }
-       ]
+       "elements": []
       },
       {
-       "id": "920e892",
+       "id": "cf450b3",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -912,7 +865,7 @@
        },
        "elements": [
         {
-         "id": "86bc370",
+         "id": "9af1654",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -943,7 +896,7 @@
          "elements": []
         },
         {
-         "id": "4dab50b",
+         "id": "278c98e",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -991,7 +944,7 @@
          "elements": []
         },
         {
-         "id": "45acf14",
+         "id": "87342c5",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1021,7 +974,7 @@
          "elements": []
         },
         {
-         "id": "7dd229a",
+         "id": "be2e514",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1072,7 +1025,7 @@
    ]
   },
   {
-   "id": "8d13d00",
+   "id": "11efc27",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -1150,7 +1103,7 @@
    },
    "elements": [
     {
-     "id": "c7653cc",
+     "id": "8888cb2",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -1257,7 +1210,7 @@
      },
      "elements": [
       {
-       "id": "4616551",
+       "id": "f66f018",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1331,66 +1284,19 @@
          "unit": "px",
          "size": 280,
          "sizes": []
+        },
+        "background_image": {
+         "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-rot-after.jpg",
+         "id": 2851,
+         "size": "",
+         "alt": "Replacement log installed",
+         "source": "library"
         }
        },
-       "elements": [
-        {
-         "id": "9380a16",
-         "elType": "widget",
-         "widgetType": "icon-list",
-         "isInner": false,
-         "settings": {
-          "icon_list": [
-           {
-            "_id": "30615b8",
-            "text": "Photo: deck restoration and rot repair",
-            "selected_icon": {
-             "value": {
-              "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/camera.svg",
-              "id": 1433
-             },
-             "library": "svg"
-            }
-           }
-          ],
-          "icon_color": "#F2ECE399",
-          "text_color": "#F2ECE399",
-          "icon_size": {
-           "unit": "px",
-           "size": 14,
-           "sizes": []
-          },
-          "text_indent": {
-           "unit": "px",
-           "size": 8,
-           "sizes": []
-          },
-          "space_between": {
-           "unit": "px",
-           "size": 0,
-           "sizes": []
-          },
-          "icon_typography_typography": "custom",
-          "icon_typography_font_family": "Manrope",
-          "icon_typography_font_size": {
-           "unit": "px",
-           "size": 12,
-           "sizes": []
-          },
-          "icon_typography_font_weight": "400",
-          "icon_typography_line_height": {
-           "unit": "em",
-           "size": 1.4,
-           "sizes": []
-          },
-          "_title": "Photo label (delete when photo added)"
-         },
-         "elements": []
-        }
-       ]
+       "elements": []
       },
       {
-       "id": "efb1dd4",
+       "id": "1a4f54d",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1441,7 +1347,7 @@
        },
        "elements": [
         {
-         "id": "daaba2c",
+         "id": "6312a6c",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1472,7 +1378,7 @@
          "elements": []
         },
         {
-         "id": "ec7ef9e",
+         "id": "35490c7",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1520,7 +1426,7 @@
          "elements": []
         },
         {
-         "id": "554b78f",
+         "id": "c6fe3f3",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1550,7 +1456,7 @@
          "elements": []
         },
         {
-         "id": "d699d5e",
+         "id": "921be28",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1601,7 +1507,7 @@
    ]
   },
   {
-   "id": "985f376",
+   "id": "e03ea6e",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -1679,7 +1585,7 @@
    },
    "elements": [
     {
-     "id": "745a3f7",
+     "id": "c2cedc0",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -1786,7 +1692,7 @@
      },
      "elements": [
       {
-       "id": "bdb1999",
+       "id": "1ee42d4",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1860,66 +1766,19 @@
          "unit": "px",
          "size": 280,
          "sizes": []
+        },
+        "background_image": {
+         "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-ceiling-smooth-beams.jpg",
+         "id": 2833,
+         "size": "",
+         "alt": "Smooth ceiling with dark beams after popcorn removal",
+         "source": "library"
         }
        },
-       "elements": [
-        {
-         "id": "9f133ee",
-         "elType": "widget",
-         "widgetType": "icon-list",
-         "isInner": false,
-         "settings": {
-          "icon_list": [
-           {
-            "_id": "32ff7c2",
-            "text": "Photo: interior repaint",
-            "selected_icon": {
-             "value": {
-              "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/camera.svg",
-              "id": 1433
-             },
-             "library": "svg"
-            }
-           }
-          ],
-          "icon_color": "#F2ECE399",
-          "text_color": "#F2ECE399",
-          "icon_size": {
-           "unit": "px",
-           "size": 14,
-           "sizes": []
-          },
-          "text_indent": {
-           "unit": "px",
-           "size": 8,
-           "sizes": []
-          },
-          "space_between": {
-           "unit": "px",
-           "size": 0,
-           "sizes": []
-          },
-          "icon_typography_typography": "custom",
-          "icon_typography_font_family": "Manrope",
-          "icon_typography_font_size": {
-           "unit": "px",
-           "size": 12,
-           "sizes": []
-          },
-          "icon_typography_font_weight": "400",
-          "icon_typography_line_height": {
-           "unit": "em",
-           "size": 1.4,
-           "sizes": []
-          },
-          "_title": "Photo label (delete when photo added)"
-         },
-         "elements": []
-        }
-       ]
+       "elements": []
       },
       {
-       "id": "b69fce9",
+       "id": "c463702",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1970,7 +1829,7 @@
        },
        "elements": [
         {
-         "id": "e730871",
+         "id": "283b60e",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -2001,7 +1860,7 @@
          "elements": []
         },
         {
-         "id": "eb57ca8",
+         "id": "6a5fea3",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -2049,7 +1908,7 @@
          "elements": []
         },
         {
-         "id": "63650be",
+         "id": "a604bf3",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -2079,7 +1938,7 @@
          "elements": []
         },
         {
-         "id": "6d1e70f",
+         "id": "e805d62",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -2130,7 +1989,7 @@
    ]
   },
   {
-   "id": "b82ff8b",
+   "id": "e546601",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -2226,7 +2085,7 @@
    },
    "elements": [
     {
-     "id": "dc9563d",
+     "id": "430e377",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -2278,7 +2137,7 @@
      },
      "elements": [
       {
-       "id": "ca8ed76",
+       "id": "e103286",
        "elType": "widget",
        "widgetType": "heading",
        "isInner": false,
@@ -2327,12 +2186,12 @@
        "elements": []
       },
       {
-       "id": "34dbbef",
+       "id": "270dc4b",
        "elType": "widget",
        "widgetType": "text-editor",
        "isInner": false,
        "settings": {
-        "editor": "<p>Free written estimates across the Vail, Roaring Fork and Eagle valleys. We'll call within one business day to set up a walkthrough.</p>",
+        "editor": "<p>Free written estimates across the Vail, Roaring Fork and Grand valleys. We'll call within one business day to set up a walkthrough.</p>",
         "text_color": "#D7CFC4",
         "paragraph_spacing": {
          "unit": "px",
@@ -2358,7 +2217,7 @@
        "elements": []
       },
       {
-       "id": "e0de0fc",
+       "id": "7ee1bd2",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2412,7 +2271,7 @@
        },
        "elements": [
         {
-         "id": "319a09b",
+         "id": "7c3f40a",
          "elType": "widget",
          "widgetType": "button",
          "isInner": false,
@@ -2464,7 +2323,7 @@
          "elements": []
         },
         {
-         "id": "dc1cdc7",
+         "id": "b9d487c",
          "elType": "widget",
          "widgetType": "button",
          "isInner": false,

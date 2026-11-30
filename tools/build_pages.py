@@ -41,25 +41,43 @@ def eyebrow(name, label, color=AMBER):
                    typ=typo(size=13, weight=600, lh=1.4, ls=1.2))
 
 
-def actions(name, light=False):
+def actions(name, light=False, cta_label="Request an Estimate", cta_url="/request-an-estimate/"):
     return container(name + " / Actions", [
-        pill(name + " / Request an Estimate", "Request an Estimate", "/request-an-estimate/"),
+        pill(name + " / " + cta_label, cta_label, cta_url),
         text_link(name + " / Call", "Call " + PHONE, TEL, icon="phone", classes="tn-call",
                   color=CHARRED if light else BONE)],
         direction="row", gap=(28, 12), flex_wrap="wrap", flex_align_items="center")
 
 
-def page_hero(name, crumb, title_html, intro, photo=None):
+def slideshow_slot(title, color, heights, keys):
+    """Photo slot whose background fades between several photos (Elementor background slideshow)."""
+    gallery = [{"id": int(bt.PHOTOS[k]["id"]), "url": bt.PHOTOS[k]["url"]} for k in keys]
+    st = {"background_background": "slideshow", "background_slideshow_gallery": gallery,
+          "background_slideshow_loop": "yes", "background_slideshow_slide_duration": 5000,
+          "background_slideshow_slide_transition": "fade", "background_slideshow_transition_duration": 1200,
+          "background_slideshow_background_size": "cover",
+          "background_slideshow_background_position": "center center", "background_slideshow_lazyload": "",
+          "background_color": color, "css_classes": "tn-photo", "_attributes": "role|img\naria-label|" +
+          " / ".join(bt.PHOTOS[k].get("alt", "") for k in keys)}
+    st.update(bt.resp("min_height", heights, px))
+    return container(title, [], padding=dims(0), **st)
+
+
+def page_hero(name, crumb, title_html, intro, photo=None, cta=None):
     """Dark page header: eyebrow, bold/thin H1, intro, actions; photo slot on the right."""
     left = container(name + " / Text", [
         eyebrow(name, crumb), h1(name, title_html),
         text(name + " / Intro", "<p>%s</p>" % intro, color=bt.HERO_TEXT, size=(19, 18, 18, 17),
              lh=1.65, max_w=600),
-        actions(name)], gap=24, flex_justify_content="center")
+        actions(name, **({"cta_label": cta[0], "cta_url": cta[1]} if cta else {}))],
+        gap=24, flex_justify_content="center")
     kids = [left]
     if photo:
         color, label, image = photo
-        kids.append(photo_slot(name + " / Photo", color, (480, 440, 360, 280), label, image=image))
+        if isinstance(image, (list, tuple)):
+            kids.append(slideshow_slot(name + " / Photo (rotating)", color, (480, 440, 360, 280), image))
+        else:
+            kids.append(photo_slot(name + " / Photo", color, (480, 440, 360, 280), label, image=image))
     body = grid(name + " / Layout", kids, cols=(("minmax(0,1.1fr) minmax(0,1fr)",) * 2 + ("1fr", "1fr"))
                 if photo else (1, 1, 1, 1), gap_col=(72, 64, 48, 40), gap_row=(48, 48, 48, 40),
                 grid_align_items="center")
@@ -144,7 +162,7 @@ def related(name, h2_html, items, bg=CHARRED):
 
 
 def cta(name="Closing CTA", title_html="<b>Ready to talk</b> about your project?",
-        body="Free written estimates across the Vail, Roaring Fork and Eagle valleys. We'll call within one "
+        body="Free written estimates across the Vail, Roaring Fork and Grand valleys. We'll call within one "
              "business day to set up a walkthrough."):
     return section(name, [container(name + " / Content", [
         h2(name + " / Title (H2)", title_html, sizes=H2_INNER, max_w=760, align="center"),
@@ -185,7 +203,7 @@ PREP_STEPS = [
 
 
 def service(slug, crumb, title_html, intro, photo, about_h2, about, bullets, quote_=None, steps_=None,
-            steps_h2="<b>How we</b> work", more=None):
+            steps_h2="<b>How we</b> work", more=None, faqs=None):
     others = [x for x in (PAINTING if crumb == "Fine Painting" else STAINING) if x[1] != "/%s/" % slug]
     blocks = [page_hero("Page Header", crumb, title_html, intro, photo),
               prose("About", about_h2, about, bullets),
@@ -194,6 +212,8 @@ def service(slug, crumb, title_html, intro, photo, about_h2, about, bullets, quo
         blocks.append(more)
     if quote_:
         blocks.append(quote("Client Quote", *quote_))
+    if faqs:
+        blocks.append(faq("FAQ", faqs))
     blocks += [related("Related Services", "<b>More</b> %s" % ("painting services" if crumb == "Fine Painting"
                                                               else "log &amp; timber services"), others),
                cta()]
@@ -356,6 +376,115 @@ def service_v2(slug, crumb, title_html, intro, photo, about_h2, about, bullets=N
     return page("TN " + slug, blocks)
 
 
+# ------------------------------------------------------------------ round 3 blocks (Commercial, Builders)
+TRUST = ["Since 1999", "Employee-owned", "Fully insured, COI on request", "Sashco &amp; Perma-Chink certified",
+         "BBB A+"]
+
+
+def trust_strip(name="Trust Strip", items=TRUST):
+    dots = "".join('<li>%s</li>' % t for t in items)
+    html = ('<ul class="tn-trust">%s</ul><style>.tn-trust{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;'
+            'justify-content:center;gap:10px 28px;font:600 15px/1.4 Manrope,sans-serif;color:#F2ECE3;}'
+            '.tn-trust li{display:flex;align-items:center;gap:28px;}'
+            '.tn-trust li+li::before{content:"";width:5px;height:5px;border-radius:50%%;background:#C68B4E;'
+            'margin-left:-28px;margin-right:0;position:relative;left:-12px;}'
+            '@media (max-width:600px){.tn-trust{flex-direction:column;align-items:flex-start;gap:8px;}'
+            '.tn-trust li+li::before{display:none;}.tn-trust li::before{content:"";width:5px;height:5px;'
+            'border-radius:50%%;background:#C68B4E;display:block;}.tn-trust li{gap:12px;}}</style>') % dots
+    return section(name, [widget("html", name + " / Items", html=html)], bg=NIGHT, pad_top=28, pad_bottom=28)
+
+
+def tile(title, key, caption, heights=(300, 280, 240, 160)):
+    """Photo with a caption; key=None makes a labelled placeholder slot for a photo the client is sending."""
+    if key:
+        pic = img(title + " / Image", key, heights[:1] + heights[2:])
+    else:
+        pic = photo_slot(title + " / Photo", "#3A281B", heights, "Photo: " + caption.lower() + " (coming)")
+    return container(title, [pic, heading(title + " / Caption", caption, tag="h3", color=BONE,
+                                          typ=typo(family=SERIF, size=(22, 22, 20, 16), weight=400, lh=1.2))],
+                     gap=(14, 14, 12, 10))
+
+
+def photo_tiles(name, h2_html, items, bg=CHARRED):
+    cells = [tile("%s / Tile %d" % (name, i + 1), key, cap) for i, (cap, key) in enumerate(items)]
+    return section(name, [
+        h2(name + " / Title (H2)", h2_html, sizes=H2_INNER, max_w=760),
+        grid(name + " / Grid", cells, cols=(3, 3, 2, 2), gap_col=(20, 20, 20, 10), gap_row=(36, 36, 32, 22),
+             grid_align_items="start")],
+        bg=bg, gap=(48, 44, 40, 32))
+
+
+def photo_band(name, keys, lead_placeholder=None):
+    """Wide strip of photos. lead_placeholder = caption for a larger first slot awaiting a client photo."""
+    cells = []
+    if lead_placeholder:
+        cells.append(photo_slot(name + " / Lead", "#3A281B", (360, 320, 260, 240),
+                                "Photo: " + lead_placeholder + " (coming)", css_classes="tn-photo tn-band-lead"))
+    cells += [img("%s / Photo %d" % (name, i + 1), k, (360, 320, 240)) for i, k in enumerate(keys)]
+    n = len(cells)
+    c = ("minmax(0,2fr) " + " ".join(["minmax(0,1fr)"] * (n - 1))) if lead_placeholder else n
+    return section(name, [
+        h2(name + " / Title (H2)", "<b>On</b> the job", sizes=H2_INNER, max_w=760),
+        grid(name + " / Grid", cells, cols=(c, c, 2, 2), gap_col=12, gap_row=12,
+             css="@media (max-width:980px){selector > .tn-band-lead{grid-column:1 / -1;}}")],
+        bg=NIGHT, gap=(40, 36, 32, 28))
+
+
+def featured_project(name, title, body, meta, bg=BONE):
+    return section(name, [container(name + " / Card", [
+        eyebrow(name, "Featured project", bt.DEEP),
+        heading(name + " / Title (H3)", title, tag="h3", color=CHARRED,
+                typ=typo(family=SERIF, size=(40, 36, 32, 28), weight=400, lh=1.15)),
+        text(name + " / Meta", "<p>%s</p>" % meta, color=bt.DEEP, size=14, lh=1.5, weight=600, pretty=False),
+        text(name + " / Text", "<p>%s</p>" % body, color=BARK, size=18, lh=1.7, max_w=680)],
+        gap=16, padding=pads((48, 44, 36, 28), (56, 48, 36, 24), (48, 44, 36, 28), (56, 48, 36, 24)),
+        background_background="classic", background_color="#FBF8F3", border_border="solid",
+        border_width=dims(1, 1, 1, 6), border_color="#C68B4E", border_radius=dims(6))], bg=bg)
+
+
+CAROUSEL_CSS = (".tn-rc{position:relative;}"
+                ".tn-rc-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;"
+                "padding-bottom:4px;}"
+                ".tn-rc-track::-webkit-scrollbar{display:none;}"
+                ".tn-rc-track > .e-con{flex:0 0 min(440px,86%) !important;scroll-snap-align:start;}"
+                ".tn-rc:not(.is-scrollable) .tn-rc-track{justify-content:center;}"
+                ".tn-rc[data-count='1'] .tn-rc-track > .e-con{flex-basis:min(720px,100%) !important;}"
+                ".tn-rc-nav{display:none;gap:10px;margin-top:24px;}"
+                ".tn-rc.is-scrollable .tn-rc-nav{display:flex;}"
+                ".tn-rc-nav button{width:48px;height:48px;border-radius:50%;border:1px solid #8C8174;background:transparent;"
+                "color:inherit;font:400 20px/1 Manrope,sans-serif;cursor:pointer;}"
+                ".tn-rc-nav button:hover{background:rgba(242,236,227,.08);}")
+CAROUSEL_JS = ("<script>(function(){function init(){document.querySelectorAll('.tn-rc').forEach(function(c){"
+               "if(c.dataset.ready)return;c.dataset.ready=1;var t=c.querySelector('.tn-rc-track');if(!t)return;"
+               "c.dataset.count=t.children.length;var nav=document.createElement('div');nav.className='tn-rc-nav';"
+               "nav.innerHTML='<button type=\"button\" aria-label=\"Previous review\">&larr;</button>"
+               "<button type=\"button\" aria-label=\"Next review\">&rarr;</button>';c.appendChild(nav);"
+               "var b=nav.querySelectorAll('button');function step(d){var w=t.children[0].getBoundingClientRect().width+24;"
+               "t.scrollBy({left:d*w,behavior:'smooth'});}b[0].onclick=function(){step(-1)};b[1].onclick=function(){step(1)};"
+               "function chk(){c.classList.toggle('is-scrollable',t.scrollWidth>t.clientWidth+4);}chk();"
+               "addEventListener('resize',chk);});}"
+               "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();"
+               "</script>")
+
+
+def review_carousel(name, keys, h2_html="<b>What</b> partners say", bg=CHARRED):
+    """Horizontal, swipeable row of review cards. Add a key to `keys` to add a card. One card centers;
+    arrows appear only when cards overflow, so there is never an empty slot."""
+    dark = bg != BONE
+    track = container(name + " / Track", [bt.review_card("%s / Card %d" % (name, i + 1), k, dark=dark)
+                                          for i, k in enumerate(keys)],
+                      direction="row", gap=24, css_classes="tn-rc-track")
+    return section(name, [
+        widget("html", name + " / Carousel script", html="<style>" + CAROUSEL_CSS + "</style>" + CAROUSEL_JS),
+        h2(name + " / Title (H2)", h2_html, color=BONE if dark else CHARRED, sizes=H2_INNER, max_w=760),
+        container(name + " / Carousel", [track], css_classes="tn-rc",
+                  css="selector{color:%s;}" % (BONE if dark else CHARRED))], bg=bg, gap=(48, 44, 40, 32))
+
+
+HEARD = ("Choose one|\nGoogle\nFacebook / Instagram\nReferral from a friend or neighbor\n"
+         "Repeat customer\nBuilder or property manager\nSaw our crew or truck\nOther")
+
+
 # ------------------------------------------------------------------ pages
 def pages():
     P = {}
@@ -363,7 +492,7 @@ def pages():
         "interior-painting", "Fine Painting", "<b>Interior</b> painting",
         "Walls, ceilings, trim and doors painted with careful preparation, two full coats and clean lines, "
         "in homes from Vail to Aspen.",
-        ("#33261C", "Photo: finished interior", "tn-stock-vaulted-great-room-painted"),
+        ("#33261C", "Photo: finished interior", "tn-log-interior-painted-walls"),
         "<b>Preparation</b> before a brush is lifted",
         ["Interior painting starts long before the first coat. Furniture and floors are covered and protected. "
          "Walls and ceilings are inspected, and nail holes and cracks are filled and repaired. Baseboards, "
@@ -476,7 +605,8 @@ def pages():
     P["specialty-finishes-interior-wood"] = service(
         "specialty-finishes-interior-wood", "Fine Painting", "<b>Specialty finishes</b> &amp; interior wood",
         "Trim, doors, stairs, accent walls and interior wood, finished with the patience detailed work needs.",
-        ("#3A281B", "Photo: stained interior wood", "tn-timber-ceiling-interior"),
+        ("#3A281B", "Photo: stained interior wood",
+         ["tn-timber-ceiling-interior", "tn-ceiling-smooth-beams", "tn-log-stair-interior"]),
         "<b>Detail</b> work, done carefully",
         ["The details are what people notice: crisp lines on an accent wall, custom colors on a staircase, "
          "an even, lasting finish on beams, ceilings and paneling. We take the same care with preparation "
@@ -485,23 +615,78 @@ def pages():
          "keep a finish consistent across a room."],
         ["Trim, doors and built-ins", "Stairs and railings in custom colors", "Accent walls",
          "Staining and clear finishes on beams, ceilings and paneling", "Interior log walls"],
+        steps_=[("Walkthrough &amp; samples", "We look at the work with you, talk through colors and sheens, and put "
+                 "samples on your own wood so you see the real result before we start."),
+                ("Protect", "Floors, furniture and fixtures are covered, and dust is kept to a minimum."),
+                ("Prepare", "Surfaces are sanded, filled and cleaned, with light sanding between coats for a smooth "
+                 "finish."),
+                ("Finish &amp; walk through", "Stain, clear coat or glaze is applied by hand, and we walk the finished "
+                 "room with you.")],
         quote_=("Excellent job! They were on time, professional, clean and did an excellent job on my accent "
                 "wall. Very clean lines.", "Karen H. · Gypsum"))
 
-    P["commercial-hoa"] = service(
-        "commercial-hoa", "Fine Painting", "<b>Commercial</b> &amp; HOA",
-        "Interior and exterior painting and staining for commercial buildings, lodging and homeowner "
-        "associations, scheduled around the people who use them.",
-        ("#222B25", "Photo: commercial or HOA building", None),
-        "<b>Planned</b> around your residents and guests",
-        ["Commercial and association work comes with schedules, budgets and boards to answer to. We give you "
-         "a clear written scope and estimate, realistic timelines, and one point of contact who keeps you "
-         "updated.",
-         "Our parent company has built some of the largest log and timber resorts in the Vail and Aspen "
-         "valleys, so we're at home on big, complex buildings."],
-        ["Exterior repaints and restains", "Common areas, hallways and lobbies",
-         "Log and timber buildings and resorts", "Work phased to keep buildings open",
-         "Written scope and estimate for board approval"])
+    # Commercial & HOA: full rebuild (round 3), same style as For Builders.
+    P["commercial-hoa"] = page("TN commercial-hoa", [
+        page_hero("Page Header", "Fine Painting", "Commercial &amp; HOA",
+                  "Painting and staining for lodges, condominiums, HOAs and commercial buildings, scheduled around "
+                  "the people who use them.", ("#3A281B", "Photo: hotel beams (coming)", None)),
+        trust_strip(),
+        prose("About", "<b>Planned</b> around your residents and guests",
+              ["Commercial and association work comes with schedules, budgets and boards to answer to. We give you "
+               "a clear written scope and estimate, realistic timelines, and one point of contact who keeps you "
+               "updated.",
+               "Our parent company has built some of the largest log and timber resorts in the Vail and Aspen "
+               "valleys, so we're at home on big, complex buildings."],
+              ["Exterior repaints and restains", "Common areas, hallways and lobbies",
+               "Log and timber buildings and resorts", "Work phased to keep buildings open",
+               "Written scope and estimate for board approval"]),
+        photo_tiles("What We Handle", "<b>What</b> we handle", [
+            ("Log &amp; timber lodge restains", "tn-log-home-restained"),
+            ("Exterior repaints", "tn-ext-gray-repaint"),
+            ("Hallways, lobbies &amp; common areas", "tn-stairwell"),
+            ("Decks, railings &amp; balconies", "tn-covered-deck-log-rail"),
+            ("Chinking &amp; sealing on log buildings", "tn-log-cabin-chinked"),
+            ("Rot repair on beams and log ends", "tn-rot-after")]),
+        cards("Why Choose Us", "<b>Why property managers</b> and boards choose us", [
+            ("user-circle-check-light", "One point of contact",
+             "A dedicated project lead keeps your manager or board updated from start to finish."),
+            ("certificate-light", "Board-ready scopes",
+             "Clear written scopes and estimates, ready for board review and approval."),
+            ("calendar-check-light", "Phased to stay open",
+             "We schedule work by building, wing or season so guests and residents are never shut out."),
+            ("paint-roller-light", "Crews sized to the job",
+             "From a single crew to several working together, we staff the project to fit your timeline."),
+            ("shield-check-light", "Insurance on file", "Certificate of insurance on request, before work begins."),
+            ("house-line-light", "Built for big buildings",
+             "Our parent company has built some of the largest log and timber resorts in the Vail and Aspen valleys.")],
+            bg=BONE),
+        steps("Process", "<b>How we</b> work", [
+            ("Site walk &amp; written scope", "We walk the property with your manager or board and provide a written "
+             "scope and estimate ready for approval."),
+            ("Phased schedule", "Work is planned around residents, guests and business hours, phased by building or "
+             "season if needed."),
+            ("Protect, prep &amp; finish", "Common areas, landscaping and vehicles are protected. Surfaces are prepped "
+             "and finished to the manufacturer's specifications."),
+            ("Daily cleanup &amp; walkthrough", "Areas are cleaned and reopened each day, and we walk the finished work "
+             "with your manager or board.")]),
+        photo_band("On The Job", ["tn-timber-frame-construction", "tn-crew-log-wall", "tn-masking-log-windows",
+                                  "tn-log-home-stained-exterior"]),
+        featured_project("Featured Project", "Colorado Mountain College: hallway repaint",
+                         "Hallways repainted around the school's class schedule, with work areas cleaned and reopened "
+                         "daily.", "Commercial · Interior painting"),
+        review_carousel("Testimonials", ["david"], "<b>What</b> clients say"),
+        faq("FAQ", [
+            ("Can you work while the building stays open?",
+             "Yes. We phase work by area and schedule around guests, residents and business hours."),
+            ("Do you provide written scopes for board approval?",
+             "Yes. Every estimate is a detailed written scope your board can review and approve."),
+            ("Can you provide a certificate of insurance?", "Yes, on request, before work begins."),
+            ("Can work be split across seasons or budget years?",
+             "Yes. Larger projects can be phased so the work fits your reserve schedule."),
+            ("Do you work in winter?",
+             "Yes. Winter is a good time for interior common areas, hallways and lobbies. Exterior work is scheduled for "
+             "the warmer months.")]),
+        cta()])
 
     P["log-home-staining-restoration"] = service_v2(
         "log-home-staining-restoration", "Log &amp; Timber Staining",
@@ -557,7 +742,7 @@ def pages():
         "chinking-check-sealing", "Log &amp; Timber Staining", "<b>Chinking</b> &amp; check sealing",
         "Seal out drafts, moisture and pests. Top Notch is one of the leading chinking applicators in the "
         "Vail and Aspen valleys.",
-        ("#33261C", "Photo: chinking detail", "tn-log-home-stained-windows"),
+        ("#33261C", "Photo: chinking detail", "tn-log-cabin-chinked"),
         "<b>A tighter,</b> more comfortable home",
         ["Many log homes were never built tightly, or have opened up as they settled. The result is drafts "
          "and pests: bugs, bats and mice. We find where air is getting in and seal it, using rodent-proofing "
@@ -567,7 +752,36 @@ def pages():
          "logs) are sealed too, so water can't collect and start rot."],
         ["Finding air leaks, including with thermal imaging", "Rodent-proofing with copper wool",
          "New chinking and repair of failed chinking", "Sealing upward-facing checks",
-         "Perma-Chink and Sashco Log Jam products"])
+         "Perma-Chink and Sashco Log Jam products"],
+        steps_=[("Inspect", "We walk the home with you and use thermal imaging to find where air is getting in. We check "
+                 "existing chinking, gaps around windows and doors, and upward-facing checks in the logs."),
+                ("Prepare the joints", "Failed or loose chinking is removed and joints are cleaned. Backer rod is "
+                 "installed so the new chinking bonds properly and can flex as the logs move. Gaps are packed with "
+                 "copper wool to keep rodents out."),
+                ("Chink &amp; seal", "Chinking is applied in your chosen color to the manufacturer's specifications. "
+                 "Upward-facing checks are sealed with chinking or color-matched log caulk."),
+                ("Clean up &amp; walk through", "Joints are tooled smooth, the site is cleaned, and we walk the finished "
+                 "work with you.")],
+        faqs=[
+            ("Does chinking come in different colors?",
+             "Yes. Chinking comes in a wide array of colors, so we can match your logs, your stain, or the look you want."),
+            ("Can upward-facing checks be filled with chinking?",
+             "Yes, if you like that look. We also use colored log caulking that blends in with your stain color, if "
+             "you'd rather not see the checks."),
+            ("Why do upward-facing checks need to be sealed?",
+             "Checks that face up catch rain and snowmelt and hold moisture inside the log, which is how rot starts. "
+             "Sealing them keeps the water out."),
+            ("Will chinking keep out mice, bats and insects?",
+             "Yes. We pack gaps with copper wool to stop rodents, then seal over it with chinking, closing the openings "
+             "pests use to get in."),
+            ("How long does chinking last?",
+             "Properly installed synthetic chinking stays flexible and lasts for many years. Most chinking failures come "
+             "from poor preparation or installation, which is why we follow the manufacturer's specifications every time."),
+            ("Can chinking be done at the same time as a restain?",
+             "Yes. Many of our staining projects include chinking and check sealing, and doing them together saves you "
+             "a separate project."),
+            ("When can chinking be done?",
+             "Chinking needs mild, dry weather to cure properly, so it's scheduled during the warmer months.")])
 
     P["rot-repair-prevention"] = service(
         "rot-repair-prevention", "Log &amp; Timber Staining", "<b>Rot repair</b> &amp; prevention",
@@ -597,7 +811,7 @@ def pages():
         "deck-staining", "Log &amp; Timber Staining", "<b>Deck</b> staining",
         "Decks take more sun, snow and foot traffic than any other part of the house. We restore them and "
         "keep them looking good.",
-        ("#3A281B", "Photo: stained deck", "tn-stained-deck-rail"),
+        ("#3A281B", "Photo: stained deck", ["tn-stained-deck-rail", "tn-covered-deck-log-rail", "tn-log-home-deck"]),
         "<b>Restore,</b> then protect",
         ["A deck finish only lasts if the wood underneath is sound and clean. We repair what needs it, take "
          "off old, failing stain, and prepare the boards so the new finish soaks in properly.",
@@ -605,12 +819,21 @@ def pages():
          "a maintenance coat."],
         ["Cleaning and stripping old finishes", "Sanding and board replacement",
          "Rot repair on boards, beams and posts", "Penetrating stain on decks, railings and stairs",
-         "Maintenance coats to keep it looking new"])
+         "Maintenance coats to keep it looking new"],
+        steps_=[("Inspect &amp; repair", "We check boards, posts, beams and railings for rot or damage, and replace what "
+                 "needs it."),
+                ("Strip &amp; clean", "Old, failing stain is removed and the wood is cleaned and brightened."),
+                ("Sand", "Raised grain and splinters are sanded smooth so the new stain soaks in evenly."),
+                ("Stain", "A penetrating stain goes on the decking, railings and stairs. Siding and landscaping are "
+                 "protected."),
+                ("Maintain", "We tell you when the next maintenance coat is due, so the deck never gets back to where it "
+                 "started.")])
 
     P["media-blasting"] = service(
         "media-blasting", "Log &amp; Timber Staining", "<b>Media</b> blasting",
         "The best way to take a log home back to clean, bright wood before it's restained.",
-        ("#33261C", "Photo: media blasting a log wall", "tn-media-blasting-log-wall"),
+        ("#33261C", "Photo: media blasting a log wall",
+         ["tn-media-blasting-log-wall", "tn-log-before-after-1", "tn-log-before-after-2"]),
         "<b>Back to</b> clean wood",
         ["Old, damaged finishes have to come off before a new one can last. Media blasting strips them away "
          "and opens up the wood so new stain penetrates and bonds.",
@@ -618,6 +841,12 @@ def pages():
          "we clean up completely when we're done."],
         ["Removing failed stains and finishes", "Opening up weathered wood before restaining",
          "Full protection of windows, doors and interiors", "Followed by staining and sealing"],
+        steps_=[("Seal &amp; protect", "Windows, doors, vents and landscaping are covered and sealed, and the interior is "
+                 "protected so nothing gets inside."),
+                ("Blast", "The old, failing finish is removed down to clean, bare wood."),
+                ("Clean up &amp; prep", "Blasting media is cleaned up, and the wood is brightened and sanded where needed."),
+                ("Stain promptly", "Preservative, stain and topcoat go on soon after blasting, so the fresh wood isn't left "
+                 "exposed to sun and weather.")],
         quote_=("We knew that blasting the old finish would be a messy task. Your team was efficient and detail "
                 "oriented in making sure the interior living space was not affected.", "Lee F. · Gypsum"))
 
@@ -654,13 +883,12 @@ def pages():
              pretty=False)], gap=10) for i, (key, cap) in enumerate(order)]
     P["our-work"] = page("TN our-work", [
         page_hero("Page Header", "Our Work", "<b>Our</b> work",
-                  "Painting, staining and restoration on homes across the Vail and Roaring Fork valleys."),
+                  "Painting, staining and restoration on homes across the Vail, Roaring Fork and Grand valleys."),
         section("Gallery", [grid("Gallery / Grid", tiles, cols=(3, 3, 2, 2), gap_col=(16, 16, 16, 10),
                                   gap_row=(16, 16, 16, 10))],
                 bg=CHARRED, pad_top=0),
-        related("Project Stories Link", "<b>Project</b> stories",
-                [("Read the stories behind our projects", "/project-stories/"),
-                 ("See what clients say", "/reviews/")]),
+        related("Reviews Link", "<b>What</b> clients say",
+                [("Read our client reviews", "/reviews/"), ("See our core values", "/core-values/")]),
         cta()])
 
     stories = [
@@ -682,7 +910,8 @@ def pages():
     story_blocks = []
     for i, (t, meta, col, body, q, who) in enumerate(stories):
         story_blocks.append(section("Story %d" % (i + 1), [grid("Story %d / Layout" % (i + 1), [
-            photo_slot("Story %d / Photo" % (i + 1), col, (460, 420, 340, 280), "Photo: " + t.lower()),
+            photo_slot("Story %d / Photo" % (i + 1), col, (460, 420, 340, 280), "Photo: " + t.lower(),
+                       image=["tn-log-before-after-1", "tn-rot-after", "tn-ceiling-smooth-beams"][i]),
             container("Story %d / Text" % (i + 1), [
                 eyebrow("Story %d" % (i + 1), meta, AMBER if i % 2 == 0 else bt.DEEP),
                 h2("Story %d / Title (H2)" % (i + 1), t, color=BONE if i % 2 == 0 else CHARRED,
@@ -721,7 +950,12 @@ def pages():
                            f("scope", "select", "Scope", w="100", field_options="Choose one|\nInterior painting\n"
                              "Exterior painting and staining\nLog and timber staining\nChinking and sealing\n"
                              "Specialty finishes\nMultiple / full scope"),
-                           f("details", "textarea", "Project details or a link to plans", req="", w="100", rows=4)])
+                           f("plans", "upload", "Plans and specs (optional)", req="", w="100",
+                             file_sizes="25", file_types="pdf,jpg,jpeg,png,heic,dwg,zip",
+                             allow_multiple_upload="yes", max_files=10),
+                           f("details", "textarea", "Project details or a link to plans", req="", w="100", rows=4),
+                           f("heard", "select", "How did you hear about us?", req="", w="100",
+                             field_options=HEARD)])
     bid = section("Bid", [grid("Bid / Panel", [
         container("Bid / Text", [
             h2("Bid / Title (H2)", "<b>Request</b> a bid", sizes=H2_INNER, max_w=480),
@@ -745,7 +979,9 @@ def pages():
         page_hero("Page Header", "For Builders", "<b>Built</b> by builders",
                   "Our parent company, Top Notch Logworks, builds log and timber homes. We understand construction "
                   "schedules, and we finish new work the way it should be finished.",
-                  ("#3A281B", "Photo: new log home under construction", "tn-timber-frame-construction")),
+                  ("#3A281B", "Photo: new log home under construction", "tn-timber-frame-construction"),
+                  cta=("Request a Bid", "#bid")),
+        trust_strip(),
         prose("Why Builders", "<b>A finishing partner</b> who speaks your language",
               ["We work in partnership with architects, builders and general contractors on new homes and "
                "remodels. Painting, staining, preservative treatment and chinking on new log and timber work "
@@ -755,9 +991,54 @@ def pages():
               ["Interior and exterior painting on new construction", "Log and timber staining and preservatives",
                "Chinking and sealing on new log homes", "Specialty finishes and interior wood",
                "Work sequenced around other trades"]),
-        quote("Builder Quote", "They have performed in an expedient manner and have produced an exceptional "
-              "product at a fair price.", "David M., project manager · Aspen Construction"),
-        bid])
+        photo_tiles("What We Handle", "<b>What we handle</b> on new construction", [
+            ("New log &amp; timber staining", "tn-log-home-restained"),
+            ("Commercial &amp; lodging", None),
+            ("Interior painting", "tn-ceiling-smooth-beams"),
+            ("Exterior paint &amp; stain", "tn-ext-gray-repaint"),
+            ("Chinking &amp; check sealing", "tn-log-cabin-chinked"),
+            ("Punch list &amp; protection", "tn-masking-log-windows")]),
+        cards("Why Builders Choose Us", "<b>Why builders</b> work with us", [
+            ("calendar-check-light", "We keep your schedule",
+             "We plan around the other trades and keep your superintendent updated."),
+            ("ruler-light", "Fast, detailed bids",
+             "Send plans and specs and we'll get you a clear written bid quickly. If you have a bid deadline, tell us "
+             "and we'll meet it."),
+            ("certificate-light", "Paperwork ready",
+             "Certificate of insurance and W-9 on request, and lien waivers provided once payment is received."),
+            ("paint-roller-light", "Crews that scale",
+             "A typical crew is four, and we can put multiple crews on one site when your schedule calls for it, up to "
+             "10 to 15 people."),
+            ("user-circle-check-light", "One team, not a patchwork",
+             "Our crews are our own employees, not day labor, so they're used to working together and move efficiently "
+             "on a busy site."),
+            ("sparkle-light", "We finish clean",
+             "Protected surfaces, clean sites, and a punch list closed before we leave.")], bg=BONE),
+        steps("Process", "<b>How we work</b> with your team", [
+            ("Send plans &amp; specs", 'Upload them <a href="#bid" style="color:#D9A66B;">below</a> or email them to us.'),
+            ("Get a written bid", "Clear scope, products and pricing."),
+            ("Scheduled around your trades", "We lock in dates with your superintendent and staff the job to fit your "
+             "timeline."),
+            ("Punch list &amp; closeout", "We walk the job, finish every item, and leave it ready for your client.")]),
+        photo_band("On The Job", ["tn-timber-frame-construction", "tn-crew-log-wall", "tn-media-blasting-log-wall",
+                                  "tn-masking-log-windows"], lead_placeholder="hotel beams"),
+        review_carousel("Testimonials", ["david", "hervey"], "<b>What</b> builders say"),
+        faq("FAQ", [
+            ("Do you provide a certificate of insurance and W-9?", "Yes, on request, before we start."),
+            ("Do you provide lien waivers?", "Yes. Lien waivers are provided once payment is received."),
+            ("How many people can you put on a job?",
+             "A typical crew is four. On larger projects we send multiple crews, up to 10 to 15 people, all our own "
+             "employees who work together every day."),
+            ("Can you work around other trades and tight schedules?",
+             "Yes. We sequence our work with your superintendent and can phase it to keep the job moving."),
+            ("Do you handle punch list and warranty work?",
+             "Yes. We walk the job with you and close out every item, and our work carries a two-year written warranty.")],
+            h2_html="<b>Builder</b> questions"),
+        bid,
+        section("Logworks Link", [text_link("Logworks Link / Link",
+                                            "Need the log or timber package built too? See Top Notch Logworks →",
+                                            "https://www.topnotch-logworks.com/", size=16)],
+                bg=NIGHT, pad_top=36, pad_bottom=36, flex_align_items="center")])
 
     # ----- About pages
     P["our-story"] = page("TN our-story", [
@@ -866,8 +1147,7 @@ def pages():
              "beside.</p>", color=bt.HERO_TEXT, size=18, lh=1.7, max_w=720, align="center",
              custom_css="selector{margin:0 auto;}"),
         container("Hire For Culture / Actions", [
-            pill("Hire For Culture / Careers", "View Careers →",
-                 "https://www.topnotch-logworks.com/career-opportunities/"),
+            pill("Hire For Culture / Careers", "View Careers →", "/#estimate"),
             pill("Hire For Culture / Contact", "Contact Us →", "/#estimate", background_color=bt.TRANSPARENT,
                  button_text_color=BONE, hover_color=CHARRED, button_background_hover_color=BONE,
                  border_border="solid", border_width=dims(1), border_color=BONE)],
@@ -904,6 +1184,9 @@ def pages():
          "Log home refinishing"),
         ("Reliable, honest, resourceful and efficient. The total project came in $1,300 under their original "
          "estimate!", "Hervey L., architect", "Grand Lake", "Deck restoration and rot repair"),
+        ("Top Notch was the vendor of choice to replace structural and decorative logwork on this project and they "
+         "have performed in an expedient manner and have produced an exceptional product at a fair price.",
+         "David M., project manager", "Aspen Construction", "Structural and decorative logwork, Snowmass Village"),
     ]
     rcells = []
     for i, (q, who, town, job) in enumerate(reviews, 1):
@@ -948,7 +1231,13 @@ def pages():
     P["financing"] = page("TN financing", [
         page_hero("Page Header", "Financing", "<b>Financing</b> options",
                   "We work with Hearth to offer financing on painting and staining projects, so you can do the "
-                  "work now and pay over time."),
+                  "work now and pay over time.", ("#33261C", "Photo: finished room", "tn-ceiling-smooth-beams")),
+        steps("How It Works", "<b>How</b> it works", [
+            ("Get your estimate", "We visit, scope the work, and give you a written estimate."),
+            ("Check your rates", "See loan options from Hearth's lending partners in a few minutes. Checking won't "
+             "affect your credit score."),
+            ("Choose a plan &amp; schedule", "Pick the option that works for you, and we'll get your project on the "
+             "calendar.")]),
         section("Financing", [container("Financing / Content", [
             h2("Financing / Title (H2)", "<b>Check your</b> rates", color=CHARRED, sizes=H2_INNER, max_w=640),
             text("Financing / Text", "<p>See loan options from Hearth's lending partners in a few minutes. Checking "

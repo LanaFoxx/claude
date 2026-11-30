@@ -4,7 +4,7 @@
  "type": "page",
  "content": [
   {
-   "id": "f39f13d",
+   "id": "4a6ef8d",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -82,7 +82,7 @@
    },
    "elements": [
     {
-     "id": "7598837",
+     "id": "35ce93f",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -189,7 +189,7 @@
      },
      "elements": [
       {
-       "id": "ff463c5",
+       "id": "7598837",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -241,7 +241,7 @@
        },
        "elements": [
         {
-         "id": "300da2b",
+         "id": "b95c2c0",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -272,12 +272,12 @@
          "elements": []
         },
         {
-         "id": "3ef7b37",
+         "id": "c79ecb4",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
          "settings": {
-          "title": "<b>Commercial</b> &amp; HOA",
+          "title": "Commercial &amp; HOA",
           "header_size": "h1",
           "title_color": "#F2ECE3",
           "typography_typography": "custom",
@@ -314,18 +314,17 @@
            "sizes": []
           },
           "custom_css": "selector{max-width:760px !important;}selector .elementor-heading-title{text-wrap:balance;}",
-          "_css_classes": "tn-contrast",
           "_title": "Page Header / Title (H1)"
          },
          "elements": []
         },
         {
-         "id": "9afd44a",
+         "id": "ff463c5",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>Interior and exterior painting and staining for commercial buildings, lodging and homeowner associations, scheduled around the people who use them.</p>",
+          "editor": "<p>Painting and staining for lodges, condominiums, HOAs and commercial buildings, scheduled around the people who use them.</p>",
           "text_color": "#D7CFC4",
           "paragraph_spacing": {
            "unit": "px",
@@ -365,7 +364,7 @@
          "elements": []
         },
         {
-         "id": "c79ecb4",
+         "id": "9e0dce0",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -418,7 +417,7 @@
          },
          "elements": [
           {
-           "id": "1746583",
+           "id": "9a94a6e",
            "elType": "widget",
            "widgetType": "button",
            "isInner": false,
@@ -470,7 +469,7 @@
            "elements": []
           },
           {
-           "id": "b95c2c0",
+           "id": "bf0a614",
            "elType": "widget",
            "widgetType": "button",
            "isInner": false,
@@ -539,7 +538,7 @@
        ]
       },
       {
-       "id": "9e0dce0",
+       "id": "d95ef1d",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -588,7 +587,7 @@
          "isLinked": false
         },
         "background_background": "classic",
-        "background_color": "#222B25",
+        "background_color": "#3A281B",
         "background_position": "center center",
         "background_size": "cover",
         "background_repeat": "no-repeat",
@@ -617,15 +616,15 @@
        },
        "elements": [
         {
-         "id": "bf0a614",
+         "id": "5145ff0",
          "elType": "widget",
          "widgetType": "icon-list",
          "isInner": false,
          "settings": {
           "icon_list": [
            {
-            "_id": "9a94a6e",
-            "text": "Photo: commercial or HOA building",
+            "_id": "f39f13d",
+            "text": "Photo: hotel beams (coming)",
             "selected_icon": {
              "value": {
               "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/camera.svg",
@@ -676,7 +675,98 @@
    ]
   },
   {
-   "id": "9a88ce1",
+   "id": "143f9f5",
+   "elType": "container",
+   "isInner": false,
+   "settings": {
+    "_title": "Trust Strip",
+    "content_width": "boxed",
+    "flex_direction": "column",
+    "flex_gap": {
+     "column": "0",
+     "row": "0",
+     "isLinked": true,
+     "unit": "px",
+     "size": 0
+    },
+    "flex_gap_laptop": {
+     "column": "0",
+     "row": "0",
+     "isLinked": true,
+     "unit": "px",
+     "size": 0
+    },
+    "flex_gap_tablet": {
+     "column": "0",
+     "row": "0",
+     "isLinked": true,
+     "unit": "px",
+     "size": 0
+    },
+    "flex_gap_mobile": {
+     "column": "0",
+     "row": "0",
+     "isLinked": true,
+     "unit": "px",
+     "size": 0
+    },
+    "boxed_width": {
+     "unit": "px",
+     "size": 1280,
+     "sizes": []
+    },
+    "padding": {
+     "unit": "px",
+     "top": "28",
+     "right": "48",
+     "bottom": "28",
+     "left": "48",
+     "isLinked": false
+    },
+    "padding_laptop": {
+     "unit": "px",
+     "top": "28",
+     "right": "48",
+     "bottom": "28",
+     "left": "48",
+     "isLinked": false
+    },
+    "padding_tablet": {
+     "unit": "px",
+     "top": "28",
+     "right": "32",
+     "bottom": "28",
+     "left": "32",
+     "isLinked": false
+    },
+    "padding_mobile": {
+     "unit": "px",
+     "top": "28",
+     "right": "20",
+     "bottom": "28",
+     "left": "20",
+     "isLinked": false
+    },
+    "background_background": "classic",
+    "background_color": "#0F0D0B",
+    "html_tag": "section"
+   },
+   "elements": [
+    {
+     "id": "15fb0d5",
+     "elType": "widget",
+     "widgetType": "html",
+     "isInner": false,
+     "settings": {
+      "html": "<ul class=\"tn-trust\"><li>Since 1999</li><li>Employee-owned</li><li>Fully insured, COI on request</li><li>Sashco &amp; Perma-Chink certified</li><li>BBB A+</li></ul><style>.tn-trust{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;font:600 15px/1.4 Manrope,sans-serif;color:#F2ECE3;}.tn-trust li{display:flex;align-items:center;gap:28px;}.tn-trust li+li::before{content:\"\";width:5px;height:5px;border-radius:50%;background:#C68B4E;margin-left:-28px;margin-right:0;position:relative;left:-12px;}@media (max-width:600px){.tn-trust{flex-direction:column;align-items:flex-start;gap:8px;}.tn-trust li+li::before{display:none;}.tn-trust li::before{content:\"\";width:5px;height:5px;border-radius:50%;background:#C68B4E;display:block;}.tn-trust li{gap:12px;}}</style>",
+      "_title": "Trust Strip / Items"
+     },
+     "elements": []
+    }
+   ]
+  },
+  {
+   "id": "b07481b",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -754,7 +844,7 @@
    },
    "elements": [
     {
-     "id": "56de6ee",
+     "id": "337f0de",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -861,7 +951,7 @@
      },
      "elements": [
       {
-       "id": "4a6ef8d",
+       "id": "7afa2b3",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -912,7 +1002,7 @@
        },
        "elements": [
         {
-         "id": "5145ff0",
+         "id": "56de6ee",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -960,7 +1050,7 @@
          "elements": []
         },
         {
-         "id": "d95ef1d",
+         "id": "9a88ce1",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -992,7 +1082,7 @@
        ]
       },
       {
-       "id": "143f9f5",
+       "id": "60931ba",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1085,7 +1175,7 @@
        },
        "elements": [
         {
-         "id": "15fb0d5",
+         "id": "538973e",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1116,7 +1206,7 @@
          "elements": []
         },
         {
-         "id": "35ce93f",
+         "id": "8a95797",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1153,7 +1243,2274 @@
    ]
   },
   {
-   "id": "6738f7c",
+   "id": "e734fc4",
+   "elType": "container",
+   "isInner": false,
+   "settings": {
+    "_title": "What We Handle",
+    "content_width": "boxed",
+    "flex_direction": "column",
+    "flex_gap": {
+     "column": "48",
+     "row": "48",
+     "isLinked": true,
+     "unit": "px",
+     "size": 48
+    },
+    "flex_gap_laptop": {
+     "column": "44",
+     "row": "44",
+     "isLinked": true,
+     "unit": "px",
+     "size": 44
+    },
+    "flex_gap_tablet": {
+     "column": "40",
+     "row": "40",
+     "isLinked": true,
+     "unit": "px",
+     "size": 40
+    },
+    "flex_gap_mobile": {
+     "column": "32",
+     "row": "32",
+     "isLinked": true,
+     "unit": "px",
+     "size": 32
+    },
+    "boxed_width": {
+     "unit": "px",
+     "size": 1280,
+     "sizes": []
+    },
+    "padding": {
+     "unit": "px",
+     "top": "128",
+     "right": "48",
+     "bottom": "128",
+     "left": "48",
+     "isLinked": false
+    },
+    "padding_laptop": {
+     "unit": "px",
+     "top": "117",
+     "right": "48",
+     "bottom": "117",
+     "left": "48",
+     "isLinked": false
+    },
+    "padding_tablet": {
+     "unit": "px",
+     "top": "88",
+     "right": "32",
+     "bottom": "88",
+     "left": "32",
+     "isLinked": false
+    },
+    "padding_mobile": {
+     "unit": "px",
+     "top": "80",
+     "right": "20",
+     "bottom": "80",
+     "left": "20",
+     "isLinked": false
+    },
+    "background_background": "classic",
+    "background_color": "#14110E",
+    "html_tag": "section"
+   },
+   "elements": [
+    {
+     "id": "1e66c6b",
+     "elType": "widget",
+     "widgetType": "heading",
+     "isInner": false,
+     "settings": {
+      "title": "<b>What</b> we handle",
+      "header_size": "h2",
+      "title_color": "#F2ECE3",
+      "typography_typography": "custom",
+      "typography_font_family": "Young Serif",
+      "typography_font_size": {
+       "unit": "px",
+       "size": 45,
+       "sizes": []
+      },
+      "typography_font_size_laptop": {
+       "unit": "px",
+       "size": 41,
+       "sizes": []
+      },
+      "typography_font_size_tablet": {
+       "unit": "px",
+       "size": 34,
+       "sizes": []
+      },
+      "typography_font_size_mobile": {
+       "unit": "px",
+       "size": 29,
+       "sizes": []
+      },
+      "typography_font_weight": "400",
+      "typography_line_height": {
+       "unit": "em",
+       "size": 1.04,
+       "sizes": []
+      },
+      "typography_letter_spacing": {
+       "unit": "px",
+       "size": -0.6,
+       "sizes": []
+      },
+      "custom_css": "selector .elementor-heading-title{text-wrap:balance;}selector{max-width:760px !important;}",
+      "_css_classes": "tn-teeth tn-contrast",
+      "_title": "What We Handle / Title (H2)"
+     },
+     "elements": []
+    },
+    {
+     "id": "b86a04d",
+     "elType": "container",
+     "isInner": true,
+     "settings": {
+      "_title": "What We Handle / Grid",
+      "content_width": "full",
+      "flex_direction": "column",
+      "flex_gap": {
+       "column": "20",
+       "row": "36",
+       "isLinked": false,
+       "unit": "px",
+       "size": 20
+      },
+      "flex_gap_laptop": {
+       "column": "20",
+       "row": "36",
+       "isLinked": false,
+       "unit": "px",
+       "size": 20
+      },
+      "flex_gap_tablet": {
+       "column": "20",
+       "row": "32",
+       "isLinked": false,
+       "unit": "px",
+       "size": 20
+      },
+      "flex_gap_mobile": {
+       "column": "10",
+       "row": "22",
+       "isLinked": false,
+       "unit": "px",
+       "size": 10
+      },
+      "width": {
+       "unit": "%",
+       "size": 100,
+       "sizes": []
+      },
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      },
+      "container_type": "grid",
+      "grid_auto_flow": "row",
+      "grid_rows_grid": {
+       "unit": "custom",
+       "size": "auto",
+       "sizes": []
+      },
+      "grid_columns_grid": {
+       "unit": "fr",
+       "size": 3,
+       "sizes": []
+      },
+      "grid_columns_grid_laptop": {
+       "unit": "fr",
+       "size": 3,
+       "sizes": []
+      },
+      "grid_columns_grid_tablet": {
+       "unit": "fr",
+       "size": 2,
+       "sizes": []
+      },
+      "grid_columns_grid_mobile": {
+       "unit": "fr",
+       "size": 2,
+       "sizes": []
+      },
+      "grid_gaps": {
+       "column": "20",
+       "row": "36",
+       "isLinked": false,
+       "unit": "px",
+       "size": 20
+      },
+      "grid_gaps_laptop": {
+       "column": "20",
+       "row": "36",
+       "isLinked": false,
+       "unit": "px",
+       "size": 20
+      },
+      "grid_gaps_tablet": {
+       "column": "20",
+       "row": "32",
+       "isLinked": false,
+       "unit": "px",
+       "size": 20
+      },
+      "grid_gaps_mobile": {
+       "column": "10",
+       "row": "22",
+       "isLinked": false,
+       "unit": "px",
+       "size": 10
+      },
+      "grid_align_items": "start"
+     },
+     "elements": [
+      {
+       "id": "e6ecf6f",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "What We Handle / Tile 1",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_laptop": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_tablet": {
+         "column": "12",
+         "row": "12",
+         "isLinked": true,
+         "unit": "px",
+         "size": 12
+        },
+        "flex_gap_mobile": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "a7f97ad",
+         "elType": "widget",
+         "widgetType": "image",
+         "isInner": false,
+         "settings": {
+          "image": {
+           "id": 2844,
+           "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-log-home-restained.jpg",
+           "alt": "Large log home after restaining",
+           "source": "library"
+          },
+          "image_size": "full",
+          "custom_css": "selector img{width:100%;display:block;border-radius:4px;height:300px;object-fit:cover;}@media (max-width:980px){selector img{height:240px;}}@media (max-width:600px){selector img{height:160px;}}",
+          "_title": "What We Handle / Tile 1 / Image"
+         },
+         "elements": []
+        },
+        {
+         "id": "26e5fc4",
+         "elType": "widget",
+         "widgetType": "heading",
+         "isInner": false,
+         "settings": {
+          "title": "Log &amp; timber lodge restains",
+          "header_size": "h3",
+          "title_color": "#F2ECE3",
+          "typography_typography": "custom",
+          "typography_font_family": "Young Serif",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 19,
+           "sizes": []
+          },
+          "typography_font_size_laptop": {
+           "unit": "px",
+           "size": 19,
+           "sizes": []
+          },
+          "typography_font_size_tablet": {
+           "unit": "px",
+           "size": 17,
+           "sizes": []
+          },
+          "typography_font_size_mobile": {
+           "unit": "px",
+           "size": 14,
+           "sizes": []
+          },
+          "typography_font_weight": "400",
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.2,
+           "sizes": []
+          },
+          "_title": "What We Handle / Tile 1 / Caption"
+         },
+         "elements": []
+        }
+       ]
+      },
+      {
+       "id": "19baf21",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "What We Handle / Tile 2",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_laptop": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_tablet": {
+         "column": "12",
+         "row": "12",
+         "isLinked": true,
+         "unit": "px",
+         "size": 12
+        },
+        "flex_gap_mobile": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "3de6c06",
+         "elType": "widget",
+         "widgetType": "image",
+         "isInner": false,
+         "settings": {
+          "image": {
+           "id": 2824,
+           "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-ext-gray-repaint.jpg",
+           "alt": "Exterior repaint in dark gray with white trim",
+           "source": "library"
+          },
+          "image_size": "full",
+          "custom_css": "selector img{width:100%;display:block;border-radius:4px;height:300px;object-fit:cover;}@media (max-width:980px){selector img{height:240px;}}@media (max-width:600px){selector img{height:160px;}}",
+          "_title": "What We Handle / Tile 2 / Image"
+         },
+         "elements": []
+        },
+        {
+         "id": "9d903c6",
+         "elType": "widget",
+         "widgetType": "heading",
+         "isInner": false,
+         "settings": {
+          "title": "Exterior repaints",
+          "header_size": "h3",
+          "title_color": "#F2ECE3",
+          "typography_typography": "custom",
+          "typography_font_family": "Young Serif",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 19,
+           "sizes": []
+          },
+          "typography_font_size_laptop": {
+           "unit": "px",
+           "size": 19,
+           "sizes": []
+          },
+          "typography_font_size_tablet": {
+           "unit": "px",
+           "size": 17,
+           "sizes": []
+          },
+          "typography_font_size_mobile": {
+           "unit": "px",
+           "size": 14,
+           "sizes": []
+          },
+          "typography_font_weight": "400",
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.2,
+           "sizes": []
+          },
+          "_title": "What We Handle / Tile 2 / Caption"
+         },
+         "elements": []
+        }
+       ]
+      },
+      {
+       "id": "e2e3877",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "What We Handle / Tile 3",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_laptop": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_tablet": {
+         "column": "12",
+         "row": "12",
+         "isLinked": true,
+         "unit": "px",
+         "size": 12
+        },
+        "flex_gap_mobile": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "b6745fc",
+         "elType": "widget",
+         "widgetType": "image",
+         "isInner": false,
+         "settings": {
+          "image": {
+           "id": 2838,
+           "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-stairwell.jpg",
+           "alt": "Freshly painted stairwell with clean lines",
+           "source": "library"
+          },
+          "image_size": "full",
+          "custom_css": "selector img{width:100%;display:block;border-radius:4px;height:300px;object-fit:cover;}@media (max-width:980px){selector img{height:240px;}}@media (max-width:600px){selector img{height:160px;}}",
+          "_title": "What We Handle / Tile 3 / Image"
+         },
+         "elements": []
+        },
+        {
+         "id": "edba748",
+         "elType": "widget",
+         "widgetType": "heading",
+         "isInner": false,
+         "settings": {
+          "title": "Hallways, lobbies &amp; common areas",
+          "header_size": "h3",
+          "title_color": "#F2ECE3",
+          "typography_typography": "custom",
+          "typography_font_family": "Young Serif",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 19,
+           "sizes": []
+          },
+          "typography_font_size_laptop": {
+           "unit": "px",
+           "size": 19,
+           "sizes": []
+          },
+          "typography_font_size_tablet": {
+           "unit": "px",
+           "size": 17,
+           "sizes": []
+          },
+          "typography_font_size_mobile": {
+           "unit": "px",
+           "size": 14,
+           "sizes": []
+          },
+          "typography_font_weight": "400",
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.2,
+           "sizes": []
+          },
+          "_title": "What We Handle / Tile 3 / Caption"
+         },
+         "elements": []
+        }
+       ]
+      },
+      {
+       "id": "53e5a40",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "What We Handle / Tile 4",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_laptop": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_tablet": {
+         "column": "12",
+         "row": "12",
+         "isLinked": true,
+         "unit": "px",
+         "size": 12
+        },
+        "flex_gap_mobile": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "939890c",
+         "elType": "widget",
+         "widgetType": "image",
+         "isInner": false,
+         "settings": {
+          "image": {
+           "id": 2753,
+           "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-covered-deck-log-rail.jpg",
+           "alt": "Covered deck with stained log railing",
+           "source": "library"
+          },
+          "image_size": "full",
+          "custom_css": "selector img{width:100%;display:block;border-radius:4px;height:300px;object-fit:cover;}@media (max-width:980px){selector img{height:240px;}}@media (max-width:600px){selector img{height:160px;}}",
+          "_title": "What We Handle / Tile 4 / Image"
+         },
+         "elements": []
+        },
+        {
+         "id": "e1e2903",
+         "elType": "widget",
+         "widgetType": "heading",
+         "isInner": false,
+         "settings": {
+          "title": "Decks, railings &amp; balconies",
+          "header_size": "h3",
+          "title_color": "#F2ECE3",
+          "typography_typography": "custom",
+          "typography_font_family": "Young Serif",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 19,
+           "sizes": []
+          },
+          "typography_font_size_laptop": {
+           "unit": "px",
+           "size": 19,
+           "sizes": []
+          },
+          "typography_font_size_tablet": {
+           "unit": "px",
+           "size": 17,
+           "sizes": []
+          },
+          "typography_font_size_mobile": {
+           "unit": "px",
+           "size": 14,
+           "sizes": []
+          },
+          "typography_font_weight": "400",
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.2,
+           "sizes": []
+          },
+          "_title": "What We Handle / Tile 4 / Caption"
+         },
+         "elements": []
+        }
+       ]
+      },
+      {
+       "id": "953c240",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "What We Handle / Tile 5",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_laptop": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_tablet": {
+         "column": "12",
+         "row": "12",
+         "isLinked": true,
+         "unit": "px",
+         "size": 12
+        },
+        "flex_gap_mobile": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "6738f7c",
+         "elType": "widget",
+         "widgetType": "image",
+         "isInner": false,
+         "settings": {
+          "image": {
+           "id": 2845,
+           "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-log-cabin-chinked.jpg",
+           "alt": "Restored log cabin with new chinking",
+           "source": "library"
+          },
+          "image_size": "full",
+          "custom_css": "selector img{width:100%;display:block;border-radius:4px;height:300px;object-fit:cover;}@media (max-width:980px){selector img{height:240px;}}@media (max-width:600px){selector img{height:160px;}}",
+          "_title": "What We Handle / Tile 5 / Image"
+         },
+         "elements": []
+        },
+        {
+         "id": "b20cb7a",
+         "elType": "widget",
+         "widgetType": "heading",
+         "isInner": false,
+         "settings": {
+          "title": "Chinking &amp; sealing on log buildings",
+          "header_size": "h3",
+          "title_color": "#F2ECE3",
+          "typography_typography": "custom",
+          "typography_font_family": "Young Serif",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 19,
+           "sizes": []
+          },
+          "typography_font_size_laptop": {
+           "unit": "px",
+           "size": 19,
+           "sizes": []
+          },
+          "typography_font_size_tablet": {
+           "unit": "px",
+           "size": 17,
+           "sizes": []
+          },
+          "typography_font_size_mobile": {
+           "unit": "px",
+           "size": 14,
+           "sizes": []
+          },
+          "typography_font_weight": "400",
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.2,
+           "sizes": []
+          },
+          "_title": "What We Handle / Tile 5 / Caption"
+         },
+         "elements": []
+        }
+       ]
+      },
+      {
+       "id": "61478b9",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "What We Handle / Tile 6",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_laptop": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_tablet": {
+         "column": "12",
+         "row": "12",
+         "isLinked": true,
+         "unit": "px",
+         "size": 12
+        },
+        "flex_gap_mobile": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "d129017",
+         "elType": "widget",
+         "widgetType": "image",
+         "isInner": false,
+         "settings": {
+          "image": {
+           "id": 2851,
+           "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-rot-after.jpg",
+           "alt": "Replacement log installed",
+           "source": "library"
+          },
+          "image_size": "full",
+          "custom_css": "selector img{width:100%;display:block;border-radius:4px;height:300px;object-fit:cover;}@media (max-width:980px){selector img{height:240px;}}@media (max-width:600px){selector img{height:160px;}}",
+          "_title": "What We Handle / Tile 6 / Image"
+         },
+         "elements": []
+        },
+        {
+         "id": "ce3b496",
+         "elType": "widget",
+         "widgetType": "heading",
+         "isInner": false,
+         "settings": {
+          "title": "Rot repair on beams and log ends",
+          "header_size": "h3",
+          "title_color": "#F2ECE3",
+          "typography_typography": "custom",
+          "typography_font_family": "Young Serif",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 19,
+           "sizes": []
+          },
+          "typography_font_size_laptop": {
+           "unit": "px",
+           "size": 19,
+           "sizes": []
+          },
+          "typography_font_size_tablet": {
+           "unit": "px",
+           "size": 17,
+           "sizes": []
+          },
+          "typography_font_size_mobile": {
+           "unit": "px",
+           "size": 14,
+           "sizes": []
+          },
+          "typography_font_weight": "400",
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.2,
+           "sizes": []
+          },
+          "_title": "What We Handle / Tile 6 / Caption"
+         },
+         "elements": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "859291d",
+   "elType": "container",
+   "isInner": false,
+   "settings": {
+    "_title": "Why Choose Us",
+    "content_width": "boxed",
+    "flex_direction": "column",
+    "flex_gap": {
+     "column": "56",
+     "row": "56",
+     "isLinked": true,
+     "unit": "px",
+     "size": 56
+    },
+    "flex_gap_laptop": {
+     "column": "52",
+     "row": "52",
+     "isLinked": true,
+     "unit": "px",
+     "size": 52
+    },
+    "flex_gap_tablet": {
+     "column": "44",
+     "row": "44",
+     "isLinked": true,
+     "unit": "px",
+     "size": 44
+    },
+    "flex_gap_mobile": {
+     "column": "36",
+     "row": "36",
+     "isLinked": true,
+     "unit": "px",
+     "size": 36
+    },
+    "boxed_width": {
+     "unit": "px",
+     "size": 1280,
+     "sizes": []
+    },
+    "padding": {
+     "unit": "px",
+     "top": "128",
+     "right": "48",
+     "bottom": "128",
+     "left": "48",
+     "isLinked": false
+    },
+    "padding_laptop": {
+     "unit": "px",
+     "top": "117",
+     "right": "48",
+     "bottom": "117",
+     "left": "48",
+     "isLinked": false
+    },
+    "padding_tablet": {
+     "unit": "px",
+     "top": "88",
+     "right": "32",
+     "bottom": "88",
+     "left": "32",
+     "isLinked": false
+    },
+    "padding_mobile": {
+     "unit": "px",
+     "top": "80",
+     "right": "20",
+     "bottom": "80",
+     "left": "20",
+     "isLinked": false
+    },
+    "background_background": "classic",
+    "background_color": "#F2ECE3",
+    "html_tag": "section"
+   },
+   "elements": [
+    {
+     "id": "6fee13c",
+     "elType": "container",
+     "isInner": true,
+     "settings": {
+      "_title": "Why Choose Us / Heading",
+      "content_width": "full",
+      "flex_direction": "column",
+      "flex_gap": {
+       "column": "20",
+       "row": "20",
+       "isLinked": true,
+       "unit": "px",
+       "size": 20
+      },
+      "flex_gap_laptop": {
+       "column": "20",
+       "row": "20",
+       "isLinked": true,
+       "unit": "px",
+       "size": 20
+      },
+      "flex_gap_tablet": {
+       "column": "20",
+       "row": "20",
+       "isLinked": true,
+       "unit": "px",
+       "size": 20
+      },
+      "flex_gap_mobile": {
+       "column": "20",
+       "row": "20",
+       "isLinked": true,
+       "unit": "px",
+       "size": 20
+      },
+      "width": {
+       "unit": "%",
+       "size": 100,
+       "sizes": []
+      },
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      }
+     },
+     "elements": [
+      {
+       "id": "437362d",
+       "elType": "widget",
+       "widgetType": "heading",
+       "isInner": false,
+       "settings": {
+        "title": "<b>Why property managers</b> and boards choose us",
+        "header_size": "h2",
+        "title_color": "#14110E",
+        "typography_typography": "custom",
+        "typography_font_family": "Young Serif",
+        "typography_font_size": {
+         "unit": "px",
+         "size": 45,
+         "sizes": []
+        },
+        "typography_font_size_laptop": {
+         "unit": "px",
+         "size": 41,
+         "sizes": []
+        },
+        "typography_font_size_tablet": {
+         "unit": "px",
+         "size": 34,
+         "sizes": []
+        },
+        "typography_font_size_mobile": {
+         "unit": "px",
+         "size": 29,
+         "sizes": []
+        },
+        "typography_font_weight": "400",
+        "typography_line_height": {
+         "unit": "em",
+         "size": 1.04,
+         "sizes": []
+        },
+        "typography_letter_spacing": {
+         "unit": "px",
+         "size": -0.6,
+         "sizes": []
+        },
+        "custom_css": "selector .elementor-heading-title{text-wrap:balance;}selector{max-width:720px !important;}",
+        "_css_classes": "tn-teeth tn-contrast",
+        "_title": "Why Choose Us / Title (H2)"
+       },
+       "elements": []
+      }
+     ]
+    },
+    {
+     "id": "6bee8f7",
+     "elType": "container",
+     "isInner": true,
+     "settings": {
+      "_title": "Why Choose Us / Grid",
+      "content_width": "full",
+      "flex_direction": "column",
+      "flex_gap": {
+       "column": "20",
+       "row": "20",
+       "isLinked": true,
+       "unit": "px",
+       "size": 20
+      },
+      "flex_gap_laptop": {
+       "column": "20",
+       "row": "20",
+       "isLinked": true,
+       "unit": "px",
+       "size": 20
+      },
+      "flex_gap_tablet": {
+       "column": "20",
+       "row": "20",
+       "isLinked": true,
+       "unit": "px",
+       "size": 20
+      },
+      "flex_gap_mobile": {
+       "column": "20",
+       "row": "20",
+       "isLinked": true,
+       "unit": "px",
+       "size": 20
+      },
+      "width": {
+       "unit": "%",
+       "size": 100,
+       "sizes": []
+      },
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      },
+      "container_type": "grid",
+      "grid_auto_flow": "row",
+      "grid_rows_grid": {
+       "unit": "custom",
+       "size": "auto",
+       "sizes": []
+      },
+      "grid_columns_grid": {
+       "unit": "fr",
+       "size": 3,
+       "sizes": []
+      },
+      "grid_columns_grid_laptop": {
+       "unit": "fr",
+       "size": 3,
+       "sizes": []
+      },
+      "grid_columns_grid_tablet": {
+       "unit": "fr",
+       "size": 2,
+       "sizes": []
+      },
+      "grid_columns_grid_mobile": {
+       "unit": "fr",
+       "size": 1,
+       "sizes": []
+      },
+      "grid_gaps": {
+       "column": "20",
+       "row": "20",
+       "isLinked": true,
+       "unit": "px",
+       "size": 20
+      },
+      "grid_gaps_laptop": {
+       "column": "20",
+       "row": "20",
+       "isLinked": true,
+       "unit": "px",
+       "size": 20
+      },
+      "grid_gaps_tablet": {
+       "column": "20",
+       "row": "20",
+       "isLinked": true,
+       "unit": "px",
+       "size": 20
+      },
+      "grid_gaps_mobile": {
+       "column": "20",
+       "row": "20",
+       "isLinked": true,
+       "unit": "px",
+       "size": 20
+      },
+      "grid_align_items": "stretch"
+     },
+     "elements": [
+      {
+       "id": "8875a42",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "Why Choose Us / Card 1",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_laptop": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_tablet": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_mobile": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "36",
+         "right": "32",
+         "bottom": "36",
+         "left": "32",
+         "isLinked": false
+        },
+        "padding_laptop": {
+         "unit": "px",
+         "top": "32",
+         "right": "28",
+         "bottom": "32",
+         "left": "28",
+         "isLinked": false
+        },
+        "padding_tablet": {
+         "unit": "px",
+         "top": "28",
+         "right": "28",
+         "bottom": "28",
+         "left": "28",
+         "isLinked": true
+        },
+        "padding_mobile": {
+         "unit": "px",
+         "top": "24",
+         "right": "24",
+         "bottom": "24",
+         "left": "24",
+         "isLinked": true
+        },
+        "background_background": "classic",
+        "background_color": "#FBF8F3",
+        "border_border": "solid",
+        "border_width": {
+         "unit": "px",
+         "top": "1",
+         "right": "1",
+         "bottom": "1",
+         "left": "1",
+         "isLinked": true
+        },
+        "border_color": "#E2D9CC",
+        "border_radius": {
+         "unit": "px",
+         "top": "6",
+         "right": "6",
+         "bottom": "6",
+         "left": "6",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "12ebb8d",
+         "elType": "widget",
+         "widgetType": "icon",
+         "isInner": false,
+         "settings": {
+          "selected_icon": {
+           "value": {
+            "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/user-circle-check-light.svg",
+            "id": 1446
+           },
+           "library": "svg"
+          },
+          "primary_color": "#C68B4E",
+          "size": {
+           "unit": "px",
+           "size": 40,
+           "sizes": []
+          },
+          "align": "left",
+          "custom_css": "selector .elementor-icon{display:block;line-height:0;}selector .elementor-icon svg{width:40px;height:40px;}",
+          "_title": "Why Choose Us / Card 1 / Icon"
+         },
+         "elements": []
+        },
+        {
+         "id": "b0bb4fc",
+         "elType": "widget",
+         "widgetType": "heading",
+         "isInner": false,
+         "settings": {
+          "title": "One point of contact",
+          "header_size": "h3",
+          "title_color": "#14110E",
+          "typography_typography": "custom",
+          "typography_font_family": "Young Serif",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 22,
+           "sizes": []
+          },
+          "typography_font_weight": "400",
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.15,
+           "sizes": []
+          },
+          "_title": "Why Choose Us / Card 1 / Title (H3)"
+         },
+         "elements": []
+        },
+        {
+         "id": "4e28912",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "isInner": false,
+         "settings": {
+          "editor": "<p>A dedicated project lead keeps your manager or board updated from start to finish.</p>",
+          "text_color": "#5B5046",
+          "paragraph_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_typography": "custom",
+          "typography_font_family": "Manrope",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 15,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.7,
+           "sizes": []
+          },
+          "custom_css": "selector p:last-child{margin-block-end:0;}",
+          "_title": "Why Choose Us / Card 1 / Text"
+         },
+         "elements": []
+        }
+       ]
+      },
+      {
+       "id": "9234efd",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "Why Choose Us / Card 2",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_laptop": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_tablet": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_mobile": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "36",
+         "right": "32",
+         "bottom": "36",
+         "left": "32",
+         "isLinked": false
+        },
+        "padding_laptop": {
+         "unit": "px",
+         "top": "32",
+         "right": "28",
+         "bottom": "32",
+         "left": "28",
+         "isLinked": false
+        },
+        "padding_tablet": {
+         "unit": "px",
+         "top": "28",
+         "right": "28",
+         "bottom": "28",
+         "left": "28",
+         "isLinked": true
+        },
+        "padding_mobile": {
+         "unit": "px",
+         "top": "24",
+         "right": "24",
+         "bottom": "24",
+         "left": "24",
+         "isLinked": true
+        },
+        "background_background": "classic",
+        "background_color": "#FBF8F3",
+        "border_border": "solid",
+        "border_width": {
+         "unit": "px",
+         "top": "1",
+         "right": "1",
+         "bottom": "1",
+         "left": "1",
+         "isLinked": true
+        },
+        "border_color": "#E2D9CC",
+        "border_radius": {
+         "unit": "px",
+         "top": "6",
+         "right": "6",
+         "bottom": "6",
+         "left": "6",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "1eec8bf",
+         "elType": "widget",
+         "widgetType": "icon",
+         "isInner": false,
+         "settings": {
+          "selected_icon": {
+           "value": {
+            "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/certificate-light.svg",
+            "id": 1434
+           },
+           "library": "svg"
+          },
+          "primary_color": "#C68B4E",
+          "size": {
+           "unit": "px",
+           "size": 40,
+           "sizes": []
+          },
+          "align": "left",
+          "custom_css": "selector .elementor-icon{display:block;line-height:0;}selector .elementor-icon svg{width:40px;height:40px;}",
+          "_title": "Why Choose Us / Card 2 / Icon"
+         },
+         "elements": []
+        },
+        {
+         "id": "48ca6b4",
+         "elType": "widget",
+         "widgetType": "heading",
+         "isInner": false,
+         "settings": {
+          "title": "Board-ready scopes",
+          "header_size": "h3",
+          "title_color": "#14110E",
+          "typography_typography": "custom",
+          "typography_font_family": "Young Serif",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 22,
+           "sizes": []
+          },
+          "typography_font_weight": "400",
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.15,
+           "sizes": []
+          },
+          "_title": "Why Choose Us / Card 2 / Title (H3)"
+         },
+         "elements": []
+        },
+        {
+         "id": "bddc540",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "isInner": false,
+         "settings": {
+          "editor": "<p>Clear written scopes and estimates, ready for board review and approval.</p>",
+          "text_color": "#5B5046",
+          "paragraph_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_typography": "custom",
+          "typography_font_family": "Manrope",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 15,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.7,
+           "sizes": []
+          },
+          "custom_css": "selector p:last-child{margin-block-end:0;}",
+          "_title": "Why Choose Us / Card 2 / Text"
+         },
+         "elements": []
+        }
+       ]
+      },
+      {
+       "id": "cec4f31",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "Why Choose Us / Card 3",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_laptop": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_tablet": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_mobile": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "36",
+         "right": "32",
+         "bottom": "36",
+         "left": "32",
+         "isLinked": false
+        },
+        "padding_laptop": {
+         "unit": "px",
+         "top": "32",
+         "right": "28",
+         "bottom": "32",
+         "left": "28",
+         "isLinked": false
+        },
+        "padding_tablet": {
+         "unit": "px",
+         "top": "28",
+         "right": "28",
+         "bottom": "28",
+         "left": "28",
+         "isLinked": true
+        },
+        "padding_mobile": {
+         "unit": "px",
+         "top": "24",
+         "right": "24",
+         "bottom": "24",
+         "left": "24",
+         "isLinked": true
+        },
+        "background_background": "classic",
+        "background_color": "#FBF8F3",
+        "border_border": "solid",
+        "border_width": {
+         "unit": "px",
+         "top": "1",
+         "right": "1",
+         "bottom": "1",
+         "left": "1",
+         "isLinked": true
+        },
+        "border_color": "#E2D9CC",
+        "border_radius": {
+         "unit": "px",
+         "top": "6",
+         "right": "6",
+         "bottom": "6",
+         "left": "6",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "ecb30d7",
+         "elType": "widget",
+         "widgetType": "icon",
+         "isInner": false,
+         "settings": {
+          "selected_icon": {
+           "value": {
+            "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/calendar-check-light.svg",
+            "id": 2864
+           },
+           "library": "svg"
+          },
+          "primary_color": "#C68B4E",
+          "size": {
+           "unit": "px",
+           "size": 40,
+           "sizes": []
+          },
+          "align": "left",
+          "custom_css": "selector .elementor-icon{display:block;line-height:0;}selector .elementor-icon svg{width:40px;height:40px;}",
+          "_title": "Why Choose Us / Card 3 / Icon"
+         },
+         "elements": []
+        },
+        {
+         "id": "369de5d",
+         "elType": "widget",
+         "widgetType": "heading",
+         "isInner": false,
+         "settings": {
+          "title": "Phased to stay open",
+          "header_size": "h3",
+          "title_color": "#14110E",
+          "typography_typography": "custom",
+          "typography_font_family": "Young Serif",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 22,
+           "sizes": []
+          },
+          "typography_font_weight": "400",
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.15,
+           "sizes": []
+          },
+          "_title": "Why Choose Us / Card 3 / Title (H3)"
+         },
+         "elements": []
+        },
+        {
+         "id": "fd5eeb8",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "isInner": false,
+         "settings": {
+          "editor": "<p>We schedule work by building, wing or season so guests and residents are never shut out.</p>",
+          "text_color": "#5B5046",
+          "paragraph_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_typography": "custom",
+          "typography_font_family": "Manrope",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 15,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.7,
+           "sizes": []
+          },
+          "custom_css": "selector p:last-child{margin-block-end:0;}",
+          "_title": "Why Choose Us / Card 3 / Text"
+         },
+         "elements": []
+        }
+       ]
+      },
+      {
+       "id": "c50f9e6",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "Why Choose Us / Card 4",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_laptop": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_tablet": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_mobile": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "36",
+         "right": "32",
+         "bottom": "36",
+         "left": "32",
+         "isLinked": false
+        },
+        "padding_laptop": {
+         "unit": "px",
+         "top": "32",
+         "right": "28",
+         "bottom": "32",
+         "left": "28",
+         "isLinked": false
+        },
+        "padding_tablet": {
+         "unit": "px",
+         "top": "28",
+         "right": "28",
+         "bottom": "28",
+         "left": "28",
+         "isLinked": true
+        },
+        "padding_mobile": {
+         "unit": "px",
+         "top": "24",
+         "right": "24",
+         "bottom": "24",
+         "left": "24",
+         "isLinked": true
+        },
+        "background_background": "classic",
+        "background_color": "#FBF8F3",
+        "border_border": "solid",
+        "border_width": {
+         "unit": "px",
+         "top": "1",
+         "right": "1",
+         "bottom": "1",
+         "left": "1",
+         "isLinked": true
+        },
+        "border_color": "#E2D9CC",
+        "border_radius": {
+         "unit": "px",
+         "top": "6",
+         "right": "6",
+         "bottom": "6",
+         "left": "6",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "f7f2936",
+         "elType": "widget",
+         "widgetType": "icon",
+         "isInner": false,
+         "settings": {
+          "selected_icon": {
+           "value": {
+            "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/paint-roller-light.svg",
+            "id": 1443
+           },
+           "library": "svg"
+          },
+          "primary_color": "#C68B4E",
+          "size": {
+           "unit": "px",
+           "size": 40,
+           "sizes": []
+          },
+          "align": "left",
+          "custom_css": "selector .elementor-icon{display:block;line-height:0;}selector .elementor-icon svg{width:40px;height:40px;}",
+          "_title": "Why Choose Us / Card 4 / Icon"
+         },
+         "elements": []
+        },
+        {
+         "id": "ef2986b",
+         "elType": "widget",
+         "widgetType": "heading",
+         "isInner": false,
+         "settings": {
+          "title": "Crews sized to the job",
+          "header_size": "h3",
+          "title_color": "#14110E",
+          "typography_typography": "custom",
+          "typography_font_family": "Young Serif",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 22,
+           "sizes": []
+          },
+          "typography_font_weight": "400",
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.15,
+           "sizes": []
+          },
+          "_title": "Why Choose Us / Card 4 / Title (H3)"
+         },
+         "elements": []
+        },
+        {
+         "id": "7629bc2",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "isInner": false,
+         "settings": {
+          "editor": "<p>From a single crew to several working together, we staff the project to fit your timeline.</p>",
+          "text_color": "#5B5046",
+          "paragraph_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_typography": "custom",
+          "typography_font_family": "Manrope",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 15,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.7,
+           "sizes": []
+          },
+          "custom_css": "selector p:last-child{margin-block-end:0;}",
+          "_title": "Why Choose Us / Card 4 / Text"
+         },
+         "elements": []
+        }
+       ]
+      },
+      {
+       "id": "9fc460a",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "Why Choose Us / Card 5",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_laptop": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_tablet": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_mobile": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "36",
+         "right": "32",
+         "bottom": "36",
+         "left": "32",
+         "isLinked": false
+        },
+        "padding_laptop": {
+         "unit": "px",
+         "top": "32",
+         "right": "28",
+         "bottom": "32",
+         "left": "28",
+         "isLinked": false
+        },
+        "padding_tablet": {
+         "unit": "px",
+         "top": "28",
+         "right": "28",
+         "bottom": "28",
+         "left": "28",
+         "isLinked": true
+        },
+        "padding_mobile": {
+         "unit": "px",
+         "top": "24",
+         "right": "24",
+         "bottom": "24",
+         "left": "24",
+         "isLinked": true
+        },
+        "background_background": "classic",
+        "background_color": "#FBF8F3",
+        "border_border": "solid",
+        "border_width": {
+         "unit": "px",
+         "top": "1",
+         "right": "1",
+         "bottom": "1",
+         "left": "1",
+         "isLinked": true
+        },
+        "border_color": "#E2D9CC",
+        "border_radius": {
+         "unit": "px",
+         "top": "6",
+         "right": "6",
+         "bottom": "6",
+         "left": "6",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "6c2472e",
+         "elType": "widget",
+         "widgetType": "icon",
+         "isInner": false,
+         "settings": {
+          "selected_icon": {
+           "value": {
+            "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/shield-check-light.svg",
+            "id": 1445
+           },
+           "library": "svg"
+          },
+          "primary_color": "#C68B4E",
+          "size": {
+           "unit": "px",
+           "size": 40,
+           "sizes": []
+          },
+          "align": "left",
+          "custom_css": "selector .elementor-icon{display:block;line-height:0;}selector .elementor-icon svg{width:40px;height:40px;}",
+          "_title": "Why Choose Us / Card 5 / Icon"
+         },
+         "elements": []
+        },
+        {
+         "id": "da482b4",
+         "elType": "widget",
+         "widgetType": "heading",
+         "isInner": false,
+         "settings": {
+          "title": "Insurance on file",
+          "header_size": "h3",
+          "title_color": "#14110E",
+          "typography_typography": "custom",
+          "typography_font_family": "Young Serif",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 22,
+           "sizes": []
+          },
+          "typography_font_weight": "400",
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.15,
+           "sizes": []
+          },
+          "_title": "Why Choose Us / Card 5 / Title (H3)"
+         },
+         "elements": []
+        },
+        {
+         "id": "4b85f43",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "isInner": false,
+         "settings": {
+          "editor": "<p>Certificate of insurance on request, before work begins.</p>",
+          "text_color": "#5B5046",
+          "paragraph_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_typography": "custom",
+          "typography_font_family": "Manrope",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 15,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.7,
+           "sizes": []
+          },
+          "custom_css": "selector p:last-child{margin-block-end:0;}",
+          "_title": "Why Choose Us / Card 5 / Text"
+         },
+         "elements": []
+        }
+       ]
+      },
+      {
+       "id": "ec78752",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "Why Choose Us / Card 6",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_laptop": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_tablet": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_mobile": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "36",
+         "right": "32",
+         "bottom": "36",
+         "left": "32",
+         "isLinked": false
+        },
+        "padding_laptop": {
+         "unit": "px",
+         "top": "32",
+         "right": "28",
+         "bottom": "32",
+         "left": "28",
+         "isLinked": false
+        },
+        "padding_tablet": {
+         "unit": "px",
+         "top": "28",
+         "right": "28",
+         "bottom": "28",
+         "left": "28",
+         "isLinked": true
+        },
+        "padding_mobile": {
+         "unit": "px",
+         "top": "24",
+         "right": "24",
+         "bottom": "24",
+         "left": "24",
+         "isLinked": true
+        },
+        "background_background": "classic",
+        "background_color": "#FBF8F3",
+        "border_border": "solid",
+        "border_width": {
+         "unit": "px",
+         "top": "1",
+         "right": "1",
+         "bottom": "1",
+         "left": "1",
+         "isLinked": true
+        },
+        "border_color": "#E2D9CC",
+        "border_radius": {
+         "unit": "px",
+         "top": "6",
+         "right": "6",
+         "bottom": "6",
+         "left": "6",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "e43cc53",
+         "elType": "widget",
+         "widgetType": "icon",
+         "isInner": false,
+         "settings": {
+          "selected_icon": {
+           "value": {
+            "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/house-line-light.svg",
+            "id": 2869
+           },
+           "library": "svg"
+          },
+          "primary_color": "#C68B4E",
+          "size": {
+           "unit": "px",
+           "size": 40,
+           "sizes": []
+          },
+          "align": "left",
+          "custom_css": "selector .elementor-icon{display:block;line-height:0;}selector .elementor-icon svg{width:40px;height:40px;}",
+          "_title": "Why Choose Us / Card 6 / Icon"
+         },
+         "elements": []
+        },
+        {
+         "id": "569855d",
+         "elType": "widget",
+         "widgetType": "heading",
+         "isInner": false,
+         "settings": {
+          "title": "Built for big buildings",
+          "header_size": "h3",
+          "title_color": "#14110E",
+          "typography_typography": "custom",
+          "typography_font_family": "Young Serif",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 22,
+           "sizes": []
+          },
+          "typography_font_weight": "400",
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.15,
+           "sizes": []
+          },
+          "_title": "Why Choose Us / Card 6 / Title (H3)"
+         },
+         "elements": []
+        },
+        {
+         "id": "67fbeee",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "isInner": false,
+         "settings": {
+          "editor": "<p>Our parent company has built some of the largest log and timber resorts in the Vail and Aspen valleys.</p>",
+          "text_color": "#5B5046",
+          "paragraph_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_typography": "custom",
+          "typography_font_family": "Manrope",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 15,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.7,
+           "sizes": []
+          },
+          "custom_css": "selector p:last-child{margin-block-end:0;}",
+          "_title": "Why Choose Us / Card 6 / Text"
+         },
+         "elements": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6abc12f",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -1231,7 +3588,7 @@
    },
    "elements": [
     {
-     "id": "e1e2903",
+     "id": "f4cfed0",
      "elType": "widget",
      "widgetType": "heading",
      "isInner": false,
@@ -1279,7 +3636,7 @@
      "elements": []
     },
     {
-     "id": "53e5a40",
+     "id": "115c1d5",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -1386,7 +3743,7 @@
      },
      "elements": [
       {
-       "id": "60931ba",
+       "id": "dfba5e7",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1437,7 +3794,7 @@
        },
        "elements": [
         {
-         "id": "8a95797",
+         "id": "b3132dd",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1463,12 +3820,12 @@
          "elements": []
         },
         {
-         "id": "7afa2b3",
+         "id": "8522aa7",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
          "settings": {
-          "title": "Walkthrough &amp; written estimate",
+          "title": "Site walk &amp; written scope",
           "header_size": "h3",
           "title_color": "#F2ECE3",
           "typography_typography": "custom",
@@ -1489,12 +3846,12 @@
          "elements": []
         },
         {
-         "id": "538973e",
+         "id": "9c7ddcd",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>We look at the work in person, talk through colors and products, and give you a clear written estimate with no hidden charges.</p>",
+          "editor": "<p>We walk the property with your manager or board and provide a written scope and estimate ready for approval.</p>",
           "text_color": "#C9D1C4",
           "paragraph_spacing": {
            "unit": "px",
@@ -1521,7 +3878,7 @@
        ]
       },
       {
-       "id": "26e5fc4",
+       "id": "bc642a3",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1572,7 +3929,7 @@
        },
        "elements": [
         {
-         "id": "337f0de",
+         "id": "895c2b9",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1598,12 +3955,12 @@
          "elements": []
         },
         {
-         "id": "b07481b",
+         "id": "f5a3407",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
          "settings": {
-          "title": "Protect &amp; prepare",
+          "title": "Phased schedule",
           "header_size": "h3",
           "title_color": "#F2ECE3",
           "typography_typography": "custom",
@@ -1624,12 +3981,12 @@
          "elements": []
         },
         {
-         "id": "a7f97ad",
+         "id": "d9e3965",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>Floors, furnishings, fixtures and landscaping are covered. Surfaces are cleaned, repaired and prepped to the manufacturer's specifications.</p>",
+          "editor": "<p>Work is planned around residents, guests and business hours, phased by building or season if needed.</p>",
           "text_color": "#C9D1C4",
           "paragraph_spacing": {
            "unit": "px",
@@ -1656,7 +4013,7 @@
        ]
       },
       {
-       "id": "19baf21",
+       "id": "3885f86",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1707,7 +4064,7 @@
        },
        "elements": [
         {
-         "id": "e6ecf6f",
+         "id": "a4a0df0",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1733,12 +4090,12 @@
          "elements": []
         },
         {
-         "id": "3de6c06",
+         "id": "5febec7",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
          "settings": {
-          "title": "Apply the finish",
+          "title": "Protect, prep &amp; finish",
           "header_size": "h3",
           "title_color": "#F2ECE3",
           "typography_typography": "custom",
@@ -1759,12 +4116,12 @@
          "elements": []
         },
         {
-         "id": "9d903c6",
+         "id": "401a5d1",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>Premium coatings applied the right way, with enough coats for our dry, high-altitude climate. When we spray, we back-brush for a proper bond.</p>",
+          "editor": "<p>Common areas, landscaping and vehicles are protected. Surfaces are prepped and finished to the manufacturer's specifications.</p>",
           "text_color": "#C9D1C4",
           "paragraph_spacing": {
            "unit": "px",
@@ -1791,7 +4148,7 @@
        ]
       },
       {
-       "id": "939890c",
+       "id": "8c1f918",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1842,7 +4199,7 @@
        },
        "elements": [
         {
-         "id": "b6745fc",
+         "id": "b0c5b20",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1868,12 +4225,12 @@
          "elements": []
         },
         {
-         "id": "edba748",
+         "id": "7919087",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
          "settings": {
-          "title": "Clean up &amp; walk through",
+          "title": "Daily cleanup &amp; walkthrough",
           "header_size": "h3",
           "title_color": "#F2ECE3",
           "typography_typography": "custom",
@@ -1894,12 +4251,12 @@
          "elements": []
         },
         {
-         "id": "e2e3877",
+         "id": "375e1a3",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>We clean up every day, then walk the finished job with you before we call it done. Your project lead is your contact the whole way.</p>",
+          "editor": "<p>Areas are cleaned and reopened each day, and we walk the finished work with your manager or board.</p>",
           "text_color": "#C9D1C4",
           "paragraph_spacing": {
            "unit": "px",
@@ -1930,11 +4287,320 @@
    ]
   },
   {
-   "id": "e734fc4",
+   "id": "199a030",
    "elType": "container",
    "isInner": false,
    "settings": {
-    "_title": "Related Services",
+    "_title": "On The Job",
+    "content_width": "boxed",
+    "flex_direction": "column",
+    "flex_gap": {
+     "column": "40",
+     "row": "40",
+     "isLinked": true,
+     "unit": "px",
+     "size": 40
+    },
+    "flex_gap_laptop": {
+     "column": "36",
+     "row": "36",
+     "isLinked": true,
+     "unit": "px",
+     "size": 36
+    },
+    "flex_gap_tablet": {
+     "column": "32",
+     "row": "32",
+     "isLinked": true,
+     "unit": "px",
+     "size": 32
+    },
+    "flex_gap_mobile": {
+     "column": "28",
+     "row": "28",
+     "isLinked": true,
+     "unit": "px",
+     "size": 28
+    },
+    "boxed_width": {
+     "unit": "px",
+     "size": 1280,
+     "sizes": []
+    },
+    "padding": {
+     "unit": "px",
+     "top": "128",
+     "right": "48",
+     "bottom": "128",
+     "left": "48",
+     "isLinked": false
+    },
+    "padding_laptop": {
+     "unit": "px",
+     "top": "117",
+     "right": "48",
+     "bottom": "117",
+     "left": "48",
+     "isLinked": false
+    },
+    "padding_tablet": {
+     "unit": "px",
+     "top": "88",
+     "right": "32",
+     "bottom": "88",
+     "left": "32",
+     "isLinked": false
+    },
+    "padding_mobile": {
+     "unit": "px",
+     "top": "80",
+     "right": "20",
+     "bottom": "80",
+     "left": "20",
+     "isLinked": false
+    },
+    "background_background": "classic",
+    "background_color": "#0F0D0B",
+    "html_tag": "section"
+   },
+   "elements": [
+    {
+     "id": "78881c5",
+     "elType": "widget",
+     "widgetType": "heading",
+     "isInner": false,
+     "settings": {
+      "title": "<b>On</b> the job",
+      "header_size": "h2",
+      "title_color": "#F2ECE3",
+      "typography_typography": "custom",
+      "typography_font_family": "Young Serif",
+      "typography_font_size": {
+       "unit": "px",
+       "size": 45,
+       "sizes": []
+      },
+      "typography_font_size_laptop": {
+       "unit": "px",
+       "size": 41,
+       "sizes": []
+      },
+      "typography_font_size_tablet": {
+       "unit": "px",
+       "size": 34,
+       "sizes": []
+      },
+      "typography_font_size_mobile": {
+       "unit": "px",
+       "size": 29,
+       "sizes": []
+      },
+      "typography_font_weight": "400",
+      "typography_line_height": {
+       "unit": "em",
+       "size": 1.04,
+       "sizes": []
+      },
+      "typography_letter_spacing": {
+       "unit": "px",
+       "size": -0.6,
+       "sizes": []
+      },
+      "custom_css": "selector .elementor-heading-title{text-wrap:balance;}selector{max-width:760px !important;}",
+      "_css_classes": "tn-teeth tn-contrast",
+      "_title": "On The Job / Title (H2)"
+     },
+     "elements": []
+    },
+    {
+     "id": "db9d214",
+     "elType": "container",
+     "isInner": true,
+     "settings": {
+      "_title": "On The Job / Grid",
+      "content_width": "full",
+      "flex_direction": "column",
+      "flex_gap": {
+       "column": "12",
+       "row": "12",
+       "isLinked": true,
+       "unit": "px",
+       "size": 12
+      },
+      "flex_gap_laptop": {
+       "column": "12",
+       "row": "12",
+       "isLinked": true,
+       "unit": "px",
+       "size": 12
+      },
+      "flex_gap_tablet": {
+       "column": "12",
+       "row": "12",
+       "isLinked": true,
+       "unit": "px",
+       "size": 12
+      },
+      "flex_gap_mobile": {
+       "column": "12",
+       "row": "12",
+       "isLinked": true,
+       "unit": "px",
+       "size": 12
+      },
+      "width": {
+       "unit": "%",
+       "size": 100,
+       "sizes": []
+      },
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      },
+      "container_type": "grid",
+      "grid_auto_flow": "row",
+      "grid_rows_grid": {
+       "unit": "custom",
+       "size": "auto",
+       "sizes": []
+      },
+      "grid_columns_grid": {
+       "unit": "fr",
+       "size": 4,
+       "sizes": []
+      },
+      "grid_columns_grid_laptop": {
+       "unit": "fr",
+       "size": 4,
+       "sizes": []
+      },
+      "grid_columns_grid_tablet": {
+       "unit": "fr",
+       "size": 2,
+       "sizes": []
+      },
+      "grid_columns_grid_mobile": {
+       "unit": "fr",
+       "size": 2,
+       "sizes": []
+      },
+      "grid_gaps": {
+       "column": "12",
+       "row": "12",
+       "isLinked": true,
+       "unit": "px",
+       "size": 12
+      },
+      "grid_gaps_laptop": {
+       "column": "12",
+       "row": "12",
+       "isLinked": true,
+       "unit": "px",
+       "size": 12
+      },
+      "grid_gaps_tablet": {
+       "column": "12",
+       "row": "12",
+       "isLinked": true,
+       "unit": "px",
+       "size": 12
+      },
+      "grid_gaps_mobile": {
+       "column": "12",
+       "row": "12",
+       "isLinked": true,
+       "unit": "px",
+       "size": 12
+      },
+      "custom_css": "@media (max-width:980px){selector > .tn-band-lead{grid-column:1 / -1;}}"
+     },
+     "elements": [
+      {
+       "id": "e0522ff",
+       "elType": "widget",
+       "widgetType": "image",
+       "isInner": false,
+       "settings": {
+        "image": {
+         "id": 2750,
+         "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-timber-frame-construction.jpg",
+         "alt": "Timber frame under construction",
+         "source": "library"
+        },
+        "image_size": "full",
+        "custom_css": "selector img{width:100%;display:block;border-radius:4px;height:360px;object-fit:cover;}@media (max-width:980px){selector img{height:320px;}}@media (max-width:600px){selector img{height:240px;}}",
+        "_title": "On The Job / Photo 1"
+       },
+       "elements": []
+      },
+      {
+       "id": "e5c67ee",
+       "elType": "widget",
+       "widgetType": "image",
+       "isInner": false,
+       "settings": {
+        "image": {
+         "id": 2848,
+         "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-crew-log-wall.jpg",
+         "alt": "Crew staining and sealing a log wall",
+         "source": "library"
+        },
+        "image_size": "full",
+        "custom_css": "selector img{width:100%;display:block;border-radius:4px;height:360px;object-fit:cover;}@media (max-width:980px){selector img{height:320px;}}@media (max-width:600px){selector img{height:240px;}}",
+        "_title": "On The Job / Photo 2"
+       },
+       "elements": []
+      },
+      {
+       "id": "95f23fa",
+       "elType": "widget",
+       "widgetType": "image",
+       "isInner": false,
+       "settings": {
+        "image": {
+         "id": 2829,
+         "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-masking-log-windows.jpg",
+         "alt": "Windows masked and protected before staining a log home",
+         "source": "library"
+        },
+        "image_size": "full",
+        "custom_css": "selector img{width:100%;display:block;border-radius:4px;height:360px;object-fit:cover;}@media (max-width:980px){selector img{height:320px;}}@media (max-width:600px){selector img{height:240px;}}",
+        "_title": "On The Job / Photo 3"
+       },
+       "elements": []
+      },
+      {
+       "id": "c3cd1e1",
+       "elType": "widget",
+       "widgetType": "image",
+       "isInner": false,
+       "settings": {
+        "image": {
+         "id": 2744,
+         "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-log-home-stained-exterior.jpg",
+         "alt": "Stained log home with a wraparound deck",
+         "source": "library"
+        },
+        "image_size": "full",
+        "custom_css": "selector img{width:100%;display:block;border-radius:4px;height:360px;object-fit:cover;}@media (max-width:980px){selector img{height:320px;}}@media (max-width:600px){selector img{height:240px;}}",
+        "_title": "On The Job / Photo 4"
+       },
+       "elements": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "9bf6237",
+   "elType": "container",
+   "isInner": false,
+   "settings": {
+    "_title": "Featured Project",
     "content_width": "boxed",
     "flex_direction": "column",
     "flex_gap": {
@@ -2003,16 +4669,779 @@
      "isLinked": false
     },
     "background_background": "classic",
+    "background_color": "#F2ECE3",
+    "html_tag": "section"
+   },
+   "elements": [
+    {
+     "id": "6f6f6b2",
+     "elType": "container",
+     "isInner": true,
+     "settings": {
+      "_title": "Featured Project / Card",
+      "content_width": "full",
+      "flex_direction": "column",
+      "flex_gap": {
+       "column": "16",
+       "row": "16",
+       "isLinked": true,
+       "unit": "px",
+       "size": 16
+      },
+      "flex_gap_laptop": {
+       "column": "16",
+       "row": "16",
+       "isLinked": true,
+       "unit": "px",
+       "size": 16
+      },
+      "flex_gap_tablet": {
+       "column": "16",
+       "row": "16",
+       "isLinked": true,
+       "unit": "px",
+       "size": 16
+      },
+      "flex_gap_mobile": {
+       "column": "16",
+       "row": "16",
+       "isLinked": true,
+       "unit": "px",
+       "size": 16
+      },
+      "width": {
+       "unit": "%",
+       "size": 100,
+       "sizes": []
+      },
+      "padding": {
+       "unit": "px",
+       "top": "48",
+       "right": "56",
+       "bottom": "48",
+       "left": "56",
+       "isLinked": false
+      },
+      "padding_laptop": {
+       "unit": "px",
+       "top": "44",
+       "right": "48",
+       "bottom": "44",
+       "left": "48",
+       "isLinked": false
+      },
+      "padding_tablet": {
+       "unit": "px",
+       "top": "36",
+       "right": "36",
+       "bottom": "36",
+       "left": "36",
+       "isLinked": true
+      },
+      "padding_mobile": {
+       "unit": "px",
+       "top": "28",
+       "right": "24",
+       "bottom": "28",
+       "left": "24",
+       "isLinked": false
+      },
+      "background_background": "classic",
+      "background_color": "#FBF8F3",
+      "border_border": "solid",
+      "border_width": {
+       "unit": "px",
+       "top": "1",
+       "right": "1",
+       "bottom": "1",
+       "left": "6",
+       "isLinked": false
+      },
+      "border_color": "#C68B4E",
+      "border_radius": {
+       "unit": "px",
+       "top": "6",
+       "right": "6",
+       "bottom": "6",
+       "left": "6",
+       "isLinked": true
+      }
+     },
+     "elements": [
+      {
+       "id": "b39d208",
+       "elType": "widget",
+       "widgetType": "heading",
+       "isInner": false,
+       "settings": {
+        "title": "Featured project",
+        "header_size": "div",
+        "title_color": "#8A5A2B",
+        "typography_typography": "custom",
+        "typography_font_family": "Manrope",
+        "typography_font_size": {
+         "unit": "px",
+         "size": 13,
+         "sizes": []
+        },
+        "typography_font_weight": "600",
+        "typography_line_height": {
+         "unit": "em",
+         "size": 1.4,
+         "sizes": []
+        },
+        "typography_letter_spacing": {
+         "unit": "px",
+         "size": 1.2,
+         "sizes": []
+        },
+        "_title": "Featured Project / Eyebrow"
+       },
+       "elements": []
+      },
+      {
+       "id": "3c2dba9",
+       "elType": "widget",
+       "widgetType": "heading",
+       "isInner": false,
+       "settings": {
+        "title": "Colorado Mountain College: hallway repaint",
+        "header_size": "h3",
+        "title_color": "#14110E",
+        "typography_typography": "custom",
+        "typography_font_family": "Young Serif",
+        "typography_font_size": {
+         "unit": "px",
+         "size": 34,
+         "sizes": []
+        },
+        "typography_font_size_laptop": {
+         "unit": "px",
+         "size": 31,
+         "sizes": []
+        },
+        "typography_font_size_tablet": {
+         "unit": "px",
+         "size": 28,
+         "sizes": []
+        },
+        "typography_font_size_mobile": {
+         "unit": "px",
+         "size": 24,
+         "sizes": []
+        },
+        "typography_font_weight": "400",
+        "typography_line_height": {
+         "unit": "em",
+         "size": 1.15,
+         "sizes": []
+        },
+        "_title": "Featured Project / Title (H3)"
+       },
+       "elements": []
+      },
+      {
+       "id": "258e9c4",
+       "elType": "widget",
+       "widgetType": "text-editor",
+       "isInner": false,
+       "settings": {
+        "editor": "<p>Commercial · Interior painting</p>",
+        "text_color": "#8A5A2B",
+        "paragraph_spacing": {
+         "unit": "px",
+         "size": 0,
+         "sizes": []
+        },
+        "typography_typography": "custom",
+        "typography_font_family": "Manrope",
+        "typography_font_size": {
+         "unit": "px",
+         "size": 14,
+         "sizes": []
+        },
+        "typography_font_weight": "600",
+        "typography_line_height": {
+         "unit": "em",
+         "size": 1.5,
+         "sizes": []
+        },
+        "custom_css": "selector p:last-child{margin-block-end:0;}",
+        "_title": "Featured Project / Meta"
+       },
+       "elements": []
+      },
+      {
+       "id": "5c8da30",
+       "elType": "widget",
+       "widgetType": "text-editor",
+       "isInner": false,
+       "settings": {
+        "editor": "<p>Hallways repainted around the school's class schedule, with work areas cleaned and reopened daily.</p>",
+        "text_color": "#5B5046",
+        "paragraph_spacing": {
+         "unit": "px",
+         "size": 0,
+         "sizes": []
+        },
+        "typography_typography": "custom",
+        "typography_font_family": "Manrope",
+        "typography_font_size": {
+         "unit": "px",
+         "size": 18,
+         "sizes": []
+        },
+        "typography_line_height": {
+         "unit": "em",
+         "size": 1.7,
+         "sizes": []
+        },
+        "custom_css": "selector p:last-child{margin-block-end:0;}selector{max-width:680px !important;}",
+        "_title": "Featured Project / Text"
+       },
+       "elements": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "988debe",
+   "elType": "container",
+   "isInner": false,
+   "settings": {
+    "_title": "Testimonials",
+    "content_width": "boxed",
+    "flex_direction": "column",
+    "flex_gap": {
+     "column": "48",
+     "row": "48",
+     "isLinked": true,
+     "unit": "px",
+     "size": 48
+    },
+    "flex_gap_laptop": {
+     "column": "44",
+     "row": "44",
+     "isLinked": true,
+     "unit": "px",
+     "size": 44
+    },
+    "flex_gap_tablet": {
+     "column": "40",
+     "row": "40",
+     "isLinked": true,
+     "unit": "px",
+     "size": 40
+    },
+    "flex_gap_mobile": {
+     "column": "32",
+     "row": "32",
+     "isLinked": true,
+     "unit": "px",
+     "size": 32
+    },
+    "boxed_width": {
+     "unit": "px",
+     "size": 1280,
+     "sizes": []
+    },
+    "padding": {
+     "unit": "px",
+     "top": "128",
+     "right": "48",
+     "bottom": "128",
+     "left": "48",
+     "isLinked": false
+    },
+    "padding_laptop": {
+     "unit": "px",
+     "top": "117",
+     "right": "48",
+     "bottom": "117",
+     "left": "48",
+     "isLinked": false
+    },
+    "padding_tablet": {
+     "unit": "px",
+     "top": "88",
+     "right": "32",
+     "bottom": "88",
+     "left": "32",
+     "isLinked": false
+    },
+    "padding_mobile": {
+     "unit": "px",
+     "top": "80",
+     "right": "20",
+     "bottom": "80",
+     "left": "20",
+     "isLinked": false
+    },
+    "background_background": "classic",
     "background_color": "#14110E",
     "html_tag": "section"
    },
    "elements": [
     {
-     "id": "b86a04d",
+     "id": "29cada6",
+     "elType": "widget",
+     "widgetType": "html",
+     "isInner": false,
+     "settings": {
+      "html": "<style>.tn-rc{position:relative;}.tn-rc-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px;}.tn-rc-track::-webkit-scrollbar{display:none;}.tn-rc-track > .e-con{flex:0 0 min(440px,86%) !important;scroll-snap-align:start;}.tn-rc:not(.is-scrollable) .tn-rc-track{justify-content:center;}.tn-rc[data-count='1'] .tn-rc-track > .e-con{flex-basis:min(720px,100%) !important;}.tn-rc-nav{display:none;gap:10px;margin-top:24px;}.tn-rc.is-scrollable .tn-rc-nav{display:flex;}.tn-rc-nav button{width:48px;height:48px;border-radius:50%;border:1px solid #8C8174;background:transparent;color:inherit;font:400 20px/1 Manrope,sans-serif;cursor:pointer;}.tn-rc-nav button:hover{background:rgba(242,236,227,.08);}</style><script>(function(){function init(){document.querySelectorAll('.tn-rc').forEach(function(c){if(c.dataset.ready)return;c.dataset.ready=1;var t=c.querySelector('.tn-rc-track');if(!t)return;c.dataset.count=t.children.length;var nav=document.createElement('div');nav.className='tn-rc-nav';nav.innerHTML='<button type=\"button\" aria-label=\"Previous review\">&larr;</button><button type=\"button\" aria-label=\"Next review\">&rarr;</button>';c.appendChild(nav);var b=nav.querySelectorAll('button');function step(d){var w=t.children[0].getBoundingClientRect().width+24;t.scrollBy({left:d*w,behavior:'smooth'});}b[0].onclick=function(){step(-1)};b[1].onclick=function(){step(1)};function chk(){c.classList.toggle('is-scrollable',t.scrollWidth>t.clientWidth+4);}chk();addEventListener('resize',chk);});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();</script>",
+      "_title": "Testimonials / Carousel script"
+     },
+     "elements": []
+    },
+    {
+     "id": "f74c316",
+     "elType": "widget",
+     "widgetType": "heading",
+     "isInner": false,
+     "settings": {
+      "title": "<b>What</b> clients say",
+      "header_size": "h2",
+      "title_color": "#F2ECE3",
+      "typography_typography": "custom",
+      "typography_font_family": "Young Serif",
+      "typography_font_size": {
+       "unit": "px",
+       "size": 45,
+       "sizes": []
+      },
+      "typography_font_size_laptop": {
+       "unit": "px",
+       "size": 41,
+       "sizes": []
+      },
+      "typography_font_size_tablet": {
+       "unit": "px",
+       "size": 34,
+       "sizes": []
+      },
+      "typography_font_size_mobile": {
+       "unit": "px",
+       "size": 29,
+       "sizes": []
+      },
+      "typography_font_weight": "400",
+      "typography_line_height": {
+       "unit": "em",
+       "size": 1.04,
+       "sizes": []
+      },
+      "typography_letter_spacing": {
+       "unit": "px",
+       "size": -0.6,
+       "sizes": []
+      },
+      "custom_css": "selector .elementor-heading-title{text-wrap:balance;}selector{max-width:760px !important;}",
+      "_css_classes": "tn-teeth tn-contrast",
+      "_title": "Testimonials / Title (H2)"
+     },
+     "elements": []
+    },
+    {
+     "id": "14b2bee",
      "elType": "container",
      "isInner": true,
      "settings": {
-      "_title": "Related Services / Layout",
+      "_title": "Testimonials / Carousel",
+      "content_width": "full",
+      "flex_direction": "column",
+      "flex_gap": {
+       "column": "0",
+       "row": "0",
+       "isLinked": true,
+       "unit": "px",
+       "size": 0
+      },
+      "flex_gap_laptop": {
+       "column": "0",
+       "row": "0",
+       "isLinked": true,
+       "unit": "px",
+       "size": 0
+      },
+      "flex_gap_tablet": {
+       "column": "0",
+       "row": "0",
+       "isLinked": true,
+       "unit": "px",
+       "size": 0
+      },
+      "flex_gap_mobile": {
+       "column": "0",
+       "row": "0",
+       "isLinked": true,
+       "unit": "px",
+       "size": 0
+      },
+      "width": {
+       "unit": "%",
+       "size": 100,
+       "sizes": []
+      },
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      },
+      "css_classes": "tn-rc",
+      "custom_css": "selector{color:#F2ECE3;}"
+     },
+     "elements": [
+      {
+       "id": "cd51301",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "Testimonials / Track",
+        "content_width": "full",
+        "flex_direction": "row",
+        "flex_gap": {
+         "column": "24",
+         "row": "24",
+         "isLinked": true,
+         "unit": "px",
+         "size": 24
+        },
+        "flex_gap_laptop": {
+         "column": "24",
+         "row": "24",
+         "isLinked": true,
+         "unit": "px",
+         "size": 24
+        },
+        "flex_gap_tablet": {
+         "column": "24",
+         "row": "24",
+         "isLinked": true,
+         "unit": "px",
+         "size": 24
+        },
+        "flex_gap_mobile": {
+         "column": "24",
+         "row": "24",
+         "isLinked": true,
+         "unit": "px",
+         "size": 24
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        },
+        "css_classes": "tn-rc-track"
+       },
+       "elements": [
+        {
+         "id": "c6f7b3d",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "_title": "Testimonials / Card 1",
+          "content_width": "full",
+          "flex_direction": "column",
+          "flex_gap": {
+           "column": "18",
+           "row": "18",
+           "isLinked": true,
+           "unit": "px",
+           "size": 18
+          },
+          "flex_gap_laptop": {
+           "column": "18",
+           "row": "18",
+           "isLinked": true,
+           "unit": "px",
+           "size": 18
+          },
+          "flex_gap_tablet": {
+           "column": "18",
+           "row": "18",
+           "isLinked": true,
+           "unit": "px",
+           "size": 18
+          },
+          "flex_gap_mobile": {
+           "column": "18",
+           "row": "18",
+           "isLinked": true,
+           "unit": "px",
+           "size": 18
+          },
+          "width": {
+           "unit": "%",
+           "size": 100,
+           "sizes": []
+          },
+          "padding": {
+           "unit": "px",
+           "top": "40",
+           "right": "36",
+           "bottom": "40",
+           "left": "36",
+           "isLinked": false
+          },
+          "padding_laptop": {
+           "unit": "px",
+           "top": "36",
+           "right": "32",
+           "bottom": "36",
+           "left": "32",
+           "isLinked": false
+          },
+          "padding_tablet": {
+           "unit": "px",
+           "top": "32",
+           "right": "28",
+           "bottom": "32",
+           "left": "28",
+           "isLinked": false
+          },
+          "padding_mobile": {
+           "unit": "px",
+           "top": "28",
+           "right": "24",
+           "bottom": "28",
+           "left": "24",
+           "isLinked": false
+          },
+          "background_background": "classic",
+          "background_color": "#1C1814",
+          "border_border": "solid",
+          "border_width": {
+           "unit": "px",
+           "top": "1",
+           "right": "1",
+           "bottom": "1",
+           "left": "1",
+           "isLinked": true
+          },
+          "border_color": "#F2ECE31A",
+          "border_radius": {
+           "unit": "px",
+           "top": "6",
+           "right": "6",
+           "bottom": "6",
+           "left": "6",
+           "isLinked": true
+          },
+          "flex_justify_content": "space-between"
+         },
+         "elements": [
+          {
+           "id": "cb235be",
+           "elType": "widget",
+           "widgetType": "rating",
+           "isInner": false,
+           "settings": {
+            "rating_scale": {
+             "unit": "px",
+             "size": 5,
+             "sizes": []
+            },
+            "rating_value": 5,
+            "rating_icon": {
+             "value": "fas fa-star",
+             "library": "fa-solid"
+            },
+            "icon_size": {
+             "unit": "px",
+             "size": 14,
+             "sizes": []
+            },
+            "icon_gap": {
+             "unit": "px",
+             "size": 2,
+             "sizes": []
+            },
+            "icon_marked_color": "#C68B4E",
+            "icon_unmarked_color": "#C68B4E",
+            "_title": "Testimonials / Card 1 / Stars"
+           },
+           "elements": []
+          },
+          {
+           "id": "53d803a",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "isInner": false,
+           "settings": {
+            "editor": "<p>“Top Notch was the vendor of choice to replace structural and decorative logwork on this project and they have performed in an expedient manner and have produced an exceptional product at a fair price.”</p>",
+            "text_color": "#F2ECE3",
+            "paragraph_spacing": {
+             "unit": "px",
+             "size": 0,
+             "sizes": []
+            },
+            "typography_typography": "custom",
+            "typography_font_family": "Young Serif",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 20,
+             "sizes": []
+            },
+            "typography_font_size_laptop": {
+             "unit": "px",
+             "size": 19,
+             "sizes": []
+            },
+            "typography_font_size_tablet": {
+             "unit": "px",
+             "size": 19,
+             "sizes": []
+            },
+            "typography_font_size_mobile": {
+             "unit": "px",
+             "size": 18,
+             "sizes": []
+            },
+            "typography_line_height": {
+             "unit": "em",
+             "size": 1.5,
+             "sizes": []
+            },
+            "custom_css": "selector p:last-child{margin-block-end:0;}",
+            "_title": "Testimonials / Card 1 / Quote"
+           },
+           "elements": []
+          },
+          {
+           "id": "3351628",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "isInner": false,
+           "settings": {
+            "editor": "<p><strong>David M., project manager</strong> · Aspen Construction<br>Snowmass Village project</p>",
+            "text_color": "#B3A99C",
+            "paragraph_spacing": {
+             "unit": "px",
+             "size": 0,
+             "sizes": []
+            },
+            "typography_typography": "custom",
+            "typography_font_family": "Manrope",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 14,
+             "sizes": []
+            },
+            "typography_line_height": {
+             "unit": "em",
+             "size": 1.6,
+             "sizes": []
+            },
+            "custom_css": "selector p:last-child{margin-block-end:0;}selector strong{color:#F2ECE3;font-weight:600;}",
+            "_title": "Testimonials / Card 1 / Who"
+           },
+           "elements": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a51765d",
+   "elType": "container",
+   "isInner": false,
+   "settings": {
+    "_title": "FAQ",
+    "content_width": "boxed",
+    "flex_direction": "column",
+    "flex_gap": {
+     "column": "0",
+     "row": "0",
+     "isLinked": true,
+     "unit": "px",
+     "size": 0
+    },
+    "flex_gap_laptop": {
+     "column": "0",
+     "row": "0",
+     "isLinked": true,
+     "unit": "px",
+     "size": 0
+    },
+    "flex_gap_tablet": {
+     "column": "0",
+     "row": "0",
+     "isLinked": true,
+     "unit": "px",
+     "size": 0
+    },
+    "flex_gap_mobile": {
+     "column": "0",
+     "row": "0",
+     "isLinked": true,
+     "unit": "px",
+     "size": 0
+    },
+    "boxed_width": {
+     "unit": "px",
+     "size": 1280,
+     "sizes": []
+    },
+    "padding": {
+     "unit": "px",
+     "top": "128",
+     "right": "48",
+     "bottom": "128",
+     "left": "48",
+     "isLinked": false
+    },
+    "padding_laptop": {
+     "unit": "px",
+     "top": "117",
+     "right": "48",
+     "bottom": "117",
+     "left": "48",
+     "isLinked": false
+    },
+    "padding_tablet": {
+     "unit": "px",
+     "top": "88",
+     "right": "32",
+     "bottom": "88",
+     "left": "32",
+     "isLinked": false
+    },
+    "padding_mobile": {
+     "unit": "px",
+     "top": "80",
+     "right": "20",
+     "bottom": "80",
+     "left": "20",
+     "isLinked": false
+    },
+    "background_background": "classic",
+    "background_color": "#F2ECE3",
+    "html_tag": "section"
+   },
+   "elements": [
+    {
+     "id": "c212db5",
+     "elType": "container",
+     "isInner": true,
+     "settings": {
+      "_title": "FAQ / Layout",
       "content_width": "full",
       "flex_direction": "column",
       "flex_gap": {
@@ -2023,11 +5452,11 @@
        "size": 96
       },
       "flex_gap_laptop": {
-       "column": "80",
+       "column": "72",
        "row": "32",
        "isLinked": false,
        "unit": "px",
-       "size": 80
+       "size": 72
       },
       "flex_gap_tablet": {
        "column": "48",
@@ -2065,12 +5494,12 @@
       },
       "grid_columns_grid": {
        "unit": "custom",
-       "size": "minmax(0,1fr) minmax(0,1.4fr)",
+       "size": "minmax(0,1fr) minmax(0,1.8fr)",
        "sizes": []
       },
       "grid_columns_grid_laptop": {
        "unit": "custom",
-       "size": "minmax(0,1fr) minmax(0,1.4fr)",
+       "size": "minmax(0,1fr) minmax(0,1.8fr)",
        "sizes": []
       },
       "grid_columns_grid_tablet": {
@@ -2091,11 +5520,11 @@
        "size": 96
       },
       "grid_gaps_laptop": {
-       "column": "80",
+       "column": "72",
        "row": "32",
        "isLinked": false,
        "unit": "px",
-       "size": 80
+       "size": 72
       },
       "grid_gaps_tablet": {
        "column": "48",
@@ -2115,11 +5544,11 @@
      },
      "elements": [
       {
-       "id": "953c240",
+       "id": "e98d409",
        "elType": "container",
        "isInner": true,
        "settings": {
-        "_title": "Related Services / Heading",
+        "_title": "FAQ / Heading",
         "content_width": "full",
         "flex_direction": "column",
         "flex_gap": {
@@ -2166,14 +5595,14 @@
        },
        "elements": [
         {
-         "id": "b20cb7a",
+         "id": "4795587",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
          "settings": {
-          "title": "<b>More</b> painting services",
+          "title": "<b>Common</b> questions",
           "header_size": "h2",
-          "title_color": "#F2ECE3",
+          "title_color": "#14110E",
           "typography_typography": "custom",
           "typography_font_family": "Young Serif",
           "typography_font_size": {
@@ -2207,91 +5636,22 @@
            "size": -0.6,
            "sizes": []
           },
-          "custom_css": "selector .elementor-heading-title{text-wrap:balance;}selector{max-width:480px !important;}",
+          "custom_css": "selector .elementor-heading-title{text-wrap:balance;}selector{max-width:420px !important;}",
           "_css_classes": "tn-teeth tn-contrast",
-          "_title": "Related Services / Title (H2)"
+          "_title": "FAQ / Title (H2)"
          },
          "elements": []
         }
        ]
       },
       {
-       "id": "1e66c6b",
+       "id": "e9452ba",
        "elType": "widget",
-       "widgetType": "icon-list",
+       "widgetType": "html",
        "isInner": false,
        "settings": {
-        "space_between": {
-         "unit": "px",
-         "size": 0,
-         "sizes": []
-        },
-        "text_color": "#F2ECE3",
-        "text_color_hover": "#D9A66B",
-        "icon_list": [
-         {
-          "_id": "d129017",
-          "text": "Interior Painting",
-          "link": {
-           "url": "/interior-painting/",
-           "is_external": "",
-           "nofollow": ""
-          },
-          "selected_icon": {
-           "value": "",
-           "library": ""
-          }
-         },
-         {
-          "_id": "ce3b496",
-          "text": "Exterior Painting",
-          "link": {
-           "url": "/exterior-painting/",
-           "is_external": "",
-           "nofollow": ""
-          },
-          "selected_icon": {
-           "value": "",
-           "library": ""
-          }
-         },
-         {
-          "_id": "61478b9",
-          "text": "Specialty Finishes &amp; Interior Wood",
-          "link": {
-           "url": "/specialty-finishes-interior-wood/",
-           "is_external": "",
-           "nofollow": ""
-          },
-          "selected_icon": {
-           "value": "",
-           "library": ""
-          }
-         }
-        ],
-        "custom_css": "selector .elementor-icon-list-items{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;}selector .elementor-icon-list-item{margin:0 !important;padding:0 !important;}selector .elementor-icon-list-item::after{display:none !important;}selector .elementor-icon-list-item > a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;width:100%;border-bottom:1px solid rgba(242,236,227,0.1);}selector .elementor-icon-list-item > a::after{content:'→';color:#C68B4E;}@media (max-width:511px){selector .elementor-icon-list-items{grid-template-columns:1fr;}}",
-        "_margin": {
-         "unit": "px",
-         "top": "8",
-         "right": "0",
-         "bottom": "0",
-         "left": "0",
-         "isLinked": false
-        },
-        "icon_typography_typography": "custom",
-        "icon_typography_font_family": "Manrope",
-        "icon_typography_font_size": {
-         "unit": "px",
-         "size": 15,
-         "sizes": []
-        },
-        "icon_typography_font_weight": "400",
-        "icon_typography_line_height": {
-         "unit": "em",
-         "size": 1.4,
-         "sizes": []
-        },
-        "_title": "Related Services / Links"
+        "html": "<style>.tn-faq{border-top:1px solid #DCD2C4;}.tn-faq details{border-bottom:1px solid #DCD2C4;}.tn-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font:400 21px/1.3 'Young Serif',Georgia,serif;color:#14110E;}.tn-faq summary::-webkit-details-marker{display:none;}.tn-faq summary::after{content:'+';flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:1px solid #C9BFB1;display:flex;align-items:center;justify-content:center;font:400 22px/1 Manrope,sans-serif;color:#8A5A2B;transition:transform .25s ease;}.tn-faq details[open] summary::after{transform:rotate(45deg);}.tn-faq summary:hover{color:#8A5A2B;}.tn-faq summary:focus-visible{outline:2px solid #C68B4E;outline-offset:4px;}.tn-faq .a{padding:0 60px 26px 0;font:400 17px/1.75 Manrope,sans-serif;color:#5B5046;max-width:760px;}.tn-faq .a a{color:#8A5A2B;text-decoration:underline;text-underline-offset:3px;}@media (max-width:600px){.tn-faq summary{font-size:19px;padding:20px 0;}.tn-faq .a{padding-right:0;}}</style><div class=\"tn-faq\"><details><summary>Can you work while the building stays open?</summary><div class=\"a\">Yes. We phase work by area and schedule around guests, residents and business hours.</div></details><details><summary>Do you provide written scopes for board approval?</summary><div class=\"a\">Yes. Every estimate is a detailed written scope your board can review and approve.</div></details><details><summary>Can you provide a certificate of insurance?</summary><div class=\"a\">Yes, on request, before work begins.</div></details><details><summary>Can work be split across seasons or budget years?</summary><div class=\"a\">Yes. Larger projects can be phased so the work fits your reserve schedule.</div></details><details><summary>Do you work in winter?</summary><div class=\"a\">Yes. Winter is a good time for interior common areas, hallways and lobbies. Exterior work is scheduled for the warmer months.</div></details></div><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Can you work while the building stays open?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. We phase work by area and schedule around guests, residents and business hours.\"}}, {\"@type\": \"Question\", \"name\": \"Do you provide written scopes for board approval?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Every estimate is a detailed written scope your board can review and approve.\"}}, {\"@type\": \"Question\", \"name\": \"Can you provide a certificate of insurance?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, on request, before work begins.\"}}, {\"@type\": \"Question\", \"name\": \"Can work be split across seasons or budget years?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Larger projects can be phased so the work fits your reserve schedule.\"}}, {\"@type\": \"Question\", \"name\": \"Do you work in winter?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Winter is a good time for interior common areas, hallways and lobbies. Exterior work is scheduled for the warmer months.\"}}]}</script>",
+        "_title": "FAQ / Questions"
        },
        "elements": []
       }
@@ -2300,7 +5660,7 @@
    ]
   },
   {
-   "id": "bddc540",
+   "id": "943fa18",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -2396,7 +5756,7 @@
    },
    "elements": [
     {
-     "id": "48ca6b4",
+     "id": "99faa7f",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -2448,7 +5808,7 @@
      },
      "elements": [
       {
-       "id": "12ebb8d",
+       "id": "5e8494f",
        "elType": "widget",
        "widgetType": "heading",
        "isInner": false,
@@ -2497,12 +5857,12 @@
        "elements": []
       },
       {
-       "id": "b0bb4fc",
+       "id": "a297d61",
        "elType": "widget",
        "widgetType": "text-editor",
        "isInner": false,
        "settings": {
-        "editor": "<p>Free written estimates across the Vail, Roaring Fork and Eagle valleys. We'll call within one business day to set up a walkthrough.</p>",
+        "editor": "<p>Free written estimates across the Vail, Roaring Fork and Grand valleys. We'll call within one business day to set up a walkthrough.</p>",
         "text_color": "#D7CFC4",
         "paragraph_spacing": {
          "unit": "px",
@@ -2528,7 +5888,7 @@
        "elements": []
       },
       {
-       "id": "1eec8bf",
+       "id": "716dd02",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2582,7 +5942,7 @@
        },
        "elements": [
         {
-         "id": "4e28912",
+         "id": "1b6dba4",
          "elType": "widget",
          "widgetType": "button",
          "isInner": false,
@@ -2634,7 +5994,7 @@
          "elements": []
         },
         {
-         "id": "8875a42",
+         "id": "74adbce",
          "elType": "widget",
          "widgetType": "button",
          "isInner": false,

@@ -4,7 +4,7 @@
  "type": "page",
  "content": [
   {
-   "id": "2b2b980",
+   "id": "1d26efa",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -82,7 +82,7 @@
    },
    "elements": [
     {
-     "id": "139e257",
+     "id": "22cc86e",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -189,7 +189,7 @@
      },
      "elements": [
       {
-       "id": "425abde",
+       "id": "73ac4f1",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -241,7 +241,7 @@
        },
        "elements": [
         {
-         "id": "797b65c",
+         "id": "9520bf0",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -272,7 +272,7 @@
          "elements": []
         },
         {
-         "id": "73f1bbb",
+         "id": "de91820",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -320,7 +320,7 @@
          "elements": []
         },
         {
-         "id": "ded8c28",
+         "id": "425abde",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -365,7 +365,7 @@
          "elements": []
         },
         {
-         "id": "de91820",
+         "id": "2b2b980",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -418,7 +418,7 @@
          },
          "elements": [
           {
-           "id": "3606799",
+           "id": "7041f10",
            "elType": "widget",
            "widgetType": "button",
            "isInner": false,
@@ -470,7 +470,7 @@
            "elements": []
           },
           {
-           "id": "9520bf0",
+           "id": "139e257",
            "elType": "widget",
            "widgetType": "button",
            "isInner": false,
@@ -539,7 +539,7 @@
        ]
       },
       {
-       "id": "7041f10",
+       "id": "f344f1c",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -615,10 +615,10 @@
          "sizes": []
         },
         "background_image": {
-         "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-stock-vaulted-great-room-painted.jpg",
-         "id": 2958,
+         "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-log-interior-painted-walls.jpg",
+         "id": 3093,
          "size": "",
-         "alt": "Painted vaulted great room with a loft and fireplace",
+         "alt": "Painted walls framed by log posts and a timber staircase",
          "source": "library"
         }
        },
@@ -629,7 +629,7 @@
    ]
   },
   {
-   "id": "68d6294",
+   "id": "d50029a",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -707,7 +707,7 @@
    },
    "elements": [
     {
-     "id": "e573e7b",
+     "id": "ff3e414",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -814,7 +814,7 @@
      },
      "elements": [
       {
-       "id": "22cc86e",
+       "id": "b5721c6",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -865,7 +865,7 @@
        },
        "elements": [
         {
-         "id": "73ac4f1",
+         "id": "e573e7b",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -913,7 +913,7 @@
          "elements": []
         },
         {
-         "id": "f344f1c",
+         "id": "68d6294",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -945,7 +945,7 @@
        ]
       },
       {
-       "id": "1d26efa",
+       "id": "6a789b3",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1035,7 +1035,7 @@
    ]
   },
   {
-   "id": "661f8bf",
+   "id": "bdb2109",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -1113,7 +1113,7 @@
    },
    "elements": [
     {
-     "id": "7f00e7c",
+     "id": "a924eb8",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -1164,7 +1164,7 @@
      },
      "elements": [
       {
-       "id": "44fd02f",
+       "id": "85750c2",
        "elType": "widget",
        "widgetType": "heading",
        "isInner": false,
@@ -1214,7 +1214,7 @@
      ]
     },
     {
-     "id": "af93693",
+     "id": "4bbb492",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -1321,189 +1321,11 @@
      },
      "elements": [
       {
-       "id": "d50029a",
-       "elType": "container",
-       "isInner": true,
-       "settings": {
-        "_title": "What We Paint / Card 1",
-        "content_width": "full",
-        "flex_direction": "column",
-        "flex_gap": {
-         "column": "14",
-         "row": "14",
-         "isLinked": true,
-         "unit": "px",
-         "size": 14
-        },
-        "flex_gap_laptop": {
-         "column": "14",
-         "row": "14",
-         "isLinked": true,
-         "unit": "px",
-         "size": 14
-        },
-        "flex_gap_tablet": {
-         "column": "14",
-         "row": "14",
-         "isLinked": true,
-         "unit": "px",
-         "size": 14
-        },
-        "flex_gap_mobile": {
-         "column": "14",
-         "row": "14",
-         "isLinked": true,
-         "unit": "px",
-         "size": 14
-        },
-        "width": {
-         "unit": "%",
-         "size": 100,
-         "sizes": []
-        },
-        "padding": {
-         "unit": "px",
-         "top": "36",
-         "right": "32",
-         "bottom": "36",
-         "left": "32",
-         "isLinked": false
-        },
-        "padding_laptop": {
-         "unit": "px",
-         "top": "32",
-         "right": "28",
-         "bottom": "32",
-         "left": "28",
-         "isLinked": false
-        },
-        "padding_tablet": {
-         "unit": "px",
-         "top": "28",
-         "right": "28",
-         "bottom": "28",
-         "left": "28",
-         "isLinked": true
-        },
-        "padding_mobile": {
-         "unit": "px",
-         "top": "24",
-         "right": "24",
-         "bottom": "24",
-         "left": "24",
-         "isLinked": true
-        },
-        "background_background": "classic",
-        "background_color": "#1C1814",
-        "border_border": "solid",
-        "border_width": {
-         "unit": "px",
-         "top": "1",
-         "right": "1",
-         "bottom": "1",
-         "left": "1",
-         "isLinked": true
-        },
-        "border_color": "#F2ECE31A",
-        "border_radius": {
-         "unit": "px",
-         "top": "6",
-         "right": "6",
-         "bottom": "6",
-         "left": "6",
-         "isLinked": true
-        }
-       },
-       "elements": [
-        {
-         "id": "b5721c6",
-         "elType": "widget",
-         "widgetType": "icon",
-         "isInner": false,
-         "settings": {
-          "selected_icon": {
-           "value": {
-            "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/paint-roller-light.svg",
-            "id": 1443
-           },
-           "library": "svg"
-          },
-          "primary_color": "#C68B4E",
-          "size": {
-           "unit": "px",
-           "size": 40,
-           "sizes": []
-          },
-          "align": "left",
-          "custom_css": "selector .elementor-icon{display:block;line-height:0;}selector .elementor-icon svg{width:40px;height:40px;}",
-          "_title": "What We Paint / Card 1 / Icon"
-         },
-         "elements": []
-        },
-        {
-         "id": "6a789b3",
-         "elType": "widget",
-         "widgetType": "heading",
-         "isInner": false,
-         "settings": {
-          "title": "Walls &amp; vaulted ceilings",
-          "header_size": "h3",
-          "title_color": "#F2ECE3",
-          "typography_typography": "custom",
-          "typography_font_family": "Young Serif",
-          "typography_font_size": {
-           "unit": "px",
-           "size": 22,
-           "sizes": []
-          },
-          "typography_font_weight": "400",
-          "typography_line_height": {
-           "unit": "em",
-           "size": 1.15,
-           "sizes": []
-          },
-          "_title": "What We Paint / Card 1 / Title (H3)"
-         },
-         "elements": []
-        },
-        {
-         "id": "ff3e414",
-         "elType": "widget",
-         "widgetType": "text-editor",
-         "isInner": false,
-         "settings": {
-          "editor": "<p>Great rooms, high ceilings, two-story foyers and stairwells, finished with even coverage and clean lines.</p>",
-          "text_color": "#B3A99C",
-          "paragraph_spacing": {
-           "unit": "px",
-           "size": 0,
-           "sizes": []
-          },
-          "typography_typography": "custom",
-          "typography_font_family": "Manrope",
-          "typography_font_size": {
-           "unit": "px",
-           "size": 15,
-           "sizes": []
-          },
-          "typography_line_height": {
-           "unit": "em",
-           "size": 1.7,
-           "sizes": []
-          },
-          "custom_css": "selector p:last-child{margin-block-end:0;}",
-          "_title": "What We Paint / Card 1 / Text"
-         },
-         "elements": []
-        }
-       ]
-      },
-      {
        "id": "89dcbc8",
        "elType": "container",
        "isInner": true,
        "settings": {
-        "_title": "What We Paint / Card 2",
+        "_title": "What We Paint / Card 1",
         "content_width": "full",
         "flex_direction": "column",
         "flex_gap": {
@@ -1601,8 +1423,8 @@
          "settings": {
           "selected_icon": {
            "value": {
-            "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/door-light.svg",
-            "id": 2865
+            "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/paint-roller-light.svg",
+            "id": 1443
            },
            "library": "svg"
           },
@@ -1614,7 +1436,7 @@
           },
           "align": "left",
           "custom_css": "selector .elementor-icon{display:block;line-height:0;}selector .elementor-icon svg{width:40px;height:40px;}",
-          "_title": "What We Paint / Card 2 / Icon"
+          "_title": "What We Paint / Card 1 / Icon"
          },
          "elements": []
         },
@@ -1624,7 +1446,7 @@
          "widgetType": "heading",
          "isInner": false,
          "settings": {
-          "title": "Trim, doors &amp; millwork",
+          "title": "Walls &amp; vaulted ceilings",
           "header_size": "h3",
           "title_color": "#F2ECE3",
           "typography_typography": "custom",
@@ -1640,7 +1462,7 @@
            "size": 1.15,
            "sizes": []
           },
-          "_title": "What We Paint / Card 2 / Title (H3)"
+          "_title": "What We Paint / Card 1 / Title (H3)"
          },
          "elements": []
         },
@@ -1650,7 +1472,7 @@
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>Baseboards, door casings, crown molding, sills and doors.</p>",
+          "editor": "<p>Great rooms, high ceilings, two-story foyers and stairwells, finished with even coverage and clean lines.</p>",
           "text_color": "#B3A99C",
           "paragraph_spacing": {
            "unit": "px",
@@ -1670,7 +1492,7 @@
            "sizes": []
           },
           "custom_css": "selector p:last-child{margin-block-end:0;}",
-          "_title": "What We Paint / Card 2 / Text"
+          "_title": "What We Paint / Card 1 / Text"
          },
          "elements": []
         }
@@ -1681,7 +1503,7 @@
        "elType": "container",
        "isInner": true,
        "settings": {
-        "_title": "What We Paint / Card 3",
+        "_title": "What We Paint / Card 2",
         "content_width": "full",
         "flex_direction": "column",
         "flex_gap": {
@@ -1779,8 +1601,8 @@
          "settings": {
           "selected_icon": {
            "value": {
-            "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tree-light.svg",
-            "id": 2876
+            "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/door-light.svg",
+            "id": 2865
            },
            "library": "svg"
           },
@@ -1792,7 +1614,7 @@
           },
           "align": "left",
           "custom_css": "selector .elementor-icon{display:block;line-height:0;}selector .elementor-icon svg{width:40px;height:40px;}",
-          "_title": "What We Paint / Card 3 / Icon"
+          "_title": "What We Paint / Card 2 / Icon"
          },
          "elements": []
         },
@@ -1802,7 +1624,7 @@
          "widgetType": "heading",
          "isInner": false,
          "settings": {
-          "title": "Interior wood &amp; timber",
+          "title": "Trim, doors &amp; millwork",
           "header_size": "h3",
           "title_color": "#F2ECE3",
           "typography_typography": "custom",
@@ -1818,7 +1640,7 @@
            "size": 1.15,
            "sizes": []
           },
-          "_title": "What We Paint / Card 3 / Title (H3)"
+          "_title": "What We Paint / Card 2 / Title (H3)"
          },
          "elements": []
         },
@@ -1828,7 +1650,7 @@
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>Beams, log accent walls, tongue-and-groove ceilings and clear-coated timber.</p>",
+          "editor": "<p>Baseboards, door casings, crown molding, sills and doors.</p>",
           "text_color": "#B3A99C",
           "paragraph_spacing": {
            "unit": "px",
@@ -1848,7 +1670,7 @@
            "sizes": []
           },
           "custom_css": "selector p:last-child{margin-block-end:0;}",
-          "_title": "What We Paint / Card 3 / Text"
+          "_title": "What We Paint / Card 2 / Text"
          },
          "elements": []
         }
@@ -1859,7 +1681,7 @@
        "elType": "container",
        "isInner": true,
        "settings": {
-        "_title": "What We Paint / Card 4",
+        "_title": "What We Paint / Card 3",
         "content_width": "full",
         "flex_direction": "column",
         "flex_gap": {
@@ -1957,8 +1779,8 @@
          "settings": {
           "selected_icon": {
            "value": {
-            "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/swatches-light.svg",
-            "id": 2875
+            "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tree-light.svg",
+            "id": 2876
            },
            "library": "svg"
           },
@@ -1970,7 +1792,7 @@
           },
           "align": "left",
           "custom_css": "selector .elementor-icon{display:block;line-height:0;}selector .elementor-icon svg{width:40px;height:40px;}",
-          "_title": "What We Paint / Card 4 / Icon"
+          "_title": "What We Paint / Card 3 / Icon"
          },
          "elements": []
         },
@@ -1980,7 +1802,7 @@
          "widgetType": "heading",
          "isInner": false,
          "settings": {
-          "title": "Accent walls &amp; specialty finishes",
+          "title": "Interior wood &amp; timber",
           "header_size": "h3",
           "title_color": "#F2ECE3",
           "typography_typography": "custom",
@@ -1996,7 +1818,7 @@
            "size": 1.15,
            "sizes": []
           },
-          "_title": "What We Paint / Card 4 / Title (H3)"
+          "_title": "What We Paint / Card 3 / Title (H3)"
          },
          "elements": []
         },
@@ -2006,7 +1828,7 @@
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>Texture, glazes and accent walls that add depth to a room.</p>",
+          "editor": "<p>Beams, log accent walls, tongue-and-groove ceilings and clear-coated timber.</p>",
           "text_color": "#B3A99C",
           "paragraph_spacing": {
            "unit": "px",
@@ -2026,7 +1848,7 @@
            "sizes": []
           },
           "custom_css": "selector p:last-child{margin-block-end:0;}",
-          "_title": "What We Paint / Card 4 / Text"
+          "_title": "What We Paint / Card 3 / Text"
          },
          "elements": []
         }
@@ -2037,7 +1859,7 @@
        "elType": "container",
        "isInner": true,
        "settings": {
-        "_title": "What We Paint / Card 5",
+        "_title": "What We Paint / Card 4",
         "content_width": "full",
         "flex_direction": "column",
         "flex_gap": {
@@ -2135,8 +1957,8 @@
          "settings": {
           "selected_icon": {
            "value": {
-            "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/dresser-light.svg",
-            "id": 2866
+            "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/swatches-light.svg",
+            "id": 2875
            },
            "library": "svg"
           },
@@ -2148,7 +1970,7 @@
           },
           "align": "left",
           "custom_css": "selector .elementor-icon{display:block;line-height:0;}selector .elementor-icon svg{width:40px;height:40px;}",
-          "_title": "What We Paint / Card 5 / Icon"
+          "_title": "What We Paint / Card 4 / Icon"
          },
          "elements": []
         },
@@ -2158,7 +1980,7 @@
          "widgetType": "heading",
          "isInner": false,
          "settings": {
-          "title": "Cabinets &amp; built-ins",
+          "title": "Accent walls &amp; specialty finishes",
           "header_size": "h3",
           "title_color": "#F2ECE3",
           "typography_typography": "custom",
@@ -2174,7 +1996,7 @@
            "size": 1.15,
            "sizes": []
           },
-          "_title": "What We Paint / Card 5 / Title (H3)"
+          "_title": "What We Paint / Card 4 / Title (H3)"
          },
          "elements": []
         },
@@ -2184,7 +2006,7 @@
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>Kitchen cabinets, vanities and shelving, refinished to a smooth, durable surface.</p>",
+          "editor": "<p>Texture, glazes and accent walls that add depth to a room.</p>",
           "text_color": "#B3A99C",
           "paragraph_spacing": {
            "unit": "px",
@@ -2204,7 +2026,7 @@
            "sizes": []
           },
           "custom_css": "selector p:last-child{margin-block-end:0;}",
-          "_title": "What We Paint / Card 5 / Text"
+          "_title": "What We Paint / Card 4 / Text"
          },
          "elements": []
         }
@@ -2215,7 +2037,7 @@
        "elType": "container",
        "isInner": true,
        "settings": {
-        "_title": "What We Paint / Card 6",
+        "_title": "What We Paint / Card 5",
         "content_width": "full",
         "flex_direction": "column",
         "flex_gap": {
@@ -2313,6 +2135,184 @@
          "settings": {
           "selected_icon": {
            "value": {
+            "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/dresser-light.svg",
+            "id": 2866
+           },
+           "library": "svg"
+          },
+          "primary_color": "#C68B4E",
+          "size": {
+           "unit": "px",
+           "size": 40,
+           "sizes": []
+          },
+          "align": "left",
+          "custom_css": "selector .elementor-icon{display:block;line-height:0;}selector .elementor-icon svg{width:40px;height:40px;}",
+          "_title": "What We Paint / Card 5 / Icon"
+         },
+         "elements": []
+        },
+        {
+         "id": "37655f9",
+         "elType": "widget",
+         "widgetType": "heading",
+         "isInner": false,
+         "settings": {
+          "title": "Cabinets &amp; built-ins",
+          "header_size": "h3",
+          "title_color": "#F2ECE3",
+          "typography_typography": "custom",
+          "typography_font_family": "Young Serif",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 22,
+           "sizes": []
+          },
+          "typography_font_weight": "400",
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.15,
+           "sizes": []
+          },
+          "_title": "What We Paint / Card 5 / Title (H3)"
+         },
+         "elements": []
+        },
+        {
+         "id": "a75cef7",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "isInner": false,
+         "settings": {
+          "editor": "<p>Kitchen cabinets, vanities and shelving, refinished to a smooth, durable surface.</p>",
+          "text_color": "#B3A99C",
+          "paragraph_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_typography": "custom",
+          "typography_font_family": "Manrope",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 15,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.7,
+           "sizes": []
+          },
+          "custom_css": "selector p:last-child{margin-block-end:0;}",
+          "_title": "What We Paint / Card 5 / Text"
+         },
+         "elements": []
+        }
+       ]
+      },
+      {
+       "id": "661f8bf",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "What We Paint / Card 6",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_laptop": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_tablet": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "flex_gap_mobile": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "36",
+         "right": "32",
+         "bottom": "36",
+         "left": "32",
+         "isLinked": false
+        },
+        "padding_laptop": {
+         "unit": "px",
+         "top": "32",
+         "right": "28",
+         "bottom": "32",
+         "left": "28",
+         "isLinked": false
+        },
+        "padding_tablet": {
+         "unit": "px",
+         "top": "28",
+         "right": "28",
+         "bottom": "28",
+         "left": "28",
+         "isLinked": true
+        },
+        "padding_mobile": {
+         "unit": "px",
+         "top": "24",
+         "right": "24",
+         "bottom": "24",
+         "left": "24",
+         "isLinked": true
+        },
+        "background_background": "classic",
+        "background_color": "#1C1814",
+        "border_border": "solid",
+        "border_width": {
+         "unit": "px",
+         "top": "1",
+         "right": "1",
+         "bottom": "1",
+         "left": "1",
+         "isLinked": true
+        },
+        "border_color": "#F2ECE31A",
+        "border_radius": {
+         "unit": "px",
+         "top": "6",
+         "right": "6",
+         "bottom": "6",
+         "left": "6",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "44fd02f",
+         "elType": "widget",
+         "widgetType": "icon",
+         "isInner": false,
+         "settings": {
+          "selected_icon": {
+           "value": {
             "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/wall-light.svg",
             "id": 2877
            },
@@ -2331,7 +2331,7 @@
          "elements": []
         },
         {
-         "id": "37655f9",
+         "id": "7f00e7c",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -2357,7 +2357,7 @@
          "elements": []
         },
         {
-         "id": "a75cef7",
+         "id": "af93693",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -2393,7 +2393,7 @@
    ]
   },
   {
-   "id": "b40eecb",
+   "id": "bdbafed",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -2471,7 +2471,7 @@
    },
    "elements": [
     {
-     "id": "ee3b7dd",
+     "id": "8bdcfd5",
      "elType": "widget",
      "widgetType": "heading",
      "isInner": false,
@@ -2519,7 +2519,7 @@
      "elements": []
     },
     {
-     "id": "d134a79",
+     "id": "c600860",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -2626,146 +2626,11 @@
      },
      "elements": [
       {
-       "id": "bdb2109",
-       "elType": "container",
-       "isInner": true,
-       "settings": {
-        "_title": "Process / Step 1",
-        "content_width": "full",
-        "flex_direction": "column",
-        "flex_gap": {
-         "column": "16",
-         "row": "16",
-         "isLinked": true,
-         "unit": "px",
-         "size": 16
-        },
-        "flex_gap_laptop": {
-         "column": "16",
-         "row": "16",
-         "isLinked": true,
-         "unit": "px",
-         "size": 16
-        },
-        "flex_gap_tablet": {
-         "column": "16",
-         "row": "16",
-         "isLinked": true,
-         "unit": "px",
-         "size": 16
-        },
-        "flex_gap_mobile": {
-         "column": "16",
-         "row": "16",
-         "isLinked": true,
-         "unit": "px",
-         "size": 16
-        },
-        "width": {
-         "unit": "%",
-         "size": 100,
-         "sizes": []
-        },
-        "padding": {
-         "unit": "px",
-         "top": "0",
-         "right": "0",
-         "bottom": "0",
-         "left": "0",
-         "isLinked": true
-        }
-       },
-       "elements": [
-        {
-         "id": "85750c2",
-         "elType": "widget",
-         "widgetType": "heading",
-         "isInner": false,
-         "settings": {
-          "title": "01",
-          "header_size": "div",
-          "title_color": "#C68B4E",
-          "typography_typography": "custom",
-          "typography_font_family": "Young Serif",
-          "typography_font_size": {
-           "unit": "px",
-           "size": 29,
-           "sizes": []
-          },
-          "typography_font_weight": "400",
-          "typography_line_height": {
-           "unit": "em",
-           "size": 1,
-           "sizes": []
-          },
-          "_title": "Process / Step 1 / Number"
-         },
-         "elements": []
-        },
-        {
-         "id": "a924eb8",
-         "elType": "widget",
-         "widgetType": "heading",
-         "isInner": false,
-         "settings": {
-          "title": "Walkthrough &amp; estimate",
-          "header_size": "h3",
-          "title_color": "#F2ECE3",
-          "typography_typography": "custom",
-          "typography_font_family": "Young Serif",
-          "typography_font_size": {
-           "unit": "px",
-           "size": 24,
-           "sizes": []
-          },
-          "typography_font_weight": "400",
-          "typography_line_height": {
-           "unit": "em",
-           "size": 1.15,
-           "sizes": []
-          },
-          "_title": "Process / Step 1 / Title (H3)"
-         },
-         "elements": []
-        },
-        {
-         "id": "4bbb492",
-         "elType": "widget",
-         "widgetType": "text-editor",
-         "isInner": false,
-         "settings": {
-          "editor": "<p>We look at the rooms with you, talk through colors and products, and give you a clear written estimate.</p>",
-          "text_color": "#C9D1C4",
-          "paragraph_spacing": {
-           "unit": "px",
-           "size": 0,
-           "sizes": []
-          },
-          "typography_typography": "custom",
-          "typography_font_family": "Manrope",
-          "typography_font_size": {
-           "unit": "px",
-           "size": 15,
-           "sizes": []
-          },
-          "typography_line_height": {
-           "unit": "em",
-           "size": 1.75,
-           "sizes": []
-          },
-          "custom_css": "selector p:last-child{margin-block-end:0;}selector{max-width:360px !important;}",
-          "_title": "Process / Step 1 / Text"
-         },
-         "elements": []
-        }
-       ]
-      },
-      {
        "id": "762f286",
        "elType": "container",
        "isInner": true,
        "settings": {
-        "_title": "Process / Step 2",
+        "_title": "Process / Step 1",
         "content_width": "full",
         "flex_direction": "column",
         "flex_gap": {
@@ -2817,7 +2682,7 @@
          "widgetType": "heading",
          "isInner": false,
          "settings": {
-          "title": "02",
+          "title": "01",
           "header_size": "div",
           "title_color": "#C68B4E",
           "typography_typography": "custom",
@@ -2833,7 +2698,7 @@
            "size": 1,
            "sizes": []
           },
-          "_title": "Process / Step 2 / Number"
+          "_title": "Process / Step 1 / Number"
          },
          "elements": []
         },
@@ -2843,7 +2708,7 @@
          "widgetType": "heading",
          "isInner": false,
          "settings": {
-          "title": "Protect",
+          "title": "Walkthrough &amp; estimate",
           "header_size": "h3",
           "title_color": "#F2ECE3",
           "typography_typography": "custom",
@@ -2859,7 +2724,7 @@
            "size": 1.15,
            "sizes": []
           },
-          "_title": "Process / Step 2 / Title (H3)"
+          "_title": "Process / Step 1 / Title (H3)"
          },
          "elements": []
         },
@@ -2869,7 +2734,7 @@
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>Floors, furniture and fixtures are covered and masked off, and work areas are sealed with plastic where needed.</p>",
+          "editor": "<p>We look at the rooms with you, talk through colors and products, and give you a clear written estimate.</p>",
           "text_color": "#C9D1C4",
           "paragraph_spacing": {
            "unit": "px",
@@ -2889,7 +2754,7 @@
            "sizes": []
           },
           "custom_css": "selector p:last-child{margin-block-end:0;}selector{max-width:360px !important;}",
-          "_title": "Process / Step 2 / Text"
+          "_title": "Process / Step 1 / Text"
          },
          "elements": []
         }
@@ -2900,7 +2765,7 @@
        "elType": "container",
        "isInner": true,
        "settings": {
-        "_title": "Process / Step 3",
+        "_title": "Process / Step 2",
         "content_width": "full",
         "flex_direction": "column",
         "flex_gap": {
@@ -2952,7 +2817,7 @@
          "widgetType": "heading",
          "isInner": false,
          "settings": {
-          "title": "03",
+          "title": "02",
           "header_size": "div",
           "title_color": "#C68B4E",
           "typography_typography": "custom",
@@ -2968,7 +2833,7 @@
            "size": 1,
            "sizes": []
           },
-          "_title": "Process / Step 3 / Number"
+          "_title": "Process / Step 2 / Number"
          },
          "elements": []
         },
@@ -2978,7 +2843,7 @@
          "widgetType": "heading",
          "isInner": false,
          "settings": {
-          "title": "Prepare",
+          "title": "Protect",
           "header_size": "h3",
           "title_color": "#F2ECE3",
           "typography_typography": "custom",
@@ -2994,7 +2859,7 @@
            "size": 1.15,
            "sizes": []
           },
-          "_title": "Process / Step 3 / Title (H3)"
+          "_title": "Process / Step 2 / Title (H3)"
          },
          "elements": []
         },
@@ -3004,7 +2869,7 @@
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>Nail holes and cracks are filled, surfaces sanded and caulked, and new drywall primed.</p>",
+          "editor": "<p>Floors, furniture and fixtures are covered and masked off, and work areas are sealed with plastic where needed.</p>",
           "text_color": "#C9D1C4",
           "paragraph_spacing": {
            "unit": "px",
@@ -3024,7 +2889,7 @@
            "sizes": []
           },
           "custom_css": "selector p:last-child{margin-block-end:0;}selector{max-width:360px !important;}",
-          "_title": "Process / Step 3 / Text"
+          "_title": "Process / Step 2 / Text"
          },
          "elements": []
         }
@@ -3035,7 +2900,7 @@
        "elType": "container",
        "isInner": true,
        "settings": {
-        "_title": "Process / Step 4",
+        "_title": "Process / Step 3",
         "content_width": "full",
         "flex_direction": "column",
         "flex_gap": {
@@ -3087,7 +2952,7 @@
          "widgetType": "heading",
          "isInner": false,
          "settings": {
-          "title": "04",
+          "title": "03",
           "header_size": "div",
           "title_color": "#C68B4E",
           "typography_typography": "custom",
@@ -3103,7 +2968,7 @@
            "size": 1,
            "sizes": []
           },
-          "_title": "Process / Step 4 / Number"
+          "_title": "Process / Step 3 / Number"
          },
          "elements": []
         },
@@ -3113,7 +2978,7 @@
          "widgetType": "heading",
          "isInner": false,
          "settings": {
-          "title": "Apply the finish",
+          "title": "Prepare",
           "header_size": "h3",
           "title_color": "#F2ECE3",
           "typography_typography": "custom",
@@ -3129,7 +2994,7 @@
            "size": 1.15,
            "sizes": []
           },
-          "_title": "Process / Step 4 / Title (H3)"
+          "_title": "Process / Step 3 / Title (H3)"
          },
          "elements": []
         },
@@ -3139,7 +3004,7 @@
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>Two coats of premium paint, cut in by hand for crisp lines at ceilings and trim.</p>",
+          "editor": "<p>Nail holes and cracks are filled, surfaces sanded and caulked, and new drywall primed.</p>",
           "text_color": "#C9D1C4",
           "paragraph_spacing": {
            "unit": "px",
@@ -3159,7 +3024,7 @@
            "sizes": []
           },
           "custom_css": "selector p:last-child{margin-block-end:0;}selector{max-width:360px !important;}",
-          "_title": "Process / Step 4 / Text"
+          "_title": "Process / Step 3 / Text"
          },
          "elements": []
         }
@@ -3170,7 +3035,7 @@
        "elType": "container",
        "isInner": true,
        "settings": {
-        "_title": "Process / Step 5",
+        "_title": "Process / Step 4",
         "content_width": "full",
         "flex_direction": "column",
         "flex_gap": {
@@ -3222,6 +3087,141 @@
          "widgetType": "heading",
          "isInner": false,
          "settings": {
+          "title": "04",
+          "header_size": "div",
+          "title_color": "#C68B4E",
+          "typography_typography": "custom",
+          "typography_font_family": "Young Serif",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 29,
+           "sizes": []
+          },
+          "typography_font_weight": "400",
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1,
+           "sizes": []
+          },
+          "_title": "Process / Step 4 / Number"
+         },
+         "elements": []
+        },
+        {
+         "id": "e6c769c",
+         "elType": "widget",
+         "widgetType": "heading",
+         "isInner": false,
+         "settings": {
+          "title": "Apply the finish",
+          "header_size": "h3",
+          "title_color": "#F2ECE3",
+          "typography_typography": "custom",
+          "typography_font_family": "Young Serif",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 24,
+           "sizes": []
+          },
+          "typography_font_weight": "400",
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.15,
+           "sizes": []
+          },
+          "_title": "Process / Step 4 / Title (H3)"
+         },
+         "elements": []
+        },
+        {
+         "id": "1c56037",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "isInner": false,
+         "settings": {
+          "editor": "<p>Two coats of premium paint, cut in by hand for crisp lines at ceilings and trim.</p>",
+          "text_color": "#C9D1C4",
+          "paragraph_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_typography": "custom",
+          "typography_font_family": "Manrope",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 15,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.75,
+           "sizes": []
+          },
+          "custom_css": "selector p:last-child{margin-block-end:0;}selector{max-width:360px !important;}",
+          "_title": "Process / Step 4 / Text"
+         },
+         "elements": []
+        }
+       ]
+      },
+      {
+       "id": "404374b",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "Process / Step 5",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "16",
+         "row": "16",
+         "isLinked": true,
+         "unit": "px",
+         "size": 16
+        },
+        "flex_gap_laptop": {
+         "column": "16",
+         "row": "16",
+         "isLinked": true,
+         "unit": "px",
+         "size": 16
+        },
+        "flex_gap_tablet": {
+         "column": "16",
+         "row": "16",
+         "isLinked": true,
+         "unit": "px",
+         "size": 16
+        },
+        "flex_gap_mobile": {
+         "column": "16",
+         "row": "16",
+         "isLinked": true,
+         "unit": "px",
+         "size": 16
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "ee3b7dd",
+         "elType": "widget",
+         "widgetType": "heading",
+         "isInner": false,
+         "settings": {
           "title": "05",
           "header_size": "div",
           "title_color": "#C68B4E",
@@ -3243,7 +3243,7 @@
          "elements": []
         },
         {
-         "id": "e6c769c",
+         "id": "d134a79",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -3269,7 +3269,7 @@
          "elements": []
         },
         {
-         "id": "1c56037",
+         "id": "b40eecb",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -3305,7 +3305,7 @@
    ]
   },
   {
-   "id": "310f4de",
+   "id": "d9108f8",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -3383,7 +3383,7 @@
    },
    "elements": [
     {
-     "id": "f0b89bc",
+     "id": "97a9ec1",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -3434,7 +3434,7 @@
      },
      "elements": [
       {
-       "id": "c600860",
+       "id": "310f4de",
        "elType": "widget",
        "widgetType": "heading",
        "isInner": false,
@@ -3482,7 +3482,7 @@
        "elements": []
       },
       {
-       "id": "bdbafed",
+       "id": "b549786",
        "elType": "widget",
        "widgetType": "text-editor",
        "isInner": false,
@@ -3514,7 +3514,7 @@
      ]
     },
     {
-     "id": "153d82c",
+     "id": "47fe43e",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -3620,7 +3620,7 @@
      },
      "elements": [
       {
-       "id": "404374b",
+       "id": "f0b89bc",
        "elType": "widget",
        "widgetType": "image",
        "isInner": false,
@@ -3639,7 +3639,7 @@
        "elements": []
       },
       {
-       "id": "8bdcfd5",
+       "id": "153d82c",
        "elType": "widget",
        "widgetType": "image",
        "isInner": false,
@@ -3662,7 +3662,7 @@
    ]
   },
   {
-   "id": "7ce4048",
+   "id": "2422fbe",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -3740,7 +3740,7 @@
    },
    "elements": [
     {
-     "id": "73d52b1",
+     "id": "7a01977",
      "elType": "widget",
      "widgetType": "heading",
      "isInner": false,
@@ -3788,7 +3788,7 @@
      "elements": []
     },
     {
-     "id": "55d6ac4",
+     "id": "ee38426",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -3895,7 +3895,7 @@
      },
      "elements": [
       {
-       "id": "47fe43e",
+       "id": "f50588a",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -3946,7 +3946,7 @@
        },
        "elements": [
         {
-         "id": "b549786",
+         "id": "f1f66c3",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -3964,7 +3964,7 @@
          "elements": []
         },
         {
-         "id": "97a9ec1",
+         "id": "945074a",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -3996,7 +3996,7 @@
        ]
       },
       {
-       "id": "945074a",
+       "id": "b945e7b",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -4047,7 +4047,7 @@
        },
        "elements": [
         {
-         "id": "d9108f8",
+         "id": "3341bbb",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -4065,7 +4065,7 @@
          "elements": []
         },
         {
-         "id": "f1f66c3",
+         "id": "390f5d0",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -4097,7 +4097,7 @@
        ]
       },
       {
-       "id": "390f5d0",
+       "id": "73d52b1",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -4148,7 +4148,7 @@
        },
        "elements": [
         {
-         "id": "f50588a",
+         "id": "e828f12",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -4166,7 +4166,7 @@
          "elements": []
         },
         {
-         "id": "3341bbb",
+         "id": "3f9e09c",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -4198,7 +4198,7 @@
        ]
       },
       {
-       "id": "3f9e09c",
+       "id": "9873673",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -4249,7 +4249,7 @@
        },
        "elements": [
         {
-         "id": "b945e7b",
+         "id": "55d6ac4",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -4267,7 +4267,7 @@
          "elements": []
         },
         {
-         "id": "e828f12",
+         "id": "7ce4048",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -4303,7 +4303,7 @@
    ]
   },
   {
-   "id": "86c3266",
+   "id": "7a6dc40",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -4381,7 +4381,7 @@
    },
    "elements": [
     {
-     "id": "9873673",
+     "id": "72186f4",
      "elType": "widget",
      "widgetType": "heading",
      "isInner": false,
@@ -4429,7 +4429,7 @@
      "elements": []
     },
     {
-     "id": "53710ba",
+     "id": "e0a3727",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -4536,216 +4536,11 @@
      },
      "elements": [
       {
-       "id": "72186f4",
-       "elType": "container",
-       "isInner": true,
-       "settings": {
-        "_title": "Reviews / Card 1",
-        "content_width": "full",
-        "flex_direction": "column",
-        "flex_gap": {
-         "column": "18",
-         "row": "18",
-         "isLinked": true,
-         "unit": "px",
-         "size": 18
-        },
-        "flex_gap_laptop": {
-         "column": "18",
-         "row": "18",
-         "isLinked": true,
-         "unit": "px",
-         "size": 18
-        },
-        "flex_gap_tablet": {
-         "column": "18",
-         "row": "18",
-         "isLinked": true,
-         "unit": "px",
-         "size": 18
-        },
-        "flex_gap_mobile": {
-         "column": "18",
-         "row": "18",
-         "isLinked": true,
-         "unit": "px",
-         "size": 18
-        },
-        "width": {
-         "unit": "%",
-         "size": 100,
-         "sizes": []
-        },
-        "padding": {
-         "unit": "px",
-         "top": "40",
-         "right": "36",
-         "bottom": "40",
-         "left": "36",
-         "isLinked": false
-        },
-        "padding_laptop": {
-         "unit": "px",
-         "top": "36",
-         "right": "32",
-         "bottom": "36",
-         "left": "32",
-         "isLinked": false
-        },
-        "padding_tablet": {
-         "unit": "px",
-         "top": "32",
-         "right": "28",
-         "bottom": "32",
-         "left": "28",
-         "isLinked": false
-        },
-        "padding_mobile": {
-         "unit": "px",
-         "top": "28",
-         "right": "24",
-         "bottom": "28",
-         "left": "24",
-         "isLinked": false
-        },
-        "background_background": "classic",
-        "background_color": "#1C1814",
-        "border_border": "solid",
-        "border_width": {
-         "unit": "px",
-         "top": "1",
-         "right": "1",
-         "bottom": "1",
-         "left": "1",
-         "isLinked": true
-        },
-        "border_color": "#F2ECE31A",
-        "border_radius": {
-         "unit": "px",
-         "top": "6",
-         "right": "6",
-         "bottom": "6",
-         "left": "6",
-         "isLinked": true
-        },
-        "flex_justify_content": "space-between"
-       },
-       "elements": [
-        {
-         "id": "7a01977",
-         "elType": "widget",
-         "widgetType": "rating",
-         "isInner": false,
-         "settings": {
-          "rating_scale": {
-           "unit": "px",
-           "size": 5,
-           "sizes": []
-          },
-          "rating_value": 5,
-          "rating_icon": {
-           "value": "fas fa-star",
-           "library": "fa-solid"
-          },
-          "icon_size": {
-           "unit": "px",
-           "size": 14,
-           "sizes": []
-          },
-          "icon_gap": {
-           "unit": "px",
-           "size": 2,
-           "sizes": []
-          },
-          "icon_marked_color": "#C68B4E",
-          "icon_unmarked_color": "#C68B4E",
-          "_title": "Reviews / Card 1 / Stars"
-         },
-         "elements": []
-        },
-        {
-         "id": "ee38426",
-         "elType": "widget",
-         "widgetType": "text-editor",
-         "isInner": false,
-         "settings": {
-          "editor": "<p>“Oto and his crew were wonderful. They were efficient, professional and very conscious of our budget. We would absolutely use them again.”</p>",
-          "text_color": "#F2ECE3",
-          "paragraph_spacing": {
-           "unit": "px",
-           "size": 0,
-           "sizes": []
-          },
-          "typography_typography": "custom",
-          "typography_font_family": "Young Serif",
-          "typography_font_size": {
-           "unit": "px",
-           "size": 20,
-           "sizes": []
-          },
-          "typography_font_size_laptop": {
-           "unit": "px",
-           "size": 19,
-           "sizes": []
-          },
-          "typography_font_size_tablet": {
-           "unit": "px",
-           "size": 19,
-           "sizes": []
-          },
-          "typography_font_size_mobile": {
-           "unit": "px",
-           "size": 18,
-           "sizes": []
-          },
-          "typography_line_height": {
-           "unit": "em",
-           "size": 1.5,
-           "sizes": []
-          },
-          "custom_css": "selector p:last-child{margin-block-end:0;}",
-          "_title": "Reviews / Card 1 / Quote"
-         },
-         "elements": []
-        },
-        {
-         "id": "2422fbe",
-         "elType": "widget",
-         "widgetType": "text-editor",
-         "isInner": false,
-         "settings": {
-          "editor": "<p><strong>Cathy D.</strong> · Eagle<br>Interior painting</p>",
-          "text_color": "#B3A99C",
-          "paragraph_spacing": {
-           "unit": "px",
-           "size": 0,
-           "sizes": []
-          },
-          "typography_typography": "custom",
-          "typography_font_family": "Manrope",
-          "typography_font_size": {
-           "unit": "px",
-           "size": 14,
-           "sizes": []
-          },
-          "typography_line_height": {
-           "unit": "em",
-           "size": 1.6,
-           "sizes": []
-          },
-          "custom_css": "selector p:last-child{margin-block-end:0;}selector strong{color:#F2ECE3;font-weight:600;}",
-          "_title": "Reviews / Card 1 / Who"
-         },
-         "elements": []
-        }
-       ]
-      },
-      {
        "id": "3cb8cef",
        "elType": "container",
        "isInner": true,
        "settings": {
-        "_title": "Reviews / Card 2",
+        "_title": "Reviews / Card 1",
         "content_width": "full",
         "flex_direction": "column",
         "flex_gap": {
@@ -4864,12 +4659,217 @@
           },
           "icon_marked_color": "#C68B4E",
           "icon_unmarked_color": "#C68B4E",
-          "_title": "Reviews / Card 2 / Stars"
+          "_title": "Reviews / Card 1 / Stars"
          },
          "elements": []
         },
         {
          "id": "3fec427",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "isInner": false,
+         "settings": {
+          "editor": "<p>“Oto and his crew were wonderful. They were efficient, professional and very conscious of our budget. We would absolutely use them again.”</p>",
+          "text_color": "#F2ECE3",
+          "paragraph_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_typography": "custom",
+          "typography_font_family": "Young Serif",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 20,
+           "sizes": []
+          },
+          "typography_font_size_laptop": {
+           "unit": "px",
+           "size": 19,
+           "sizes": []
+          },
+          "typography_font_size_tablet": {
+           "unit": "px",
+           "size": 19,
+           "sizes": []
+          },
+          "typography_font_size_mobile": {
+           "unit": "px",
+           "size": 18,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.5,
+           "sizes": []
+          },
+          "custom_css": "selector p:last-child{margin-block-end:0;}",
+          "_title": "Reviews / Card 1 / Quote"
+         },
+         "elements": []
+        },
+        {
+         "id": "6814b53",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "isInner": false,
+         "settings": {
+          "editor": "<p><strong>Cathy D.</strong> · Eagle<br>Interior painting</p>",
+          "text_color": "#B3A99C",
+          "paragraph_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_typography": "custom",
+          "typography_font_family": "Manrope",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 14,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.6,
+           "sizes": []
+          },
+          "custom_css": "selector p:last-child{margin-block-end:0;}selector strong{color:#F2ECE3;font-weight:600;}",
+          "_title": "Reviews / Card 1 / Who"
+         },
+         "elements": []
+        }
+       ]
+      },
+      {
+       "id": "d7be561",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "Reviews / Card 2",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "18",
+         "row": "18",
+         "isLinked": true,
+         "unit": "px",
+         "size": 18
+        },
+        "flex_gap_laptop": {
+         "column": "18",
+         "row": "18",
+         "isLinked": true,
+         "unit": "px",
+         "size": 18
+        },
+        "flex_gap_tablet": {
+         "column": "18",
+         "row": "18",
+         "isLinked": true,
+         "unit": "px",
+         "size": 18
+        },
+        "flex_gap_mobile": {
+         "column": "18",
+         "row": "18",
+         "isLinked": true,
+         "unit": "px",
+         "size": 18
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "40",
+         "right": "36",
+         "bottom": "40",
+         "left": "36",
+         "isLinked": false
+        },
+        "padding_laptop": {
+         "unit": "px",
+         "top": "36",
+         "right": "32",
+         "bottom": "36",
+         "left": "32",
+         "isLinked": false
+        },
+        "padding_tablet": {
+         "unit": "px",
+         "top": "32",
+         "right": "28",
+         "bottom": "32",
+         "left": "28",
+         "isLinked": false
+        },
+        "padding_mobile": {
+         "unit": "px",
+         "top": "28",
+         "right": "24",
+         "bottom": "28",
+         "left": "24",
+         "isLinked": false
+        },
+        "background_background": "classic",
+        "background_color": "#1C1814",
+        "border_border": "solid",
+        "border_width": {
+         "unit": "px",
+         "top": "1",
+         "right": "1",
+         "bottom": "1",
+         "left": "1",
+         "isLinked": true
+        },
+        "border_color": "#F2ECE31A",
+        "border_radius": {
+         "unit": "px",
+         "top": "6",
+         "right": "6",
+         "bottom": "6",
+         "left": "6",
+         "isLinked": true
+        },
+        "flex_justify_content": "space-between"
+       },
+       "elements": [
+        {
+         "id": "53710ba",
+         "elType": "widget",
+         "widgetType": "rating",
+         "isInner": false,
+         "settings": {
+          "rating_scale": {
+           "unit": "px",
+           "size": 5,
+           "sizes": []
+          },
+          "rating_value": 5,
+          "rating_icon": {
+           "value": "fas fa-star",
+           "library": "fa-solid"
+          },
+          "icon_size": {
+           "unit": "px",
+           "size": 14,
+           "sizes": []
+          },
+          "icon_gap": {
+           "unit": "px",
+           "size": 2,
+           "sizes": []
+          },
+          "icon_marked_color": "#C68B4E",
+          "icon_unmarked_color": "#C68B4E",
+          "_title": "Reviews / Card 2 / Stars"
+         },
+         "elements": []
+        },
+        {
+         "id": "86c3266",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -4914,7 +4914,7 @@
          "elements": []
         },
         {
-         "id": "6814b53",
+         "id": "8f62df2",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -4950,7 +4950,7 @@
    ]
   },
   {
-   "id": "59a4c22",
+   "id": "94f3255",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -5028,7 +5028,7 @@
    },
    "elements": [
     {
-     "id": "7a6dc40",
+     "id": "6366ece",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -5135,7 +5135,7 @@
      },
      "elements": [
       {
-       "id": "d7be561",
+       "id": "87bb365",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -5186,7 +5186,7 @@
        },
        "elements": [
         {
-         "id": "8f62df2",
+         "id": "59a4c22",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -5236,7 +5236,7 @@
        ]
       },
       {
-       "id": "e0a3727",
+       "id": "3d4d666",
        "elType": "widget",
        "widgetType": "html",
        "isInner": false,
@@ -5251,7 +5251,7 @@
    ]
   },
   {
-   "id": "81d02f5",
+   "id": "9652ab6",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -5329,7 +5329,7 @@
    },
    "elements": [
     {
-     "id": "8b67cfa",
+     "id": "dbee23b",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -5427,7 +5427,7 @@
      },
      "elements": [
       {
-       "id": "6366ece",
+       "id": "2ebf3de",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -5479,7 +5479,7 @@
        },
        "elements": [
         {
-         "id": "87bb365",
+         "id": "8b67cfa",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -5521,7 +5521,7 @@
          "elements": []
         },
         {
-         "id": "3d4d666",
+         "id": "81d02f5",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -5553,7 +5553,7 @@
        ]
       },
       {
-       "id": "94f3255",
+       "id": "96f9fa2",
        "elType": "widget",
        "widgetType": "button",
        "isInner": false,
@@ -5609,7 +5609,7 @@
    ]
   },
   {
-   "id": "28357ae",
+   "id": "1141822",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -5687,7 +5687,7 @@
    },
    "elements": [
     {
-     "id": "e0ef5c3",
+     "id": "4b38c23",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -5794,7 +5794,7 @@
      },
      "elements": [
       {
-       "id": "96f9fa2",
+       "id": "5619e5d",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -5845,7 +5845,7 @@
        },
        "elements": [
         {
-         "id": "2ebf3de",
+         "id": "dbf5514",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -5895,7 +5895,7 @@
        ]
       },
       {
-       "id": "5619e5d",
+       "id": "46de654",
        "elType": "widget",
        "widgetType": "icon-list",
        "isInner": false,
@@ -5909,7 +5909,7 @@
         "text_color_hover": "#D9A66B",
         "icon_list": [
          {
-          "_id": "dbee23b",
+          "_id": "e0ef5c3",
           "text": "Exterior Painting",
           "link": {
            "url": "/exterior-painting/",
@@ -5922,7 +5922,7 @@
           }
          },
          {
-          "_id": "9652ab6",
+          "_id": "28357ae",
           "text": "Specialty Finishes &amp; Interior Wood",
           "link": {
            "url": "/specialty-finishes-interior-wood/",
@@ -5935,7 +5935,7 @@
           }
          },
          {
-          "_id": "dbf5514",
+          "_id": "e90e013",
           "text": "Commercial &amp; HOA",
           "link": {
            "url": "/commercial-hoa/",
@@ -5979,7 +5979,7 @@
    ]
   },
   {
-   "id": "8440cab",
+   "id": "9b890fe",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -6075,7 +6075,7 @@
    },
    "elements": [
     {
-     "id": "f0ed4a6",
+     "id": "7872d96",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -6127,7 +6127,7 @@
      },
      "elements": [
       {
-       "id": "e90e013",
+       "id": "27d6af8",
        "elType": "widget",
        "widgetType": "heading",
        "isInner": false,
@@ -6176,12 +6176,12 @@
        "elements": []
       },
       {
-       "id": "46de654",
+       "id": "f0ed4a6",
        "elType": "widget",
        "widgetType": "text-editor",
        "isInner": false,
        "settings": {
-        "editor": "<p>Free written estimates across the Vail, Roaring Fork and Eagle valleys. We'll call within one business day to set up a walkthrough.</p>",
+        "editor": "<p>Free written estimates across the Vail, Roaring Fork and Grand valleys. We'll call within one business day to set up a walkthrough.</p>",
         "text_color": "#D7CFC4",
         "paragraph_spacing": {
          "unit": "px",
@@ -6207,7 +6207,7 @@
        "elements": []
       },
       {
-       "id": "27d6af8",
+       "id": "6497db6",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -6261,7 +6261,7 @@
        },
        "elements": [
         {
-         "id": "4b38c23",
+         "id": "8440cab",
          "elType": "widget",
          "widgetType": "button",
          "isInner": false,
@@ -6313,7 +6313,7 @@
          "elements": []
         },
         {
-         "id": "1141822",
+         "id": "b54b3b8",
          "elType": "widget",
          "widgetType": "button",
          "isInner": false,

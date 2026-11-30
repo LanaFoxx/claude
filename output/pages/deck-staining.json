@@ -4,7 +4,7 @@
  "type": "page",
  "content": [
   {
-   "id": "d5bd74d",
+   "id": "24388e0",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -82,7 +82,7 @@
    },
    "elements": [
     {
-     "id": "9fb15a3",
+     "id": "6e933f9",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -189,7 +189,7 @@
      },
      "elements": [
       {
-       "id": "64eefc4",
+       "id": "af71810",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -241,7 +241,7 @@
        },
        "elements": [
         {
-         "id": "537ccaf",
+         "id": "d79f065",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -272,7 +272,7 @@
          "elements": []
         },
         {
-         "id": "353676a",
+         "id": "458fb7f",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -320,7 +320,7 @@
          "elements": []
         },
         {
-         "id": "9b8cc88",
+         "id": "da6e3fc",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -365,7 +365,7 @@
          "elements": []
         },
         {
-         "id": "4bfa9e9",
+         "id": "56e3897",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -418,7 +418,7 @@
          },
          "elements": [
           {
-           "id": "b07affa",
+           "id": "8506e7d",
            "elType": "widget",
            "widgetType": "button",
            "isInner": false,
@@ -470,7 +470,7 @@
            "elements": []
           },
           {
-           "id": "54a73da",
+           "id": "93d335a",
            "elType": "widget",
            "widgetType": "button",
            "isInner": false,
@@ -539,11 +539,11 @@
        ]
       },
       {
-       "id": "34ba1ce",
+       "id": "b152cfd",
        "elType": "container",
        "isInner": true,
        "settings": {
-        "_title": "Page Header / Photo",
+        "_title": "Page Header / Photo (rotating)",
         "content_width": "full",
         "flex_direction": "column",
         "flex_gap": {
@@ -582,18 +582,36 @@
         "padding": {
          "unit": "px",
          "top": "0",
-         "right": "20",
-         "bottom": "18",
-         "left": "20",
-         "isLinked": false
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
         },
-        "background_background": "classic",
+        "background_background": "slideshow",
+        "background_slideshow_gallery": [
+         {
+          "id": 2747,
+          "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-stained-deck-rail.jpg"
+         },
+         {
+          "id": 2753,
+          "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-covered-deck-log-rail.jpg"
+         },
+         {
+          "id": 2746,
+          "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-log-home-deck.jpg"
+         }
+        ],
+        "background_slideshow_loop": "yes",
+        "background_slideshow_slide_duration": 5000,
+        "background_slideshow_slide_transition": "fade",
+        "background_slideshow_transition_duration": 1200,
+        "background_slideshow_background_size": "cover",
+        "background_slideshow_background_position": "center center",
+        "background_slideshow_lazyload": "",
         "background_color": "#3A281B",
-        "background_position": "center center",
-        "background_size": "cover",
-        "background_repeat": "no-repeat",
-        "flex_justify_content": "flex-end",
         "css_classes": "tn-photo",
+        "_attributes": "role|img\naria-label|Freshly stained deck and log railing / Covered deck with stained log railing / Stained deck on a log home",
         "min_height": {
          "unit": "px",
          "size": 480,
@@ -613,13 +631,6 @@
          "unit": "px",
          "size": 280,
          "sizes": []
-        },
-        "background_image": {
-         "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-stained-deck-rail.jpg",
-         "id": 2747,
-         "size": "",
-         "alt": "Freshly stained deck and log railing",
-         "source": "library"
         }
        },
        "elements": []
@@ -629,7 +640,7 @@
    ]
   },
   {
-   "id": "7642601",
+   "id": "37e447b",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -707,7 +718,7 @@
    },
    "elements": [
     {
-     "id": "76b7fb8",
+     "id": "2878c0b",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -814,7 +825,7 @@
      },
      "elements": [
       {
-       "id": "a30b1eb",
+       "id": "99f95cc",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -865,7 +876,7 @@
        },
        "elements": [
         {
-         "id": "2f8c686",
+         "id": "9e469e6",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -913,7 +924,7 @@
          "elements": []
         },
         {
-         "id": "5495c05",
+         "id": "c14358c",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -945,7 +956,7 @@
        ]
       },
       {
-       "id": "b218dd9",
+       "id": "12eaa91",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1038,7 +1049,7 @@
        },
        "elements": [
         {
-         "id": "8543ade",
+         "id": "d4d92cd",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1069,7 +1080,7 @@
          "elements": []
         },
         {
-         "id": "5b20cf9",
+         "id": "400a006",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1106,7 +1117,7 @@
    ]
   },
   {
-   "id": "d3adb9e",
+   "id": "1b62fb0",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -1184,7 +1195,7 @@
    },
    "elements": [
     {
-     "id": "e74d762",
+     "id": "55580af",
      "elType": "widget",
      "widgetType": "heading",
      "isInner": false,
@@ -1232,7 +1243,7 @@
      "elements": []
     },
     {
-     "id": "bae9aee",
+     "id": "7b66b0d",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -1289,12 +1300,12 @@
       },
       "grid_columns_grid": {
        "unit": "fr",
-       "size": 4,
+       "size": 5,
        "sizes": []
       },
       "grid_columns_grid_laptop": {
        "unit": "fr",
-       "size": 4,
+       "size": 3,
        "sizes": []
       },
       "grid_columns_grid_tablet": {
@@ -1335,11 +1346,11 @@
        "unit": "px",
        "size": 0
       },
-      "custom_css": "selector{position:relative;}selector > .e-con{position:relative;padding:56px 48px 60px !important;background-color:rgba(42,54,47,0.8);transition:background-color .35s ease;}selector > .e-con:hover{background-color:rgba(32,42,37,0.86);}selector > .e-con::before{content:'' !important;display:block;position:absolute;top:0;bottom:0;left:0;right:auto;width:1px;height:auto;background:rgba(242,236,227,0.07);opacity:1;pointer-events:none;border:0;}selector > .e-con::after{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:rgba(242,236,227,0.07);pointer-events:none;}selector::before{content:'' !important;display:block;position:absolute;top:0;bottom:0;right:0;left:auto;width:1px;height:auto;background:rgba(242,236,227,0.07);opacity:1;pointer-events:none;border:0;}selector::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(242,236,227,0.07);pointer-events:none;}@media (max-width:1359px){selector > .e-con{padding:48px 36px 52px !important;}}@media (max-width:600px){selector > .e-con{padding:40px 0 44px !important;}selector > .e-con::before,selector::before{display:none;}}"
+      "custom_css": "selector{position:relative;}selector > .e-con{position:relative;padding:56px 48px 60px !important;background-color:rgba(42,54,47,0.8);transition:background-color .35s ease;}selector > .e-con:hover{background-color:rgba(32,42,37,0.86);}selector > .e-con::before{content:'' !important;display:block;position:absolute;top:0;bottom:0;left:0;right:auto;width:1px;height:auto;background:rgba(242,236,227,0.07);opacity:1;pointer-events:none;border:0;}selector > .e-con::after{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:rgba(242,236,227,0.07);pointer-events:none;}selector::before{content:'' !important;display:block;position:absolute;top:0;bottom:0;right:0;left:auto;width:1px;height:auto;background:rgba(242,236,227,0.07);opacity:1;pointer-events:none;border:0;}selector::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(242,236,227,0.07);pointer-events:none;}@media (max-width:1359px){selector > .e-con{padding:48px 36px 52px !important;}}@media (max-width:600px){selector > .e-con{padding:40px 0 44px !important;}selector > .e-con::before,selector::before{display:none;}}@media (min-width:1360px){selector > .e-con{padding:48px 32px 52px !important;}}"
      },
      "elements": [
       {
-       "id": "64447a8",
+       "id": "44d4b99",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1390,7 +1401,7 @@
        },
        "elements": [
         {
-         "id": "158f7eb",
+         "id": "6479cbe",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1416,12 +1427,12 @@
          "elements": []
         },
         {
-         "id": "9cbb609",
+         "id": "482ae16",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
          "settings": {
-          "title": "Walkthrough &amp; written estimate",
+          "title": "Inspect &amp; repair",
           "header_size": "h3",
           "title_color": "#F2ECE3",
           "typography_typography": "custom",
@@ -1442,12 +1453,12 @@
          "elements": []
         },
         {
-         "id": "c76a129",
+         "id": "86a5920",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>We look at the work in person, talk through colors and products, and give you a clear written estimate with no hidden charges.</p>",
+          "editor": "<p>We check boards, posts, beams and railings for rot or damage, and replace what needs it.</p>",
           "text_color": "#C9D1C4",
           "paragraph_spacing": {
            "unit": "px",
@@ -1474,7 +1485,7 @@
        ]
       },
       {
-       "id": "285251b",
+       "id": "c49cb06",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1525,7 +1536,7 @@
        },
        "elements": [
         {
-         "id": "bc92ece",
+         "id": "ab2831e",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1551,12 +1562,12 @@
          "elements": []
         },
         {
-         "id": "78df7da",
+         "id": "bc53184",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
          "settings": {
-          "title": "Protect &amp; prepare",
+          "title": "Strip &amp; clean",
           "header_size": "h3",
           "title_color": "#F2ECE3",
           "typography_typography": "custom",
@@ -1577,12 +1588,12 @@
          "elements": []
         },
         {
-         "id": "663af47",
+         "id": "3bb8159",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>Floors, furnishings, fixtures and landscaping are covered. Surfaces are cleaned, repaired and prepped to the manufacturer's specifications.</p>",
+          "editor": "<p>Old, failing stain is removed and the wood is cleaned and brightened.</p>",
           "text_color": "#C9D1C4",
           "paragraph_spacing": {
            "unit": "px",
@@ -1609,7 +1620,7 @@
        ]
       },
       {
-       "id": "8ea3a36",
+       "id": "7ac3124",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1660,7 +1671,7 @@
        },
        "elements": [
         {
-         "id": "bdde68d",
+         "id": "5f37fdf",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1686,12 +1697,12 @@
          "elements": []
         },
         {
-         "id": "d464352",
+         "id": "2593845",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
          "settings": {
-          "title": "Apply the finish",
+          "title": "Sand",
           "header_size": "h3",
           "title_color": "#F2ECE3",
           "typography_typography": "custom",
@@ -1712,12 +1723,12 @@
          "elements": []
         },
         {
-         "id": "fc42c96",
+         "id": "a14fe82",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>Premium coatings applied the right way, with enough coats for our dry, high-altitude climate. When we spray, we back-brush for a proper bond.</p>",
+          "editor": "<p>Raised grain and splinters are sanded smooth so the new stain soaks in evenly.</p>",
           "text_color": "#C9D1C4",
           "paragraph_spacing": {
            "unit": "px",
@@ -1744,7 +1755,7 @@
        ]
       },
       {
-       "id": "b20b643",
+       "id": "a6ccaff",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1795,7 +1806,7 @@
        },
        "elements": [
         {
-         "id": "f896319",
+         "id": "c63a6bc",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1821,12 +1832,12 @@
          "elements": []
         },
         {
-         "id": "bd9ea62",
+         "id": "9594bce",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
          "settings": {
-          "title": "Clean up &amp; walk through",
+          "title": "Stain",
           "header_size": "h3",
           "title_color": "#F2ECE3",
           "typography_typography": "custom",
@@ -1847,12 +1858,12 @@
          "elements": []
         },
         {
-         "id": "e8ec586",
+         "id": "be5f364",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>We clean up every day, then walk the finished job with you before we call it done. Your project lead is your contact the whole way.</p>",
+          "editor": "<p>A penetrating stain goes on the decking, railings and stairs. Siding and landscaping are protected.</p>",
           "text_color": "#C9D1C4",
           "paragraph_spacing": {
            "unit": "px",
@@ -1877,13 +1888,148 @@
          "elements": []
         }
        ]
+      },
+      {
+       "id": "173ef47",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "Process / Step 5",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "16",
+         "row": "16",
+         "isLinked": true,
+         "unit": "px",
+         "size": 16
+        },
+        "flex_gap_laptop": {
+         "column": "16",
+         "row": "16",
+         "isLinked": true,
+         "unit": "px",
+         "size": 16
+        },
+        "flex_gap_tablet": {
+         "column": "16",
+         "row": "16",
+         "isLinked": true,
+         "unit": "px",
+         "size": 16
+        },
+        "flex_gap_mobile": {
+         "column": "16",
+         "row": "16",
+         "isLinked": true,
+         "unit": "px",
+         "size": 16
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "9f24f14",
+         "elType": "widget",
+         "widgetType": "heading",
+         "isInner": false,
+         "settings": {
+          "title": "05",
+          "header_size": "div",
+          "title_color": "#C68B4E",
+          "typography_typography": "custom",
+          "typography_font_family": "Young Serif",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 29,
+           "sizes": []
+          },
+          "typography_font_weight": "400",
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1,
+           "sizes": []
+          },
+          "_title": "Process / Step 5 / Number"
+         },
+         "elements": []
+        },
+        {
+         "id": "321cd72",
+         "elType": "widget",
+         "widgetType": "heading",
+         "isInner": false,
+         "settings": {
+          "title": "Maintain",
+          "header_size": "h3",
+          "title_color": "#F2ECE3",
+          "typography_typography": "custom",
+          "typography_font_family": "Young Serif",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 24,
+           "sizes": []
+          },
+          "typography_font_weight": "400",
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.15,
+           "sizes": []
+          },
+          "_title": "Process / Step 5 / Title (H3)"
+         },
+         "elements": []
+        },
+        {
+         "id": "2ba98d0",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "isInner": false,
+         "settings": {
+          "editor": "<p>We tell you when the next maintenance coat is due, so the deck never gets back to where it started.</p>",
+          "text_color": "#C9D1C4",
+          "paragraph_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_typography": "custom",
+          "typography_font_family": "Manrope",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 15,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.75,
+           "sizes": []
+          },
+          "custom_css": "selector p:last-child{margin-block-end:0;}selector{max-width:360px !important;}",
+          "_title": "Process / Step 5 / Text"
+         },
+         "elements": []
+        }
+       ]
       }
      ]
     }
    ]
   },
   {
-   "id": "fc4292b",
+   "id": "b9bdbbe",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -1961,7 +2107,7 @@
    },
    "elements": [
     {
-     "id": "1f5e378",
+     "id": "b86b276",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -2068,7 +2214,7 @@
      },
      "elements": [
       {
-       "id": "9445d1a",
+       "id": "9cdc06e",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2119,7 +2265,7 @@
        },
        "elements": [
         {
-         "id": "9be19af",
+         "id": "3f6d148",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -2169,7 +2315,7 @@
        ]
       },
       {
-       "id": "6498130",
+       "id": "88845e1",
        "elType": "widget",
        "widgetType": "icon-list",
        "isInner": false,
@@ -2183,7 +2329,7 @@
         "text_color_hover": "#D9A66B",
         "icon_list": [
          {
-          "_id": "45bcdf3",
+          "_id": "cbf7d98",
           "text": "Log Home Staining &amp; Restoration",
           "link": {
            "url": "/log-home-staining-restoration/",
@@ -2196,7 +2342,7 @@
           }
          },
          {
-          "_id": "7ca7dc2",
+          "_id": "936fe72",
           "text": "Chinking &amp; Check Sealing",
           "link": {
            "url": "/chinking-check-sealing/",
@@ -2209,7 +2355,7 @@
           }
          },
          {
-          "_id": "6a272fc",
+          "_id": "4b3a03b",
           "text": "Rot Repair &amp; Prevention",
           "link": {
            "url": "/rot-repair-prevention/",
@@ -2222,7 +2368,7 @@
           }
          },
          {
-          "_id": "b5f218e",
+          "_id": "f913f8d",
           "text": "Media Blasting",
           "link": {
            "url": "/media-blasting/",
@@ -2266,7 +2412,7 @@
    ]
   },
   {
-   "id": "c3a2159",
+   "id": "515e973",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -2362,7 +2508,7 @@
    },
    "elements": [
     {
-     "id": "9f1579f",
+     "id": "8acd1f7",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -2414,7 +2560,7 @@
      },
      "elements": [
       {
-       "id": "7656e63",
+       "id": "675d36c",
        "elType": "widget",
        "widgetType": "heading",
        "isInner": false,
@@ -2463,12 +2609,12 @@
        "elements": []
       },
       {
-       "id": "c974a4a",
+       "id": "67f36ca",
        "elType": "widget",
        "widgetType": "text-editor",
        "isInner": false,
        "settings": {
-        "editor": "<p>Free written estimates across the Vail, Roaring Fork and Eagle valleys. We'll call within one business day to set up a walkthrough.</p>",
+        "editor": "<p>Free written estimates across the Vail, Roaring Fork and Grand valleys. We'll call within one business day to set up a walkthrough.</p>",
         "text_color": "#D7CFC4",
         "paragraph_spacing": {
          "unit": "px",
@@ -2494,7 +2640,7 @@
        "elements": []
       },
       {
-       "id": "545db50",
+       "id": "ab4a8d0",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2548,7 +2694,7 @@
        },
        "elements": [
         {
-         "id": "3c47ba6",
+         "id": "68f0080",
          "elType": "widget",
          "widgetType": "button",
          "isInner": false,
@@ -2600,7 +2746,7 @@
          "elements": []
         },
         {
-         "id": "12b1237",
+         "id": "615c8a2",
          "elType": "widget",
          "widgetType": "button",
          "isInner": false,

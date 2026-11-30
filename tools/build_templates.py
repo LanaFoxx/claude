@@ -427,6 +427,10 @@ _TEETH_SVG = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' view
 CONTRAST_CSS = ("<style>.tn-contrast .elementor-heading-title{font-weight:%d;}"
                 ".tn-contrast .elementor-heading-title b{font-weight:%d;}" % CONTRAST_WEIGHTS
                 + "h1,h2,h3,.elementor-heading-title,.elementor-testimonial__text{font-synthesis:none;}"
+                + ".elementor-upload-field::file-selector-button{margin-right:14px;border:0;border-radius:999px;"
+                  "background:#14110E;color:#F2ECE3;font:600 13px/1 Manrope,sans-serif;padding:10px 16px;cursor:pointer;}"
+                  ".elementor-upload-field::-webkit-file-upload-button{margin-right:14px;border:0;border-radius:999px;"
+                  "background:#14110E;color:#F2ECE3;font:600 13px/1 Manrope,sans-serif;padding:10px 16px;cursor:pointer;}"
                 + ".tn-teeth .elementor-heading-title::before{content:'';display:block;width:192px;height:22px;"
                   "margin:0 0 24px;background:url(\"" + _TEETH_SVG + "\") repeat-x left bottom/32px 22px;}"
                   ".tn-teeth-c .elementor-heading-title::before{margin-left:auto;margin-right:auto;}"
@@ -685,7 +689,7 @@ def build_footer():
         text("Footer / Areas / Text",
              "<p>Based in Gypsum, serving Colorado's Central Mountains:</p>"
              "<p>Aspen, Vail, Carbondale, Glenwood Springs, Snowmass, Beaver Creek, Edwards, Basalt, Avon, "
-             "Eagle, Gypsum, Breckenridge and surrounding areas.</p>",
+             "Eagle, Gypsum, Breckenridge, Telluride, the Grand Valley and surrounding areas.</p>",
              color=DRIFT, size=14, lh=1.7, para_gap=12, max_w=300, pretty=False),
         text_link("Footer / Areas / Link", "Service area →", "/areas-we-serve/", size=14)], gap=16)
 
@@ -879,8 +883,7 @@ def build_hero():
          grid("Hero / Intro Row", [
              text("Hero / Subline",
                   "<p>High-end interior and exterior painting, plus log and timber home staining, "
-                  "restoration and chinking, from Vail to Aspen. Part of the Top Notch team you've "
-                  "trusted to maintain your log home and deck since 1999.</p>",
+                  "restoration and chinking, from Vail to Aspen. Backed by a company that has worked on log and timber homes in these valleys since 1999.</p>",
                   color=HERO_TEXT, size=(19, 18, 18, 17), lh=1.65, max_w=760, pretty=False,
                   custom_css="selector p{text-wrap:pretty;}"),
              container("Hero / Actions",
@@ -1014,11 +1017,11 @@ WHY_GRID_LINES = (
 
 # ------------------------------------------------------------------ Featured projects (Option C)
 FEATURED = [
-    ("Popcorn ceiling to smooth finish", "Interior painting", "#33261C", "Our project photo: smooth ceiling",
-     "tn-ceiling-smooth-beams"),
-    ("Full exterior repaint", "Exterior painting", "#222B25", "Our project photo: exterior repaint", "tn-ext-after"),
     ("Log home restain", "Log &amp; timber staining", "#3A281B", "Our project photo: log home restain",
      "tn-log-home-restained"),
+    ("Full exterior repaint", "Exterior painting", "#222B25", "Our project photo: exterior repaint", "tn-ext-after"),
+    ("Popcorn ceiling to smooth finish", "Interior painting", "#33261C", "Our project photo: smooth ceiling",
+     "tn-ceiling-smooth-beams"),
 ]
 DIM = "#8F867B"
 
@@ -1197,6 +1200,9 @@ REVIEWS = {
     "lee": ("As promised, the work done on our house not only met and exceeded our expectations in quality and "
             "appearance but it was completed within the time frame that was proposed.", "Lee F.", "Gypsum",
             "Log home refinishing"),
+    "david": ("Top Notch was the vendor of choice to replace structural and decorative logwork on this project and "
+              "they have performed in an expedient manner and have produced an exceptional product at a fair price.",
+              "David M., project manager", "Aspen Construction", "Snowmass Village project"),
     "hervey": ("They took an old, rotting deck and restored it so beautifully that we will be able to enjoy it "
                "for decades to come.", "Hervey L., architect", "Grand Lake", "Deck restoration &amp; rot repair"),
 }
@@ -1233,7 +1239,7 @@ def build_home():
             text_link("Who We Are / Read our story", "Read our story →", "/our-story/", color=DEEP,
                       underline=DEEP, hover=CHARRED)], gap=28),
         photo_slot("Who We Are / Photo", "#3A281B", 560, "Photo: Logworks crew on a log or timber build",
-                   image="tn-crew-log-wall"),
+                   image="tn-log-home-finished-windows"),
     ], cols=(2, 2, 1, 1), gap_col=(101, 91, 69, 48), grid_align_items="center",
         flex_align_items="center")], bg=BONE)
 
@@ -1313,7 +1319,7 @@ def build_home():
         **(dict(wood_texture(SPRUCE, 0.75), background_background="classic", background_color=SPRUCE,
                 background_attachment="fixed") if TEXTURE else {}))
     away = container("Away for the Season", [grid("Away / Layout", [
-        photo_slot("Away / Photo", "#2A3236", 640, "Photo: mountain home in snow, lights on", image="deck"),
+        photo_slot("Away / Photo", "#2A3236", 640, "Photo: mountain home in snow, lights on", image="tn-log-home-snow"),
         away_text], cols=(2, 2, 1, 1), gap_col=0)],
         top=True, html_tag="section", background_background="classic", background_color=SPRUCE)
 
@@ -1406,7 +1412,7 @@ def estimate_section(page="home"):
         {"_id": eid(), "custom_id": "town", "field_type": "select", "field_label": "Town",
          "required": "true", "width": "50", "width_mobile": "50",
          "field_options": "Select a town|\nAspen\nSnowmass\nBasalt\nCarbondale\nGlenwood Springs\n"
-                          "Vail\nBeaver Creek\nAvon\nEdwards\nEagle\nGypsum\nBreckenridge\nOther"},
+                          "Vail\nBeaver Creek\nAvon\nEdwards\nEagle\nGypsum\nBreckenridge\nTelluride\nGrand Valley\nOther"},
         {"_id": eid(), "custom_id": "need", "field_type": "select",
          "field_label": "How can we help?" if is_home else "What do you need?",
          "required": "true", "width": "100",
@@ -1415,9 +1421,17 @@ def estimate_section(page="home"):
                           "Interior painting\nExterior painting\n"
                           "Cabinets / trim / specialty finish\nLog home staining / restoration\n"
                           "Chinking / check sealing\nRot repair\nDeck staining\nMedia blasting\nCommercial / HOA"},
-    ] + ([{"_id": eid(), "custom_id": "message", "field_type": "textarea", "field_label": "Message",
-           "placeholder": "Tell us about your project, the more detail, the better.",
-           "required": "", "width": "100", "rows": 5}] if is_home else [])
+    ] + [{"_id": eid(), "custom_id": "message", "field_type": "textarea",
+          "field_label": "Message" if is_home else "Tell us about your project",
+          "placeholder": "Tell us about your project, the more detail, the better." if is_home
+          else "The more detail, the better.", "required": "", "width": "100", "rows": 5}] + ([] if is_home else [
+        {"_id": eid(), "custom_id": "photos", "field_type": "upload", "field_label": "Upload photos (optional)",
+         "required": "", "width": "100", "file_sizes": "15", "file_types": "jpg,jpeg,png,heic,webp,pdf",
+         "allow_multiple_upload": "yes", "max_files": 8}]) + [
+        {"_id": eid(), "custom_id": "heard", "field_type": "select", "field_label": "How did you hear about us?",
+         "required": "", "width": "100",
+         "field_options": "Choose one|\nGoogle\nFacebook / Instagram\nReferral from a friend or neighbor\n"
+                          "Repeat customer\nBuilder or property manager\nSaw our crew or truck\nOther"}]
     chevron = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' "
                "viewBox='0 0 24 24' fill='none' stroke='%235B5046' stroke-width='1.8'%3E%3Cpath "
                "d='M6 9l6 6 6-6'/%3E%3C/svg%3E")
@@ -1439,6 +1453,11 @@ def estimate_section(page="home"):
         "selector .elementor-mark-required .elementor-field-label:after{color:#5B5046;}"
         "selector .e-form__buttons{margin-top:12px;}"
         "selector .elementor-field::placeholder{color:#857A6E;opacity:1;}"
+        "selector .elementor-field-type-upload input[type=file]{width:100%;background:#E8E0D4;border:1px dashed #B9AD9E;"
+        "border-radius:4px;padding:34px 18px 16px;font-size:14px;color:#5B5046;cursor:pointer;}"
+        "selector .elementor-field-type-upload input[type=file]::file-selector-button{margin-right:14px;border:0;"
+        "border-radius:999px;background:#14110E;color:#F2ECE3;font:600 13px/1 Manrope,sans-serif;padding:10px 16px;"
+        "cursor:pointer;}"
         "selector .e-form__buttons .elementor-button{min-height:60px;}"
         "@media (max-width:535px){selector .elementor-field-group:not(.elementor-field-type-submit){width:100% !important;"
         "flex-basis:100% !important;max-width:100% !important;}}"

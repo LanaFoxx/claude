@@ -4,7 +4,7 @@
  "type": "page",
  "content": [
   {
-   "id": "91f8c04",
+   "id": "3606799",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -88,7 +88,7 @@
    },
    "elements": [
     {
-     "id": "5e564cb",
+     "id": "ded8c28",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -139,7 +139,7 @@
      },
      "elements": [
       {
-       "id": "32a60b4",
+       "id": "a606025",
        "elType": "widget",
        "widgetType": "heading",
        "isInner": false,
@@ -186,7 +186,7 @@
        "elements": []
       },
       {
-       "id": "d88f63d",
+       "id": "5e564cb",
        "elType": "widget",
        "widgetType": "text-editor",
        "isInner": false,
@@ -216,7 +216,7 @@
        "elements": []
       },
       {
-       "id": "a606025",
+       "id": "73f1bbb",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -269,7 +269,7 @@
        },
        "elements": [
         {
-         "id": "d84c188",
+         "id": "91f8c04",
          "elType": "widget",
          "widgetType": "button",
          "isInner": false,
@@ -334,7 +334,7 @@
          "elements": []
         },
         {
-         "id": "fa3e7f7",
+         "id": "797b65c",
          "elType": "widget",
          "widgetType": "button",
          "isInner": false,

@@ -742,7 +742,7 @@
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>Based in Gypsum, serving Colorado's Central Mountains:</p><p>Aspen, Vail, Carbondale, Glenwood Springs, Snowmass, Beaver Creek, Edwards, Basalt, Avon, Eagle, Gypsum, Breckenridge and surrounding areas.</p>",
+          "editor": "<p>Based in Gypsum, serving Colorado's Central Mountains:</p><p>Aspen, Vail, Carbondale, Glenwood Springs, Snowmass, Beaver Creek, Edwards, Basalt, Avon, Eagle, Gypsum, Breckenridge, Telluride, the Grand Valley and surrounding areas.</p>",
           "text_color": "#B3A99C",
           "paragraph_spacing": {
            "unit": "px",

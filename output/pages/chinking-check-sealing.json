@@ -4,7 +4,7 @@
  "type": "page",
  "content": [
   {
-   "id": "c452797",
+   "id": "424ce2d",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -82,7 +82,7 @@
    },
    "elements": [
     {
-     "id": "f1dfffe",
+     "id": "3d3f0bf",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -189,7 +189,7 @@
      },
      "elements": [
       {
-       "id": "93d6877",
+       "id": "772f8da",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -241,7 +241,7 @@
        },
        "elements": [
         {
-         "id": "9a02390",
+         "id": "f83811e",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -272,7 +272,7 @@
          "elements": []
         },
         {
-         "id": "350e0c1",
+         "id": "f5ea919",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -320,7 +320,7 @@
          "elements": []
         },
         {
-         "id": "39f7d73",
+         "id": "c94e23d",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -365,7 +365,7 @@
          "elements": []
         },
         {
-         "id": "2ddfe2b",
+         "id": "8e41fad",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -418,7 +418,7 @@
          },
          "elements": [
           {
-           "id": "1746681",
+           "id": "b8347fb",
            "elType": "widget",
            "widgetType": "button",
            "isInner": false,
@@ -470,7 +470,7 @@
            "elements": []
           },
           {
-           "id": "f31f0b4",
+           "id": "eb74d2f",
            "elType": "widget",
            "widgetType": "button",
            "isInner": false,
@@ -539,7 +539,7 @@
        ]
       },
       {
-       "id": "baee910",
+       "id": "604d7d9",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -615,10 +615,10 @@
          "sizes": []
         },
         "background_image": {
-         "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-log-home-stained-windows.jpg",
-         "id": 2745,
+         "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-log-cabin-chinked.jpg",
+         "id": 2845,
          "size": "",
-         "alt": "Stained log and timber home with tall windows",
+         "alt": "Restored log cabin with new chinking",
          "source": "library"
         }
        },
@@ -629,7 +629,7 @@
    ]
   },
   {
-   "id": "5d7a640",
+   "id": "d2425fc",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -707,7 +707,7 @@
    },
    "elements": [
     {
-     "id": "6e35055",
+     "id": "693a593",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -814,7 +814,7 @@
      },
      "elements": [
       {
-       "id": "e7879ce",
+       "id": "ed8c1b6",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -865,7 +865,7 @@
        },
        "elements": [
         {
-         "id": "b4b62e0",
+         "id": "de6ec4a",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -913,7 +913,7 @@
          "elements": []
         },
         {
-         "id": "d44de1c",
+         "id": "8687a07",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -945,7 +945,7 @@
        ]
       },
       {
-       "id": "20481df",
+       "id": "fb74268",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1038,7 +1038,7 @@
        },
        "elements": [
         {
-         "id": "6fe2fe3",
+         "id": "c06cdc6",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1069,7 +1069,7 @@
          "elements": []
         },
         {
-         "id": "108297e",
+         "id": "485d1c9",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1106,7 +1106,7 @@
    ]
   },
   {
-   "id": "5d2ecb6",
+   "id": "e5ece6d",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -1184,7 +1184,7 @@
    },
    "elements": [
     {
-     "id": "5337dda",
+     "id": "5483559",
      "elType": "widget",
      "widgetType": "heading",
      "isInner": false,
@@ -1232,7 +1232,7 @@
      "elements": []
     },
     {
-     "id": "adf0bdd",
+     "id": "64379b7",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -1339,7 +1339,7 @@
      },
      "elements": [
       {
-       "id": "a97898f",
+       "id": "e4e5205",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1390,7 +1390,7 @@
        },
        "elements": [
         {
-         "id": "475850f",
+         "id": "d984e3c",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1416,12 +1416,12 @@
          "elements": []
         },
         {
-         "id": "9839cef",
+         "id": "69a071a",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
          "settings": {
-          "title": "Walkthrough &amp; written estimate",
+          "title": "Inspect",
           "header_size": "h3",
           "title_color": "#F2ECE3",
           "typography_typography": "custom",
@@ -1442,12 +1442,12 @@
          "elements": []
         },
         {
-         "id": "377b5be",
+         "id": "78e217f",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>We look at the work in person, talk through colors and products, and give you a clear written estimate with no hidden charges.</p>",
+          "editor": "<p>We walk the home with you and use thermal imaging to find where air is getting in. We check existing chinking, gaps around windows and doors, and upward-facing checks in the logs.</p>",
           "text_color": "#C9D1C4",
           "paragraph_spacing": {
            "unit": "px",
@@ -1474,7 +1474,7 @@
        ]
       },
       {
-       "id": "2b34733",
+       "id": "467f02f",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1525,7 +1525,7 @@
        },
        "elements": [
         {
-         "id": "ac2a2dc",
+         "id": "dda11ec",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1551,12 +1551,12 @@
          "elements": []
         },
         {
-         "id": "4f87175",
+         "id": "a701477",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
          "settings": {
-          "title": "Protect &amp; prepare",
+          "title": "Prepare the joints",
           "header_size": "h3",
           "title_color": "#F2ECE3",
           "typography_typography": "custom",
@@ -1577,12 +1577,12 @@
          "elements": []
         },
         {
-         "id": "3063e84",
+         "id": "71b2590",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>Floors, furnishings, fixtures and landscaping are covered. Surfaces are cleaned, repaired and prepped to the manufacturer's specifications.</p>",
+          "editor": "<p>Failed or loose chinking is removed and joints are cleaned. Backer rod is installed so the new chinking bonds properly and can flex as the logs move. Gaps are packed with copper wool to keep rodents out.</p>",
           "text_color": "#C9D1C4",
           "paragraph_spacing": {
            "unit": "px",
@@ -1609,7 +1609,7 @@
        ]
       },
       {
-       "id": "efbcfb2",
+       "id": "a10ab84",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1660,7 +1660,7 @@
        },
        "elements": [
         {
-         "id": "6387d29",
+         "id": "37855a3",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1686,12 +1686,12 @@
          "elements": []
         },
         {
-         "id": "8c0c704",
+         "id": "811166c",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
          "settings": {
-          "title": "Apply the finish",
+          "title": "Chink &amp; seal",
           "header_size": "h3",
           "title_color": "#F2ECE3",
           "typography_typography": "custom",
@@ -1712,12 +1712,12 @@
          "elements": []
         },
         {
-         "id": "2b7e243",
+         "id": "ce372c5",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>Premium coatings applied the right way, with enough coats for our dry, high-altitude climate. When we spray, we back-brush for a proper bond.</p>",
+          "editor": "<p>Chinking is applied in your chosen color to the manufacturer's specifications. Upward-facing checks are sealed with chinking or color-matched log caulk.</p>",
           "text_color": "#C9D1C4",
           "paragraph_spacing": {
            "unit": "px",
@@ -1744,7 +1744,7 @@
        ]
       },
       {
-       "id": "71963ad",
+       "id": "7e69634",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1795,7 +1795,7 @@
        },
        "elements": [
         {
-         "id": "e6511f5",
+         "id": "b826c06",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1821,7 +1821,7 @@
          "elements": []
         },
         {
-         "id": "ca040a9",
+         "id": "cc71bb9",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1847,12 +1847,12 @@
          "elements": []
         },
         {
-         "id": "22b8b80",
+         "id": "30a958f",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>We clean up every day, then walk the finished job with you before we call it done. Your project lead is your contact the whole way.</p>",
+          "editor": "<p>Joints are tooled smooth, the site is cleaned, and we walk the finished work with you.</p>",
           "text_color": "#C9D1C4",
           "paragraph_spacing": {
            "unit": "px",
@@ -1883,7 +1883,308 @@
    ]
   },
   {
-   "id": "94d9ab1",
+   "id": "ede56d3",
+   "elType": "container",
+   "isInner": false,
+   "settings": {
+    "_title": "FAQ",
+    "content_width": "boxed",
+    "flex_direction": "column",
+    "flex_gap": {
+     "column": "0",
+     "row": "0",
+     "isLinked": true,
+     "unit": "px",
+     "size": 0
+    },
+    "flex_gap_laptop": {
+     "column": "0",
+     "row": "0",
+     "isLinked": true,
+     "unit": "px",
+     "size": 0
+    },
+    "flex_gap_tablet": {
+     "column": "0",
+     "row": "0",
+     "isLinked": true,
+     "unit": "px",
+     "size": 0
+    },
+    "flex_gap_mobile": {
+     "column": "0",
+     "row": "0",
+     "isLinked": true,
+     "unit": "px",
+     "size": 0
+    },
+    "boxed_width": {
+     "unit": "px",
+     "size": 1280,
+     "sizes": []
+    },
+    "padding": {
+     "unit": "px",
+     "top": "128",
+     "right": "48",
+     "bottom": "128",
+     "left": "48",
+     "isLinked": false
+    },
+    "padding_laptop": {
+     "unit": "px",
+     "top": "117",
+     "right": "48",
+     "bottom": "117",
+     "left": "48",
+     "isLinked": false
+    },
+    "padding_tablet": {
+     "unit": "px",
+     "top": "88",
+     "right": "32",
+     "bottom": "88",
+     "left": "32",
+     "isLinked": false
+    },
+    "padding_mobile": {
+     "unit": "px",
+     "top": "80",
+     "right": "20",
+     "bottom": "80",
+     "left": "20",
+     "isLinked": false
+    },
+    "background_background": "classic",
+    "background_color": "#F2ECE3",
+    "html_tag": "section"
+   },
+   "elements": [
+    {
+     "id": "e757944",
+     "elType": "container",
+     "isInner": true,
+     "settings": {
+      "_title": "FAQ / Layout",
+      "content_width": "full",
+      "flex_direction": "column",
+      "flex_gap": {
+       "column": "96",
+       "row": "32",
+       "isLinked": false,
+       "unit": "px",
+       "size": 96
+      },
+      "flex_gap_laptop": {
+       "column": "72",
+       "row": "32",
+       "isLinked": false,
+       "unit": "px",
+       "size": 72
+      },
+      "flex_gap_tablet": {
+       "column": "48",
+       "row": "32",
+       "isLinked": false,
+       "unit": "px",
+       "size": 48
+      },
+      "flex_gap_mobile": {
+       "column": "40",
+       "row": "32",
+       "isLinked": false,
+       "unit": "px",
+       "size": 40
+      },
+      "width": {
+       "unit": "%",
+       "size": 100,
+       "sizes": []
+      },
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      },
+      "container_type": "grid",
+      "grid_auto_flow": "row",
+      "grid_rows_grid": {
+       "unit": "custom",
+       "size": "auto",
+       "sizes": []
+      },
+      "grid_columns_grid": {
+       "unit": "custom",
+       "size": "minmax(0,1fr) minmax(0,1.8fr)",
+       "sizes": []
+      },
+      "grid_columns_grid_laptop": {
+       "unit": "custom",
+       "size": "minmax(0,1fr) minmax(0,1.8fr)",
+       "sizes": []
+      },
+      "grid_columns_grid_tablet": {
+       "unit": "custom",
+       "size": "1fr",
+       "sizes": []
+      },
+      "grid_columns_grid_mobile": {
+       "unit": "custom",
+       "size": "1fr",
+       "sizes": []
+      },
+      "grid_gaps": {
+       "column": "96",
+       "row": "32",
+       "isLinked": false,
+       "unit": "px",
+       "size": 96
+      },
+      "grid_gaps_laptop": {
+       "column": "72",
+       "row": "32",
+       "isLinked": false,
+       "unit": "px",
+       "size": 72
+      },
+      "grid_gaps_tablet": {
+       "column": "48",
+       "row": "32",
+       "isLinked": false,
+       "unit": "px",
+       "size": 48
+      },
+      "grid_gaps_mobile": {
+       "column": "40",
+       "row": "32",
+       "isLinked": false,
+       "unit": "px",
+       "size": 40
+      },
+      "grid_align_items": "start"
+     },
+     "elements": [
+      {
+       "id": "61edc8e",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "FAQ / Heading",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "0",
+         "row": "0",
+         "isLinked": true,
+         "unit": "px",
+         "size": 0
+        },
+        "flex_gap_laptop": {
+         "column": "0",
+         "row": "0",
+         "isLinked": true,
+         "unit": "px",
+         "size": 0
+        },
+        "flex_gap_tablet": {
+         "column": "0",
+         "row": "0",
+         "isLinked": true,
+         "unit": "px",
+         "size": 0
+        },
+        "flex_gap_mobile": {
+         "column": "0",
+         "row": "0",
+         "isLinked": true,
+         "unit": "px",
+         "size": 0
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "2e2b293",
+         "elType": "widget",
+         "widgetType": "heading",
+         "isInner": false,
+         "settings": {
+          "title": "<b>Common</b> questions",
+          "header_size": "h2",
+          "title_color": "#14110E",
+          "typography_typography": "custom",
+          "typography_font_family": "Young Serif",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 45,
+           "sizes": []
+          },
+          "typography_font_size_laptop": {
+           "unit": "px",
+           "size": 41,
+           "sizes": []
+          },
+          "typography_font_size_tablet": {
+           "unit": "px",
+           "size": 34,
+           "sizes": []
+          },
+          "typography_font_size_mobile": {
+           "unit": "px",
+           "size": 29,
+           "sizes": []
+          },
+          "typography_font_weight": "400",
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.04,
+           "sizes": []
+          },
+          "typography_letter_spacing": {
+           "unit": "px",
+           "size": -0.6,
+           "sizes": []
+          },
+          "custom_css": "selector .elementor-heading-title{text-wrap:balance;}selector{max-width:420px !important;}",
+          "_css_classes": "tn-teeth tn-contrast",
+          "_title": "FAQ / Title (H2)"
+         },
+         "elements": []
+        }
+       ]
+      },
+      {
+       "id": "5436734",
+       "elType": "widget",
+       "widgetType": "html",
+       "isInner": false,
+       "settings": {
+        "html": "<style>.tn-faq{border-top:1px solid #DCD2C4;}.tn-faq details{border-bottom:1px solid #DCD2C4;}.tn-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font:400 21px/1.3 'Young Serif',Georgia,serif;color:#14110E;}.tn-faq summary::-webkit-details-marker{display:none;}.tn-faq summary::after{content:'+';flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:1px solid #C9BFB1;display:flex;align-items:center;justify-content:center;font:400 22px/1 Manrope,sans-serif;color:#8A5A2B;transition:transform .25s ease;}.tn-faq details[open] summary::after{transform:rotate(45deg);}.tn-faq summary:hover{color:#8A5A2B;}.tn-faq summary:focus-visible{outline:2px solid #C68B4E;outline-offset:4px;}.tn-faq .a{padding:0 60px 26px 0;font:400 17px/1.75 Manrope,sans-serif;color:#5B5046;max-width:760px;}.tn-faq .a a{color:#8A5A2B;text-decoration:underline;text-underline-offset:3px;}@media (max-width:600px){.tn-faq summary{font-size:19px;padding:20px 0;}.tn-faq .a{padding-right:0;}}</style><div class=\"tn-faq\"><details><summary>Does chinking come in different colors?</summary><div class=\"a\">Yes. Chinking comes in a wide array of colors, so we can match your logs, your stain, or the look you want.</div></details><details><summary>Can upward-facing checks be filled with chinking?</summary><div class=\"a\">Yes, if you like that look. We also use colored log caulking that blends in with your stain color, if you'd rather not see the checks.</div></details><details><summary>Why do upward-facing checks need to be sealed?</summary><div class=\"a\">Checks that face up catch rain and snowmelt and hold moisture inside the log, which is how rot starts. Sealing them keeps the water out.</div></details><details><summary>Will chinking keep out mice, bats and insects?</summary><div class=\"a\">Yes. We pack gaps with copper wool to stop rodents, then seal over it with chinking, closing the openings pests use to get in.</div></details><details><summary>How long does chinking last?</summary><div class=\"a\">Properly installed synthetic chinking stays flexible and lasts for many years. Most chinking failures come from poor preparation or installation, which is why we follow the manufacturer's specifications every time.</div></details><details><summary>Can chinking be done at the same time as a restain?</summary><div class=\"a\">Yes. Many of our staining projects include chinking and check sealing, and doing them together saves you a separate project.</div></details><details><summary>When can chinking be done?</summary><div class=\"a\">Chinking needs mild, dry weather to cure properly, so it's scheduled during the warmer months.</div></details></div><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Does chinking come in different colors?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Chinking comes in a wide array of colors, so we can match your logs, your stain, or the look you want.\"}}, {\"@type\": \"Question\", \"name\": \"Can upward-facing checks be filled with chinking?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, if you like that look. We also use colored log caulking that blends in with your stain color, if you'd rather not see the checks.\"}}, {\"@type\": \"Question\", \"name\": \"Why do upward-facing checks need to be sealed?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Checks that face up catch rain and snowmelt and hold moisture inside the log, which is how rot starts. Sealing them keeps the water out.\"}}, {\"@type\": \"Question\", \"name\": \"Will chinking keep out mice, bats and insects?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. We pack gaps with copper wool to stop rodents, then seal over it with chinking, closing the openings pests use to get in.\"}}, {\"@type\": \"Question\", \"name\": \"How long does chinking last?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Properly installed synthetic chinking stays flexible and lasts for many years. Most chinking failures come from poor preparation or installation, which is why we follow the manufacturer's specifications every time.\"}}, {\"@type\": \"Question\", \"name\": \"Can chinking be done at the same time as a restain?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Many of our staining projects include chinking and check sealing, and doing them together saves you a separate project.\"}}, {\"@type\": \"Question\", \"name\": \"When can chinking be done?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Chinking needs mild, dry weather to cure properly, so it's scheduled during the warmer months.\"}}]}</script>",
+        "_title": "FAQ / Questions"
+       },
+       "elements": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "34ba1ce",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -1961,7 +2262,7 @@
    },
    "elements": [
     {
-     "id": "9e3b571",
+     "id": "64eefc4",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -2068,7 +2369,7 @@
      },
      "elements": [
       {
-       "id": "2e17b08",
+       "id": "537ccaf",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2119,7 +2420,7 @@
        },
        "elements": [
         {
-         "id": "b5c58c0",
+         "id": "81c76b6",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -2169,7 +2470,7 @@
        ]
       },
       {
-       "id": "2ef5d57",
+       "id": "4bfa9e9",
        "elType": "widget",
        "widgetType": "icon-list",
        "isInner": false,
@@ -2183,7 +2484,7 @@
         "text_color_hover": "#D9A66B",
         "icon_list": [
          {
-          "_id": "69095c1",
+          "_id": "353676a",
           "text": "Log Home Staining &amp; Restoration",
           "link": {
            "url": "/log-home-staining-restoration/",
@@ -2196,7 +2497,7 @@
           }
          },
          {
-          "_id": "8971084",
+          "_id": "9b8cc88",
           "text": "Rot Repair &amp; Prevention",
           "link": {
            "url": "/rot-repair-prevention/",
@@ -2209,7 +2510,7 @@
           }
          },
          {
-          "_id": "f8d4f58",
+          "_id": "b07affa",
           "text": "Deck Staining",
           "link": {
            "url": "/deck-staining/",
@@ -2222,7 +2523,7 @@
           }
          },
          {
-          "_id": "8fae0a6",
+          "_id": "54a73da",
           "text": "Media Blasting",
           "link": {
            "url": "/media-blasting/",
@@ -2266,7 +2567,7 @@
    ]
   },
   {
-   "id": "faed9e2",
+   "id": "8543ade",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -2362,7 +2663,7 @@
    },
    "elements": [
     {
-     "id": "84b8146",
+     "id": "a30b1eb",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -2414,7 +2715,7 @@
      },
      "elements": [
       {
-       "id": "4f3d26b",
+       "id": "9fb15a3",
        "elType": "widget",
        "widgetType": "heading",
        "isInner": false,
@@ -2463,12 +2764,12 @@
        "elements": []
       },
       {
-       "id": "e421f54",
+       "id": "d5bd74d",
        "elType": "widget",
        "widgetType": "text-editor",
        "isInner": false,
        "settings": {
-        "editor": "<p>Free written estimates across the Vail, Roaring Fork and Eagle valleys. We'll call within one business day to set up a walkthrough.</p>",
+        "editor": "<p>Free written estimates across the Vail, Roaring Fork and Grand valleys. We'll call within one business day to set up a walkthrough.</p>",
         "text_color": "#D7CFC4",
         "paragraph_spacing": {
          "unit": "px",
@@ -2494,7 +2795,7 @@
        "elements": []
       },
       {
-       "id": "e0b6389",
+       "id": "5b20cf9",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2548,7 +2849,7 @@
        },
        "elements": [
         {
-         "id": "6bd247b",
+         "id": "2f8c686",
          "elType": "widget",
          "widgetType": "button",
          "isInner": false,
@@ -2600,7 +2901,7 @@
          "elements": []
         },
         {
-         "id": "befc163",
+         "id": "5495c05",
          "elType": "widget",
          "widgetType": "button",
          "isInner": false,
