@@ -207,6 +207,11 @@ add_action( 'rest_api_init', function () {
 							$gs[] = dwdpe_sig( $x['text'] ?? '', $x['due'] ?? '' );
 							update_option( 'dwdpe_gone_sig', array_slice( array_values( array_unique( $gs ) ), -300 ), false );
 						}
+						if ( 'todos' === $kind && ( $x['id'] ?? '' ) === (string) $d['delete'] && preg_match( '/^trv[it]/', (string) $x['id'] ) ) { // a trip item deleted here stays off the list
+							$tg   = (array) get_option( 'dwdtr_gone', array() );
+							$tg[] = (string) $x['id'];
+							update_option( 'dwdtr_gone', array_slice( array_values( array_unique( $tg ) ), -500 ), false );
+						}
 						if ( 'todos' === $kind && ( $x['id'] ?? '' ) === (string) $d['delete'] && ! empty( $x['gtask'] ) ) {
 							$gone   = (array) get_option( 'dwdpe_gone', array() );
 							$gone[] = $x['gtask'];

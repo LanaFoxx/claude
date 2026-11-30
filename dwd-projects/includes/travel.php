@@ -72,8 +72,13 @@ function dwdtr_sync_todos() {
 		}
 	}
 	$changed = false;
+	$gone    = (array) get_option( 'dwdtr_gone', array() );
 	foreach ( $want as $id => $w ) {
 		$id = preg_replace( '/[^a-z0-9]/', '', strtolower( $id ) );
+		if ( in_array( $id, $gone, true ) ) { // deleted from the to-do list: leave it off
+			unset( $want[ $id ] );
+			continue;
+		}
 		if ( isset( $byId[ $id ] ) ) {
 			$x   = $todos[ $byId[ $id ] ];
 			$upd = array( 'text' => $w['text'], 'note' => $w['note'], 'due' => $w['due'], 'time' => $w['time'] );
