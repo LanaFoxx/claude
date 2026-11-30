@@ -52,8 +52,9 @@ public class DeskWidget extends AppWidgetProvider {
                 String json = null;
                 boolean failed = false;
                 if (!url.isEmpty()) {
-                    try { json = fetch(url); p.edit().putString("last", json).apply(); }
-                    catch (Exception e) { failed = true; }
+                    try { json = fetch(url); }
+                    catch (Exception e) { try { Thread.sleep(2500); json = fetch(url); } catch (Exception e2) { failed = true; } }
+                    if (json != null) { p.edit().putString("last", json).apply(); }
                 }
                 if (json == null) { json = p.getString("last", null); }
                 draw(app, json, url.isEmpty(), failed);
@@ -66,7 +67,7 @@ public class DeskWidget extends AppWidgetProvider {
         c.setConnectTimeout(10000);
         c.setReadTimeout(15000);
         c.setRequestProperty("Accept", "application/json");
-        c.setRequestProperty("User-Agent", "DreamDeskWidget/1.0 (Android)");
+        c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36 DreamDeskWidget/1.1");
         int code = c.getResponseCode();
         if (code != 200) { throw new Exception("HTTP " + code); }
         StringBuilder sb = new StringBuilder();
@@ -78,11 +79,21 @@ public class DeskWidget extends AppWidgetProvider {
         return s;
     }
 
+    /** $106,312 -> "$106.3k" so it never truncates; below $10k shows whole dollars. */
     static String money(JSONObject m, String k) {
         if (m == null || m.isNull(k)) { return "–"; }
+        double x = m.optDouble(k, 0);
+        double a = Math.abs(x);
+        String sign = x < 0 ? "-" : "";
+        if (a >= 1000000) { return sign + "$" + trim(a / 1000000.0) + "M"; }
+        if (a >= 10000) { return sign + "$" + trim(a / 1000.0) + "k"; }
         NumberFormat f = NumberFormat.getCurrencyInstance(Locale.US);
         f.setMaximumFractionDigits(0);
-        return f.format(m.optDouble(k, 0));
+        return f.format(x);
+    }
+    static String trim(double v) {
+        String s = String.format(Locale.US, v >= 100 ? "%.0f" : "%.1f", v);
+        return s.endsWith(".0") ? s.substring(0, s.length() - 2) : s;
     }
 
     static void draw(Context ctx, String json, boolean noLink, boolean failed) {
@@ -91,56 +102,72 @@ public class DeskWidget extends AppWidgetProvider {
         if (ids.length == 0) { return; }
         RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget);
         String open = DEFAULT_OPEN;
-        int[] rows = { R.id.t1, R.id.t2, R.id.t3, R.id.t4 };
+        int[] rows = { R.id.r1, R.id.r2, R.id.r3, R.id.r4 };
+        int[] txt = { R.id.t1, R.id.t2, R.id.t3, R.id.t4 };
+        int[] when = { R.id.w1, R.id.w2, R.id.w3, R.id.w4 };
+        int shown = 3; // keep it airy: three to-dos
         try {
             if (json != null) {
                 JSONObject d = new JSONObject(json);
                 open = d.optString("open", DEFAULT_OPEN);
-                v.setTextViewText(R.id.title, "Dream Desk · " + d.optString("label", ""));
+                v.setTextViewText(R.id.title, d.optString("label", "Today"));
                 JSONObject m = d.optJSONObject("money");
                 v.setTextViewText(R.id.bank, money(m, "bank"));
                 v.setTextViewText(R.id.owed, money(m, "owed"));
                 v.setTextViewText(R.id.month, money(m, "month"));
-                v.setTextViewText(R.id.monthlbl, ("MADE IN " + (m != null ? m.optString("month_label", "") : "")).trim().toUpperCase(Locale.US));
+                v.setTextViewText(R.id.monthlbl, ("MADE " + (m != null ? m.optString("month_label", "") : "")).trim().toUpperCase(Locale.US));
 
                 JSONObject md = d.optJSONObject("meditation");
                 if (md != null) {
                     boolean done = md.optBoolean("done");
                     int st = md.optInt("streak");
                     String mn = md.optString("min", "");
-                    v.setTextViewText(R.id.med, done ? "🧘 Done" + (mn.isEmpty() ? "" : " · " + mn + " min") + (st > 1 ? "\n🔥 " + st + "-day streak" : "") : "🧘 Meditate today" + (st > 0 ? "\n🔥 " + st + "-day streak" : "\nStart a streak"));
-                    v.setTextColor(R.id.med, Color.parseColor(done ? "#22C55E" : "#F5B44A"));
+                    String s = done ? "Meditated" + (mn.isEmpty() ? "" : " " + mn + "m") : "Meditate";
+                    if (st > 0) { s += " · " + st + "d"; }
+                    v.setTextViewText(R.id.med, s);
+                    v.setImageViewResource(R.id.meddot, done ? R.drawable.dot_green : R.drawable.dot_amber);
                 }
                 JSONObject w = d.optJSONObject("workout");
                 if (w != null) {
                     String kind = w.optString("kind");
-                    v.setTextViewText(R.id.fit, ("walk".equals(kind) ? "🚶 " : "🏋️ ") + w.optString("text") + "\n" + w.optString("sub"));
-                    v.setTextColor(R.id.fit, Color.parseColor("done".equals(kind) ? "#22C55E" : "lift".equals(kind) ? "#F5B44A" : "#E6E8EC"));
+                    v.setTextViewText(R.id.fit, "done".equals(kind) ? w.optString("text") + " ✓" : w.optString("text"));
+                    v.setImageViewResource(R.id.fitdot, "done".equals(kind) ? R.drawable.dot_green : "lift".equals(kind) ? R.drawable.dot_amber : R.drawable.dot_blue);
                 }
 
                 JSONObject t = d.optJSONObject("todos");
                 if (t != null) {
-                    int over = t.optInt("overdue"), today = t.optInt("today"), openN = t.optInt("open");
-                    StringBuilder h = new StringBuilder("TO-DOS · ").append(openN).append(" OPEN");
-                    if (over > 0) { h.append(" · ").append(over).append(" OVERDUE"); }
-                    if (today > 0) { h.append(" · ").append(today).append(" TODAY"); }
-                    v.setTextViewText(R.id.todohead, h.toString());
+                    int over = t.optInt("overdue"), openN = t.optInt("open");
+                    String h = "TO-DOS  " + openN;
+                    if (over > 0) { h += "  ·  " + over + " LATE"; }
+                    v.setTextViewText(R.id.todohead, h);
                     JSONArray top = t.optJSONArray("top");
                     for (int i = 0; i < rows.length; i++) {
-                        JSONObject it = top != null && i < top.length() ? top.optJSONObject(i) : null;
-                        if (it == null) { v.setTextViewText(rows[i], i == 0 ? "All clear ✓" : ""); v.setTextColor(rows[i], Color.parseColor("#9AA1B1")); continue; }
-                        v.setTextViewText(rows[i], (it.optBoolean("work") ? "● " : "○ ") + it.optString("text") + "  ·  " + it.optString("when"));
-                        v.setTextColor(rows[i], Color.parseColor(it.optBoolean("late") ? "#F87171" : "#E6E8EC"));
+                        JSONObject it = top != null && i < top.length() && i < shown ? top.optJSONObject(i) : null;
+                        if (it == null) {
+                            if (i == 0) {
+                                v.setViewVisibility(rows[i], android.view.View.VISIBLE);
+                                v.setTextViewText(txt[i], "All clear");
+                                v.setTextColor(txt[i], Color.parseColor("#7C8496"));
+                                v.setTextViewText(when[i], "");
+                            } else { v.setViewVisibility(rows[i], android.view.View.GONE); }
+                            continue;
+                        }
+                        v.setViewVisibility(rows[i], android.view.View.VISIBLE);
+                        v.setTextViewText(txt[i], it.optString("text"));
+                        v.setTextColor(txt[i], Color.parseColor("#E6E8EC"));
+                        v.setTextViewText(when[i], it.optString("when"));
+                        v.setTextColor(when[i], Color.parseColor(it.optBoolean("late") ? "#F87171" : "#7C8496"));
                     }
                 }
                 JSONObject ev = d.optJSONObject("event");
-                v.setTextViewText(R.id.event, ev != null ? "📅 " + ev.optString("title") + "  ·  " + ev.optString("when") : "📅 No upcoming events");
-                v.setTextViewText(R.id.updated, (failed ? "Couldn’t reach Dream Desk · showing " : "Updated ") + d.optString("at", "") + "  ·  tap to open");
+                v.setTextViewText(R.id.event, ev != null ? ev.optString("title") + "  ·  " + ev.optString("when") : "Nothing scheduled");
+                v.setTextViewText(R.id.updated, (failed ? "Offline · " : "Updated ") + d.optString("at", ""));
             } else {
-                v.setTextViewText(R.id.updated, noLink ? "Open the Dream Desk Widget app and paste your link" : "Couldn’t reach Dream Desk. Tap ↻ to retry.");
+                for (int r : rows) { v.setViewVisibility(r, android.view.View.GONE); }
+                v.setTextViewText(R.id.updated, noLink ? "Open the app to paste your link" : "Couldn’t reach Dream Desk · tap ↻");
             }
         } catch (Exception e) {
-            v.setTextViewText(R.id.updated, "Something went wrong. Tap ↻ to retry.");
+            v.setTextViewText(R.id.updated, "Something went wrong · tap ↻");
         }
         int fl = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE;
         Intent openI = new Intent(Intent.ACTION_VIEW, Uri.parse(open));

@@ -1,50 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/root"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@drawable/bg"
-    android:padding="14dp">
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@drawable/bg"
+    android:paddingStart="20dp" android:paddingEnd="18dp" android:paddingTop="18dp" android:paddingBottom="16dp">
 
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
-        <TextView android:id="@+id/title" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
-            android:text="Dream Desk" android:textColor="#E6E8EC" android:textSize="15sp" android:textStyle="bold" android:singleLine="true" android:ellipsize="end" />
-        <TextView android:id="@+id/refresh" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="↻" android:textColor="#9AA1B1" android:textSize="18sp" android:paddingStart="12dp" android:paddingEnd="2dp" />
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="DREAM DESK" android:textColor="#6B83FF" android:textSize="10.5sp" android:textStyle="bold" android:letterSpacing="0.12" />
+            <TextView android:id="@+id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="Today" android:textColor="#F2F4F7" android:textSize="18sp" android:textStyle="bold" android:singleLine="true" android:ellipsize="end" />
+        </LinearLayout>
+        <TextView android:id="@+id/refresh" android:layout_width="36dp" android:layout_height="36dp" android:gravity="center" android:text="↻" android:textColor="#7C8496" android:textSize="18sp" />
     </LinearLayout>
 
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="10dp">
-        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/tile" android:padding="8dp">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="BANK" android:textColor="#646B7B" android:textSize="10sp" android:textStyle="bold" />
-            <TextView android:id="@+id/bank" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="–" android:textColor="#22C55E" android:textSize="15sp" android:textStyle="bold" android:singleLine="true" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="16dp">
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="BANK" android:textColor="#7C8496" android:textSize="11sp" android:letterSpacing="0.06" android:singleLine="true" />
+            <TextView android:id="@+id/bank" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="–" android:textColor="#22C55E" android:textSize="19sp" android:textStyle="bold" android:singleLine="true" />
         </LinearLayout>
-        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/tile" android:padding="8dp" android:layout_marginStart="6dp">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="OWED" android:textColor="#646B7B" android:textSize="10sp" android:textStyle="bold" />
-            <TextView android:id="@+id/owed" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="–" android:textColor="#E6E8EC" android:textSize="15sp" android:textStyle="bold" android:singleLine="true" />
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginStart="10dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="OWED" android:textColor="#7C8496" android:textSize="11sp" android:letterSpacing="0.06" android:singleLine="true" />
+            <TextView android:id="@+id/owed" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="–" android:textColor="#F2F4F7" android:textSize="19sp" android:textStyle="bold" android:singleLine="true" />
         </LinearLayout>
-        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/tile" android:padding="8dp" android:layout_marginStart="6dp">
-            <TextView android:id="@+id/monthlbl" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MADE" android:textColor="#646B7B" android:textSize="10sp" android:textStyle="bold" />
-            <TextView android:id="@+id/month" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="–" android:textColor="#22C55E" android:textSize="15sp" android:textStyle="bold" android:singleLine="true" />
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginStart="10dp">
+            <TextView android:id="@+id/monthlbl" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MADE" android:textColor="#7C8496" android:textSize="11sp" android:letterSpacing="0.06" android:singleLine="true" />
+            <TextView android:id="@+id/month" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="–" android:textColor="#22C55E" android:textSize="19sp" android:textStyle="bold" android:singleLine="true" />
         </LinearLayout>
     </LinearLayout>
 
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="6dp">
-        <TextView android:id="@+id/med" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:background="@drawable/tile" android:padding="8dp"
-            android:text="Meditation" android:textColor="#E6E8EC" android:textSize="12.5sp" android:maxLines="2" android:ellipsize="end" />
-        <TextView android:id="@+id/fit" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:background="@drawable/tile" android:padding="8dp" android:layout_marginStart="6dp"
-            android:text="Workout" android:textColor="#E6E8EC" android:textSize="12.5sp" android:maxLines="2" android:ellipsize="end" />
+    <ImageView android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="16dp" android:src="@drawable/divider" android:scaleType="fitXY" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="14dp" android:gravity="center_vertical">
+        <ImageView android:id="@+id/meddot" android:layout_width="8dp" android:layout_height="8dp" android:src="@drawable/dot_amber" />
+        <TextView android:id="@+id/med" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="Meditate today" android:textColor="#E6E8EC" android:textSize="13.5sp" android:singleLine="true" android:ellipsize="end" />
+        <ImageView android:id="@+id/fitdot" android:layout_width="8dp" android:layout_height="8dp" android:layout_marginStart="10dp" android:src="@drawable/dot_blue" />
+        <TextView android:id="@+id/fit" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="Workout" android:textColor="#E6E8EC" android:textSize="13.5sp" android:singleLine="true" android:ellipsize="end" />
     </LinearLayout>
 
-    <TextView android:id="@+id/todohead" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp"
-        android:text="TO-DOS" android:textColor="#9AA1B1" android:textSize="11sp" android:textStyle="bold" android:singleLine="true" />
-    <TextView android:id="@+id/t1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="#E6E8EC" android:textSize="13sp" android:singleLine="true" android:ellipsize="end" />
-    <TextView android:id="@+id/t2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textColor="#E6E8EC" android:textSize="13sp" android:singleLine="true" android:ellipsize="end" />
-    <TextView android:id="@+id/t3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textColor="#E6E8EC" android:textSize="13sp" android:singleLine="true" android:ellipsize="end" />
-    <TextView android:id="@+id/t4" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textColor="#E6E8EC" android:textSize="13sp" android:singleLine="true" android:ellipsize="end" />
+    <ImageView android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="14dp" android:src="@drawable/divider" android:scaleType="fitXY" />
 
-    <TextView android:id="@+id/event" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
-        android:textColor="#9AA1B1" android:textSize="12.5sp" android:singleLine="true" android:ellipsize="end" />
-    <TextView android:id="@+id/updated" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
-        android:text="Open the app to paste your Dream Desk link" android:textColor="#646B7B" android:textSize="10.5sp" android:singleLine="true" android:ellipsize="end" />
+    <TextView android:id="@+id/todohead" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="TO-DOS" android:textColor="#7C8496" android:textSize="11sp" android:letterSpacing="0.06" android:singleLine="true" />
+
+    <LinearLayout android:id="@+id/r1" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="9dp">
+        <TextView android:id="@+id/t1" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textColor="#E6E8EC" android:textSize="14sp" android:singleLine="true" android:ellipsize="end" />
+        <TextView android:id="@+id/w1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:textColor="#7C8496" android:textSize="12.5sp" android:singleLine="true" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/r2" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="9dp">
+        <TextView android:id="@+id/t2" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textColor="#E6E8EC" android:textSize="14sp" android:singleLine="true" android:ellipsize="end" />
+        <TextView android:id="@+id/w2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:textColor="#7C8496" android:textSize="12.5sp" android:singleLine="true" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/r3" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="9dp">
+        <TextView android:id="@+id/t3" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textColor="#E6E8EC" android:textSize="14sp" android:singleLine="true" android:ellipsize="end" />
+        <TextView android:id="@+id/w3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:textColor="#7C8496" android:textSize="12.5sp" android:singleLine="true" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/r4" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="9dp">
+        <TextView android:id="@+id/t4" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textColor="#E6E8EC" android:textSize="14sp" android:singleLine="true" android:ellipsize="end" />
+        <TextView android:id="@+id/w4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:textColor="#7C8496" android:textSize="12.5sp" android:singleLine="true" />
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/evrow" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="14dp" android:gravity="center_vertical">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="NEXT" android:textColor="#6B83FF" android:textSize="10.5sp" android:textStyle="bold" android:letterSpacing="0.08" />
+        <TextView android:id="@+id/event" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:textColor="#B8BECB" android:textSize="13sp" android:singleLine="true" android:ellipsize="end" />
+    </LinearLayout>
+
+    <TextView android:id="@+id/updated" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:gravity="end"
+        android:text="Open the app to paste your link" android:textColor="#5B6273" android:textSize="10.5sp" android:singleLine="true" android:ellipsize="end" />
 </LinearLayout>
