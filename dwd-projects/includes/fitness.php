@@ -70,25 +70,25 @@ function dwdfit_plan() {
 			array( 'Oat shake (building)', '1½ scoops whey, 1 cup skim milk, ½ cup dry oats, 1 tbsp peanut butter, ice.', '~53 g protein · ~515 cal' ),
 		),
 		// Simple, well-seasoned meals that fit the plan: chicken breast or salmon, rice, veggies; eggs for breakfast.
-		// [ name, what makes it good, minutes, recipe URL, plan tip ]
+		// [ name, what makes it good, minutes, recipe URL, plan tip, estimated calories and protein at plan portions ]
 		'ideas'   => array(
 			array( 'Salmon dinners', array(
-				array( 'Blackened salmon', 'Smoky Cajun-style spice crust, pan-seared', '15', 'https://downshiftology.com/recipes/blackened-salmon/', 'Your plan’s main dinner. Serve with asparagus and 1 cup rice.' ),
-				array( 'Honey garlic salmon', 'Five ingredients: soy, honey, garlic, vinegar', '15', 'https://www.recipetineats.com/honey-garlic-salmon/', 'Go light on the honey glaze while cutting.' ),
-				array( 'One-pan salmon and asparagus', 'Lemon-garlic herb butter, all on one sheet pan', '25', 'https://natashaskitchen.com/one-pan-salmon-and-asparagus/', 'Use about 1 tsp of the butter per fillet while cutting.' ),
-				array( 'Teriyaki salmon bowl', 'Sweet-savory glaze over rice with cucumber and greens', '25', 'https://theforkedspoon.com/teriyaki-salmon-bowl-recipe/', 'Skip the avocado and mayo while cutting; 1 cup rice.' ),
+				array( 'Blackened salmon', 'Smoky Cajun-style spice crust, pan-seared', '15', 'https://downshiftology.com/recipes/blackened-salmon/', 'Your plan’s main dinner. Serve with asparagus and 1 cup rice.', '~680 cal · 51 g protein' ),
+				array( 'Honey garlic salmon', 'Five ingredients: soy, honey, garlic, vinegar', '15', 'https://www.recipetineats.com/honey-garlic-salmon/', 'Go light on the honey glaze while cutting.', '~750 cal · 52 g protein' ),
+				array( 'One-pan salmon and asparagus', 'Lemon-garlic herb butter, all on one sheet pan', '25', 'https://natashaskitchen.com/one-pan-salmon-and-asparagus/', 'Use about 1 tsp of the butter per fillet while cutting.', '~675 cal · 51 g protein' ),
+				array( 'Teriyaki salmon bowl', 'Sweet-savory glaze over rice with cucumber and greens', '25', 'https://theforkedspoon.com/teriyaki-salmon-bowl-recipe/', 'Skip the avocado and mayo while cutting; 1 cup rice.', '~700 cal · 51 g protein' ),
 			) ),
 			array( 'Chicken dinners', array(
-				array( 'Hibachi chicken and veggies', 'Garlic-butter soy sear with zucchini, mushrooms and onion', '35', 'https://tastesbetterfromscratch.com/hibachi-chicken', 'Your plan’s other dinner. Make yum yum sauce with Greek yogurt instead of mayo.' ),
-				array( 'Easy lemon pepper chicken', 'Crisp lemon-pepper crust, pan-seared', '20', 'https://www.budgetbytes.com/easy-lemon-pepper-chicken', 'Great with rice and broccoli.' ),
-				array( 'Cajun chicken', 'Bold Cajun rub, seared then butter-basted', '30', 'https://www.jessicagavin.com/cajun-chicken/', 'Count the basting butter, or skip it while cutting.' ),
-				array( 'Sheet pan chicken fajitas', 'Chili-cumin chicken with peppers and onions', '30', 'https://www.wellplated.com/sheet-pan-chicken-fajitas', 'Serve over rice as a bowl instead of tortillas.' ),
-				array( 'Greek chicken rice bowls', 'Lemon, garlic and oregano chicken; made for meal prep', '40', 'https://www.skinnytaste.com/greek-chicken-meal-prep-rice-bowls', 'Use Greek yogurt tzatziki; easy to batch for 4 lunches.' ),
-				array( 'Chicken fried rice', 'One pan with egg, veggies and soy', '30', 'https://www.wellplated.com/chicken-fried-rice/', 'Good use of leftover rice; keep oil to about 1 tsp per serving.' ),
+				array( 'Hibachi chicken and veggies', 'Garlic-butter soy sear with zucchini, mushrooms and onion', '35', 'https://tastesbetterfromscratch.com/hibachi-chicken', 'Your plan’s other dinner. Make yum yum sauce with Greek yogurt instead of mayo.', '~620 cal · 59 g protein' ),
+				array( 'Easy lemon pepper chicken', 'Crisp lemon-pepper crust, pan-seared', '20', 'https://www.budgetbytes.com/easy-lemon-pepper-chicken', 'Great with rice and broccoli.', '~610 cal · 59 g protein' ),
+				array( 'Cajun chicken', 'Bold Cajun rub, seared then butter-basted', '30', 'https://www.jessicagavin.com/cajun-chicken/', 'Count the basting butter, or skip it while cutting.', '~590 cal · 59 g protein' ),
+				array( 'Sheet pan chicken fajitas', 'Chili-cumin chicken with peppers and onions', '30', 'https://www.wellplated.com/sheet-pan-chicken-fajitas', 'Serve over rice as a bowl instead of tortillas.', '~585 cal · 59 g protein' ),
+				array( 'Greek chicken rice bowls', 'Lemon, garlic and oregano chicken; made for meal prep', '40', 'https://www.skinnytaste.com/greek-chicken-meal-prep-rice-bowls', 'Use Greek yogurt tzatziki; easy to batch for 4 lunches.', '~670 cal · 66 g protein' ),
+				array( 'Chicken fried rice', 'One pan with egg, veggies and soy', '30', 'https://www.wellplated.com/chicken-fried-rice/', 'Good use of leftover rice; keep oil to about 1 tsp per serving.', '~650 cal · 64 g protein' ),
 			) ),
 			array( 'Egg breakfasts', array(
-				array( 'Veggie omelet', 'Spinach, peppers, mushrooms and onion', '10', 'https://feelgoodfoodie.net/recipe/veggie-omelet', 'Use your 3 eggs + ¾ cup egg whites and the 1 oz cheddar.' ),
-				array( 'Egg muffins', 'Make 12 on Sunday, reheat all week', '30', 'https://www.loveandlemons.com/egg-muffins/', 'Add egg whites to the mix to hit your protein.' ),
+				array( 'Veggie omelet', 'Spinach, peppers, mushrooms and onion', '10', 'https://feelgoodfoodie.net/recipe/veggie-omelet', 'Use your 3 eggs + ¾ cup egg whites and the 1 oz cheddar.', '~500 cal · 47 g protein' ),
+				array( 'Egg muffins', 'Make 12 on Sunday, reheat all week', '30', 'https://www.loveandlemons.com/egg-muffins/', 'Add egg whites to the mix to hit your protein.', '3 muffins: ~230 cal · 16 g protein' ),
 			) ),
 		),
 		'shakenote' => 'Protein powder only. Use these when you can’t make the burrito. While cutting, pick the lean shake or the shaker bottle; while building, the blender or oat shake. Numbers assume about 24 g protein and 120 calories per scoop, so check your tub.',

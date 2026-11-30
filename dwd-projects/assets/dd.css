@@ -1834,3 +1834,15 @@ body:has(.dd-new.open) #dwdc-askfab{display:none !important}
 /* Fitness: no colored left edge on Next workouts; weekday under each workout name */
 .dd .dd-fit-up1[class*=" w"],.dd .dd-fit-up1.done[class*=" w"]{box-shadow:none !important}
 .dd .dd-fit-day h3 small{display:block;margin-top:2px;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text-3);filter:none}
+/* To-dos: no "Nd overdue" pill (the Overdue group says it) */
+.dd .dd-ucard .dd-due.late{display:none !important}
+/* Home: Active projects collapses (remembered) */
+.dd .dd-apt{cursor:pointer;user-select:none}
+.dd .dd-apt h2{display:flex;align-items:center;gap:6px}
+.dd .dd-apt h2 .lu{color:var(--text-3);transition:transform .2s}
+.dd .dd-ap.coll .dd-apt h2 .lu{transform:rotate(-90deg)}
+.dd .dd-ap.coll > :not(header){display:none !important}
+.dd .dd-ap.coll > header{border-bottom:0 !important}
+/* Fitness: short weekday next to each workout title */
+.dd .dd-fit-day h3 small{display:inline !important;margin:0 0 0 8px !important;font-size:12px;vertical-align:middle}
+.dd .dd-fit-mac{align-self:flex-start;font-style:normal;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(245,158,11,.12);color:#f5b44a;font-variant-numeric:tabular-nums}
