@@ -3412,7 +3412,7 @@
 				tiles.push(tile('#fitness/progress', ch < 0 ? 'done' : 'soon', 'trending-up', 'Weight · 7-day avg', a1 + ' lb', bd.length > 1 ? (ch > 0 ? '+' : '') + ch + ' lb since ' + new Date(bd[0] + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : 'First weigh-in logged'));
 			} else {
 				var ck = (F.checks || []).filter(function (c) { return !(fs.chk || {})[c.id]; })[0];
-				if (ck) { tiles.push(tile('#fitness/progress', 'soon', 'trending-up', 'Next check-in', new Date(ck.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), ck.title.split(/[:+]/)[0].trim())); }
+				if (ck) { tiles.push(tile('#fitness/progress', 'soon', 'trending-up', 'Check-in', new Date(ck.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), ck.title.split(/[:+]/)[0].trim())); }
 			}
 		}
 		return tiles.length ? '<div class="dd-well">' + tiles.join('') + '</div>' : '';

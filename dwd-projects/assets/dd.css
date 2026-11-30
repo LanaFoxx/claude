@@ -1815,3 +1815,12 @@ body:has(.dd-new.open) #dwdc-askfab{display:none !important}
 .dd-new.open .dd-menu a[href^="#fitness/"]{--c:249,115,22}
 .dd-new.open .dd-menu a[href="#fitness/progress"]{--c:236,72,153}
 }
+/* Home wellness tiles on phones: bigger icon and title */
+@media (max-width:767px){
+.dd .dd-well-i{width:40px !important;height:40px !important;border-radius:11px !important}
+.dd .dd-well-i .lu{width:22px !important;height:22px !important}
+.dd .dd-well-b small{font-size:11.5px !important;letter-spacing:.05em !important}
+.dd .dd-well-b b{font-size:15px !important}
+.dd .dd-well-b em{font-size:12px !important}
+.dd .dd-well-t{gap:10px !important;padding:12px 11px 13px !important}
+}
