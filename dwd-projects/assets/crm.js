@@ -112,6 +112,20 @@
 		document.body.appendChild(t); setTimeout(function () { t.classList.add('out'); }, 2200); setTimeout(function () { t.remove(); }, 2700);
 	}
 	function fail(e) { toast(e.message || 'Something went wrong', true); }
+	// Deletes that wait a few seconds with an Undo button. The real delete runs when the toast goes,
+	// or right away if the page is hidden or closed first.
+	var PEND_DEL = [];
+	function delUndo(msg, undo, commit) {
+		var job = { commit: commit, done: false }, run = function () { if (job.done) { return; } job.done = true; PEND_DEL = PEND_DEL.filter(function (j) { return j !== job; }); commit(); };
+		PEND_DEL.push(job);
+		[].forEach.call(document.querySelectorAll('.dwdc-toast.undo'), function (o) { o.remove(); });
+		var el = document.createElement('div'); el.className = 'dwdc-toast undo'; el.setAttribute('role', 'status');
+		el.innerHTML = '<span></span><button type="button">Undo</button>'; el.firstChild.textContent = msg;
+		document.body.appendChild(el);
+		var tm = setTimeout(function () { el.classList.add('out'); setTimeout(function () { el.remove(); }, 400); run(); }, 6000);
+		el.querySelector('button').addEventListener('click', function () { if (job.done) { return; } job.done = true; clearTimeout(tm); PEND_DEL = PEND_DEL.filter(function (j) { return j !== job; }); el.remove(); undo(); toast('Restored'); });
+	}
+	document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') { PEND_DEL.slice().forEach(function (j) { if (!j.done) { j.done = true; j.commit(); } }); PEND_DEL = []; } });
 
 	var ICON = {
 		link: '<path d="M7 17 17 7"/><path d="M8 7h9v9"/>',
@@ -1726,8 +1740,9 @@
 			for (var li = 1; li <= dimL; li++) {
 				var lds = cm + '-' + ('0' + li).slice(-2), lit = calItems(D, lds), ld = calD(lds);
 				if (!lit.length) { continue; }
-				out += '<section class="dd-lday' + (lds === T ? ' today' : '') + (lds < T ? ' past' : '') + '"><header><span class="dd-stile"><small>' + ld.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase() + '</small><b>' + li + '</b></span><span class="t">' + (lds === T ? 'Today' : lds === calAdd(T, 1) ? 'Tomorrow' : ld.toLocaleDateString('en-US', { weekday: 'long' })) + '<small>' + ld.toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) + '</small></span><em>' + lit.length + '</em></header>'
-					+ lit.map(function (x) { return '<div class="dd-litem ' + x.tint + (x.done ? ' done' : '') + '"' + calOpen(x) + ' role="button" tabindex="0"><span class="tm">' + esc(x.time ? calShort(x.time) : 'All day') + '</span><i class="bar"></i><span class="tx"><b>' + esc(x.text) + '</b><small>' + esc(x.src) + '</small></span></div>'; }).join('') + '</section>';
+				var lshut = lds < T && !(S.ldOpen || {})[lds];
+				out += '<section class="dd-lday' + (lds === T ? ' today' : '') + (lds < T ? ' past' : '') + (lshut ? ' shut' : '') + '"><header' + (lds < T ? ' data-ldtog="' + lds + '" role="button" tabindex="0"' : '') + '><span class="dd-stile"><small>' + ld.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase() + '</small><b>' + li + '</b></span><span class="t">' + (lds === T ? 'Today' : lds === calAdd(T, 1) ? 'Tomorrow' : ld.toLocaleDateString('en-US', { weekday: 'long' })) + '<small>' + ld.toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) + '</small></span><em>' + lit.length + '</em></header>'
+					+ (lshut ? '' : lit.map(function (x) { return '<div class="dd-litem ' + x.tint + (x.done ? ' done' : '') + '"' + calOpen(x) + ' role="button" tabindex="0"><span class="tm">' + esc(x.time ? calShort(x.time) : 'All day') + '</span><i class="bar"></i><span class="tx"><b>' + esc(x.text) + '</b><small>' + esc(x.src) + '</small></span></div>'; }).join('')) + '</section>';
 			}
 			main = '<div class="dd-list">' + (out || '<div class="dd-card"><p class="dd-empty-l">Nothing scheduled in ' + CAL_MF[cmo - 1] + '.</p></div>') + '</div>';
 		} else if (view === 'month') {
@@ -3124,7 +3139,7 @@
 	setInterval(function () { if (fitPendN()) { fitFlush(); } }, 30000);
 	document.addEventListener('input', function (e) { var ta = e.target; if (ta && ta.matches && ta.matches('.dd-fit-log textarea, .dd-mind-form textarea')) { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; } });
 	// Workout days on the to-do list open that day's log on the Fitness page.
-	document.addEventListener('click', function (e) { var t = e.target; if (!t.closest) { return; } var el = t.closest('[data-ptask],[data-schedtask]'); if (!el || t.closest('[data-ptoggle],[data-toggle],[data-ptog],[data-ptodotog],.dd-tl-chk,input,[data-treset],[data-pdel],[data-del-task],.dd-tacts,button,a')) { return; } var id = el.getAttribute('data-ptask') || String(el.getAttribute('data-schedtask') || '').replace(/^p:/, ''), m = /^fit(\d{4})(\d\d)(\d\d)$/.exec(id); var mm = /^mind(\d{4})(\d\d)(\d\d)$/.exec(id); if (mm) { e.preventDefault(); e.stopPropagation(); S.modal = null; location.hash = 'mindfulness/' + mm[1] + '-' + mm[2] + '-' + mm[3]; return; } if (/^trv[it][a-z0-9]+$/.test(id)) { e.preventDefault(); e.stopPropagation(); S.modal = null; location.hash = 'travel'; return; } if (/^fitp[a-z0-9]+$/.test(id)) { e.preventDefault(); e.stopPropagation(); S.modal = null; location.hash = 'fitness/progress'; return; } if (m) { e.preventDefault(); e.stopPropagation(); S.modal = null; location.hash = 'fitness/' + m[1] + '-' + m[2] + '-' + m[3]; } }, true);
+	document.addEventListener('click', function (e) { var t = e.target; if (!t.closest) { return; } var el = t.closest('[data-ptask],[data-schedtask]'); if (!el || t.closest('[data-ptoggle],[data-toggle],[data-ptog],[data-ptodotog],.dd-tl-chk,input,[data-treset],[data-pdel],[data-del-task],.dd-tacts,button,a')) { return; } var id = el.getAttribute('data-ptask') || String(el.getAttribute('data-schedtask') || '').replace(/^p:/, ''), m = /^fit(\d{4})(\d\d)(\d\d)$/.exec(id); var mm = /^mind(\d{4})(\d\d)(\d\d)$/.exec(id); if (mm) { e.preventDefault(); e.stopPropagation(); S.modal = null; location.hash = 'mindfulness/' + mm[1] + '-' + mm[2] + '-' + mm[3]; return; } if (/^trv[it][a-z0-9]+$/.test(id)) { e.preventDefault(); e.stopPropagation(); S.modal = { type: 'trvinfo', id: id }; render(); return; } if (/^fitp[a-z0-9]+$/.test(id)) { e.preventDefault(); e.stopPropagation(); S.modal = null; location.hash = 'fitness/progress'; return; } if (m) { e.preventDefault(); e.stopPropagation(); S.modal = null; location.hash = 'fitness/' + m[1] + '-' + m[2] + '-' + m[3]; } }, true);
 	document.addEventListener('submit', function (e) { var f = e.target; if (!f.matches || !f.matches('[data-mindform]')) { return; } e.preventDefault(); e.stopPropagation(); var mn = f.querySelector('[name=min]').value; if (MT.run && !mn) { mn = Math.max(1, Math.round((MT.len - MT.left) / 60)); } api('/mindfulness', 'POST', { date: f.getAttribute('data-mindform'), min: mn, note: f.querySelector('[name=note]').value }).then(function (x) { S.mind = x; S.mindAt = Date.now(); render(); api('/personal').then(function (d) { S.pers = d; render(); }).catch(function () {}); toast('Session logged 🙏'); }).catch(fail); }, true);
 	document.addEventListener('submit', function (e) { var f = e.target; if (!f.matches || !f.matches('[data-fitbody]')) { return; } e.preventDefault(); e.stopPropagation(); var d = f.querySelector('[name=d]').value, wt = f.querySelector('[name=wt]').value, ws = f.querySelector('[name=ws]').value; if (!d || (wt === '' && ws === '')) { return; } fitPost({ body: d, wt: wt, ws: ws }).then(function (ok) { if (ok) { toast('Weigh-in saved'); } }); }, true);
 	document.addEventListener('change', function (e) { var ck = e.target && e.target.getAttribute && e.target.getAttribute('data-fitchk'); if (ck) { fitPost({ chk: ck, on: e.target.checked ? 1 : 0 }); } });
@@ -3704,7 +3719,8 @@
 		}).join('') + '</div><ul class="dd-fit-rules">' + P.rules.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></section>';
 		return tabs + '<div class="dd-fitw">' + head + wk + '</div>';
 	}
-	function travelView() {
+	function trJump() { if (!S.trFocus) { return; } var fid = S.trFocus; setTimeout(function () { var el = document.getElementById(fid); if (el) { S.trFocus = null; el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('dd-flash'); setTimeout(function () { el.classList.remove('dd-flash'); }, 2400); } }, 80); }
+	function travelView() { trJump();
 		var T = trLoad();
 		if (!T) { return '<section class="dd-card dd-tr"><p class="dd-help">Loading…</p></section>'; }
 		var trip = trTrip(), L = T.trips || [];
@@ -3720,13 +3736,13 @@
 		var itin = order.length ? order.map(function (d) {
 			return '<div class="dd-tr-day"><h3>' + esc(trDay(d)) + '</h3>' + days[d].map(function (x) {
 				var xc = x.kind === 'flight' ? (/\b([A-Z]{2})\s?(\d{2,4})\b/.exec(x.title || '') || []) : [], xk = xc[1] ? xc[1] + xc[2] : '';
-				return '<div class="dd-tr-it k-' + esc(x.kind) + (xk && (T.finfo || {})[xk] ? ' click" role="button" tabindex="0" data-trflc="' + esc(xk) : '') + '"><span class="ico">' + lu(KI[x.kind] || 'calendar', 16) + '</span><span class="w"><b>' + (x.time ? '<em>' + esc(x.time) + '</em> ' : '') + esc(x.title) + '</b>' + (x.detail ? '<small>' + (function () { var fi = xk && (T.finfo || {})[xk], nx = fi ? trNext(fi.dep, fi.arr) : 0, h = esc(x.detail); return nx > 0 ? h.replace(/(lands \d{1,2}:\d{2}\s?[AP]M)/i, '$1 <sup class="dd-tr-nx">+' + nx + '</sup>') : h; })() + '</small>' : '') + '</span><button type="button" class="dwdc-del" data-tritdel="' + esc(x.id) + '" title="Remove">' + ic('x', 14) + '</button></div>';
+				return '<div id="tri-' + esc(x.id) + '" class="dd-tr-it k-' + esc(x.kind) + (xk && (T.finfo || {})[xk] ? ' click" role="button" tabindex="0" data-trflc="' + esc(xk) : '') + '"><span class="ico">' + lu(KI[x.kind] || 'calendar', 16) + '</span><span class="w"><b>' + (x.time ? '<em>' + esc(x.time) + '</em> ' : '') + esc(x.title) + '</b>' + (x.detail ? '<small>' + (function () { var fi = xk && (T.finfo || {})[xk], nx = fi ? trNext(fi.dep, fi.arr) : 0, h = esc(x.detail); return nx > 0 ? h.replace(/(lands \d{1,2}:\d{2}\s?[AP]M)/i, '$1 <sup class="dd-tr-nx">+' + nx + '</sup>') : h; })() + '</small>' : '') + '</span><button type="button" class="dwdc-del" data-tritdel="' + esc(x.id) + '" title="Remove">' + ic('x', 14) + '</button></div>';
 			}).join('') + '</div>';
 		}).join('') : '<p class="dd-help">No itinerary yet. Paste it below.</p>';
 		var td = (trip.todos || []).slice().sort(function (a, b) { return (a.done - b.done) || ((a.due || '9') < (b.due || '9') ? -1 : 1); });
 		var open = td.filter(function (x) { return !x.done; }).length;
 		var todos = td.map(function (x) {
-			return '<div class="dd-tr-td' + (x.done ? ' done' : '') + '"><button type="button" class="dd-tr-chk" data-trtd="' + esc(x.id) + '" aria-label="' + (x.done ? 'Mark not done' : 'Mark done') + '">' + (x.done ? lu('circle-check', 18) : '') + '</button><span>' + esc(x.text) + (x.due ? ' <small>' + esc(trDay(x.due)) + '</small>' : '') + '</span><button type="button" class="dwdc-del" data-trtddel="' + esc(x.id) + '" title="Delete">' + ic('x', 14) + '</button></div>';
+			return '<div id="trt-' + esc(x.id) + '" class="dd-tr-td' + (x.done ? ' done' : '') + '"><button type="button" class="dd-tr-chk" data-trtd="' + esc(x.id) + '" aria-label="' + (x.done ? 'Mark not done' : 'Mark done') + '">' + (x.done ? lu('circle-check', 18) : '') + '</button><span>' + esc(x.text) + (x.due ? ' <small>' + esc(trDay(x.due)) + '</small>' : '') + '</span><button type="button" class="dwdc-del" data-trtddel="' + esc(x.id) + '" title="Delete">' + ic('x', 14) + '</button></div>';
 		}).join('');
 		var head = S.trEdit ? '<form class="dd-tr-edit" data-trform><input name="name" value="' + esc(trip.name) + '" placeholder="Trip name" required><input type="date" name="start" value="' + esc(trip.start || '') + '"><input type="date" name="end" value="' + esc(trip.end || '') + '"><button class="dwdc-btn sm">Save</button><button type="button" class="dwdc-btn2 sm" data-trdel="' + esc(trip.id) + '">Delete trip</button></form>'
 			: '<div class="dd-tr-title"><h2>' + esc(trip.name) + '</h2><small>' + esc([trip.start ? trDay(trip.start) : '', trip.end ? trDay(trip.end) : ''].filter(Boolean).join(' → ')) + '</small><button type="button" class="dwdc-lnk" data-tredit>Edit</button></div>';
@@ -4871,7 +4887,18 @@
 			return '<div class="dwdc-overlay" data-close-modal></div><div class="dwdc-modal wide dd-sg-mod">' + head(esc(sxp[0]), esc(sxp.slice(1).join(' · ')), '') + sxb + '</div>';
 		}
 		// Remove a payment: was it a duplicate (owed stays) or money that didn't come through (back to owed)?
-			if (m.type === 'zoom') {
+			if (m.type === 'trvinfo') {
+			var tv = ((S.pers || {}).todos || []).find(function (x) { return x.id === m.id; });
+			if (!tv) { S.modal = null; return ''; }
+			var isItem = /^trvi/.test(tv.id), nl = String(tv.note || '').split('\n'), tripName = nl.length > 1 ? nl.pop() : (isItem ? '' : nl.pop()), det = nl.join(' ').trim();
+			var when = tv.due ? new Date(tv.due + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }) + (tv.time ? ' · ' + tv.time : '') : 'No date';
+			return '<div class="dwdc-overlay" data-close-modal></div><div class="dwdc-modal dd-trvm" role="dialog"><button type="button" class="dwdc-mx" data-close-modal>' + ic('x', 20) + '</button>'
+				+ '<p class="dd-trvm-eb">' + lu(isItem ? 'map' : 'circle-check', 15) + esc(tripName || 'Trip') + ' · ' + (isItem ? 'Itinerary' : 'Trip to-do') + '</p><h2>' + esc(tv.text) + '</h2>'
+				+ '<p class="dd-trvm-when">' + lu('calendar', 15) + esc(when) + '</p>' + (det ? '<p class="dd-trvm-det">' + esc(det) + '</p>' : '')
+				+ '<div class="dd-trvm-act"><button type="button" class="dwdc-btn" data-trvgo="' + (isItem ? 'tri-' + esc(tv.id.slice(4)) : 'trt-' + esc(tv.id.slice(4))) + '">' + lu('plane', 16) + (isItem ? 'Open in itinerary' : 'Open in trip to-dos') + '</button>'
+				+ '<button type="button" class="dd-btn secondary" data-ptoggle="' + esc(tv.id) + '">' + (tv.done ? 'Mark not done' : 'Mark done') + '</button></div></div>';
+		}
+		if (m.type === 'zoom') {
 			return '<div class="dwdc-overlay" data-close-modal></div><div class="dwdc-modal dd-zmodal" role="dialog"><button type="button" class="dwdc-mx" data-close-modal>' + ic('x', 20) + '</button>' + zoomBox('home') + '</div>';
 		}
 		if (m.type === 'trfl') {
@@ -5620,7 +5647,9 @@
 			e.stopPropagation();
 			var id = +el.getAttribute('data-del-task');
 			if (S.modal && S.modal.type === 'task') { S.modal = null; }
-			api('/task/' + id, 'DELETE').then(function () { S.tasks = S.tasks.filter(function (x) { return x.id !== id; }); render(); }).catch(fail);
+			var wt = S.tasks.find(function (x) { return x.id === id; }), wix = S.tasks.indexOf(wt);
+			if (wt) { S.tasks.splice(wix, 1); render(); }
+			delUndo('To-do deleted', function () { if (wt && S.tasks.indexOf(wt) < 0) { S.tasks.splice(Math.min(wix, S.tasks.length), 0, wt); } render(); }, function () { api('/task/' + id, 'DELETE').then(function () { S.tasks = S.tasks.filter(function (x) { return x.id !== id; }); render(); }).catch(function (er) { if (wt && S.tasks.indexOf(wt) < 0) { S.tasks.push(wt); render(); } fail(er); }); });
 			return;
 		}
 		if ((el = t.closest('[data-quickdel]'))) {
@@ -5677,6 +5706,12 @@
 			if (pd[0] !== 'todos' && !confirm('Delete this for good?')) { return; }
 			if (pdt && pdt.gevent && !confirm('Delete “' + pdt.text + '”? It will also be removed from your Google Calendar.')) { return; }
 			if (S.modal) { S.modal = null; }
+			if (pdt) { // to-dos: gone right away, with a few seconds to undo
+				var pix = S.pers.todos.indexOf(pdt);
+				S.pers.todos.splice(pix, 1); render();
+				delUndo('To-do deleted', function () { if (S.pers && S.pers.todos.indexOf(pdt) < 0) { S.pers.todos.splice(Math.min(pix, S.pers.todos.length), 0, pdt); } render(); }, function () { pDel('todos', pdt.id, ''); });
+				return;
+			}
 			pDel(pd[0], pd[1], 'Deleted');
 			return;
 		}
@@ -5777,6 +5812,8 @@
 		if (t.closest('[data-wlinkcopy]')) { var wl = app.querySelector('[data-wlinkval]'); if (wl) { (navigator.clipboard ? navigator.clipboard.writeText(wl.value) : Promise.reject()).then(function () { toast('Link copied'); }, function () { wl.select(); document.execCommand('copy'); toast('Link copied'); }); } return; }
 		if (t.closest('[data-wlinknew]')) { if (confirm('Make a new widget link? The old link stops working, so you will paste the new one into the app.')) { api('/widget-link', 'POST', {}).then(function (x) { S.wlink = x; render(); toast('New link made. Copy it into the app.'); }).catch(fail); } return; }
 		if (t.closest('[data-apcoll]')) { ddSet('dreamdesk-ap-collapsed', ddGet('dreamdesk-ap-collapsed', '0') === '1' ? '0' : '1'); render(); return; }
+		if ((el = t.closest('[data-trvgo]'))) { S.trFocus = el.getAttribute('data-trvgo'); S.modal = null; if (location.hash === '#travel') { render(); } else { location.hash = 'travel'; } return; }
+		if ((el = t.closest('[data-ldtog]'))) { S.ldOpen = S.ldOpen || {}; var ldk = el.getAttribute('data-ldtog'); S.ldOpen[ldk] = !S.ldOpen[ldk]; render(); return; }
 		if (t.closest('[data-zoommodal]')) { S.newOpen = false; S.modal = { type: 'zoom' }; render(); return; }
 		if (t.closest('[data-troutines]')) { S.tdRoutines = !S.tdRoutines; render(); return; }
 		if ((el = t.closest('[data-taddlane]'))) { var tl = el.getAttribute('data-taddlane'), tin = app.querySelector('.dd-uadd [name=text]'), tkeep = tin ? tin.value : ''; ddSet('dreamdesk-add-lane', tl); render(); var tin2 = app.querySelector('.dd-uadd [name=text]'); if (tin2) { tin2.value = tkeep; tin2.focus(); } return; }
