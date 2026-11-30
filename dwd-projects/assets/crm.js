@@ -897,7 +897,9 @@
 		return '<header class="dd-top"><button type="button" class="dd-ibtn dd-burger" data-ddmenu aria-label="Menu">' + lu('menu', 18) + '</button><div class="dd-crumbs">' + crumbs + '</div>'
 			+ '<label class="dd-search dwdc-ssearch">' + lu('search') + '<input type="search" name="dwdc-find" placeholder="Search" aria-label="Search" value="" autocomplete="off" readonly data-lpignore="true" data-1p-ignore data-form-type="other"><kbd>⌘K</kbd></label>'
 			+ '<div class="dd-new dwdc-ph-menu' + (open ? ' open' : '') + '"><button type="button" class="dd-btn primary" data-newmenu aria-haspopup="menu" aria-expanded="' + open + '">' + lu('plus') + '<span>New</span>' + lu('chevron-down', 14) + '</button>'
-			+ '<ul role="menu" class="dd-menu"><li><button role="menuitem" type="button" data-act="job">' + lu('play') + 'Project</button></li><li><button role="menuitem" type="button" data-act="lead">' + lu('user-plus') + 'Lead</button></li><li><button role="menuitem" type="button" data-act="newclient">' + lu('users') + 'Client</button></li><li><button role="menuitem" type="button" data-act="hosting">' + lu('cloud') + 'Website hosting</button></li><li class="dd-mob"><button role="menuitem" type="button" data-act="pay">' + lu('credit-card') + 'Log payment</button></li></ul></div>'
+			+ '<ul role="menu" class="dd-menu"><li class="dd-menu-top"><b>Add new</b><button type="button" class="dd-ibtn" data-newmenu aria-label="Close">' + lu('x', 20) + '</button></li>'
+			+ '<li class="dd-menu-sec">Work</li><li><button role="menuitem" type="button" data-act="job">' + lu('play') + 'Project</button></li><li><button role="menuitem" type="button" data-act="lead">' + lu('user-plus') + 'Lead</button></li><li><button role="menuitem" type="button" data-act="newclient">' + lu('users') + 'Client</button></li><li><button role="menuitem" type="button" data-act="hosting">' + lu('cloud') + 'Website hosting</button></li><li class="dd-mob"><button role="menuitem" type="button" data-act="pay">' + lu('credit-card') + 'Log payment</button></li>'
+			+ '<li class="dd-menu-sec">Personal</li><li><button role="menuitem" type="button" data-addtask="smart">' + lu('mic') + 'To-do or reminder</button></li><li><a role="menuitem" href="#mindfulness">' + lu('leaf') + 'Meditation session</a></li><li><a role="menuitem" href="#fitness/' + (S.fit && fitDay(S.fit.plan, DWDC.today).kind === 'lift' ? DWDC.today : '') + '">' + lu('dumbbell') + 'Log a workout</a></li><li><a role="menuitem" href="#fitness/progress">' + lu('scale') + 'Weigh-in</a></li></ul></div>'
 			+ '<button type="button" class="dd-btn secondary dd-logpay" data-act="pay">' + lu('credit-card') + 'Log payment</button>'
 			+ '<span class="dd-div"></span>'
 			+ '<button type="button" class="dd-ibtn dd-refresh" data-ddrefresh aria-label="Refresh" title="Refresh">' + lu('refresh-cw', 18) + '</button>'
@@ -1578,7 +1580,7 @@
 		};
 		var todos = '<section class="dd-card"><header class="dd-ch"><div class="dd-ch-t"><h2>To-dos</h2></div><div class="dd-ch-a"><button type="button" class="dd-hadd-btn" data-haddtog>' + lu('plus', 14) + 'Add</button><a href="#todos">All ' + all.length + '</a></div></header>'
 			+ (S.homeAdd ? '<form class="dd-hadd"><input name="text" placeholder="New to-do… e.g. Call Shane next Thursday at 4" autocomplete="off" required data-lpignore="true" data-1p-ignore><button class="dd-btn primary">Add</button></form>' : '') + (rows.length ? rows.map(trow).join('') : '<p class="dd-empty-l">Nothing overdue or due today.</p>') + '</section>';
-		return '<div class="dd-home"><div class="dd-home-l">' + waitBox() + sched + act + homeIncomeBox() + '</div><div class="dd-home-r">' + (S.health && S.health.ok && !S.health.setup ? '' : healthStrip()) + stats + homeMailBox() + zoomBox('home') + '</div></div>';
+		return wellStrip() + '<div class="dd-home"><div class="dd-home-l">' + waitBox() + sched + act + homeIncomeBox() + '</div><div class="dd-home-r">' + (S.health && S.health.ok && !S.health.setup ? '' : healthStrip()) + stats + homeMailBox() + zoomBox('home') + '</div></div>';
 	}
 	// All clients (design 4.2): toolbar, chips, grouped table; rows stack on phones.
 	var DD_TONE = { Project: 'info', Hosting: 'success', Lead: 'warning', 'Past client': 'neutral' };
@@ -3338,6 +3340,30 @@
 		var a = d(arr), b = d(dep), n = Math.round((a - b) / 864e5);
 		if (n < 0) { n += 365; }
 		return isNaN(n) ? 0 : n;
+	}
+	/* Home: Today's wellness strip (meditation, workout, progress). Each tile opens its page. */
+	function wellStrip() {
+		var M = mindLoad(), F = fitLoad(), T = DWDC.today, tiles = [];
+		var tile = function (href, cls, icon, label, val, sub) { return '<a class="dd-well-t ' + cls + '" href="' + href + '"><span class="dd-well-i">' + lu(icon, 18) + '</span><span class="dd-well-b"><small>' + esc(label) + '</small><b>' + esc(val) + '</b><em>' + esc(sub) + '</em></span></a>'; };
+		if (M) {
+			var ML = M.log || {}, st = mindStreaks(ML, M.today || T), dn = ML[M.today || T];
+			tiles.push(dn ? tile('#mindfulness', 'done', 'leaf', 'Meditation', 'Done ✓' + (dn.min ? ' · ' + dn.min + ' min' : ''), st.cur > 1 ? st.cur + '-day streak' : 'Streak started') : tile('#mindfulness', 'todo', 'leaf', 'Meditation', 'Meditate today', st.cur ? st.cur + '-day streak · keep it going' : 'Start a streak'));
+		}
+		if (F) {
+			var P = F.plan, fs = F.state, td = fitDay(P, T), fd = fs.done || {};
+			if (td.kind === 'pre') { var lf = Math.round((new Date(P.start + 'T12:00:00') - new Date(T + 'T12:00:00')) / 864e5); tiles.push(tile('#fitness', 'soon', 'dumbbell', 'Workout', 'Starts ' + new Date(P.start + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), lf + ' day' + (lf === 1 ? '' : 's') + ' to go')); }
+			else if (td.kind === 'lift') { tiles.push(fd[T] ? tile('#fitness/' + T, 'done', 'dumbbell', 'Workout', 'Done ✓', td.w.name + ' workout') : tile('#fitness/' + T, 'todo', 'dumbbell', 'Workout', td.w.name + ' workout', td.w.ex.length + ' exercises · tap to log')); }
+			else { var nx = ''; for (var i = 1; i < 7 && !nx; i++) { var dd = fitAdd(T, i), x = fitDay(P, dd); if (x.kind === 'lift') { nx = new Date(dd + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short' }); } } tiles.push(tile('#fitness', 'walk', 'footprints', 'Workout', 'Walk 25–30 min', nx ? 'Next lift: ' + nx : 'Rest day')); }
+			var body = fs.body || {}, bd = Object.keys(body).filter(function (d) { return body[d][0] !== ''; }).sort();
+			if (bd.length) {
+				var a1 = fitAvg7(body, bd[bd.length - 1]), a0 = fitAvg7(body, bd[0]), ch = Math.round((a1 - a0) * 10) / 10;
+				tiles.push(tile('#fitness/progress', ch < 0 ? 'done' : 'soon', 'trending-up', 'Weight · 7-day avg', a1 + ' lb', bd.length > 1 ? (ch > 0 ? '+' : '') + ch + ' lb since ' + new Date(bd[0] + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : 'First weigh-in logged'));
+			} else {
+				var ck = (F.checks || []).filter(function (c) { return !(fs.chk || {})[c.id]; })[0];
+				if (ck) { tiles.push(tile('#fitness/progress', 'soon', 'trending-up', 'Next check-in', new Date(ck.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), ck.title.split(/[:+]/)[0].trim())); }
+			}
+		}
+		return tiles.length ? '<div class="dd-well">' + tiles.join('') + '</div>' : '';
 	}
 	/* Mindfulness: a daily meditation log (minutes + a note), streaks, a calendar, a timer and a quote for the day. */
 	function mindLoad() {
@@ -5468,7 +5494,7 @@
 		if (t.closest('[data-cmore]')) { S.cpage = (S.cpage || 1) + 1; var tb = app.querySelector('.dd-tbody'); if (tb) { tb.innerHTML = ddClientRows().html; } return; }
 		if (t.closest('[data-newmenu]')) { S.newOpen = !S.newOpen; var mm = app.querySelector('.dwdc-ph-menu'); if (mm) { mm.classList.toggle('open', S.newOpen); mm.querySelector('[data-newmenu]').setAttribute('aria-expanded', S.newOpen); } return; }
 		if (S.newOpen && !t.closest('.dwdc-ph-menu')) { S.newOpen = false; var m2 = app.querySelector('.dwdc-ph-menu'); if (m2) { m2.classList.remove('open'); } }
-		if (t.closest('.dwdc-ph-menu [role=menuitem]')) { S.newOpen = false; }
+		if (t.closest('.dwdc-ph-menu [role=menuitem]')) { S.newOpen = false; var m3 = app.querySelector('.dwdc-ph-menu'); if (m3) { m3.classList.remove('open'); } }
 		if (t.closest('[data-close-modal]')) { S.modal = null; render(); return; }
 		if ((el = t.closest('[data-pick]'))) { keepVals(); S.modal.client = +el.getAttribute('data-pick'); render(); focusIn(S.modal.hosting ? '[name=website]' : '[name=name]'); return; }
 		if (t.closest('[data-unpick]')) { keepVals(); S.modal.client = 0; render(); focusIn('.dwdc-pick'); return; }
