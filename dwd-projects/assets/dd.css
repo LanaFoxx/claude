@@ -1801,3 +1801,17 @@ body:has(.dd-new.open) #dwdc-askfab{display:none !important}
 .dd .dd-wgt-link input{flex:1;min-width:0;height:36px;border:1px solid var(--border-strong,var(--border));border-radius:8px;background:transparent;color:var(--text-2);padding:0 10px;font:12.5px ui-monospace,Menlo,monospace}
 .dd .dd-wgt-link .dd-btn{display:inline-flex;align-items:center;gap:6px;flex:none}
 .dd .dd-wgt .dd-help .dd-lnk{display:inline !important;padding:0 !important;height:auto !important;margin:0 !important;font-size:inherit}
+/* + menu: a tint per tile on phones */
+@media (max-width:767px){
+.dd-new.open .dd-menu [role=menuitem]{--c:79,107,255;background:rgba(var(--c),.10) !important;border-color:rgba(var(--c),.28) !important}
+.dd-new.open .dd-menu [role=menuitem] .lu{color:rgb(var(--c)) !important;filter:brightness(1.2)}
+.dd-new.open .dd-menu [data-act="job"]{--c:79,107,255}
+.dd-new.open .dd-menu [data-act="lead"]{--c:168,85,247}
+.dd-new.open .dd-menu [data-act="newclient"]{--c:6,182,212}
+.dd-new.open .dd-menu [data-act="hosting"]{--c:56,189,248}
+.dd-new.open .dd-menu [data-act="pay"]{--c:34,197,94}
+.dd-new.open .dd-menu [data-addtask]{--c:245,158,11}
+.dd-new.open .dd-menu a[href="#mindfulness"]{--c:16,185,129}
+.dd-new.open .dd-menu a[href^="#fitness/"]{--c:249,115,22}
+.dd-new.open .dd-menu a[href="#fitness/progress"]{--c:236,72,153}
+}

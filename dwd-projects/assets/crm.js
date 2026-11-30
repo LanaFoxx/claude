@@ -918,7 +918,7 @@
 			return '<div class="dd-ph home"><div><div class="dd-ph-t"><h1>' + new Date(DWDC.today + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + '</h1>' + (hOk ? healthStrip() : '') + '</div><p>' + greet + ', ' + esc(String(DWDC.user || 'Michael').split(' ')[0]) + '</p></div>'
 				+ (qm ? '<div class="dd-quote"><span>' + qm[1] + ' <i>— ' + qm[2] + '</i></span><button type="button" class="dd-ibtn sm" data-quotex aria-label="Hide for today">' + lu('x', 14) + '</button></div>' : '')
 				// Talk (or type) a to-do or reminder: Claude puts it on the work or personal list with its date and time.
-				+ '<button type="button" class="dd-btn primary dd-qadd" data-addtask="smart">' + lu('mic', 16) + 'Add task or reminder</button></div>';
+				+ '</div>';
 		}
 		if (r.view === 'client' || r.view === 'cl' || r.view === 'host' || r.view === 'todos' || r.view === 'reviews' || (r.view === 'projects' && (!r.arg || r.arg === 'active' || r.arg === 'all')) || (r.view === 'personal' && (r.arg === 'calendar' || r.arg === 'bills' || r.arg === 'suggestions'))) { return ''; }
 		return '<div class="dd-ph"><h1>' + esc(ddTitle(r, t)) + '</h1></div>';
