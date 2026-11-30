@@ -102,7 +102,7 @@ function dwdw_summary() {
 			$out['workout'] = array( 'kind' => 'soon', 'text' => 'Starts ' . $short( $P['start'] ), 'sub' => $days . ' day' . ( 1 === $days ? '' : 's' ) . ' to go' );
 		} elseif ( $w ) {
 			$done           = ! empty( dwdfit_done_map()[ $T ] );
-			$out['workout'] = array( 'kind' => $done ? 'done' : 'lift', 'text' => $w['name'] . ' workout', 'sub' => $done ? 'Done' : count( $w['ex'] ) . ' exercises' );
+			$out['workout'] = array( 'kind' => $done ? 'done' : 'lift', 'text' => $w['name'], 'sub' => $done ? 'Done' : count( $w['ex'] ) . ' exercises' );
 		} else {
 			$out['workout'] = array( 'kind' => 'walk', 'text' => 'Walk 25–30 min', 'sub' => 'Rest day' );
 		}

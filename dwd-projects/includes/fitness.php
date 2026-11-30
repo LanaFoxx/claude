@@ -22,7 +22,7 @@ function dwdfit_plan() {
 		'buildnote' => 'The oats and extra rice add about 250 calories a day. If your weight is steady and your lifts keep improving, stay there. No need to force a bulk.',
 		// Planet Fitness machines (Smith machine, cables and selectorized machines). Third item: a setup tip.
 		'workouts' => array(
-			array( 'day' => 1, 'name' => 'Monday', 'ex' => array(
+			array( 'day' => 1, 'dow' => 'Monday', 'name' => 'Upper + Glutes', 'ex' => array(
 				array( 'Smith machine hip thrust', '3×8–12', 'Back on a bench, pad on the bar across your hips.', 'Glute machine' ),
 				array( 'Chest press machine', '3×8–12', 'Handles at mid-chest height.' ),
 				array( 'Lat pulldown machine', '3×8–12', 'Pull the bar to your upper chest, elbows down.' ),
@@ -30,7 +30,7 @@ function dwdfit_plan() {
 				array( 'Biceps curl machine', '3×10–15', 'Elbows lined up with the machine’s pivot.' ),
 				array( 'Cable triceps pushdown', '3×10–15', 'Rope or straight bar, elbows pinned at your sides.' ),
 			) ),
-			array( 'day' => 3, 'name' => 'Wednesday', 'ex' => array(
+			array( 'day' => 3, 'dow' => 'Wednesday', 'name' => 'Legs + Back', 'ex' => array(
 				array( 'Smith machine Romanian deadlift', '3×8–10', 'Soft knees, push your hips back until you feel your hamstrings.' ),
 				array( 'Smith machine split squat', '2×8–12 per leg', 'Long stance, front heel planted.' ),
 				array( 'Seated row machine', '3×8–12', 'Chest on the pad, squeeze your shoulder blades.' ),
@@ -39,7 +39,7 @@ function dwdfit_plan() {
 				array( 'Cable overhead triceps extension', '2×10–15', 'Rope on the low pulley, face away, elbows up.' ),
 				array( 'Ab crunch machine', '2×10–15', 'Curl your ribs toward your hips, don’t pull with your arms.' ),
 			) ),
-			array( 'day' => 5, 'name' => 'Friday', 'ex' => array(
+			array( 'day' => 5, 'dow' => 'Friday', 'name' => 'Legs + Arms', 'ex' => array(
 				array( 'Leg press', '3×10–15', 'Feet high and wide on the platform for more glutes.' ),
 				array( 'Hip abductor machine', '2×12–20', 'Lean forward slightly for more glute.' ),
 				array( 'Smith machine incline press', '3×8–12', 'Incline bench under the Smith bar.', 'Incline press machine' ),
@@ -51,7 +51,7 @@ function dwdfit_plan() {
 			) ),
 		),
 		'rules'   => array(
-			'Fri, Jan 1: do the Monday workout. The normal schedule starts Mon, Jan 4.',
+			'Fri, Jan 1: do Upper + Glutes (the Monday workout). The normal schedule starts Mon, Jan 4.',
 			'First two weeks: two sets per exercise, ending each set with about three clean reps left.',
 			'After that, use the sets listed and end each set with 1–2 good reps left. Hit the top of the rep range on every set? Add a little weight.',
 			'Most non-lifting days: a 25–30 minute walk.',
@@ -143,10 +143,10 @@ function dwdfit_sync_todos( $force = false ) {
 		return;
 	}
 	$today = wp_date( 'Y-m-d' );
-	if ( ! $force && get_option( 'dwdfit_gen3' ) === $today ) {
+	if ( ! $force && get_option( 'dwdfit_gen4' ) === $today ) {
 		return;
 	}
-	update_option( 'dwdfit_gen3', $today, false );
+	update_option( 'dwdfit_gen4', $today, false );
 	$P    = dwdfit_plan();
 	$made = (array) get_option( 'dwdfit_made', array() );
 	$all  = get_option( 'dwdpe_data', array() );
@@ -174,7 +174,17 @@ function dwdfit_sync_todos( $force = false ) {
 			continue;
 		}
 		$id = dwdfit_tid( $d );
-		if ( in_array( $id, $made, true ) || in_array( $id, $ids, true ) ) {
+		$nm = 'Workout: ' . $w['name'] . ( $d === $P['start'] ? ' (day one!)' : '' );
+		if ( in_array( $id, $ids, true ) ) { // already on the list: keep its name current
+			foreach ( $all['todos'] as $j => $tt ) {
+				if ( ( $tt['id'] ?? '' ) === $id && empty( $tt['done'] ) && ( $tt['text'] ?? '' ) !== $nm ) {
+					$all['todos'][ $j ]['text'] = $nm;
+					$changed                    = true;
+				}
+			}
+			continue;
+		}
+		if ( in_array( $id, $made, true ) ) {
 			continue;
 		}
 		$names          = array_map( function ( $e ) { return $e[0]; }, array_slice( $w['ex'], 0, 3 ) );

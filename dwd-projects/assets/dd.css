@@ -1831,3 +1831,6 @@ body:has(.dd-new.open) #dwdc-askfab{display:none !important}
 .dd-zmodal .dwdc-mx{z-index:2}
 @media (max-width:767px){.dd-new.open .dd-menu [data-zoommodal]{--c:45,140,255}}
 .dd-zmodal h2{text-transform:none !important;letter-spacing:0 !important;font-size:18px !important}
+/* Fitness: no colored left edge on Next workouts; weekday under each workout name */
+.dd .dd-fit-up1[class*=" w"],.dd .dd-fit-up1.done[class*=" w"]{box-shadow:none !important}
+.dd .dd-fit-day h3 small{display:block;margin-top:2px;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text-3);filter:none}
