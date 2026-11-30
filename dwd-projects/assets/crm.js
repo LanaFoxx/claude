@@ -3630,6 +3630,15 @@
 		var dl = function (d) { return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
 		return '<div class="dd-fit-chart">' + (wp.length ? panel(wp, avg, 82, ' lb', 'Weight · line = 7-day avg') : '') + (zp.length ? panel(zp, zp, 46, '"', 'Waist', true) : '') + '<div class="dd-fit-chx"><span>' + esc(dl(ds[0])) + '</span><span>' + esc(dl(ds[ds.length - 1])) + '</span></div></div>';
 	}
+	// Check-in form: keep what's typed across re-renders, and upload photos as they're picked.
+	function ckDraftRead(form) { var id = form.getAttribute('data-ckform'); S.ckDraft = S.ckDraft || {}; var old = S.ckDraft[id] || {}, g = function (n) { var x = form.querySelector('[name=' + n + ']'); return x ? x.value : ''; }; S.ckDraft[id] = { date: g('date'), wt: g('wt'), ws: g('ws'), note: g('note'), photos: old.photos || [].map.call(form.querySelectorAll('.dd-ck-th img'), function (im) { return (/([a-f0-9]{24})\.jpg/.exec(im.src) || [])[1]; }).filter(Boolean) }; return S.ckDraft[id]; }
+	document.addEventListener('change', function (e) {
+		var inp = e.target; if (!inp || !inp.matches || !inp.matches('[data-ckphoto]')) { return; }
+		var form = inp.closest('[data-ckform]'), id = form.getAttribute('data-ckform'), d = ckDraftRead(form), files = [].slice.call(inp.files || []);
+		if (!files.length) { return; }
+		S.ckUploading = (S.ckUploading || 0) + files.length; toast('Uploading ' + files.length + ' photo' + (files.length === 1 ? '' : 's') + '…');
+		files.reduce(function (pr, f) { return pr.then(function () { var fd = new FormData(); fd.append('f', f); return fetch(DWDC.api + '/fitness-photo', { method: 'POST', credentials: 'same-origin', headers: { 'X-WP-Nonce': DWDC.nonce }, body: fd }).then(function (r) { return r.json().then(function (j) { if (!r.ok) { throw new Error(j.message || 'Upload failed'); } d.photos.push(j.id); }); }).catch(fail).then(function () { S.ckUploading--; }); }); }, Promise.resolve()).then(function () { if (S.ckOpen === id) { render(); } });
+	});
 	function fitView() {
 		var F = fitLoad();
 		if (!F) { return '<section class="dd-card dd-fit"><p class="dd-help">Loading…</p></section>'; }
@@ -3686,7 +3695,18 @@
 		if (arg === 'progress') {
 			var CK = F.checks || [], chk = st.chk || {}, body = st.body || {}, bd = Object.keys(body).sort();
 			var nextI = -1; CK.forEach(function (c, i) { if (nextI < 0 && !chk[c.id]) { nextI = i; } });
-			var ckl = CK.map(function (c, i) { var on = !!chk[c.id]; return '<label class="dd-fit-ck' + (on ? ' on' : '') + (i === nextI ? ' next' : '') + (c.photo ? ' ph' : '') + '"><input type="checkbox" data-fitchk="' + esc(c.id) + '"' + (on ? ' checked' : '') + '><span><small>' + esc(dlong(c.date)) + (i === nextI ? ' · up next' : '') + '</small><b>' + esc(c.title) + '</b>' + (c.photo ? '' : '<em>' + esc(c.detail) + '</em>') + '</span></label>'; }).join('');
+			var CI = st.checkin || {}, home = location.origin;
+			var thumbs = function (ids, del) { return (ids || []).map(function (pid) { return '<span class="dd-ck-th"><img src="' + home + '/dwd-fit-photo/' + esc(pid) + '.jpg" alt="" loading="lazy">' + (del ? '<button type="button" data-ckphdel="' + esc(pid) + '" aria-label="Remove photo">' + ic('x', 12) + '</button>' : '') + '</span>'; }).join(''); };
+			var ckl = CK.map(function (c, i) {
+				var on = !!chk[c.id], ci = CI[c.id], open = S.ckOpen === c.id, dr = (S.ckDraft || {})[c.id] || (ci ? { date: ci.date, wt: ci.wt, ws: ci.ws, note: ci.note, photos: (ci.photos || []).slice() } : { date: T < c.date ? T : c.date, wt: '', ws: '', note: '', photos: [] });
+				var sum = ci ? '<div class="dd-ck-sum">' + [ci.wt !== '' ? ci.wt + ' lb' : '', ci.ws !== '' ? ci.ws + '" waist' : '', (ci.photos || []).length ? ci.photos.length + ' photo' + (ci.photos.length === 1 ? '' : 's') : ''].filter(Boolean).map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</div>' + ((ci.photos || []).length ? '<div class="dd-ck-ths">' + thumbs(ci.photos) + '</div>' : '') + (ci.note ? '<p class="dd-ck-note">' + esc(ci.note) + '</p>' : '') : '';
+				var form = open ? '<div class="dd-ck-form" data-ckform="' + esc(c.id) + '"><div class="dd-ck-row"><label><span>Date</span><input type="date" name="date" value="' + esc(dr.date) + '"></label><label><span>Weight</span><input type="number" inputmode="decimal" step="any" name="wt" value="' + esc(dr.wt) + '" placeholder="lb"></label><label><span>Waist</span><input type="number" inputmode="decimal" step="any" name="ws" value="' + esc(dr.ws) + '" placeholder="in"></label></div>'
+					+ '<div class="dd-ck-ph"><span class="dd-ck-lbl">Photos (front, side, back)</span><div class="dd-ck-ths">' + thumbs(dr.photos, true) + '<span class="dd-ck-add">' + lu('plus', 18) + '<input type="file" accept="image/*" multiple data-ckphoto="' + esc(c.id) + '"></span></div><small>Private: only you can see these, when signed in.</small></div>'
+					+ '<label><span>Notes</span><textarea name="note" rows="2" placeholder="How you feel, what changed, anything to adjust">' + esc(dr.note) + '</textarea></label>'
+					+ '<div class="dd-ck-act"><button type="button" class="dwdc-btn" data-cksave="' + esc(c.id) + '">' + lu('circle-check', 16) + 'Save check-in</button><button type="button" class="dd-btn secondary sm" data-ckopen="">Cancel</button></div></div>' : '';
+				return '<div class="dd-fit-ck' + (on ? ' on' : '') + (i === nextI ? ' next' : '') + (c.photo ? ' ph' : '') + '"><input type="checkbox" data-fitchk="' + esc(c.id) + '"' + (on ? ' checked' : '') + ' aria-label="Done"><span><small>' + esc(dlong(c.date)) + (i === nextI ? ' · up next' : '') + '</small><b>' + esc(c.title) + '</b>' + (c.photo ? '' : '<em>' + esc(c.detail) + '</em>') + sum
+					+ (open ? form : '<button type="button" class="dd-ck-open" data-ckopen="' + esc(c.id) + '">' + lu(ci ? 'pencil' : 'plus', 14) + (ci ? 'Edit check-in' : 'Log check-in') + '</button>') + '</span></div>';
+			}).join('');
 			var wd0 = bd.filter(function (d) { return body[d][0] !== ''; })[0], a0 = wd0 ? fitAvg7(body, wd0) : null, z0d = bd.filter(function (d) { return body[d][1] !== ''; })[0], z0 = z0d ? +body[z0d][1] : null;
 			var bodyAll = !!S.fitBodyAll, bodyRows = bd.slice().reverse().slice(0, bodyAll ? 9999 : 10).map(function (d) { var x = body[d], av = x[0] !== '' ? fitAvg7(body, d) : null, da = av !== null && a0 !== null && d !== wd0 ? Math.round((av - a0) * 10) / 10 : null, dz = x[1] !== '' && z0 !== null && d !== z0d ? Math.round((x[1] - z0) * 100) / 100 : null;
 				return '<tr><td>' + esc(dlong(d)) + '</td><td>' + (x[0] !== '' ? esc(x[0]) + ' lb' : '–') + '</td><td>' + (av !== null ? esc(av) + ' lb' : '–') + (da ? ' <i class="' + (da < 0 ? 'neg' : 'up') + '">' + (da > 0 ? '+' : '') + da + '</i>' : '') + '</td><td>' + (x[1] !== '' ? esc(x[1]) + '"' : '–') + (dz ? ' <i class="' + (dz < 0 ? 'neg' : 'up') + '">' + (dz > 0 ? '+' : '') + dz + '"</i>' : '') + '</td><td><button type="button" class="dwdc-del" data-fitbodydel="' + d + '" title="Remove">' + ic('x', 14) + '</button></td></tr>'; }).join('');
@@ -5819,6 +5839,9 @@
 		if ((el = t.closest('[data-trvgo]'))) { S.trFocus = el.getAttribute('data-trvgo'); S.modal = null; if (location.hash === '#travel') { render(); } else { location.hash = 'travel'; } return; }
 		if (t.closest('[data-lpast]')) { S.lPastOpen = !S.lPastOpen; render(); return; }
 		if ((el = t.closest('[data-ldtog]'))) { S.ldOpen = S.ldOpen || {}; var ldk = el.getAttribute('data-ldtog'); S.ldOpen[ldk] = !S.ldOpen[ldk]; render(); return; }
+		if ((el = t.closest('[data-ckopen]'))) { S.ckOpen = el.getAttribute('data-ckopen') || null; render(); return; }
+		if ((el = t.closest('[data-ckphdel]'))) { var cf0 = el.closest('[data-ckform]'), ck0 = cf0.getAttribute('data-ckform'); ckDraftRead(cf0); var gone = el.getAttribute('data-ckphdel'); S.ckDraft[ck0].photos = S.ckDraft[ck0].photos.filter(function (x) { return x !== gone; }); api('/fitness-photo/' + gone, 'DELETE').catch(function () {}); render(); return; }
+		if ((el = t.closest('[data-cksave]'))) { var cf = el.closest('[data-ckform]'), ckid = cf.getAttribute('data-ckform'), cd = ckDraftRead(cf); if (S.ckUploading) { toast('Wait for the photos to finish uploading'); return; } el.disabled = true; fitPost({ checkin: ckid, date: cd.date, wt: cd.wt, ws: cd.ws, note: cd.note, photos: cd.photos }).then(function (ok) { if (ok) { S.ckOpen = null; delete S.ckDraft[ckid]; toast('Check-in saved'); render(); } else { el.disabled = false; } }); return; }
 		if (t.closest('[data-zoommodal]')) { S.newOpen = false; S.modal = { type: 'zoom' }; render(); return; }
 		if (t.closest('[data-troutines]')) { S.tdRoutines = !S.tdRoutines; render(); return; }
 		if ((el = t.closest('[data-taddlane]'))) { var tl = el.getAttribute('data-taddlane'), tin = app.querySelector('.dd-uadd [name=text]'), tkeep = tin ? tin.value : ''; ddSet('dreamdesk-add-lane', tl); render(); var tin2 = app.querySelector('.dd-uadd [name=text]'); if (tin2) { tin2.value = tkeep; tin2.focus(); } return; }

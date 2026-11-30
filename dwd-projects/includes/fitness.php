@@ -294,6 +294,7 @@ function dwdfit_state() {
 		'done'  => (object) dwdfit_done_map(),
 		'log'   => (object) ( is_array( get_option( 'dwdfit_log' ) ) ? get_option( 'dwdfit_log' ) : array() ),
 		'chk'   => (object) dwdfit_chk_map(),
+		'checkin' => (object) ( is_array( $s['checkin'] ?? null ) ? $s['checkin'] : array() ),
 		'body'  => (object) ( is_array( $s['body'] ?? null ) ? $s['body'] : array() ),
 		'setup' => (object) ( is_array( $s['setup'] ?? null ) ? $s['setup'] : array() ),
 	);
@@ -349,6 +350,26 @@ add_action( 'rest_api_init', function () {
 					}
 				}
 				$s['setup'] = $su;
+			}
+			// A check-in: weight, waist, notes and photo ids for one checkpoint. Saving it also logs a weigh-in
+			// for that date and ticks the checkpoint (and its to-do).
+			if ( isset( $p['checkin'] ) ) {
+				$cid  = substr( sanitize_key( (string) $p['checkin'] ), 0, 20 );
+				$date = preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) ( $p['date'] ?? '' ) ) ? $p['date'] : wp_date( 'Y-m-d' );
+				$wt   = '' === (string) ( $p['wt'] ?? '' ) ? '' : round( (float) $p['wt'], 1 );
+				$ws   = '' === (string) ( $p['ws'] ?? '' ) ? '' : round( (float) $p['ws'], 2 );
+				$ph   = array_values( array_filter( array_map( function ( $x ) { return preg_match( '/^[a-f0-9]{24}$/', (string) $x ) ? (string) $x : ''; }, (array) ( $p['photos'] ?? array() ) ) ) );
+				$ci   = (array) ( $s['checkin'] ?? array() );
+				$ci[ $cid ] = array( 'date' => $date, 'wt' => $wt, 'ws' => $ws, 'note' => mb_substr( sanitize_textarea_field( (string) ( $p['note'] ?? '' ) ), 0, 2000 ), 'photos' => array_slice( $ph, 0, 12 ) );
+				$s['checkin'] = $ci;
+				if ( '' !== $wt || '' !== $ws ) {
+					$b          = (array) ( $s['body'] ?? array() );
+					$b[ $date ] = array( $wt, $ws );
+					ksort( $b );
+					$s['body'] = $b;
+				}
+				$p['chk'] = $cid;
+				$p['on']  = 1;
 			}
 			if ( isset( $p['chk'] ) ) {
 				$k = substr( sanitize_key( (string) $p['chk'] ), 0, 20 );
@@ -413,3 +434,97 @@ add_action( 'rest_api_init', function () {
 		} ),
 	) );
 } );
+
+/* ---- Progress photos: private files, shown only to a signed-in admin ---- */
+function dwdfit_photo_dir() {
+	// Outside the public web folder when the host allows it (the web server never serves these directly).
+	$out = dirname( untrailingslashit( ABSPATH ) ) . '/dwd-private';
+	if ( ( is_dir( $out ) || @wp_mkdir_p( $out ) ) && is_writable( $out ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors
+		$dir = $out . '/fitness';
+		if ( ! is_dir( $dir ) ) {
+			wp_mkdir_p( $dir );
+		}
+		return $dir;
+	}
+	$u   = wp_upload_dir();
+	$dir = trailingslashit( $u['basedir'] ) . 'dwd-private/fitness';
+	if ( ! is_dir( $dir ) ) {
+		wp_mkdir_p( $dir );
+	}
+	$root = dirname( $dir );
+	if ( ! file_exists( $root . '/.htaccess' ) ) {
+		file_put_contents( $root . '/.htaccess', "Require all denied\nDeny from all\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	}
+	if ( ! file_exists( $root . '/index.php' ) ) {
+		file_put_contents( $root . '/index.php', "<?php // Silence.\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	}
+	return $dir;
+}
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'dwd/v1', '/crm/fitness-photo', array(
+		'methods'             => 'POST',
+		'permission_callback' => function () { return current_user_can( 'manage_options' ); },
+		'callback'            => function ( $r ) {
+			$f = $r->get_file_params()['f'] ?? null;
+			if ( ! $f || ! empty( $f['error'] ) || ! is_uploaded_file( $f['tmp_name'] ) ) {
+				return new WP_Error( 'dwdfit_photo', 'The photo didn’t upload. Try again.', array( 'status' => 400 ) );
+			}
+			$info = @getimagesize( $f['tmp_name'] ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+			if ( ! $info || ! in_array( $info[2], array( IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP ), true ) ) {
+				return new WP_Error( 'dwdfit_photo', 'Use a JPG, PNG or WebP photo.', array( 'status' => 400 ) );
+			}
+			$id   = bin2hex( random_bytes( 12 ) );
+			$dest = dwdfit_photo_dir() . '/' . $id . '.jpg';
+			$ed   = wp_get_image_editor( $f['tmp_name'] );
+			if ( is_wp_error( $ed ) ) {
+				return $ed;
+			}
+			$ed->resize( 1600, 1600, false );
+			$ed->set_quality( 82 );
+			$saved = $ed->save( $dest, 'image/jpeg' );
+			if ( is_wp_error( $saved ) ) {
+				return $saved;
+			}
+			return array( 'id' => $id );
+		},
+	) );
+} );
+add_action( 'rest_api_init', function () {
+	// Remove a photo file that was uploaded but isn't kept (removed from the form before saving).
+	register_rest_route( 'dwd/v1', '/crm/fitness-photo/(?P<id>[a-f0-9]{24})', array(
+		'methods'             => 'DELETE',
+		'permission_callback' => function () { return current_user_can( 'manage_options' ); },
+		'callback'            => function ( $r ) {
+			$id = (string) $r['id'];
+			foreach ( (array) ( get_option( 'dwdfit_state', array() )['checkin'] ?? array() ) as $ci ) {
+				if ( in_array( $id, (array) ( $ci['photos'] ?? array() ), true ) ) {
+					return array( 'kept' => true ); // still part of a saved check-in
+				}
+			}
+			$f = dwdfit_photo_dir() . '/' . $id . '.jpg';
+			if ( file_exists( $f ) ) {
+				wp_delete_file( $f );
+			}
+			return array( 'deleted' => true );
+		},
+	) );
+} );
+add_action( 'init', function () {
+	if ( ! preg_match( '#^/dwd-fit-photo/([a-f0-9]{24})\.jpg$#', strtok( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), '?' ), $m ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		return;
+	}
+	if ( ! current_user_can( 'manage_options' ) ) {
+		status_header( 403 );
+		exit;
+	}
+	$f = dwdfit_photo_dir() . '/' . $m[1] . '.jpg';
+	if ( ! file_exists( $f ) ) {
+		status_header( 404 );
+		exit;
+	}
+	header( 'Content-Type: image/jpeg' );
+	header( 'Cache-Control: private, max-age=31536000' );
+	header( 'Content-Length: ' . filesize( $f ) );
+	readfile( $f ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	exit;
+}, 1 );
