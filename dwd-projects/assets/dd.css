@@ -1718,3 +1718,35 @@ body:has(.dd-new.open) #dwdc-askfab{display:none !important}
 .dd .dd-fit-day[class*=" w"]{background:rgba(var(--wc),.07);border-color:rgba(var(--wc),.35)}
 .dd .dd-fit-day[class*=" w"] h3{color:rgb(var(--wc));filter:brightness(1.25)}
 @media (max-width:767px){.dd .dd-fit-up1[class*=" w"]{grid-template-columns:auto 1fr auto;gap:10px}.dd .dd-fit-up1 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+/* To-dos: one combined list (Work + Personal) */
+.dd .dd-uwrap{display:flex;flex-direction:column;gap:14px}
+.dd .dd-uadd{padding:14px 16px !important}
+.dd .dd-uaddh{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+.dd .dd-uadd .dd-tadd{margin:0}
+.dd .dd-tfs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dd .dd-tf{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--border-strong,var(--border));background:transparent;color:var(--text-2);font:600 13.5px Inter,sans-serif;cursor:pointer}
+.dd .dd-tf i{width:8px;height:8px;border-radius:50%;background:var(--text-3)}
+.dd .dd-tf.work i{background:var(--accent,#4f6bff)}.dd .dd-tf.personal i{background:#22c55e}
+.dd .dd-tf em{font-style:normal;font-size:12px;color:var(--text-3);font-variant-numeric:tabular-nums}
+.dd .dd-tf.on{background:var(--text);color:var(--bg,#0b0d12);border-color:var(--text)}
+.dd .dd-tf.on em{color:inherit;opacity:.7}
+.dd .dd-tf.rt{margin-left:auto}
+.dd .dd-tf.rt.on{background:transparent;color:var(--text);border-color:var(--text-2)}
+.dd .dd-urow{position:relative}
+.dd .dd-urow > .dd-trow{box-shadow:inset 3px 0 0 var(--accent,#4f6bff)}
+.dd .dd-urow.p > .dd-trow{box-shadow:inset 3px 0 0 #22c55e}
+.dd .dd-urow > .dd-trow.done{box-shadow:none}
+@media (max-width:767px){.dd .dd-tf.rt{margin-left:0}.dd .dd-tf{height:32px;padding:0 11px;font-size:13px}}
+.dd .dd-uadd .dd-tadd{padding:0 !important;border:0 !important;margin:0 !important}
+.dd .dd-uaddh span{white-space:nowrap}
+@media (max-width:767px){
+.dd .dd-uadd{padding:12px !important}
+.dd .dd-uaddh{margin-bottom:10px}
+.dd .dd-uaddh .dd-seg{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr}
+.dd .dd-uaddh .dd-seg button{min-width:0}
+.dd .dd-tfs{gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.dd .dd-tfs::-webkit-scrollbar{display:none}
+.dd .dd-tf{flex:none}
+}
+.dd .dd-uwrap .dd-uadd form.dd-tadd.dd-tadd{padding:0 !important;border:0 !important;margin:0 !important;background:none !important}
+@media (max-width:767px){.dd .dd-urow .dd-treset{font-size:0 !important;gap:0 !important;width:34px;padding:0 !important;justify-content:center}.dd .dd-urow .dd-treset .lu{width:15px;height:15px}}

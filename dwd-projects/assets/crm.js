@@ -769,6 +769,8 @@
 		quote: '<path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>',
 		history: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
 		'rotate-ccw': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+		eye: '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
+		'eye-off': '<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>',
 		scale: '<circle cx="12" cy="5" r="3"/><path d="M6.5 8a2 2 0 0 0-1.905 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.925-2.54L19.4 9.5A2 2 0 0 0 17.48 8Z"/>',
 		pencil: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
 		'trending-up': '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
@@ -1906,17 +1908,55 @@
 			+ form + '</section><section class="dd-card dd-tcard"><div class="dd-lbody">' + body + '</div></section></div>';
 	}
 	function ddTodos() {
-		var V = tdView(), P = pData();
-		var wOpen = openTasks().sort(byDueN), wDone = doneTasks().slice(0, 40);
-		var pAll = P ? P.todos.filter(function (t) { return !t.gevent; }) : [], pOpen = pAll.filter(function (t) { return !t.done; }), pDone = pAll.filter(function (t) { return t.done; }).sort(function (a, b) { return (b.done_at || '') < (a.done_at || '') ? -1 : 1; }).slice(0, 40);
-		var lane = S.tlane || 'work';
+		var V = tdView(), P = pData(), T = DWDC.today, wk = fitAdd(T, 7), q = V.q.toLowerCase().trim();
+		var routine = function (t) { return t.source === 'Fitness' || t.source === 'Mindfulness'; };
+		var showR = !!S.tdRoutines, filt = ddGet('dreamdesk-todos-filter', 'all'), addLane = ddGet('dreamdesk-add-lane', 'work');
+		var wOpen = openTasks(), wDone = doneTasks().slice(0, 60);
+		var pAll = P ? P.todos.filter(function (t) { return !t.gevent; }) : [], pOpenAll = pAll.filter(function (t) { return !t.done; });
+		var nR = pOpenAll.filter(routine).length, pOpen = pOpenAll.filter(function (t) { return showR || !routine(t); });
+		var pDone = pAll.filter(function (t) { return t.done && (showR || !routine(t)); });
+		var hit = function (x) { if (!q) { return true; } var c = x.k === 'w' && x.t.contact ? contact(x.t.contact) : null; return (String(x.t.text) + ' ' + (c ? c.name : '') + ' ' + (x.t.source || '')).toLowerCase().indexOf(q) > -1; };
+		var lanes = function (x) { return filt === 'all' || (filt === 'work' ? x.k === 'w' : x.k === 'p'); };
+		var open = wOpen.map(function (t) { return { k: 'w', t: t }; }).concat(pOpen.map(function (t) { return { k: 'p', t: t }; }));
+		var openF = open.filter(lanes).filter(hit);
+		var doneF = wDone.map(function (t) { return { k: 'w', t: t }; }).concat(pDone.map(function (t) { return { k: 'p', t: t }; })).filter(lanes).filter(hit)
+			.sort(function (a, b) { return String(b.t.done_at || b.t.due || '') < String(a.t.done_at || a.t.due || '') ? -1 : 1; }).slice(0, 40);
+		var tm = function (s) { var m = /(\d{1,2})(?::(\d{2}))?\s*([ap])/i.exec(s || ''); return m ? (+m[1] % 12 + (/p/i.test(m[3]) ? 12 : 0)) * 60 + +(m[2] || 0) : 9999; };
+		var byDueT = function (a, b) { return (a.t.due || '9') < (b.t.due || '9') ? -1 : (a.t.due || '9') > (b.t.due || '9') ? 1 : tm(a.t.time) - tm(b.t.time); };
+		var groups = [];
+		if (V.seg !== 'done') {
+			groups = [['Overdue', function (d) { return d && d < T; }], ['Today', function (d) { return d === T; }], ['This week', function (d) { return d > T && d <= wk; }], ['Later', function (d) { return d > wk; }], ['No date', function (d) { return !d; }]]
+				.map(function (g) { return { key: g[0], items: openF.filter(function (x) { return g[1](x.t.due); }).sort(byDueT) }; });
+		}
+		if (V.seg !== 'open') { groups.push({ key: 'Done', items: doneF }); }
+		var dotc = { Overdue: 'late', Today: 'today', 'This week': 'up', Later: 'up', 'No date': 'nd', Done: 'ok' };
+		var coll = {}; try { coll = JSON.parse(ddGet('dreamdesk-todos-collapsed', '{}')) || {}; } catch (e) { coll = {}; }
+		var band = function (key, n) { var ck = 'all:' + key, shut = coll[ck] === undefined ? ((key === 'Done' && n > 5) || key === 'Later') : !!coll[ck]; return { shut: shut, html: '<div class="dd-tgh band ' + dotc[key] + (shut ? ' shut' : '') + '" data-tdband="' + ck + '" role="button" tabindex="0" aria-expanded="' + !shut + '"><i></i>' + key + '<em>' + n + '</em><span class="dd-sp"></span>' + lu('chevron-down', 14) + '</div>' }; };
+		var row = function (x) { return '<div class="dd-urow ' + x.k + '">' + (x.k === 'w' ? tdWorkRow(x.t) : tdPersRow(x.t)) + '</div>'; };
+		var body = groups.map(function (g) {
+			if (!g.items.length) { return g.key === 'Today' && !q && V.seg === 'open' && !groups[0].items.length ? band('Today', 0).html + '<p class="dd-tnone">Nothing due today.</p>' : ''; }
+			var bd = band(g.key, g.items.length);
+			return bd.html + (bd.shut ? '' : g.items.map(row).join(''));
+		}).join('');
+		if (!openF.length && !doneF.length) {
+			body = q ? '<div class="dd-emptyst sm"><b>No to-dos match “' + esc(V.q) + '”</b><button type="button" class="dd-lnk" data-tqclear>Clear search</button></div>'
+				: '<div class="dd-emptyst"><span class="dd-eicon">' + lu('circle-check', 20) + '</span><b>All clear</b><span>Add a to-do above.</span></div>';
+		}
+		var nW = wOpen.length, nP = pOpen.length, late = open.filter(function (x) { return x.t.due && x.t.due < T; }).length;
+		var chip = function (v, l, n) { return '<button type="button" class="dd-tf ' + v + (filt === v ? ' on' : '') + '" data-tfilt="' + v + '"><i></i>' + l + '<em>' + n + '</em></button>'; };
+		var dateLbl = S.tdDate && S.tdDate[addLane] ? fmt(S.tdDate[addLane]) : '';
+		var form = '<form class="dd-tadd' + (addLane === 'work' ? ' dwdc-addbar' : '') + '"' + (addLane === 'personal' ? ' data-pform="pdayadd"' : '') + ' data-lane="' + addLane + '"><label class="dd-tin">' + lu('plus', 16) + '<input name="text" placeholder="Add a to-do… e.g. Call Shane next Thursday at 4" autocomplete="off" required data-lpignore="true" data-1p-ignore></label>'
+			+ '<span class="dd-btn secondary dd-tdate' + (dateLbl ? ' set' : '') + '" role="button" tabindex="0" data-tdpick="' + addLane + '">' + lu('calendar', 14) + '<span>' + (dateLbl || 'Date') + '</span>' + (dateLbl ? '<i data-tdclear="' + addLane + '" role="button" aria-label="Clear date">' + lu('x', 12) + '</i>' : '') + '<input type="date" name="due" value="' + esc((S.tdDate && S.tdDate[addLane]) || '') + '" data-tdset="' + addLane + '" tabindex="-1" aria-label="Due date"></span>'
+			+ '<button class="dd-btn primary">Add</button></form>';
 		var seg = function (v, l) { return '<button type="button" class="' + (V.seg === v ? 'on' : '') + '" data-tdseg="' + v + '">' + l + '</button>'; };
-		return '<div class="dd-tdt"><h1>To-dos<em>' + (wOpen.length + pOpen.length) + ' open</em></h1>'
+		return '<div class="dd-tdt"><h1>To-dos<em>' + (nW + nP) + ' open' + (late ? ' · ' + late + ' overdue' : '') + '</em></h1>'
 			+ '<div class="dd-seg">' + seg('open', 'Open') + seg('all', 'All') + seg('done', 'Done') + '</div>'
 			+ '<label class="dd-input dd-tq">' + lu('search') + '<input type="search" data-tq placeholder="Search to-dos…" value="' + esc(V.q) + '" autocomplete="off" data-lpignore="true" data-1p-ignore></label><a class="dd-btn secondary dd-wopen" href="/todo-widget/" target="_blank" rel="noopener" title="A small to-do window you can install and keep open on your desktop">' + lu('external-link', 14) + 'To-do window</a></div>'
-			+ '<div class="dd-seg dd-lanesw"><button type="button" class="' + (lane === 'work' ? 'on' : '') + '" data-tlane="work">Work</button><button type="button" class="' + (lane === 'personal' ? 'on' : '') + '" data-tlane="personal">Personal</button></div>'
-			+ '<div class="dd-lanes show-' + lane + '">' + tdLane('work', wOpen, wDone, V) + (P ? tdLane('personal', pOpen, pDone, V) : '<section class="dd-card dd-lane personal"><header><span class="dd-lt">' + lu('home', 16) + '</span><h2>Personal</h2></header><p class="dd-tnone">Loading…</p></section>') + '</div>';
+			+ '<div class="dd-uwrap"><section class="dd-card dd-uadd"><div class="dd-uaddh"><span>Add to</span><div class="dd-seg sm"><button type="button" class="' + (addLane === 'work' ? 'on' : '') + '" data-taddlane="work">Work</button><button type="button" class="' + (addLane === 'personal' ? 'on' : '') + '" data-taddlane="personal">Personal</button></div></div>' + form + '</section>'
+			+ '<div class="dd-tfs">' + chip('all', 'All', nW + nP) + chip('work', 'Work', nW) + chip('personal', 'Personal', nP) + (nR ? '<button type="button" class="dd-tf rt' + (showR ? ' on' : '') + '" data-troutines title="' + (showR ? 'Hide' : 'Show') + ' workouts and meditation">' + lu(showR ? 'eye' : 'eye-off', 14) + 'Routines' + '<em>' + nR + '</em></button>' : '') + '</div>'
+			+ '<section class="dd-card dd-tcard dd-ucard">' + (P ? '' : '<p class="dd-tnone">Loading personal to-dos…</p>') + '<div class="dd-lbody">' + body + '</div></section></div>';
 	}
+
 	function tdRerender() {
 		var keep = {}; app.querySelectorAll('.dd-tadd').forEach(function (f) { keep[f.getAttribute('data-lane')] = f.querySelector('[name=text]').value; });
 		render();
@@ -5722,6 +5762,9 @@
 		if ((el = t.closest('[data-tdband]'))) { var tbk = el.getAttribute('data-tdband'), tco = {}; try { tco = JSON.parse(ddGet('dreamdesk-todos-collapsed', '{}')) || {}; } catch (er) { tco = {}; } tco[tbk] = !el.classList.contains('shut'); ddSet('dreamdesk-todos-collapsed', JSON.stringify(tco)); render(); return; }
 		if ((el = t.closest('[data-tdseg]'))) { var tv = tdView(); tdSave(el.getAttribute('data-tdseg'), tv.q); render(); return; }
 		if ((el = t.closest('[data-tlane]'))) { S.tlane = el.getAttribute('data-tlane'); render(); return; }
+		if ((el = t.closest('[data-tfilt]'))) { ddSet('dreamdesk-todos-filter', el.getAttribute('data-tfilt')); render(); return; }
+		if (t.closest('[data-troutines]')) { S.tdRoutines = !S.tdRoutines; render(); return; }
+		if ((el = t.closest('[data-taddlane]'))) { var tl = el.getAttribute('data-taddlane'), tin = app.querySelector('.dd-uadd [name=text]'), tkeep = tin ? tin.value : ''; ddSet('dreamdesk-add-lane', tl); render(); var tin2 = app.querySelector('.dd-uadd [name=text]'); if (tin2) { tin2.value = tkeep; tin2.focus(); } return; }
 		if ((el = t.closest('[data-tddone]'))) { S.tdDone = S.tdDone || {}; var dk = el.getAttribute('data-tddone'); S.tdDone[dk] = !S.tdDone[dk]; render(); return; }
 		if (t.closest('[data-tqclear]')) { S.tq = ''; tdSave(tdView().seg, ''); render(); return; }
 		if ((el = t.closest('[data-tdclear]'))) { e.preventDefault(); e.stopPropagation(); S.tdDate = S.tdDate || {}; S.tdDate[el.getAttribute('data-tdclear')] = ''; tdRerender(); return; }
