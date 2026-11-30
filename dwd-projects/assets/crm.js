@@ -3406,16 +3406,8 @@
 			if (td.kind === 'pre') { var lf = Math.round((new Date(P.start + 'T12:00:00') - new Date(T + 'T12:00:00')) / 864e5); tiles.push(tile('#fitness', 'soon', 'dumbbell', 'Workout', 'Starts ' + new Date(P.start + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), lf + ' day' + (lf === 1 ? '' : 's') + ' to go')); }
 			else if (td.kind === 'lift') { tiles.push(fd[T] ? tile('#fitness/' + T, 'done', 'dumbbell', 'Workout', 'Done ✓', td.w.name + ' workout') : tile('#fitness/' + T, 'todo', 'dumbbell', 'Workout', td.w.name + ' workout', td.w.ex.length + ' exercises · tap to log')); }
 			else { var nx = ''; for (var i = 1; i < 7 && !nx; i++) { var dd = fitAdd(T, i), x = fitDay(P, dd); if (x.kind === 'lift') { nx = new Date(dd + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short' }); } } tiles.push(tile('#fitness', 'walk', 'footprints', 'Workout', 'Walk 25–30 min', nx ? 'Next lift: ' + nx : 'Rest day')); }
-			var body = fs.body || {}, bd = Object.keys(body).filter(function (d) { return body[d][0] !== ''; }).sort();
-			if (bd.length) {
-				var a1 = fitAvg7(body, bd[bd.length - 1]), a0 = fitAvg7(body, bd[0]), ch = Math.round((a1 - a0) * 10) / 10;
-				tiles.push(tile('#fitness/progress', ch < 0 ? 'done' : 'soon', 'trending-up', 'Weight · 7-day avg', a1 + ' lb', bd.length > 1 ? (ch > 0 ? '+' : '') + ch + ' lb since ' + new Date(bd[0] + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : 'First weigh-in logged'));
-			} else {
-				var ck = (F.checks || []).filter(function (c) { return !(fs.chk || {})[c.id]; })[0];
-				if (ck) { tiles.push(tile('#fitness/progress', 'soon', 'trending-up', 'Check-in', new Date(ck.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), ck.title.split(/[:+]/)[0].trim())); }
-			}
 		}
-		return tiles.length ? '<div class="dd-well">' + tiles.join('') + '</div>' : '';
+		return tiles.length ? '<div class="dd-well n' + tiles.length + '">' + tiles.join('') + '</div>' : '';
 	}
 	/* Mindfulness: a daily meditation log (minutes + a note), streaks, a calendar, a timer and a quote for the day. */
 	function mindLoad() {
