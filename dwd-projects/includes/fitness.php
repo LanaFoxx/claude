@@ -41,19 +41,146 @@ function dwdfit_plan() {
 	);
 }
 
+
+/** The workout on a date: Jan 1 is the Monday workout, then Mon/Wed/Fri from Jan 4. Null on other days. */
+function dwdfit_workout_on( $d ) {
+	$P = dwdfit_plan();
+	if ( $d < $P['start'] ) {
+		return null;
+	}
+	if ( $d === $P['start'] ) {
+		return $P['workouts'][0];
+	}
+	if ( $d < gmdate( 'Y-m-d', strtotime( $P['start'] . ' +3 days' ) ) ) {
+		return null;
+	}
+	$wd = (int) gmdate( 'w', strtotime( $d . ' 12:00:00' ) );
+	foreach ( $P['workouts'] as $w ) {
+		if ( $w['day'] === $wd ) {
+			return $w;
+		}
+	}
+	return null;
+}
+
+/** The to-do id for a workout date: fit20270104. */
+function dwdfit_tid( $d ) {
+	return 'fit' . str_replace( '-', '', $d );
+}
+
+/**
+ * Keep the next three weeks of workouts on the personal to-do list (once per day). A workout to-do Michael
+ * deleted is never put back.
+ */
+function dwdfit_sync_todos( $force = false ) {
+	if ( ! function_exists( 'dwdpe_clean' ) ) {
+		return;
+	}
+	$today = wp_date( 'Y-m-d' );
+	if ( ! $force && get_option( 'dwdfit_gen2' ) === $today ) {
+		return;
+	}
+	update_option( 'dwdfit_gen2', $today, false );
+	$P    = dwdfit_plan();
+	$made = (array) get_option( 'dwdfit_made', array() );
+	$all  = get_option( 'dwdpe_data', array() );
+	if ( ! is_array( $all ) ) {
+		return;
+	}
+	$all['todos'] = (array) ( $all['todos'] ?? array() );
+	$ids          = array_column( $all['todos'], 'id' );
+	$from         = $today;
+	$changed      = false;
+	// Workouts in the next week only, so the to-do count isn't padded with ones weeks away.
+	foreach ( $all['todos'] as $i => $tt ) {
+		if ( preg_match( '/^fit(\d{4})(\d{2})(\d{2})$/', (string) ( $tt['id'] ?? '' ), $m ) && empty( $tt['done'] ) && $m[1] . '-' . $m[2] . '-' . $m[3] > gmdate( 'Y-m-d', strtotime( $today . ' +7 days' ) ) ) {
+			unset( $all['todos'][ $i ] );
+			$made    = array_values( array_diff( $made, array( $tt['id'] ) ) );
+			$changed = true;
+		}
+	}
+	$all['todos'] = array_values( $all['todos'] );
+	$ids          = array_column( $all['todos'], 'id' );
+	for ( $i = 0; $i < 8; $i++ ) {
+		$d = gmdate( 'Y-m-d', strtotime( $from . ' +' . $i . ' days' ) );
+		$w = dwdfit_workout_on( $d );
+		if ( ! $w ) {
+			continue;
+		}
+		$id = dwdfit_tid( $d );
+		if ( in_array( $id, $made, true ) || in_array( $id, $ids, true ) ) {
+			continue;
+		}
+		$names          = array_map( function ( $e ) { return $e[0]; }, array_slice( $w['ex'], 0, 3 ) );
+		$all['todos'][] = dwdpe_clean( 'todos', array(
+			'id'     => $id,
+			'text'   => 'Workout: ' . $w['name'] . ( $d === $P['start'] ? ' (day one!)' : '' ),
+			'note'   => implode( ', ', $names ) . '…',
+			'due'    => $d,
+			'done'   => false,
+			'tag'    => 'health',
+			'source' => 'Fitness',
+			'dirty'  => false,
+		) );
+		$made[]  = $id;
+		$changed = true;
+	}
+	if ( $changed ) {
+		update_option( 'dwdpe_data', $all, false );
+		update_option( 'dwdfit_made', array_slice( $made, -300 ), false );
+	}
+}
+add_action( 'init', function () {
+	if ( current_user_can( 'manage_options' ) ) {
+		dwdfit_sync_todos();
+	}
+}, 40 );
+
+/** Ticked off on the to-do list or on the Fitness page: both stay in step. */
+function dwdfit_set_done( $d, $on ) {
+	$all = get_option( 'dwdpe_data', array() );
+	$id  = dwdfit_tid( $d );
+	foreach ( (array) ( $all['todos'] ?? array() ) as $i => $t ) {
+		if ( ( $t['id'] ?? '' ) === $id ) {
+			$all['todos'][ $i ]['done']    = (bool) $on;
+			$all['todos'][ $i ]['done_at'] = $on ? current_time( 'mysql' ) : '';
+			update_option( 'dwdpe_data', $all, false );
+		}
+	}
+}
+
+/** Workout dates that are done: ticked here, or the to-do ticked on the list. */
+function dwdfit_done_map() {
+	$s    = (array) get_option( 'dwdfit_state', array() );
+	$done = (array) ( $s['done'] ?? array() );
+	$all  = get_option( 'dwdpe_data', array() );
+	foreach ( (array) ( $all['todos'] ?? array() ) as $t ) {
+		if ( preg_match( '/^fit(\d{4})(\d{2})(\d{2})$/', (string) ( $t['id'] ?? '' ), $m ) ) {
+			$k = $m[1] . '-' . $m[2] . '-' . $m[3];
+			if ( ! empty( $t['done'] ) ) {
+				$done[ $k ] = 1;
+			} else {
+				unset( $done[ $k ] );
+			}
+		}
+	}
+	return $done;
+}
+
 function dwdfit_state() {
 	$s = get_option( 'dwdfit_state', array() );
 	$s = is_array( $s ) ? $s : array();
 	return array(
 		'phase' => ( $s['phase'] ?? 'cut' ) === 'build' ? 'build' : 'cut',
 		'groc'  => (object) ( is_array( $s['groc'] ?? null ) ? $s['groc'] : array() ),
-		'done'  => (object) ( is_array( $s['done'] ?? null ) ? $s['done'] : array() ),
+		'done'  => (object) dwdfit_done_map(),
+		'log'   => (object) ( is_array( get_option( 'dwdfit_log' ) ) ? get_option( 'dwdfit_log' ) : array() ),
 	);
 }
 
 add_action( 'rest_api_init', function () {
 	$can  = function () { return current_user_can( 'manage_options' ); };
-	$resp = function () { return array( 'plan' => dwdfit_plan(), 'state' => dwdfit_state(), 'today' => wp_date( 'Y-m-d' ) ); };
+	$resp = function () { dwdfit_sync_todos(); return array( 'plan' => dwdfit_plan(), 'state' => dwdfit_state(), 'today' => wp_date( 'Y-m-d' ) ); };
 	register_rest_route( 'dwd/v1', '/crm/fitness', array(
 		array( 'methods' => 'GET', 'permission_callback' => $can, 'callback' => $resp ),
 		// One change at a time: phase, a grocery check, clear all grocery checks, or a workout done/undone.
@@ -85,6 +212,29 @@ add_action( 'rest_api_init', function () {
 				}
 				ksort( $d );
 				$s['done'] = array_slice( $d, -400, null, true );
+				dwdfit_set_done( $p['done'], ! empty( $p['on'] ) );
+			}
+			// One exercise on one day: the sets (weight × reps) and a note.
+			if ( isset( $p['log'], $p['ex'] ) && preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) $p['log'] ) ) {
+				$L   = (array) get_option( 'dwdfit_log', array() );
+				$k   = substr( sanitize_title( (string) $p['ex'] ), 0, 60 );
+				$set = array();
+				foreach ( array_slice( (array) ( $p['s'] ?? array() ), 0, 8 ) as $x ) {
+					$x     = (array) $x;
+					$set[] = array( '' === (string) ( $x[0] ?? '' ) ? '' : round( (float) $x[0], 1 ), '' === (string) ( $x[1] ?? '' ) ? '' : (int) $x[1] );
+				}
+				$note = mb_substr( sanitize_textarea_field( (string) ( $p['n'] ?? '' ) ), 0, 1000 );
+				$has  = '' !== $note || count( array_filter( $set, function ( $x ) { return '' !== $x[0] || '' !== $x[1]; } ) );
+				if ( $has ) {
+					$L[ $p['log'] ][ $k ] = array( 's' => $set, 'n' => $note );
+				} else {
+					unset( $L[ $p['log'] ][ $k ] );
+					if ( empty( $L[ $p['log'] ] ) ) {
+						unset( $L[ $p['log'] ] );
+					}
+				}
+				ksort( $L );
+				update_option( 'dwdfit_log', $L, false );
 			}
 			update_option( 'dwdfit_state', $s, false );
 			return $resp();
