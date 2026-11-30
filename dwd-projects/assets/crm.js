@@ -3334,6 +3334,7 @@
 	function connectionsView() {
 		S.pConnOpen = true;
 		return (S.health && S.health.items ? '<h2 class="dwdc-sech">Sync health</h2><section class="dd-card dd-healthall">' + healthList(S.health, true) + '</section>' : '')
+			+ '<h2 class="dwdc-sech">Phone widget · Dream Desk on your Android home screen</h2>' + widgetConn()
 			+ '<h2 class="dwdc-sech">Site email · sending through Google Workspace</h2>' + mailConn()
 			+ '<h2 class="dwdc-sech">Google, bank &amp; AI</h2>' + connPanel().replace('<button class="dwdc-cardh dwdc-colh" data-pconnopen', '<div class="dwdc-cardh" data-x').replace(/<\/button>(<div class="dwdc-conns">)/, '</div>$1')
 			+ '<h2 class="dwdc-sech">Google Drive · client upload folders</h2>' + driveConn()
@@ -3341,6 +3342,17 @@
 			+ '<h2 class="dwdc-sech">Taxes · set-aside and CPA export</h2>' + taxConn()
 			+ '<h2 class="dwdc-sech">Zoom · meeting invites</h2>' + zoomConn()
 			+ '<h2 class="dwdc-sech">Payments &amp; Upwork</h2><section class="dwdc-card pad dwdc-mcard wide">' + connCard() + '</section>';
+	}
+	// Android widget: download the app and copy the private, read-only link it loads today's summary from.
+	function widgetConn() {
+		if (!S.wlink && !S.wlinkLoading) { S.wlinkLoading = true; api('/widget-link').then(function (x) { S.wlink = x; S.wlinkLoading = false; render(); }).catch(function () { S.wlinkLoading = false; }); }
+		var W = S.wlink;
+		if (!W) { return '<section class="dd-card dd-drvc"><p class="dd-help">Loading…</p></section>'; }
+		return '<section class="dd-card dd-drvc dd-wgt"><ol class="dd-wgt-steps">'
+			+ '<li><b>Install the app on your phone.</b> Open this page on your Android phone and tap <a class="dd-btn primary sm" href="' + esc(W.apk) + '">' + lu('download', 14) + 'Download the widget app</a>. Android will ask you to allow installs from Chrome. That’s expected, because the app isn’t from the Play Store.</li>'
+			+ '<li><b>Copy your private link</b> and paste it into the app, then tap Save.<div class="dd-wgt-link"><input readonly value="' + esc(W.url) + '" data-wlinkval><button type="button" class="dd-btn secondary sm" data-wlinkcopy>' + lu('copy', 14) + 'Copy link</button></div></li>'
+			+ '<li><b>Add the widget:</b> long-press your home screen → Widgets → Dream Desk, and drag it on. It refreshes every 30 minutes, or tap ↻ on it. Tap the widget to open Dream Desk.</li></ol>'
+			+ '<p class="dd-help">The link shows today’s to-dos, next event, meditation, workout and money to anyone who has it, without signing in. Keep it private. If it ever gets out, <button type="button" class="dd-lnk" data-wlinknew>make a new link</button>. The old one stops working right away.</p></section>';
 	}
 	function mailConn() {
 		if (!S.smtp && !S.smtpLoading) { S.smtpLoading = true; api('/sitemail').then(function (x) { S.smtp = x; S.smtpLoading = false; render(); }).catch(function () { S.smtpLoading = false; }); }
@@ -5766,6 +5778,8 @@
 		if ((el = t.closest('[data-tdseg]'))) { var tv = tdView(); tdSave(el.getAttribute('data-tdseg'), tv.q); render(); return; }
 		if ((el = t.closest('[data-tlane]'))) { S.tlane = el.getAttribute('data-tlane'); render(); return; }
 		if ((el = t.closest('[data-tfilt]'))) { ddSet('dreamdesk-todos-filter', el.getAttribute('data-tfilt')); render(); return; }
+		if (t.closest('[data-wlinkcopy]')) { var wl = app.querySelector('[data-wlinkval]'); if (wl) { (navigator.clipboard ? navigator.clipboard.writeText(wl.value) : Promise.reject()).then(function () { toast('Link copied'); }, function () { wl.select(); document.execCommand('copy'); toast('Link copied'); }); } return; }
+		if (t.closest('[data-wlinknew]')) { if (confirm('Make a new widget link? The old link stops working, so you will paste the new one into the app.')) { api('/widget-link', 'POST', {}).then(function (x) { S.wlink = x; render(); toast('New link made. Copy it into the app.'); }).catch(fail); } return; }
 		if (t.closest('[data-troutines]')) { S.tdRoutines = !S.tdRoutines; render(); return; }
 		if ((el = t.closest('[data-taddlane]'))) { var tl = el.getAttribute('data-taddlane'), tin = app.querySelector('.dd-uadd [name=text]'), tkeep = tin ? tin.value : ''; ddSet('dreamdesk-add-lane', tl); render(); var tin2 = app.querySelector('.dd-uadd [name=text]'); if (tin2) { tin2.value = tkeep; tin2.focus(); } return; }
 		if ((el = t.closest('[data-tddone]'))) { S.tdDone = S.tdDone || {}; var dk = el.getAttribute('data-tddone'); S.tdDone[dk] = !S.tdDone[dk]; render(); return; }
