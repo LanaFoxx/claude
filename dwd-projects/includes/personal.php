@@ -409,7 +409,7 @@ function dwdpe_sync( $d ) {
 			}
 			continue; // calendar items stay on the calendar
 		}
-		if ( empty( $t['gtask'] ) && empty( $t['done'] ) && '' === $acct && 'Fitness' !== ( $t['source'] ?? '' ) ) { // new Dream Desk to-dos go to the work account's Google Tasks (not the workout days)
+		if ( empty( $t['gtask'] ) && empty( $t['done'] ) && '' === $acct && ! in_array( $t['source'] ?? '', array( 'Fitness', 'Mindfulness' ), true ) ) { // new Dream Desk to-dos go to the work account's Google Tasks (not the workout days)
 			$create[] = array( 'id' => $t['id'], 'title' => $t['text'], 'notes' => $t['note'], 'due' => $t['due'] );
 		} elseif ( ! empty( $t['gtask'] ) && ! empty( $t['dirty'] ) && $mine( $t['gtask'] ) ) {
 			$update[]            = array( 'gid' => substr( $t['gtask'], strlen( $pfx ) ), 'title' => $t['text'], 'notes' => $t['note'], 'due' => $t['due'], 'done' => ! empty( $t['done'] ) );

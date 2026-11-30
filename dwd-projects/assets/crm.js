@@ -286,7 +286,7 @@
 	/* ---------- routing ---------- */
 	var TITLES = {
 		home: ['', '', 'Dream Web Digital'], leads: ['Clients', 'All', 'Leads'], onboarding: ['Clients', 'Onboarding', 'Forms'],
-		todos: ['Plan', '', 'To-Dos'], fitness: ['Plan', '', 'Fitness'], travel: ['Plan', '', 'Travel'], connections: ['Settings', 'Connections', ''], hosting: ['Clients', 'Hosting', 'Clients'], archive: ['More', 'Archive', ''],
+		todos: ['Plan', '', 'To-Dos'], mindfulness: ['Plan', '', 'Mindfulness'], fitness: ['Plan', '', 'Fitness'], travel: ['Plan', '', 'Travel'], connections: ['Settings', 'Connections', ''], hosting: ['Clients', 'Hosting', 'Clients'], archive: ['More', 'Archive', ''],
 		search: ['Search', 'Search', 'Results'], personal: ['Personal', 'To-Do', 'List'], money: ['Money', 'Business', 'Revenue'], income: ['Money', 'Income', 'Overview'], reviews: ['Clients', 'Get', 'Reviews'], claude: ['', 'Claude', ''], clients: ['Clients', 'All', 'Clients'], projects: ['Projects', 'All', 'Projects']
 	};
 	var OLD = { dashboard: 'home', jobs: 'projects/active', completed: 'projects/complete', forms: 'leads' };
@@ -758,6 +758,11 @@
 		dumbbell: '<path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/>',
 		'arrow-down': '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
 		target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+		leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+		flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+		quote: '<path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>',
+		history: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
+		'rotate-ccw': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
 		scale: '<circle cx="12" cy="5" r="3"/><path d="M6.5 8a2 2 0 0 0-1.905 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.925-2.54L19.4 9.5A2 2 0 0 0 17.48 8Z"/>',
 		pencil: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
 		'trending-up': '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
@@ -870,7 +875,7 @@
 		return '<aside class="dd-side">'
 			+ '<div class="dd-brand"><a href="#home" class="dd-brand-a"><img class="dd-mk-l" src="' + esc(DWDC.mark) + '" alt=""><img class="dd-mk-d" src="' + esc(String(DWDC.mark).replace('db-mark.png', 'db-mark-dark.png')) + '" alt=""><b>Dream Desk</b></a><button type="button" class="dd-ibtn dd-collapse" data-ddcollapse aria-label="Collapse sidebar">' + lu('panel-left') + '</button><button type="button" class="dd-ibtn dd-mclose" data-ddmenu aria-label="Close menu">' + lu('x', 18) + '</button></div>'
 			+ '<nav class="dd-navs">' + item('home', 'home', 'Home')
-			+ group('plan', 'Plan', item('personal/calendar', 'calendar', 'Calendar') + item('todos', 'circle-check', 'To-dos', openTasks().length + pOpen) + item('fitness', 'dumbbell', 'Fitness') + item('travel', 'plane', 'Travel'))
+			+ group('plan', 'Plan', item('personal/calendar', 'calendar', 'Calendar') + item('todos', 'circle-check', 'To-dos', openTasks().length + pOpen) + item('mindfulness', 'leaf', 'Mindfulness') + item('fitness', 'dumbbell', 'Fitness') + item('travel', 'plane', 'Travel'))
 			+ group('projects', 'Projects', item('projects/active', 'play', 'Active', by('active').length) + item('leads', 'user-plus', 'Leads', leadList().length) + item('onboarding', 'clipboard-list', 'Onboarding', onboardList().length) + item('projects/paused', 'pause', 'Paused', by('hold').length + by('limbo').length) + item('projects/complete', 'check', 'Completed', by('complete').length))
 			+ group('clients', 'Clients', item('clients', 'users', 'All clients', S.clients.length) + item('hosting', 'cloud', 'Hosting', hosting().length) + item('reviews', 'star', 'Get reviews'))
 			+ group('money', 'Money', item('income', 'dollar-sign', 'Income overview') + item('money', 'bar-chart-3', 'Business revenue') + item('personal/spending', 'pie-chart', 'Spending') + item('personal/bills', 'repeat', 'Bills & subscriptions') + item('personal/suggestions', 'zap', 'Suggestions'))
@@ -2362,7 +2367,7 @@
 			+ '<a class="dwdc-brand" href="#home"><span class="dwdc-mark"><img src="' + esc(DWDC.mark) + '" alt=""></span><span><strong>Dream Desk</strong><small>Dream Web Digital</small></span></a>'
 			+ (true ? '' : '<label class="dwdc-ssearch">' + ic('search', 16) + '<input type="search" placeholder="Search..." value="' + esc(S.q) + '"><kbd>Ctrl K</kbd></label>')
 			+ '<nav>' + nav('home', 'home', 'Home')
-			+ '<div class="dwdc-navh"><i class="b1"></i>Plan</div>' + nav('personal/calendar', 'clock', 'Calendar') + nav('todos', 'todo', 'To-Dos', openTasks().length + (S.pers ? S.pers.todos.filter(function (x) { return !x.done && !x.gevent && !(x.source === 'Fitness' && x.due > DWDC.today); }).length : 0)) + nav('fitness', 'todo', 'Fitness') + nav('travel', 'todo', 'Travel')
+			+ '<div class="dwdc-navh"><i class="b1"></i>Plan</div>' + nav('personal/calendar', 'clock', 'Calendar') + nav('todos', 'todo', 'To-Dos', openTasks().length + (S.pers ? S.pers.todos.filter(function (x) { return !x.done && !x.gevent && !(x.source === 'Fitness' && x.due > DWDC.today); }).length : 0)) + nav('mindfulness', 'todo', 'Mindfulness') + nav('fitness', 'todo', 'Fitness') + nav('travel', 'todo', 'Travel')
 			+ '<div class="dwdc-navh"><i class="b1"></i>Projects</div>'
 			+ nav('projects/active', 'bolt', 'Active', by('active').length) + nav('leads', 'user', 'Leads', leadList().length) + nav('onboarding', 'filter', 'Onboarding', onboardList().length)
 			+ nav('projects/paused', 'pause', 'Paused', by('hold').length + by('limbo').length) + nav('projects/complete', 'done', 'Completed', by('complete').length)
@@ -2466,7 +2471,7 @@
 			t = ['Client', kw[0], kw.slice(1).join(' ')];
 			body = personView(r.id);
 		} else {
-			body = r.view === 'personal' ? (r.arg === 'spending' ? personalView(r) + '<h2 class="dwdc-sech">Money in &amp; out (logged by hand)</h2>' + personalView({ view: 'personal', arg: 'finances' }) : r.arg === 'bills' ? ddBills() : r.arg === 'suggestions' ? ddSuggest() : personalView(r)) : ({ home: ddHome, clients: ddClients, projects: projectsView, leads: leadsList, onboarding: onboardView, todos: ddTodos, fitness: fitView, travel: travelView, connections: connectionsView, hosting: hostingView, money: moneyView, income: incomeView, reviews: ddReviews, claude: ddClaude, archive: archiveView, search: searchView }[r.view] || home)();
+			body = r.view === 'personal' ? (r.arg === 'spending' ? personalView(r) + '<h2 class="dwdc-sech">Money in &amp; out (logged by hand)</h2>' + personalView({ view: 'personal', arg: 'finances' }) : r.arg === 'bills' ? ddBills() : r.arg === 'suggestions' ? ddSuggest() : personalView(r)) : ({ home: ddHome, clients: ddClients, projects: projectsView, leads: leadsList, onboarding: onboardView, todos: ddTodos, mindfulness: mindView, fitness: fitView, travel: travelView, connections: connectionsView, hosting: hostingView, money: moneyView, income: incomeView, reviews: ddReviews, claude: ddClaude, archive: archiveView, search: searchView }[r.view] || home)();
 		}
 		app.setAttribute('data-view', r.view);
 		app.classList.add('dd');
@@ -3059,7 +3064,8 @@
 	document.addEventListener('change', function (e) { var fb = e.target && e.target.closest && e.target.closest('.dd-fit-log'); if (fb) { fitSave(fb); } });
 	document.addEventListener('input', function (e) { var ta = e.target; if (ta && ta.matches && ta.matches('.dd-fit-log textarea')) { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; } });
 	// Workout days on the to-do list open that day's log on the Fitness page.
-	document.addEventListener('click', function (e) { var t = e.target; if (!t.closest) { return; } var el = t.closest('[data-ptask],[data-schedtask]'); if (!el || t.closest('[data-ptoggle],[data-toggle],[data-ptog],[data-ptodotog],.dd-tl-chk,input,[data-treset]')) { return; } var id = el.getAttribute('data-ptask') || String(el.getAttribute('data-schedtask') || '').replace(/^p:/, ''), m = /^fit(\d{4})(\d\d)(\d\d)$/.exec(id); if (/^fitp[a-z0-9]+$/.test(id)) { e.preventDefault(); e.stopPropagation(); S.modal = null; location.hash = 'fitness/progress'; return; } if (m) { e.preventDefault(); e.stopPropagation(); S.modal = null; location.hash = 'fitness/' + m[1] + '-' + m[2] + '-' + m[3]; } }, true);
+	document.addEventListener('click', function (e) { var t = e.target; if (!t.closest) { return; } var el = t.closest('[data-ptask],[data-schedtask]'); if (!el || t.closest('[data-ptoggle],[data-toggle],[data-ptog],[data-ptodotog],.dd-tl-chk,input,[data-treset]')) { return; } var id = el.getAttribute('data-ptask') || String(el.getAttribute('data-schedtask') || '').replace(/^p:/, ''), m = /^fit(\d{4})(\d\d)(\d\d)$/.exec(id); var mm = /^mind(\d{4})(\d\d)(\d\d)$/.exec(id); if (mm) { e.preventDefault(); e.stopPropagation(); S.modal = null; location.hash = 'mindfulness/' + mm[1] + '-' + mm[2] + '-' + mm[3]; return; } if (/^fitp[a-z0-9]+$/.test(id)) { e.preventDefault(); e.stopPropagation(); S.modal = null; location.hash = 'fitness/progress'; return; } if (m) { e.preventDefault(); e.stopPropagation(); S.modal = null; location.hash = 'fitness/' + m[1] + '-' + m[2] + '-' + m[3]; } }, true);
+	document.addEventListener('submit', function (e) { var f = e.target; if (!f.matches || !f.matches('[data-mindform]')) { return; } e.preventDefault(); e.stopPropagation(); var mn = f.querySelector('[name=min]').value; if (MT.run && !mn) { mn = Math.max(1, Math.round((MT.len - MT.left) / 60)); } api('/mindfulness', 'POST', { date: f.getAttribute('data-mindform'), min: mn, note: f.querySelector('[name=note]').value }).then(function (x) { S.mind = x; S.mindAt = Date.now(); render(); api('/personal').then(function (d) { S.pers = d; render(); }).catch(function () {}); toast('Session logged 🙏'); }).catch(fail); }, true);
 	document.addEventListener('submit', function (e) { var f = e.target; if (!f.matches || !f.matches('[data-fitbody]')) { return; } e.preventDefault(); e.stopPropagation(); var d = f.querySelector('[name=d]').value, wt = f.querySelector('[name=wt]').value, ws = f.querySelector('[name=ws]').value; if (!d || (wt === '' && ws === '')) { return; } fitPost({ body: d, wt: wt, ws: ws }).then(function () { toast('Weigh-in saved'); }); }, true);
 	document.addEventListener('change', function (e) { var ck = e.target && e.target.getAttribute && e.target.getAttribute('data-fitchk'); if (ck) { fitPost({ chk: ck, on: e.target.checked ? 1 : 0 }); } });
 	document.addEventListener('change', function (e) { var gk = e.target && e.target.getAttribute && e.target.getAttribute('data-fitgroc'); if (gk) { if (S.fit) { S.fit.state.groc[gk] = e.target.checked ? 1 : undefined; if (!e.target.checked) { delete S.fit.state.groc[gk]; } } e.target.closest('label').classList.toggle('on', e.target.checked); fitPost({ groc: gk, on: e.target.checked ? 1 : 0 }); return; } });
@@ -3315,6 +3321,57 @@
 		var a = d(arr), b = d(dep), n = Math.round((a - b) / 864e5);
 		if (n < 0) { n += 365; }
 		return isNaN(n) ? 0 : n;
+	}
+	/* Mindfulness: a daily meditation log (minutes + a note), streaks, a calendar, a timer and a quote for the day. */
+	function mindLoad() {
+		if ((!S.mind || Date.now() - (S.mindAt || 0) > 20000) && !S.mindLoading) { S.mindLoading = true; api('/mindfulness').then(function (x) { var same = S.mind && JSON.stringify(S.mind.log) === JSON.stringify(x.log); S.mind = x; S.mindAt = Date.now(); S.mindLoading = false; if (!same) { render(); } }).catch(function (er) { S.mindLoading = false; fail(er); }); }
+		return S.mind;
+	}
+	var MT = { len: 600, left: 600, run: false, t: null, start: 0 };
+	function mtFmt(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+	function mtPaint() { var el = document.querySelector('[data-mtclock]'); if (el) { el.textContent = mtFmt(MT.left); } var b = document.querySelector('[data-mtgo]'); if (b) { b.innerHTML = lu(MT.run ? 'pause' : 'play', 16) + (MT.run ? 'Pause' : MT.left < MT.len ? 'Resume' : 'Start'); } var r = document.querySelector('.dd-mind-ring'); if (r) { r.style.setProperty('--p', (1 - MT.left / MT.len) * 100); } }
+	function mtChime() { try { var C = new (window.AudioContext || window.webkitAudioContext)(); [0, 1.2, 2.4].forEach(function (d) { var o = C.createOscillator(), g = C.createGain(); o.type = 'sine'; o.frequency.value = 528; o.connect(g); g.connect(C.destination); g.gain.setValueAtTime(0.0001, C.currentTime + d); g.gain.exponentialRampToValueAtTime(0.25, C.currentTime + d + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, C.currentTime + d + 1.1); o.start(C.currentTime + d); o.stop(C.currentTime + d + 1.2); }); } catch (e) {} }
+	function mtFill(min) { var i = document.querySelector('.dd-mind-form [name=min]'); if (i && !i.value && min > 0) { i.value = min; } }
+	function mtTick() {
+		MT.left = Math.max(0, MT.len - (Date.now() - MT.start) / 1000); mtPaint();
+		if (MT.left <= 0) { clearInterval(MT.t); MT.run = false; MT.left = 0; mtPaint(); mtChime(); mtFill(Math.round(MT.len / 60)); toast('Session complete 🙏 Add a note and save.'); }
+	}
+	function mindDays(L) { return Object.keys(L || {}).sort(); }
+	function mindStreaks(L, T) {
+		var has = function (d) { return !!(L && L[d]); }, cur = 0, d = has(T) ? T : fitAdd(T, -1);
+		while (has(d)) { cur++; d = fitAdd(d, -1); }
+		var best = 0, run = 0, prev = null;
+		mindDays(L).forEach(function (x) { run = prev && fitAdd(prev, 1) === x ? run + 1 : 1; prev = x; if (run > best) { best = run; } });
+		return { cur: cur, best: best, alive: has(T) };
+	}
+	function mindView() {
+		var M = mindLoad();
+		if (!M) { return '<section class="dd-card dd-mind"><p class="dd-help">Loading…</p></section>'; }
+		var L = M.log || {}, T = M.today, arg = route().arg || '', D = /^\d{4}-\d{2}-\d{2}$/.test(arg) && arg <= T ? arg : T, cur = L[D] || null;
+		var dlong = function (d) { return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }); };
+		var Q = M.quotes || [], qi = Q.length ? Math.floor(new Date(T + 'T12:00:00').getTime() / 864e5) % Q.length : 0, q = Q[qi] || ['', ''];
+		var st = mindStreaks(L, T), days = mindDays(L), mins = days.reduce(function (s, d) { return s + (+L[d].min || 0); }, 0);
+		var mo = T.slice(0, 7), thisMo = days.filter(function (d) { return d.slice(0, 7) === mo; }).length;
+		// Quote
+		var quote = '<section class="dd-card dd-mind dd-mind-q"><span class="dd-mind-qi">' + lu('quote', 22) + '</span><blockquote>' + esc(q[0]) + '</blockquote><cite>— ' + esc(q[1]) + '</cite></section>';
+		// Session (today or a past day)
+		var isT = D === T;
+		var timer = isT ? '<div class="dd-mind-timer"><div class="dd-mind-ring" style="--p:' + ((1 - MT.left / MT.len) * 100) + '"><b data-mtclock>' + mtFmt(MT.left) + '</b></div><div class="dd-mind-pre">' + [5, 10, 15, 20, 30].map(function (m) { return '<button type="button" class="' + (MT.len === m * 60 ? 'on' : '') + '" data-mtpre="' + m + '">' + m + ' min</button>'; }).join('') + '</div><div class="dd-mind-ctl"><button type="button" class="dwdc-btn" data-mtgo>' + lu(MT.run ? 'pause' : 'play', 16) + (MT.run ? 'Pause' : MT.left < MT.len ? 'Resume' : 'Start') + '</button><button type="button" class="dd-btn secondary sm" data-mtreset>' + lu('rotate-ccw', 14) + 'Reset</button></div></div>' : '';
+		var session = '<section class="dd-card dd-mind"><header class="dd-mind-h"><div><p class="dd-mind-eb">' + lu('leaf', 15) + (isT ? 'Today' : 'Past session') + ' · ' + esc(dlong(D)) + '</p><h2>' + (cur ? 'Done ✓' : isT ? 'Time to sit' : 'No session logged') + '</h2></div>' + (isT ? '' : '<a class="dd-btn secondary sm" href="#mindfulness">Back to today</a>') + '</header>'
+			+ timer
+			+ '<form class="dd-mind-form" data-mindform="' + D + '"><label class="dd-mind-min"><span>Minutes</span><input type="number" inputmode="numeric" min="0" max="600" name="min" value="' + esc(cur && cur.min !== '' ? cur.min : '') + '" placeholder="10"></label>'
+			+ '<label class="dd-mind-note"><span>Notes</span><textarea name="note" rows="3" placeholder="What came up? How did you feel before and after?">' + esc(cur ? cur.note || '' : '') + '</textarea></label>'
+			+ '<div class="dd-mind-act"><button class="dwdc-btn">' + lu('circle-check', 16) + (cur ? 'Save changes' : 'Log this session') + '</button>' + (cur ? '<button type="button" class="dd-btn secondary sm" data-mindrm="' + D + '">Remove</button>' : '') + '</div></form></section>';
+		// Streaks + calendar (5 weeks, Mon–Sun)
+		var wd = new Date(T + 'T12:00:00').getDay(), mon = fitAdd(T, -((wd + 6) % 7) - 28), cal = '';
+		['M', 'T', 'W', 'T', 'F', 'S', 'S'].forEach(function (x) { cal += '<i class="h">' + x + '</i>'; });
+		for (var i = 0; i < 35; i++) { var d = fitAdd(mon, i), on = !!L[d], fut = d > T; cal += fut ? '<i class="f"></i>' : '<a href="#mindfulness/' + d + '" class="' + (on ? 'on' : 'off') + (d === T ? ' now' : '') + (d === D ? ' sel' : '') + '" title="' + esc(dlong(d)) + (on && L[d].min ? ' · ' + L[d].min + ' min' : '') + '">' + new Date(d + 'T12:00:00').getDate() + '</a>'; }
+		var stats = '<section class="dd-card dd-mind"><div class="dd-mind-stats"><div class="big"><span>' + lu('flame', 22) + '</span><b>' + st.cur + '</b><small>day streak' + (st.cur && !st.alive ? ' · sit today to keep it' : '') + '</small></div><div><b>' + st.best + '</b><small>longest streak</small></div><div><b>' + days.length + '</b><small>sessions</small></div><div><b>' + (mins >= 60 ? (Math.round(mins / 6) / 10) + ' h' : mins + ' min') + '</b><small>total time</small></div><div><b>' + thisMo + '</b><small>this month</small></div></div>'
+			+ '<div class="dd-mind-cal">' + cal + '</div></section>';
+		// History
+		var hist = days.slice().reverse().slice(0, 40).map(function (d) { var x = L[d]; return '<a class="dd-mind-hr" href="#mindfulness/' + d + '"><span><b>' + esc(dlong(d)) + '</b>' + (x.note ? '<small>' + esc(x.note.length > 140 ? x.note.slice(0, 140) + '…' : x.note) + '</small>' : '') + '</span><em>' + (x.min !== '' && x.min ? x.min + ' min' : '✓') + '</em></a>'; }).join('');
+		var histC = '<section class="dd-card dd-mind"><h2 class="dd-mind-sub">' + lu('history', 18) + 'Sessions</h2>' + (hist || '<p class="dd-help">Your sessions and notes show up here. Your first one starts today.</p>') + '</section>';
+		return '<div class="dd-mindw">' + quote + '<div class="dd-mind-grid">' + session + stats + '</div>' + histC + '</div>';
 	}
 	/* Fitness: the January 1 plan (meals for cutting or building, three workouts, groceries), today's workout and the week. */
 	function fitLoad() {
@@ -5039,6 +5096,10 @@
 		}
 		if ((el = t.closest('[data-fitphase]'))) { if (S.fit) { S.fit.state.phase = el.getAttribute('data-fitphase'); render(); } fitPost({ phase: el.getAttribute('data-fitphase') }); return; }
 		if ((el = t.closest('[data-fitdone]'))) { var fdd = el.getAttribute('data-fitdone'), fon = !(S.fit && S.fit.state.done && S.fit.state.done[fdd]); fitPost({ done: fdd, on: fon ? 1 : 0 }); if (fon) { toast('Workout done 💪'); } return; }
+		if ((el = t.closest('[data-mtpre]'))) { clearInterval(MT.t); MT.run = false; MT.len = MT.left = +el.getAttribute('data-mtpre') * 60; [].forEach.call(document.querySelectorAll('[data-mtpre]'), function (b) { b.classList.toggle('on', b === el); }); mtPaint(); return; }
+		if (t.closest('[data-mtgo]')) { if (MT.run) { clearInterval(MT.t); MT.run = false; MT.len = MT.len; MT.pausedLeft = MT.left; } else { if (MT.left <= 0) { MT.left = MT.len; } MT.start = Date.now() - (MT.len - MT.left) * 1000; MT.run = true; clearInterval(MT.t); MT.t = setInterval(mtTick, 250); } mtPaint(); return; }
+		if (t.closest('[data-mtreset]')) { var el2 = MT.len - MT.left; clearInterval(MT.t); MT.run = false; if (el2 >= 60) { mtFill(Math.round(el2 / 60)); } MT.left = MT.len; mtPaint(); return; }
+		if ((el = t.closest('[data-mindrm]'))) { if (confirm('Remove this session and its note?')) { api('/mindfulness', 'POST', { date: el.getAttribute('data-mindrm'), remove: 1 }).then(function (x) { S.mind = x; S.mindAt = Date.now(); render(); api('/personal').then(function (d) { S.pers = d; render(); }).catch(function () {}); toast('Session removed'); }).catch(fail); } return; }
 		if ((el = t.closest('[data-fitusew]'))) { var ubox = el.closest('.dd-fit-log'); [].forEach.call(ubox.querySelectorAll('[name=w]'), function (i) { if (i.value === '') { i.value = el.getAttribute('data-fitusew'); } }); fitSave(ubox); return; }
 		if (t.closest('[data-fitgclear]')) { fitPost({ grocClear: 1 }); return; }
 		if ((el = t.closest('[data-fitbodydel]'))) { fitPost({ body: el.getAttribute('data-fitbodydel'), wt: '', ws: '' }); return; }
