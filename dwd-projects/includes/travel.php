@@ -19,7 +19,130 @@ function dwdtr_trips() {
 
 function dwdtr_save( $trips ) {
 	update_option( 'dwdtr_trips', array_values( $trips ), false );
+	dwdtr_sync_todos();
 }
+
+
+/**
+ * Trips on the personal to-do list: every upcoming itinerary item (trains, hotels, activities, flights that aren't
+ * already on the calendar) and every trip to-do. Kept in step whenever a trip is saved, and once a day.
+ * Ids: trvi<item id> (itinerary) and trvt<to-do id> (trip to-dos). Ticking a trip to-do on the list ticks it on
+ * the Travel page too.
+ */
+function dwdtr_sync_todos() {
+	if ( ! function_exists( 'dwdpe_clean' ) ) {
+		return;
+	}
+	$all = get_option( 'dwdpe_data', array() );
+	if ( ! is_array( $all ) ) {
+		return;
+	}
+	$T     = wp_date( 'Y-m-d' );
+	$todos = array_values( (array) ( $all['todos'] ?? array() ) );
+	$byId  = array();
+	foreach ( $todos as $i => $x ) {
+		$byId[ (string) ( $x['id'] ?? '' ) ] = $i;
+	}
+	// Flights already on the calendar (by flight number and day) don't get a second entry.
+	$calFlights = array();
+	foreach ( $todos as $x ) {
+		if ( ! empty( $x['gevent'] ) && ( $c = dwdtr_code( (string) ( $x['text'] ?? '' ) ) ) ) {
+			$calFlights[ $c ] = (string) ( $x['due'] ?? '' );
+		}
+	}
+	$want = array();
+	foreach ( dwdtr_trips() as $tr ) {
+		$tn = (string) ( $tr['name'] ?? 'Trip' );
+		foreach ( (array) ( $tr['items'] ?? array() ) as $it ) {
+			$d = (string) ( $it['date'] ?? '' );
+			if ( '' === $d || $d < $T || empty( $it['id'] ) ) {
+				continue;
+			}
+			$code = 'flight' === ( $it['kind'] ?? '' ) ? dwdtr_code( (string) $it['title'] ) : '';
+			if ( $code && isset( $calFlights[ $code ] ) && abs( strtotime( $calFlights[ $code ] ) - strtotime( $d ) ) <= DAY_IN_SECONDS ) {
+				continue;
+			}
+			$want[ 'trvi' . $it['id'] ] = array( 'text' => (string) $it['title'], 'note' => trim( (string) ( $it['detail'] ?? '' ) . "\n" . $tn ), 'due' => $d, 'time' => (string) ( $it['time'] ?? '' ) );
+		}
+		foreach ( (array) ( $tr['todos'] ?? array() ) as $td ) {
+			if ( empty( $td['id'] ) || '' === trim( (string) ( $td['text'] ?? '' ) ) ) {
+				continue;
+			}
+			$want[ 'trvt' . $td['id'] ] = array( 'text' => (string) $td['text'], 'note' => $tn, 'due' => (string) ( $td['due'] ?? '' ), 'time' => '', 'done' => ! empty( $td['done'] ) );
+		}
+	}
+	$changed = false;
+	foreach ( $want as $id => $w ) {
+		$id = preg_replace( '/[^a-z0-9]/', '', strtolower( $id ) );
+		if ( isset( $byId[ $id ] ) ) {
+			$x   = $todos[ $byId[ $id ] ];
+			$upd = array( 'text' => $w['text'], 'note' => $w['note'], 'due' => $w['due'], 'time' => $w['time'] );
+			if ( isset( $w['done'] ) && $w['done'] !== ! empty( $x['done'] ) ) {
+				$upd['done'] = $w['done'];
+			}
+			foreach ( $upd as $k => $v ) {
+				if ( (string) ( $x[ $k ] ?? '' ) !== (string) $v ) {
+					$todos[ $byId[ $id ] ] = dwdpe_clean( 'todos', $upd + array( 'dirty' => false ), $x );
+					$changed               = true;
+					break;
+				}
+			}
+		} elseif ( empty( $w['done'] ) ) {
+			$todos[] = dwdpe_clean( 'todos', array( 'id' => $id, 'text' => $w['text'], 'note' => $w['note'], 'due' => $w['due'], 'time' => $w['time'], 'done' => false, 'tag' => 'errand', 'source' => 'Travel', 'dirty' => false ) );
+			$changed = true;
+		}
+	}
+	// Itinerary items that were removed from the trip, or are now in the past and weren't ticked, come off the list.
+	$keep = array();
+	foreach ( $todos as $x ) {
+		$xid = (string) ( $x['id'] ?? '' );
+		if ( preg_match( '/^trv[it]/', $xid ) && ! isset( $want[ $xid ] ) && empty( $x['done'] ) ) {
+			$changed = true;
+			continue;
+		}
+		$keep[] = $x;
+	}
+	if ( $changed ) {
+		$all['todos'] = array_values( $keep );
+		update_option( 'dwdpe_data', $all, false );
+	}
+}
+
+/** A trip to-do ticked on the personal to-do list is ticked on the Travel page too. */
+function dwdtr_pull_done() {
+	$all  = get_option( 'dwdpe_data', array() );
+	$done = array();
+	foreach ( (array) ( $all['todos'] ?? array() ) as $x ) {
+		if ( preg_match( '/^trvt([a-z0-9]+)$/', (string) ( $x['id'] ?? '' ), $m ) && ! empty( $x['done'] ) ) {
+			$done[ $m[1] ] = 1;
+		}
+	}
+	if ( ! $done ) {
+		return;
+	}
+	$trips = get_option( 'dwdtr_trips', array() );
+	$ch    = false;
+	foreach ( (array) $trips as $i => $tr ) {
+		foreach ( (array) ( $tr['todos'] ?? array() ) as $j => $td ) {
+			if ( isset( $done[ (string) ( $td['id'] ?? '' ) ] ) && empty( $td['done'] ) ) {
+				$trips[ $i ]['todos'][ $j ]['done'] = true;
+				$ch                                 = true;
+			}
+		}
+	}
+	if ( $ch ) {
+		update_option( 'dwdtr_trips', array_values( $trips ), false );
+	}
+}
+
+add_action( 'init', function () {
+	if ( ! current_user_can( 'manage_options' ) || get_option( 'dwdtr_gen' ) === wp_date( 'Y-m-d' ) ) {
+		return;
+	}
+	update_option( 'dwdtr_gen', wp_date( 'Y-m-d' ), false );
+	dwdtr_pull_done();
+	dwdtr_sync_todos();
+}, 42 );
 
 function dwdtr_id() {
 	return substr( md5( uniqid( '', true ) ), 0, 10 );
@@ -321,7 +444,7 @@ add_action( 'init', function () {
 
 add_action( 'rest_api_init', function () {
 	$can  = function () { return current_user_can( 'manage_options' ); };
-	$resp = function () { return array( 'trips' => dwdtr_trips(), 'finfo' => dwdtr_flight_info(), 'flights' => dwdtr_cal_flights(), 'ai' => function_exists( 'dwdc_ai_key' ) && (bool) dwdc_ai_key() ); };
+	$resp = function () { dwdtr_pull_done(); return array( 'trips' => dwdtr_trips(), 'finfo' => dwdtr_flight_info(), 'flights' => dwdtr_cal_flights(), 'ai' => function_exists( 'dwdc_ai_key' ) && (bool) dwdc_ai_key() ); };
 	register_rest_route( 'dwd/v1', '/crm/travel', array(
 		array( 'methods' => 'GET', 'permission_callback' => $can, 'callback' => $resp ),
 		// Save a whole trip (new or edited).
