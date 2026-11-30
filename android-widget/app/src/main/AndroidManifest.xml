@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
     <application
         android:label="Dream Desk Widget"
         android:icon="@mipmap/ic_launcher"
@@ -22,6 +29,7 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/desk_widget_info" />
         </receiver>
+        <activity android:name=".OpenActivity" android:exported="false" android:noHistory="true" android:excludeFromRecents="true" android:taskAffinity="" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
         <service android:name=".TodoService" android:exported="false" android:permission="android.permission.BIND_REMOTEVIEWS" />
     </application>
 </manifest>

@@ -27,7 +27,7 @@ function dwdw_summary() {
 	$T     = wp_date( 'Y-m-d' );
 	$now   = (int) wp_date( 'G' ) * 60 + (int) wp_date( 'i' );
 	$short = function ( $d ) { return wp_date( 'M j', strtotime( $d . ' 12:00:00' ) ); };
-	$out   = array( 'date' => $T, 'label' => wp_date( 'l, M j' ), 'at' => wp_date( 'g:i A' ), 'open' => admin_url( 'admin.php?page=client-desk#home' ) );
+	$out   = array( 'date' => $T, 'label' => wp_date( 'l, M j' ), 'at' => wp_date( 'g:i A' ), 'open' => home_url( '/desk/#home' ) );
 
 	// To-dos: work + personal, without routines (workouts, meditation) and calendar events.
 	$items = array();

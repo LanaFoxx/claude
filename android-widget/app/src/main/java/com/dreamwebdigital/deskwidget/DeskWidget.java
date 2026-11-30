@@ -25,7 +25,7 @@ import java.util.Locale;
 public class DeskWidget extends AppWidgetProvider {
     static final String ACTION_REFRESH = "com.dreamwebdigital.deskwidget.REFRESH";
     static final String PREFS = "desk";
-    static final String DEFAULT_OPEN = "https://dreamwebdigital.com/wp-admin/admin.php?page=client-desk#home";
+    static final String DEFAULT_OPEN = "https://dreamwebdigital.com/desk/#home";
 
     @Override
     public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) { refresh(ctx); }
@@ -147,7 +147,9 @@ public class DeskWidget extends AppWidgetProvider {
             v.setTextViewText(R.id.updated, "Something went wrong · tap ↻");
         }
         int fl = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE;
-        Intent openI = new Intent(Intent.ACTION_VIEW, Uri.parse(open));
+        // Old feeds point at wp-admin; the home-screen app lives at /desk/.
+        open = open.replace("/wp-admin/admin.php?page=client-desk", "/desk/");
+        Intent openI = new Intent(ctx, OpenActivity.class).setData(Uri.parse(open));
         v.setOnClickPendingIntent(R.id.root, PendingIntent.getActivity(ctx, 0, openI, fl));
         Intent ref = new Intent(ctx, DeskWidget.class).setAction(ACTION_REFRESH);
         v.setOnClickPendingIntent(R.id.refresh, PendingIntent.getBroadcast(ctx, 1, ref, fl));
@@ -159,7 +161,7 @@ public class DeskWidget extends AppWidgetProvider {
         svc.setData(Uri.parse(svc.toUri(Intent.URI_INTENT_SCHEME)));
         v.setRemoteAdapter(R.id.todolist, svc);
         v.setEmptyView(R.id.todolist, R.id.todoempty);
-        v.setPendingIntentTemplate(R.id.todolist, PendingIntent.getActivity(ctx, 3, new Intent(Intent.ACTION_VIEW, Uri.parse(open)), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_MUTABLE));
+        v.setPendingIntentTemplate(R.id.todolist, PendingIntent.getActivity(ctx, 3, new Intent(ctx, OpenActivity.class).setData(Uri.parse(open.replace("#home", "#todos"))), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_MUTABLE));
         mgr.updateAppWidget(ids, v);
         mgr.notifyAppWidgetViewDataChanged(ids, R.id.todolist);
     }
