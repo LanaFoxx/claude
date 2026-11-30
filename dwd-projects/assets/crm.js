@@ -3121,7 +3121,7 @@
 	window.addEventListener('online', function () { fitFlush(); });
 	document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { fitFlush(); } });
 	setInterval(function () { if (fitPendN()) { fitFlush(); } }, 30000);
-	document.addEventListener('input', function (e) { var ta = e.target; if (ta && ta.matches && ta.matches('.dd-fit-log textarea')) { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; } });
+	document.addEventListener('input', function (e) { var ta = e.target; if (ta && ta.matches && ta.matches('.dd-fit-log textarea, .dd-mind-form textarea')) { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; } });
 	// Workout days on the to-do list open that day's log on the Fitness page.
 	document.addEventListener('click', function (e) { var t = e.target; if (!t.closest) { return; } var el = t.closest('[data-ptask],[data-schedtask]'); if (!el || t.closest('[data-ptoggle],[data-toggle],[data-ptog],[data-ptodotog],.dd-tl-chk,input,[data-treset]')) { return; } var id = el.getAttribute('data-ptask') || String(el.getAttribute('data-schedtask') || '').replace(/^p:/, ''), m = /^fit(\d{4})(\d\d)(\d\d)$/.exec(id); var mm = /^mind(\d{4})(\d\d)(\d\d)$/.exec(id); if (mm) { e.preventDefault(); e.stopPropagation(); S.modal = null; location.hash = 'mindfulness/' + mm[1] + '-' + mm[2] + '-' + mm[3]; return; } if (/^fitp[a-z0-9]+$/.test(id)) { e.preventDefault(); e.stopPropagation(); S.modal = null; location.hash = 'fitness/progress'; return; } if (m) { e.preventDefault(); e.stopPropagation(); S.modal = null; location.hash = 'fitness/' + m[1] + '-' + m[2] + '-' + m[3]; } }, true);
 	document.addEventListener('submit', function (e) { var f = e.target; if (!f.matches || !f.matches('[data-mindform]')) { return; } e.preventDefault(); e.stopPropagation(); var mn = f.querySelector('[name=min]').value; if (MT.run && !mn) { mn = Math.max(1, Math.round((MT.len - MT.left) / 60)); } api('/mindfulness', 'POST', { date: f.getAttribute('data-mindform'), min: mn, note: f.querySelector('[name=note]').value }).then(function (x) { S.mind = x; S.mindAt = Date.now(); render(); api('/personal').then(function (d) { S.pers = d; render(); }).catch(function () {}); toast('Session logged 🙏'); }).catch(fail); }, true);
@@ -3412,7 +3412,7 @@
 	}
 	var MT = { len: 600, left: 600, run: false, t: null, start: 0 };
 	function mtFmt(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
-	function mtPaint() { var el = document.querySelector('[data-mtclock]'); if (el) { el.textContent = mtFmt(MT.left); } var b = document.querySelector('[data-mtgo]'); if (b) { b.innerHTML = lu(MT.run ? 'pause' : 'play', 16) + (MT.run ? 'Pause' : MT.left < MT.len ? 'Resume' : 'Start'); } var r = document.querySelector('.dd-mind-ring'); if (r) { r.style.setProperty('--p', (1 - MT.left / MT.len) * 100); } }
+	function mtPaint() { var el = document.querySelector('[data-mtclock]'); if (el) { el.textContent = mtFmt(MT.left); } var lb = document.querySelector('[data-mtlbl]'); if (lb) { lb.textContent = MT.run ? 'Tap to pause' : MT.left <= 0 ? 'Complete' : MT.left < MT.len ? 'Paused · tap to resume' : 'Tap to begin'; } var r = document.querySelector('.dd-mind-ring'); if (r) { r.style.setProperty('--p', (1 - MT.left / MT.len) * 100); r.classList.toggle('run', MT.run); } var rs = document.querySelector('[data-mtreset]'); if (rs) { rs.hidden = !(MT.run || MT.left < MT.len); } }
 	function mtChime() { try { var C = new (window.AudioContext || window.webkitAudioContext)(); [0, 1.2, 2.4].forEach(function (d) { var o = C.createOscillator(), g = C.createGain(); o.type = 'sine'; o.frequency.value = 528; o.connect(g); g.connect(C.destination); g.gain.setValueAtTime(0.0001, C.currentTime + d); g.gain.exponentialRampToValueAtTime(0.25, C.currentTime + d + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, C.currentTime + d + 1.1); o.start(C.currentTime + d); o.stop(C.currentTime + d + 1.2); }); } catch (e) {} }
 	function mtFill(min) { var i = document.querySelector('.dd-mind-form [name=min]'); if (i && !i.value && min > 0) { i.value = min; } }
 	function mtTick() {
@@ -3435,16 +3435,19 @@
 		var Q = M.quotes || [], qi = Q.length ? Math.floor(new Date(T + 'T12:00:00').getTime() / 864e5) % Q.length : 0, q = Q[qi] || ['', ''];
 		var st = mindStreaks(L, T), days = mindDays(L), mins = days.reduce(function (s, d) { return s + (+L[d].min || 0); }, 0);
 		var mo = T.slice(0, 7), thisMo = days.filter(function (d) { return d.slice(0, 7) === mo; }).length;
-		// Quote
-		var quote = '<section class="dd-card dd-mind dd-mind-q"><span class="dd-mind-qi">' + lu('quote', 22) + '</span><blockquote>' + esc(q[0]) + '</blockquote><cite>— ' + esc(q[1]) + '</cite></section>';
+		// Quote: one quiet line, like the Home dashboard
+		var quote = '<p class="dd-mind-ql">“' + esc(q[0]) + '” <span>— ' + esc(q[1]) + '</span></p>';
 		// Session (today or a past day)
-		var isT = D === T;
-		var timer = isT ? '<div class="dd-mind-timer"><div class="dd-mind-ring" style="--p:' + ((1 - MT.left / MT.len) * 100) + '"><b data-mtclock>' + mtFmt(MT.left) + '</b></div><div class="dd-mind-pre">' + [5, 10, 15, 20, 30].map(function (m) { return '<button type="button" class="' + (MT.len === m * 60 ? 'on' : '') + '" data-mtpre="' + m + '">' + m + ' min</button>'; }).join('') + '</div><div class="dd-mind-ctl"><button type="button" class="dwdc-btn" data-mtgo>' + lu(MT.run ? 'pause' : 'play', 16) + (MT.run ? 'Pause' : MT.left < MT.len ? 'Resume' : 'Start') + '</button><button type="button" class="dd-btn secondary sm" data-mtreset>' + lu('rotate-ccw', 14) + 'Reset</button></div></div>' : '';
-		var session = '<section class="dd-card dd-mind"><header class="dd-mind-h"><div><p class="dd-mind-eb">' + lu('leaf', 15) + (isT ? 'Today' : 'Past session') + ' · ' + esc(dlong(D)) + '</p><h2>' + (cur ? 'Done ✓' : isT ? 'Time to sit' : 'No session logged') + '</h2></div>' + (isT ? '' : '<a class="dd-btn secondary sm" href="#mindfulness">Back to today</a>') + '</header>'
+		var isT = D === T, started = MT.run || MT.left < MT.len;
+		var lbl = MT.run ? 'Tap to pause' : MT.left <= 0 ? 'Complete' : MT.left < MT.len ? 'Paused · tap to resume' : 'Tap to begin';
+		var timer = isT ? '<div class="dd-mind-timer"><button type="button" class="dd-mind-ring' + (MT.run ? ' run' : '') + '" data-mtgo style="--p:' + ((1 - MT.left / MT.len) * 100) + '" aria-label="Start or pause"><b data-mtclock>' + mtFmt(MT.left) + '</b><small data-mtlbl>' + lbl + '</small></button>'
+			+ '<div class="dd-mind-pre" role="group" aria-label="Length">' + [5, 10, 15, 20, 30].map(function (m) { return '<button type="button" class="' + (MT.len === m * 60 ? 'on' : '') + '" data-mtpre="' + m + '">' + m + '</button>'; }).join('') + '<span>min</span></div>'
+			+ '<button type="button" class="dd-mind-reset" data-mtreset' + (started ? '' : ' hidden') + '>' + lu('rotate-ccw', 13) + 'Reset</button></div>' : '';
+		var session = '<section class="dd-card dd-mind dd-mind-s"><div class="dd-mind-top"><span>' + esc(dlong(D)) + '</span>' + (cur ? '<em class="ok">' + lu('check', 13) + 'Done' + (cur.min ? ' · ' + cur.min + ' min' : '') + '</em>' : isT ? '' : '<em>Not logged</em>') + (isT ? '' : '<a href="#mindfulness">Today ' + lu('chevron-right', 14) + '</a>') + '</div>'
 			+ timer
-			+ '<form class="dd-mind-form" data-mindform="' + D + '"><label class="dd-mind-min"><span>Minutes</span><input type="number" inputmode="numeric" min="0" max="600" name="min" value="' + esc(cur && cur.min !== '' ? cur.min : '') + '" placeholder="10"></label>'
-			+ '<label class="dd-mind-note"><span>Notes</span><textarea name="note" rows="3" placeholder="What came up? How did you feel before and after?">' + esc(cur ? cur.note || '' : '') + '</textarea></label>'
-			+ '<div class="dd-mind-act"><button class="dwdc-btn">' + lu('circle-check', 16) + (cur ? 'Save changes' : 'Log this session') + '</button>' + (cur ? '<button type="button" class="dd-btn secondary sm" data-mindrm="' + D + '">Remove</button>' : '') + '</div></form></section>';
+			+ '<form class="dd-mind-form" data-mindform="' + D + '"><div class="dd-mind-row"><label class="dd-mind-min"><input type="number" inputmode="numeric" min="0" max="600" name="min" value="' + esc(cur && cur.min !== '' ? cur.min : '') + '" placeholder="10"><span>min</span></label>'
+			+ '<textarea name="note" rows="1" placeholder="How did it feel?">' + esc(cur ? cur.note || '' : '') + '</textarea></div>'
+			+ '<div class="dd-mind-act"><button class="dwdc-btn">' + (cur ? 'Save' : 'Log session') + '</button>' + (cur ? '<button type="button" class="dd-mind-rm" data-mindrm="' + D + '">Remove</button>' : '') + '</div></form></section>';
 		// Streaks + calendar (5 weeks, Mon–Sun)
 		var wd = new Date(T + 'T12:00:00').getDay(), mon = fitAdd(T, -((wd + 6) % 7) - 28), cal = '';
 		['M', 'T', 'W', 'T', 'F', 'S', 'S'].forEach(function (x) { cal += '<i class="h">' + x + '</i>'; });

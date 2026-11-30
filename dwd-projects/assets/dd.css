@@ -1761,3 +1761,36 @@ body:has(.dd-new.open) #dwdc-askfab{display:none !important}
 .dd .dd-fit-idea small{display:flex;align-items:center;gap:5px;margin-top:auto;padding-top:6px;font-size:12px;color:var(--accent,#4f6bff)}
 @media (max-width:1100px){.dd .dd-fit-ideas{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:767px){.dd .dd-fit-ideas{grid-template-columns:1fr;gap:8px}.dd .dd-fit-idea{padding:12px 14px}}
+/* Mindfulness v2: minimal */
+.dd .dd-mind-ql{margin:-4px 0 18px;font-style:italic;font-size:15px;line-height:1.5;color:var(--text-2);text-wrap:pretty}
+.dd .dd-mind-ql span{font-style:normal;color:var(--text-3);white-space:nowrap}
+.dd .dd-mind-s{padding:22px 24px !important}
+.dd .dd-mind-top{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-2);font-weight:500}
+.dd .dd-mind-top em{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--hover,rgba(127,127,127,.12));color:var(--text-2)}
+.dd .dd-mind-top em.ok{background:rgba(34,197,94,.12);color:#22c55e}
+.dd .dd-mind-top a{margin-left:auto;display:inline-flex;align-items:center;gap:2px;color:var(--accent,#4f6bff);text-decoration:none;font-weight:600}
+.dd .dd-mind-timer{display:flex;flex-direction:column;align-items:center;gap:18px;padding:22px 0 24px;margin:0 0 18px;border:0}
+.dd button.dd-mind-ring{--p:0;position:relative;width:216px;height:216px;border:0;padding:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;align-content:center;gap:4px;color:var(--text);background:conic-gradient(#22c55e calc(var(--p)*1%),var(--border) 0);-webkit-tap-highlight-color:transparent;transition:transform .2s}
+.dd button.dd-mind-ring::before{content:'';position:absolute;inset:5px;border-radius:50%;background:var(--surface,#12151c)}
+.dd button.dd-mind-ring:active{transform:scale(.98)}
+.dd button.dd-mind-ring.run{box-shadow:0 0 0 10px rgba(34,197,94,.05),0 0 60px rgba(34,197,94,.10)}
+.dd button.dd-mind-ring b{position:relative;font-size:46px;font-weight:300;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+.dd button.dd-mind-ring small{position:relative;font-size:12px;color:var(--text-3);font-weight:500}
+.dd .dd-mind-pre{display:flex;align-items:center;gap:2px;flex-wrap:nowrap}
+.dd .dd-mind-pre button{border:0;background:none;color:var(--text-3);font:600 14px Inter,sans-serif;width:38px;height:34px;border-radius:999px;cursor:pointer;font-variant-numeric:tabular-nums}
+.dd .dd-mind-pre button.on{background:rgba(34,197,94,.12);color:#22c55e}
+.dd .dd-mind-pre span{margin-left:4px;font-size:12.5px;color:var(--text-3)}
+.dd .dd-mind-reset{display:inline-flex;align-items:center;gap:5px;border:0;background:none;color:var(--text-3);font:500 12.5px Inter,sans-serif;cursor:pointer;margin-top:-8px}
+.dd .dd-mind-reset[hidden]{display:none}
+.dd .dd-mind-form{gap:12px}
+.dd .dd-mind-row{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+.dd .dd-mind-form .dd-mind-min{position:relative;display:block}
+.dd .dd-mind-form .dd-mind-min input{width:92px;max-width:none;height:44px;padding:0 38px 0 14px;font-weight:600}
+.dd .dd-mind-form .dd-mind-min span{position:absolute;right:12px;top:50%;transform:translateY(-50%);margin:0;font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--text-3)}
+.dd .dd-mind-form textarea{min-height:44px;height:44px;padding:11px 14px;resize:none;overflow:hidden}
+.dd .dd-mind-act{display:flex;align-items:center;gap:12px}
+.dd .dd-mind-act .dwdc-btn{flex:1;justify-content:center;height:46px;border-radius:12px}
+.dd .dd-mind-rm{border:0;background:none;color:var(--text-3);font:500 13px Inter,sans-serif;cursor:pointer}
+@media (max-width:767px){.dd .dd-mind-s{padding:18px 16px !important}.dd button.dd-mind-ring{width:200px;height:200px}.dd .dd-mind-ql{font-size:14px;margin-bottom:14px}}
+.dd button.dd-mind-ring::before{width:auto !important;height:auto !important;grid-area:auto !important}
+.dd .dd-mind-pre button{padding:0 !important;border:0 !important;font-size:14px !important}
