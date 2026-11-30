@@ -63,7 +63,7 @@ function dwdw_summary() {
 	usort( $next, $sort );
 	$top = array();
 	foreach ( array_merge( $over, $today, $next ) as $x ) {
-		if ( count( $top ) >= 4 ) {
+		if ( count( $top ) >= 40 ) {
 			break;
 		}
 		$top[] = array( 'text' => $x['text'], 'when' => $x['due'] < $T ? 'Overdue' : ( $x['due'] === $T ? ( $x['time'] ? $x['time'] : 'Today' ) : $short( $x['due'] ) ), 'late' => $x['due'] && $x['due'] < $T, 'work' => 'w' === $x['k'] );

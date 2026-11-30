@@ -22,5 +22,6 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/desk_widget_info" />
         </receiver>
+        <service android:name=".TodoService" android:exported="false" android:permission="android.permission.BIND_REMOTEVIEWS" />
     </application>
 </manifest>

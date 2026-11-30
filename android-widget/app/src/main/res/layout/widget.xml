@@ -40,22 +40,11 @@
 
     <TextView android:id="@+id/todohead" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="TO-DOS" android:textColor="#7C8496" android:textSize="11sp" android:letterSpacing="0.06" android:singleLine="true" />
 
-    <LinearLayout android:id="@+id/r1" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="9dp">
-        <TextView android:id="@+id/t1" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textColor="#E6E8EC" android:textSize="14sp" android:singleLine="true" android:ellipsize="end" />
-        <TextView android:id="@+id/w1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:textColor="#7C8496" android:textSize="12.5sp" android:singleLine="true" />
-    </LinearLayout>
-    <LinearLayout android:id="@+id/r2" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="9dp">
-        <TextView android:id="@+id/t2" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textColor="#E6E8EC" android:textSize="14sp" android:singleLine="true" android:ellipsize="end" />
-        <TextView android:id="@+id/w2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:textColor="#7C8496" android:textSize="12.5sp" android:singleLine="true" />
-    </LinearLayout>
-    <LinearLayout android:id="@+id/r3" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="9dp">
-        <TextView android:id="@+id/t3" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textColor="#E6E8EC" android:textSize="14sp" android:singleLine="true" android:ellipsize="end" />
-        <TextView android:id="@+id/w3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:textColor="#7C8496" android:textSize="12.5sp" android:singleLine="true" />
-    </LinearLayout>
-    <LinearLayout android:id="@+id/r4" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="9dp">
-        <TextView android:id="@+id/t4" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textColor="#E6E8EC" android:textSize="14sp" android:singleLine="true" android:ellipsize="end" />
-        <TextView android:id="@+id/w4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:textColor="#7C8496" android:textSize="12.5sp" android:singleLine="true" />
-    </LinearLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="4dp">
+        <ListView android:id="@+id/todolist" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:divider="@drawable/divider" android:dividerHeight="1dp" android:scrollbars="none" android:fadingEdgeLength="24dp" android:requiresFadingEdge="vertical" android:listSelector="@android:color/transparent" />
+        <TextView android:id="@+id/todoempty" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="10dp" android:text="All clear" android:textColor="#7C8496" android:textSize="14sp" />
+    </FrameLayout>
 
     <LinearLayout android:id="@+id/evrow" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="14dp" android:gravity="center_vertical">
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="NEXT" android:textColor="#6B83FF" android:textSize="10.5sp" android:textStyle="bold" android:letterSpacing="0.08" />

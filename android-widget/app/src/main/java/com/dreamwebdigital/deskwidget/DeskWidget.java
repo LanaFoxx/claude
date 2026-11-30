@@ -102,10 +102,6 @@ public class DeskWidget extends AppWidgetProvider {
         if (ids.length == 0) { return; }
         RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget);
         String open = DEFAULT_OPEN;
-        int[] rows = { R.id.r1, R.id.r2, R.id.r3, R.id.r4 };
-        int[] txt = { R.id.t1, R.id.t2, R.id.t3, R.id.t4 };
-        int[] when = { R.id.w1, R.id.w2, R.id.w3, R.id.w4 };
-        int shown = 3; // keep it airy: three to-dos
         try {
             if (json != null) {
                 JSONObject d = new JSONObject(json);
@@ -140,30 +136,11 @@ public class DeskWidget extends AppWidgetProvider {
                     String h = "TO-DOS  " + openN;
                     if (over > 0) { h += "  ·  " + over + " LATE"; }
                     v.setTextViewText(R.id.todohead, h);
-                    JSONArray top = t.optJSONArray("top");
-                    for (int i = 0; i < rows.length; i++) {
-                        JSONObject it = top != null && i < top.length() && i < shown ? top.optJSONObject(i) : null;
-                        if (it == null) {
-                            if (i == 0) {
-                                v.setViewVisibility(rows[i], android.view.View.VISIBLE);
-                                v.setTextViewText(txt[i], "All clear");
-                                v.setTextColor(txt[i], Color.parseColor("#7C8496"));
-                                v.setTextViewText(when[i], "");
-                            } else { v.setViewVisibility(rows[i], android.view.View.GONE); }
-                            continue;
-                        }
-                        v.setViewVisibility(rows[i], android.view.View.VISIBLE);
-                        v.setTextViewText(txt[i], it.optString("text"));
-                        v.setTextColor(txt[i], Color.parseColor("#E6E8EC"));
-                        v.setTextViewText(when[i], it.optString("when"));
-                        v.setTextColor(when[i], Color.parseColor(it.optBoolean("late") ? "#F87171" : "#7C8496"));
-                    }
                 }
                 JSONObject ev = d.optJSONObject("event");
                 v.setTextViewText(R.id.event, ev != null ? ev.optString("title") + "  ·  " + ev.optString("when") : "Nothing scheduled");
                 v.setTextViewText(R.id.updated, (failed ? "Offline · " : "Updated ") + d.optString("at", ""));
             } else {
-                for (int r : rows) { v.setViewVisibility(r, android.view.View.GONE); }
                 v.setTextViewText(R.id.updated, noLink ? "Open the app to paste your link" : "Couldn’t reach Dream Desk · tap ↻");
             }
         } catch (Exception e) {
@@ -178,6 +155,12 @@ public class DeskWidget extends AppWidgetProvider {
             Intent setup = new Intent(ctx, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             v.setOnClickPendingIntent(R.id.root, PendingIntent.getActivity(ctx, 2, setup, fl));
         }
+        Intent svc = new Intent(ctx, TodoService.class);
+        svc.setData(Uri.parse(svc.toUri(Intent.URI_INTENT_SCHEME)));
+        v.setRemoteAdapter(R.id.todolist, svc);
+        v.setEmptyView(R.id.todolist, R.id.todoempty);
+        v.setPendingIntentTemplate(R.id.todolist, PendingIntent.getActivity(ctx, 3, new Intent(Intent.ACTION_VIEW, Uri.parse(open)), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_MUTABLE));
         mgr.updateAppWidget(ids, v);
+        mgr.notifyAppWidgetViewDataChanged(ids, R.id.todolist);
     }
 }
