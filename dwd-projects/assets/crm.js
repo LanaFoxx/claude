@@ -286,7 +286,7 @@
 	/* ---------- routing ---------- */
 	var TITLES = {
 		home: ['', '', 'Dream Web Digital'], leads: ['Clients', 'All', 'Leads'], onboarding: ['Clients', 'Onboarding', 'Forms'],
-		todos: ['Plan', '', 'To-Dos'], travel: ['Plan', '', 'Travel'], connections: ['Settings', 'Connections', ''], hosting: ['Clients', 'Hosting', 'Clients'], archive: ['More', 'Archive', ''],
+		todos: ['Plan', '', 'To-Dos'], fitness: ['Plan', '', 'Fitness'], travel: ['Plan', '', 'Travel'], connections: ['Settings', 'Connections', ''], hosting: ['Clients', 'Hosting', 'Clients'], archive: ['More', 'Archive', ''],
 		search: ['Search', 'Search', 'Results'], personal: ['Personal', 'To-Do', 'List'], money: ['Money', 'Business', 'Revenue'], income: ['Money', 'Income', 'Overview'], reviews: ['Clients', 'Get', 'Reviews'], claude: ['', 'Claude', ''], clients: ['Clients', 'All', 'Clients'], projects: ['Projects', 'All', 'Projects']
 	};
 	var OLD = { dashboard: 'home', jobs: 'projects/active', completed: 'projects/complete', forms: 'leads' };
@@ -755,6 +755,9 @@
 	}
 	/* ================= Dream Desk 1c shell (design handoff): tokens, sidebar, top bar, Home ================= */
 	var LU = {
+		dumbbell: '<path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/>',
+		footprints: '<path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/>',
+		cart: '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
 		mic: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>',
 		trash: '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
 		'dollar-sign': '<line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
@@ -862,7 +865,7 @@
 		return '<aside class="dd-side">'
 			+ '<div class="dd-brand"><a href="#home" class="dd-brand-a"><img class="dd-mk-l" src="' + esc(DWDC.mark) + '" alt=""><img class="dd-mk-d" src="' + esc(String(DWDC.mark).replace('db-mark.png', 'db-mark-dark.png')) + '" alt=""><b>Dream Desk</b></a><button type="button" class="dd-ibtn dd-collapse" data-ddcollapse aria-label="Collapse sidebar">' + lu('panel-left') + '</button><button type="button" class="dd-ibtn dd-mclose" data-ddmenu aria-label="Close menu">' + lu('x', 18) + '</button></div>'
 			+ '<nav class="dd-navs">' + item('home', 'home', 'Home')
-			+ group('plan', 'Plan', item('personal/calendar', 'calendar', 'Calendar') + item('todos', 'circle-check', 'To-dos', openTasks().length + pOpen) + item('travel', 'plane', 'Travel'))
+			+ group('plan', 'Plan', item('personal/calendar', 'calendar', 'Calendar') + item('todos', 'circle-check', 'To-dos', openTasks().length + pOpen) + item('fitness', 'dumbbell', 'Fitness') + item('travel', 'plane', 'Travel'))
 			+ group('projects', 'Projects', item('projects/active', 'play', 'Active', by('active').length) + item('leads', 'user-plus', 'Leads', leadList().length) + item('onboarding', 'clipboard-list', 'Onboarding', onboardList().length) + item('projects/paused', 'pause', 'Paused', by('hold').length + by('limbo').length) + item('projects/complete', 'check', 'Completed', by('complete').length))
 			+ group('clients', 'Clients', item('clients', 'users', 'All clients', S.clients.length) + item('hosting', 'cloud', 'Hosting', hosting().length) + item('reviews', 'star', 'Get reviews'))
 			+ group('money', 'Money', item('income', 'dollar-sign', 'Income overview') + item('money', 'bar-chart-3', 'Business revenue') + item('personal/spending', 'pie-chart', 'Spending') + item('personal/bills', 'repeat', 'Bills & subscriptions') + item('personal/suggestions', 'zap', 'Suggestions'))
@@ -2354,7 +2357,7 @@
 			+ '<a class="dwdc-brand" href="#home"><span class="dwdc-mark"><img src="' + esc(DWDC.mark) + '" alt=""></span><span><strong>Dream Desk</strong><small>Dream Web Digital</small></span></a>'
 			+ (true ? '' : '<label class="dwdc-ssearch">' + ic('search', 16) + '<input type="search" placeholder="Search..." value="' + esc(S.q) + '"><kbd>Ctrl K</kbd></label>')
 			+ '<nav>' + nav('home', 'home', 'Home')
-			+ '<div class="dwdc-navh"><i class="b1"></i>Plan</div>' + nav('personal/calendar', 'clock', 'Calendar') + nav('todos', 'todo', 'To-Dos', openTasks().length + (S.pers ? S.pers.todos.filter(function (x) { return !x.done && !x.gevent; }).length : 0)) + nav('travel', 'todo', 'Travel')
+			+ '<div class="dwdc-navh"><i class="b1"></i>Plan</div>' + nav('personal/calendar', 'clock', 'Calendar') + nav('todos', 'todo', 'To-Dos', openTasks().length + (S.pers ? S.pers.todos.filter(function (x) { return !x.done && !x.gevent; }).length : 0)) + nav('fitness', 'todo', 'Fitness') + nav('travel', 'todo', 'Travel')
 			+ '<div class="dwdc-navh"><i class="b1"></i>Projects</div>'
 			+ nav('projects/active', 'bolt', 'Active', by('active').length) + nav('leads', 'user', 'Leads', leadList().length) + nav('onboarding', 'filter', 'Onboarding', onboardList().length)
 			+ nav('projects/paused', 'pause', 'Paused', by('hold').length + by('limbo').length) + nav('projects/complete', 'done', 'Completed', by('complete').length)
@@ -2458,7 +2461,7 @@
 			t = ['Client', kw[0], kw.slice(1).join(' ')];
 			body = personView(r.id);
 		} else {
-			body = r.view === 'personal' ? (r.arg === 'spending' ? personalView(r) + '<h2 class="dwdc-sech">Money in &amp; out (logged by hand)</h2>' + personalView({ view: 'personal', arg: 'finances' }) : r.arg === 'bills' ? ddBills() : r.arg === 'suggestions' ? ddSuggest() : personalView(r)) : ({ home: ddHome, clients: ddClients, projects: projectsView, leads: leadsList, onboarding: onboardView, todos: ddTodos, travel: travelView, connections: connectionsView, hosting: hostingView, money: moneyView, income: incomeView, reviews: ddReviews, claude: ddClaude, archive: archiveView, search: searchView }[r.view] || home)();
+			body = r.view === 'personal' ? (r.arg === 'spending' ? personalView(r) + '<h2 class="dwdc-sech">Money in &amp; out (logged by hand)</h2>' + personalView({ view: 'personal', arg: 'finances' }) : r.arg === 'bills' ? ddBills() : r.arg === 'suggestions' ? ddSuggest() : personalView(r)) : ({ home: ddHome, clients: ddClients, projects: projectsView, leads: leadsList, onboarding: onboardView, todos: ddTodos, fitness: fitView, travel: travelView, connections: connectionsView, hosting: hostingView, money: moneyView, income: incomeView, reviews: ddReviews, claude: ddClaude, archive: archiveView, search: searchView }[r.view] || home)();
 		}
 		app.setAttribute('data-view', r.view);
 		app.classList.add('dd');
@@ -3044,6 +3047,7 @@
 		box.classList.add('open'); chatPaint();
 		setTimeout(function () { var ta = box.querySelector('textarea'); if (ta && !CHAT.needKey) { ta.focus(); } }, 50);
 	}
+	document.addEventListener('change', function (e) { var gk = e.target && e.target.getAttribute && e.target.getAttribute('data-fitgroc'); if (gk) { if (S.fit) { S.fit.state.groc[gk] = e.target.checked ? 1 : undefined; if (!e.target.checked) { delete S.fit.state.groc[gk]; } } e.target.closest('label').classList.toggle('on', e.target.checked); fitPost({ groc: gk, on: e.target.checked ? 1 : 0 }); return; } });
 	document.addEventListener('change', function (e) { var d = e.target; if (d && d.matches && d.matches('.dd-tr-add input[type=date]')) { d.classList.toggle('has', !!d.value); d.title = d.value ? 'Due ' + d.value : 'Pick a due date'; } });
 	/* Floating "Ask" launcher, bottom-left on every Dream Desk page. */
 	(function askFab() {
@@ -3296,6 +3300,66 @@
 		var a = d(arr), b = d(dep), n = Math.round((a - b) / 864e5);
 		if (n < 0) { n += 365; }
 		return isNaN(n) ? 0 : n;
+	}
+	/* Fitness: the January 1 plan (meals for cutting or building, three workouts, groceries), today's workout and the week. */
+	function fitLoad() {
+		if (!S.fit && !S.fitLoading) { S.fitLoading = true; api('/fitness').then(function (x) { S.fit = x; S.fitLoading = false; render(); }).catch(function (er) { S.fitLoading = false; fail(er); }); }
+		return S.fit;
+	}
+	function fitPost(body) { return api('/fitness', 'POST', body).then(function (x) { S.fit = x; render(); }).catch(fail); }
+	function fitAdd(d, n) { var x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); }
+	// What a date holds: the workout (by weekday from Jan 4; Jan 1 is the Monday workout), a walk, or nothing yet.
+	function fitDay(P, d) {
+		if (d < P.start) { return { kind: 'pre' }; }
+		var wd = new Date(d + 'T12:00:00').getDay(), w = null;
+		if (d === P.start) { w = P.workouts[0]; } else if (d >= fitAdd(P.start, 3)) { P.workouts.forEach(function (x) { if (x.day === wd) { w = x; } }); }
+		return w ? { kind: 'lift', w: w, intro: d <= P.intro } : { kind: 'walk' };
+	}
+	function fitView() {
+		var F = fitLoad();
+		if (!F) { return '<section class="dd-card dd-fit"><p class="dd-help">Loading…</p></section>'; }
+		var P = F.plan, st = F.state, T = F.today, ph = st.phase, done = st.done || {}, groc = st.groc || {};
+		var dlong = function (d) { return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); };
+		var exList = function (w, intro) { return '<ol class="dd-fit-ex">' + w.ex.map(function (e) { return '<li><span>' + esc(e[0]) + '</span><b>' + esc(intro ? e[1].replace(/^\d+×/, '2×') : e[1]) + '</b></li>'; }).join('') + '</ol>'; };
+		// Today
+		var td = fitDay(P, T), today;
+		if (td.kind === 'pre') {
+			var left = Math.round((new Date(P.start + 'T12:00:00') - new Date(T + 'T12:00:00')) / 864e5);
+			today = '<div class="dd-fit-today"><p class="dd-fit-eb">' + lu('dumbbell', 15) + 'Starts ' + esc(dlong(P.start)) + ' · ' + left + ' day' + (left === 1 ? '' : 's') + ' to go</p><h3>First workout: ' + esc(P.workouts[0].name) + '’s</h3><p class="dd-help">Two sets each for the first two weeks, ending each set with about three clean reps left.</p>' + exList(P.workouts[0], true) + '</div>';
+		} else if (td.kind === 'lift') {
+			var dn = !!done[T];
+			today = '<div class="dd-fit-today"><p class="dd-fit-eb">' + lu('dumbbell', 15) + 'Today · ' + esc(td.w.name) + ' workout' + (td.intro ? ' · 2 sets each' : '') + '</p>' + exList(td.w, td.intro) + '<button type="button" class="dwdc-btn dd-fit-donebtn' + (dn ? ' is-done' : '') + '" data-fitdone="' + T + '">' + lu('circle-check', 16) + (dn ? 'Done · tap to undo' : 'Mark workout done') + '</button></div>';
+		} else {
+			today = '<div class="dd-fit-today"><p class="dd-fit-eb">' + lu('footprints', 15) + 'Today · no lifting</p><h3>Take a 25–30 minute walk</h3></div>';
+		}
+		// This week (Mon → Sun)
+		var wbase = T < P.start ? fitAdd(P.start, 3) : T, wd0 = new Date(wbase + 'T12:00:00').getDay(), mon = fitAdd(wbase, -((wd0 + 6) % 7)), week = '';
+		for (var i = 0; i < 7; i++) {
+			var d = fitAdd(mon, i), x = fitDay(P, d);
+			week += '<div class="dd-fit-wd' + (d === T ? ' now' : '') + (x.kind === 'lift' ? ' lift' : '') + (done[d] ? ' done' : '') + '"><small>' + new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short' }) + '</small><span>' + (x.kind === 'lift' ? (done[d] ? lu('check', 16) : lu('dumbbell', 16)) : x.kind === 'walk' ? lu('footprints', 16) : '·') + '</span></div>';
+		}
+		var head = '<section class="dd-card dd-fit"><header class="dd-fit-h"><div><h2>' + lu('dumbbell', 20) + 'Fitness plan</h2><p>' + esc(P.summary) + '</p></div>'
+			+ '<div class="dd-fit-seg" role="group" aria-label="Phase"><button type="button" class="' + (ph === 'cut' ? 'on' : '') + '" data-fitphase="cut">Cutting</button><button type="button" class="' + (ph === 'build' ? 'on' : '') + '" data-fitphase="build">Building</button></div></header>'
+			+ '<div class="dd-fit-chips"><span><b>~150 g</b> protein a day</span><span><b>' + (ph === 'cut' ? '2,000–2,200' : '2,250–2,450') + '</b> calories</span><span><b>Mon · Wed · Fri</b> lift</span><span><b>25–30 min</b> walk other days</span></div>'
+			+ '<div class="dd-fit-top">' + today + '<div class="dd-fit-week"><p class="dd-fit-eb">' + (T < P.start ? 'First full week · from ' + esc(dlong(mon)) : 'This week') + '</p><div class="dd-fit-wk">' + week + '</div><p class="dd-fit-leg">' + lu('dumbbell', 14) + 'Lift ' + lu('footprints', 14) + 'Walk 25–30 min ' + lu('check', 14) + 'Done</p></div></div></section>';
+		// Meals
+		var meals = '<section class="dd-card dd-fit"><h2 class="dd-fit-sub">' + lu('utensils', 18) + 'Meals · ' + (ph === 'cut' ? 'cutting' : 'building') + '</h2><div class="dd-fit-meals">' + P.meals.map(function (m) {
+			return '<div class="dd-fit-meal"><small>' + esc(m.name) + '</small><p>' + esc(m.cut) + '</p>' + (ph === 'build' && m.add ? '<em>' + esc(m.add) + '</em>' : '') + '</div>';
+		}).join('') + '</div><p class="dd-fit-note">' + esc(P.dinners) + '</p><p class="dd-fit-note">' + esc(ph === 'cut' ? P.cutnote : P.buildnote) + '</p></section>';
+		// Workouts
+		var wk = '<section class="dd-card dd-fit"><h2 class="dd-fit-sub">' + lu('dumbbell', 18) + 'Workouts</h2><div class="dd-fit-days">' + P.workouts.map(function (w) {
+			return '<div class="dd-fit-day' + (td.kind === 'lift' && td.w === w ? ' now' : '') + '"><h3>' + esc(w.name) + '</h3>' + exList(w, false) + '</div>';
+		}).join('') + '</div><ul class="dd-fit-rules">' + P.rules.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></section>';
+		// Groceries
+		var nG = 0, nC = 0;
+		var gl = P.groceries.map(function (g, gi) {
+			return '<div class="dd-fit-gs"><h3>' + esc(g[0]) + '</h3>' + g[1].map(function (it, ii) {
+				var k = 'g' + gi + '_' + ii, on = !!groc[k]; nG++; if (on) { nC++; }
+				return '<label class="dd-fit-gi' + (on ? ' on' : '') + '"><input type="checkbox" data-fitgroc="' + k + '"' + (on ? ' checked' : '') + '><span>' + esc(it) + '</span></label>';
+			}).join('') + '</div>';
+		}).join('');
+		var gro = '<section class="dd-card dd-fit"><header class="dd-fit-gh"><h2 class="dd-fit-sub">' + lu('cart', 18) + 'Grocery list · one week</h2>' + (nC ? '<button type="button" class="dd-btn secondary sm" data-fitgclear>Clear ' + nC + ' of ' + nG + '</button>' : '') + '</header><div class="dd-fit-groc">' + gl + '</div><p class="dd-fit-note">' + esc(P.prep) + '</p></section>';
+		return '<div class="dd-fitw">' + head + meals + wk + gro + '</div>';
 	}
 	function travelView() {
 		var T = trLoad();
@@ -4868,6 +4932,9 @@
 			}).catch(function (er) { el.disabled = false; el.innerHTML = tlab; fail(er); });
 			return;
 		}
+		if ((el = t.closest('[data-fitphase]'))) { if (S.fit) { S.fit.state.phase = el.getAttribute('data-fitphase'); render(); } fitPost({ phase: el.getAttribute('data-fitphase') }); return; }
+		if ((el = t.closest('[data-fitdone]'))) { var fdd = el.getAttribute('data-fitdone'), fon = !(S.fit && S.fit.state.done && S.fit.state.done[fdd]); fitPost({ done: fdd, on: fon ? 1 : 0 }); if (fon) { toast('Workout done 💪'); } return; }
+		if (t.closest('[data-fitgclear]')) { fitPost({ grocClear: 1 }); return; }
 		if (!t.closest('.dwdc-del') && (el = t.closest('[data-trfl],[data-trflc]'))) {
 			var trf = el.hasAttribute('data-trfl') ? ((S.travel || {}).flights || [])[+el.getAttribute('data-trfl')] : null;
 			S.modal = { type: 'trfl', code: trf ? trf.code : el.getAttribute('data-trflc'), f: trf }; render(); return;
