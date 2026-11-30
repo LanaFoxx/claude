@@ -68,3 +68,19 @@ on purpose), Elementor Pro license reactivation for this domain.
   Contact page uses the join form (same fields the current Contact page has). For a real message field,
   create a contact form in Solidarity Tech and swap the iframe URL.
 * Photo stickers and clip cards no longer move on hover (client request); their resting tilt stays.
+
+## Round 3 (client content, Nov 30)
+
+* Hero plays `brightside-hero-timelapse.mp4` (client's timelapse, audio track stripped, faststart) in an
+  Elementor Video widget; the poster image underneath is its first frame. `bs-site.js` starts it muted and
+  looping unless reduced motion or data saver is on, pauses it off-screen and from the pause button.
+* Stats row removed. Brightsiders are photo cards captioned by city (Boise, ID · Vienna, VA · Yakima, WA),
+  no play buttons.
+* Live petition: `/take-action/tell-congress-stop-the-war-on-wind/` (ID 623), copy from the Solidarity
+  page, embed `utm_campaign=petition-war-on-wind`, share buttons use the current page URL. Featured on Home
+  and Take Action. The placeholder template page (589) is a draft for duplicating.
+* `/privacy-policy/` (ID 627): Fossil Free Media's policy copied verbatim via `tools/privacy-extract.py` →
+  `content/privacy-policy.html` (one stray single-letter line dropped). It still contains generator
+  leftovers ("[name of website.com] [and our mobile application]", Termly credit) for the client to fix.
+* SMS consent wording from the client on every form.
+* At launch: redirect the old Solidarity path `/tell-congress-stop-the-war-on-wind` to the new page.

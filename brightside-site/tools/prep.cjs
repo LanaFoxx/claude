@@ -12,9 +12,12 @@ const ALT = {
   'brightside-photo-4.webp': 'Neighbors gather around a home battery system during a community tour',
   'brightside-photo-5.webp': 'Folk dancers in bright, flowing traditional dresses pose in front of a community solar array',
   'brightside-about-hero.webp': 'A gloved hand drives a screw into a solar panel mounting rail with a power drill',
+  'brightside-photo-boise.webp': 'Two smiling Brightsiders hold up solar panels in front of a hand-painted banner with yellow suns',
+  'brightside-petition-war-on-wind.webp': 'Tell Congress: Stop the war on wind! Offshore wind turbines at sea with the Brightside badge',
+  'brightside-hero-poster.webp': '',
   'brightside-logo-primary-yellow.png': 'Brightside', 'brightside-logo-centered-gradient-orange-purple.png': 'Brightside',
 };
-const TYPES = { '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg' };
+const TYPES = { '.mp4': 'video/mp4', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg' };
 (async () => {
   const b = await chromium.launch();
   const ctx = await b.newContext({ storageState: process.env.STATE });

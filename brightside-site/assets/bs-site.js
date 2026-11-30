@@ -32,6 +32,12 @@
         if (!u.hash && u.pathname !== '/' && here.indexOf(u.pathname) === 0) a.setAttribute('aria-current', 'page');
       } catch (e) {}
     });
+    // Share buttons: point at the page the visitor is on (falls back to the launch URL in the markup).
+    var here = location.origin + location.pathname, title = document.title;
+    $$('.bs-share-fb a').forEach(function (a) { a.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(here); });
+    $$('.bs-share-bsky a').forEach(function (a) { a.href = 'https://bsky.app/intent/compose?text=' + encodeURIComponent('Tell Congress: Stop the war on wind! ' + here); });
+    $$('.bs-share-mail a').forEach(function (a) { a.href = 'mailto:?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(here); });
+    $$('.bs-share-fb a,.bs-share-bsky a').forEach(function (a) { a.target = '_blank'; a.rel = 'noopener'; });
     // "Join" links point at the homepage card; on a page with its own join form, stay on the page.
     var localJoin = document.getElementById('join-hero') ? '#join-hero' : document.getElementById('join') ? '#join' : null;
     if (localJoin) $$('a[href="/#join-hero"]').forEach(function (a) { a.setAttribute('href', localJoin); });
@@ -121,8 +127,15 @@
     var hero = $('.bs-hero'), btn = $('.bs-hero .bs-pause'); if (!hero || !btn) return;
     var screen = $('.bs-hero__screen') || hero, video = $('video', screen);
     var paused = store('bs-hero-paused') === '1', visible = true;
+    var saveData = !!(navigator.connection && navigator.connection.saveData);
+    if (video) {
+      video.muted = true; video.loop = true; video.playsInline = true;
+      video.setAttribute('muted', ''); video.setAttribute('playsinline', ''); video.setAttribute('aria-hidden', 'true');
+      video.removeAttribute('controls'); video.removeAttribute('autoplay');
+      video.addEventListener('playing', function () { screen.classList.add('is-playing'); });
+    }
     function apply() {
-      var stop = paused || !visible || rm();
+      var stop = paused || !visible || rm() || saveData;
       hero.classList.toggle('is-paused', stop);
       btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
       btn.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');

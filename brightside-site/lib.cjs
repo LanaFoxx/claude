@@ -21,10 +21,19 @@ const SOCIAL = [
   { key: 'tiktok', label: 'Brightside on TikTok', url: 'https://www.tiktok.com/@brightside.now', color: 'purple' },
   { key: 'bluesky', label: 'Brightside on Bluesky', url: 'https://bsky.app/profile/brightside.now', color: 'white' },
 ];
-const URL = { about: '/about/', action: '/take-action/', petition: '/take-action/petition-template/', contact: '/contact/' };
+const URL = { about: '/about/', action: '/take-action/', petition: '/take-action/tell-congress-stop-the-war-on-wind/', template: '/take-action/petition-template/', contact: '/contact/' };
 const NAV = [['About', URL.about], ['Take Action', URL.action], ['Contact', URL.contact]];
 const EMBED = 'https://www.brightside.now'; // switch to https://act.brightside.now once that host is live
 const PRIVACY = '/privacy-policy/';
+const SMS = 'By submitting this form, you agree to receive occasional text messages from Fossil Free Media at the phone number provided. Message frequency varies. Message and data rates may apply. Reply STOP to unsubscribe.';
+// The featured petition (client-supplied copy; body from brightside.now/tell-congress-stop-the-war-on-wind).
+const PETITION = {
+  title: 'Stop the war on wind',
+  summary: 'Tell Congress to stop the Trump Administration’s attacks on offshore wind, and to build cheap clean electricity for everyone!',
+  embed: 'tell-congress-stop-the-war-on-wind',
+  image: 'brightside-petition-war-on-wind.webp',
+  share: 'https://brightside.now/take-action/tell-congress-stop-the-war-on-wind/',
+};
 
 /* ------------------------------------------------------------------ element helpers */
 function con(cls, elements = [], o = {}) {
@@ -79,7 +88,7 @@ function joinCard(m, anchorId, campaign, first, o = {}) {
     heading(o.title || 'Join the Brightside', 'h3', 'bs-join__h'),
     text(o.copy || 'Sign up here to join us:', 'bs-join__copy'),
     html(`<iframe data-st-embed src="${src}" allow="payment *" title="${o.frameTitle || 'Join Brightside'}"${first ? '' : ' loading="lazy"'} style="width:100%;border:none;min-height:520px;"></iframe>${first ? `\n<script src="${EMBED}/embed/v1.js" async></script>` : ''}`, 'bs-join__embed'),
-    text(`<p>By joining you agree to our <a href="${PRIVACY}">Privacy Policy</a>. <span>(draft, for client approval)</span></p><p class="bs-sms">[SMS CONSENT WORDING — client to confirm with Solidarity Tech or counsel]</p>`, 'bs-join__legal'),
+    text(`<p>By joining you agree to our <a href="${PRIVACY}">Privacy Policy</a>. <span>(draft, for client approval)</span></p><p class="bs-sms">${SMS}</p>`, 'bs-join__legal'),
   ], { id: anchorId });
 }
 
@@ -135,10 +144,16 @@ function footer(m) {
 function home(m) {
   const hero = con('bs-hero', [
     con('bs-hero__screen', [
-      image(m['brightside-hero-mural.webp'], 'bs-hero__poster'),
+      image(m['brightside-hero-poster.webp'], 'bs-hero__poster'),
+      // Elementor Video widget (self-hosted) so the client can swap the file; bs-site.js starts it
+      // muted/looping unless the visitor prefers reduced motion or has data saver on.
+      widget('video', {
+        video_type: 'hosted', hosted_url: { id: m['brightside-hero-timelapse.mp4'].id, url: m['brightside-hero-timelapse.mp4'].url },
+        autoplay: '', play_on_mobile: 'yes', mute: 'yes', loop: 'yes', controls: '', download_button: '', preload: 'metadata',
+        _css_classes: 'bs-hero__video',
+      }),
       html(`<div aria-hidden="true">
 <div class="bs-hero__scrim"></div>
-<span class="bs-standin">Stand-in: mural photo, slow drift · video loop to follow</span>
 <div class="bs-glints bs-hero__glints">${glints()}</div>
 <div class="bs-arc"><svg viewBox="0 0 200 200"><defs><path id="bs-arc-path" d="M100,100 m-86,0 a86,86 0 1,1 172,0 a86,86 0 1,1 -172,0"/></defs><text><textPath href="#bs-arc-path" textLength="536" lengthAdjust="spacing">WELCOME TO THE CLEAN ENERGY MAJORITY · </textPath></text></svg><img src="${m['brightside-badge-big-smile-orange.png'].url}" alt="" width="108" height="108"></div>
 </div>`, 'bs-hero__deco'),
@@ -165,7 +180,6 @@ function home(m) {
   ], { id: 'about', tag: 'section' });
 
   const mcard = (ic, color, h, p, i) => con(`bs-mcard${reveal(i)}`, [chip(m[`bs-icon-${ic}.svg`], color), heading(h, 'h3', 'bs-h3'), text(p)]);
-  const stat = (label, note) => con('bs-stat', [heading('[#]', 'div', 'bs-stat__num'), heading(label, 'div', 'bs-stat__label'), heading(note, 'div', 'bs-stat__note')]);
   const movement = con(`bs-panel bs-movement${reveal()}`, [
     heading('We\'re building a movement', 'h2', 'bs-h2'),
     text('Brightside is the movement for people who love clean energy. We work together online to share stories that inspire action for clean energy, and we come together offline to build community and advocate for change.'),
@@ -173,28 +187,22 @@ function home(m) {
       mcard('share-nodes', '', 'Online', 'Share stories that inspire action for clean energy', 0),
       mcard('people-group', 'orange', 'Offline', 'Build community and advocate for change', 1),
     ]),
-    con('bs-stats', [
-      stat('Brightsiders', '[MEMBER COUNT — client to supply]'),
-      stat('Cities', '[CITY COUNT — client to supply]'),
-      stat('Actions taken', '[ACTION COUNT — client to supply]'),
-    ]),
   ], { id: 'movement', tag: 'section' });
 
-  const clip = (n, photo, alt, i) => con(`bs-clip${reveal(i)}`, [
+  const clip = (n, photo, city, i) => con(`bs-clip${reveal(i)}`, [
     image(m[photo], `bs-clip__img bs-clip__p${n}`),
-    html(`<div class="bs-clip__scrim" aria-hidden="true"></div><button type="button" class="bs-play" aria-label="Play clip: Brightsider 0${n}, [NAME], [CITY]">${icon('play')}</button>`, 'bs-clip__ui'),
-    heading(`#0${n} · [NAME] · [CITY]`, 'div', 'bs-clip__cap'),
+    html('<div class="bs-clip__scrim"></div>', 'bs-clip__ui'),
+    heading(city, 'div', 'bs-clip__cap'),
   ], { tag: 'article' });
   const brightsiders = con('bs-bsr', [
     con('bs-bsr__intro', [
       heading('Meet the Brightsiders', 'p', 'bs-eyebrow'),
       heading('The power of us.', 'h3', 'bs-h3'),
-      text('[BRIGHTSIDERS CLIPS — client to supply 9:16 portraits with captions. Supplied event photos shown as stand-ins.]', 'bs-note'),
     ]),
     con('bs-swipe', [
-      clip(1, 'brightside-photo-3.webp', '', 0),
-      clip(2, 'brightside-photo-2.webp', '', 1),
-      clip(3, 'brightside-photo-4.webp', '', 2),
+      clip(1, 'brightside-photo-boise.webp', 'Boise, ID', 0),
+      clip(2, 'brightside-photo-2.webp', 'Vienna, VA', 1),
+      clip(3, 'brightside-photo-4.webp', 'Yakima, WA', 2),
     ], { dir: 'row' }),
   ], { dir: 'row', settings: { _title: 'Meet the Brightsiders' } });
 
@@ -218,15 +226,11 @@ function home(m) {
   ], { tag: 'section', settings: { _title: 'What we do' } });
 
   const action = con(`bs-panel bs-action${reveal()}`, [
-    con('bs-action__left', [heading('Take action', 'h2', 'bs-h2'), heading('Don\'t get mad. Get solar.', 'p', 'bs-lead')]),
-    con('bs-petition', [
-      heading('Featured petition', 'p', 'bs-eyebrow'),
-      heading('[Petition title]', 'h3', 'bs-h3'),
-      text('[ONE-LINE SUMMARY — client to supply]', 'bs-small'),
-      text('[SIGNATURE COUNT] signed', 'bs-count'),
-      button('Sign the petition', URL.petition, 'bs-btn bs-btn--dark'),
+    con('bs-action__left', [
+      heading('Take action', 'h2', 'bs-h2'), heading('Don\'t get mad. Get solar.', 'p', 'bs-lead'),
+      button('See all actions', URL.action, 'bs-textlink bs-textlink--dark', { icon: m['bs-icon-arrow-right.svg'], iconAlign: 'right' }),
     ]),
-    button('See all actions', URL.action, 'bs-textlink bs-textlink--dark', { icon: m['bs-icon-arrow-right.svg'], iconAlign: 'right' }),
+    petitionCard(m),
   ], { id: 'take-action', tag: 'section' });
 
   const join = joinPanel(m, {
@@ -245,10 +249,10 @@ function home(m) {
 // Shorter version of the homepage "screen": still photo (no drift, so no pause control needed), scrim,
 // glint grid, eyebrow + H1 + lead bottom-left.
 function pageHero(m, o) {
-  return con('bs-hero bs-hero--page', [
+  return con(`bs-hero bs-hero--page${o.photo ? '' : ' bs-hero--plain'}`, [
     con('bs-hero__screen', [
-      image(m[o.photo], `bs-hero__poster ${o.pos || ''}`),
-      html(`<div aria-hidden="true"><div class="bs-hero__scrim bs-hero__scrim--page"></div><div class="bs-glints bs-hero__glints">${glints()}</div></div>`, 'bs-hero__deco'),
+      ...(o.photo ? [image(m[o.photo], `bs-hero__poster ${o.pos || ''}`)] : []),
+      html(`<div aria-hidden="true">${o.photo ? '<div class="bs-hero__scrim bs-hero__scrim--page"></div>' : ''}<div class="bs-glints bs-hero__glints">${glints()}</div></div>`, 'bs-hero__deco'),
       con('bs-hero__stack', [
         ...(o.back ? [button(o.back[0], o.back[1], 'bs-textlink bs-textlink--back', { icon: m['bs-icon-arrow-right.svg'], iconAlign: 'left' })] : []),
         heading(o.eyebrow, 'p', 'bs-eyebrow bs-hero__eyebrow'),
@@ -261,7 +265,7 @@ function pageHero(m, o) {
 
 // Orange "Ready to join" split panel: copy + sticker photo on the left, join card on the right.
 function joinPanel(m, o) {
-  return con(`bs-panel bs-joinpanel${reveal()}`, [
+  return con(`bs-panel bs-joinpanel${o.tone ? ` bs-joinpanel--${o.tone}` : ''}${reveal()}`, [
     con('bs-joinpanel__left', [
       heading(o.title, 'h2', 'bs-h2'),
       text(o.copy, 'bs-join-copy'),
@@ -334,28 +338,14 @@ function takeAction(m) {
     pageHero(m, { photo: 'brightside-photo-1.webp', pos: 'bs-pos-30', eyebrow: 'Take action', title: 'Don’t get mad. Get solar.', lead: 'Add your voice when decisions are made, and show up when clean energy is under attack.' }),
     con('bs-wrap', [
       con(`bs-panel bs-action bs-panel--first${reveal()}`, [
-        con('bs-action__left', [heading('Featured action', 'h2', 'bs-h2'), heading('Sign on and we’ll keep you posted on what happens next.', 'p', 'bs-lead')]),
-        con('bs-petition', [
-          heading('Featured petition', 'p', 'bs-eyebrow'),
-          heading('[Petition title]', 'h3', 'bs-h3'),
-          text('[ONE-LINE SUMMARY — client to supply]', 'bs-small'),
-          text('[SIGNATURE COUNT] signed', 'bs-count'),
-          button('Sign the petition', URL.petition, 'bs-btn bs-btn--dark'),
-        ]),
+        con('bs-action__left', [heading('Featured action', 'h2', 'bs-h2')]),
+        petitionCard(m),
       ], { id: 'featured', tag: 'section' }),
-      con('bs-wwd bs-actions', [
-        heading('More ways to act', 'h2', `bs-h2${reveal()}`),
-        text('[ACTIONS — client to supply. Each petition or action gets its own page: duplicate the petition page template in Elementor and add a card here.]', 'bs-note bs-actions__note'),
-        con('bs-agrid', [
-          actionCard(m, { photo: 'brightside-photo-5.webp', pos: 'bs-pos-55', eyebrow: 'Petition', title: '[Petition title]', copy: '[ONE-LINE SUMMARY — client to supply]', cta: 'Sign the petition', url: URL.petition }, 0),
-          actionCard(m, { photo: 'brightside-photo-2.webp', pos: 'bs-pos-40', eyebrow: '[Action type]', title: '[Action title]', copy: '[ONE-LINE SUMMARY — client to supply]', cta: 'Take action', url: URL.petition }, 1),
-          actionCard(m, { photo: 'brightside-photo-4.webp', pos: 'bs-pos-40', eyebrow: '[Action type]', title: '[Action title]', copy: '[ONE-LINE SUMMARY — client to supply]', cta: 'Take action', url: URL.petition }, 2),
-        ]),
-      ], { tag: 'section', settings: { _title: 'More ways to act' } }),
+      // "More ways to act" (action card grid, see actionCard) returns once there is more than one action.
       joinPanel(m, {
         title: 'Ready to join the Brightside?',
         copy: 'Join the movement to save money, end our dependence on dirty energy, and build a brighter future.',
-        photo: 'brightside-photo-3.webp', pos: 'bs-pos-30', badge: 'brightside-badge-lightning-black.png', campaign: 'take-action',
+        photo: 'brightside-photo-3.webp', pos: 'bs-pos-30', badge: 'brightside-badge-lightning-black.png', campaign: 'take-action', tone: 'white',
       }),
     ]),
   ]);
@@ -364,7 +354,7 @@ function takeAction(m) {
 // Template for one petition/action. Duplicate the page in Elementor for each new petition.
 function petition(m) {
   return page([
-    pageHero(m, { photo: 'brightside-photo-5.webp', pos: 'bs-pos-55', eyebrow: 'Petition', title: '[Petition title]', lead: '[ONE-LINE SUMMARY — client to supply]', back: ['All actions', URL.action] }),
+    pageHero(m, { photo: null, eyebrow: 'Petition', title: '[Petition title]', lead: '[ONE-LINE SUMMARY — client to supply]', back: ['All actions', URL.action] }),
     con('bs-wrap', [
       con(`bs-panel bs-sign bs-panel--first${reveal()}`, [
         con('bs-sign__left', [
@@ -381,7 +371,7 @@ function petition(m) {
           heading('Sign the petition', 'h3', 'bs-join__h'),
           text('Add your name:', 'bs-join__copy'),
           html('<div class="bs-embed-slot" role="note"><strong>Solidarity Tech petition embed goes here.</strong><span>Create the petition in Solidarity Tech, then paste its iframe (the page URL ending in <code>/embed</code>) into this HTML widget. The script tag is only needed once per page.</span></div>', 'bs-join__embed'),
-          text(`<p>By signing you agree to our <a href="${PRIVACY}">Privacy Policy</a>. <span>(draft, for client approval)</span></p><p class="bs-sms">[SMS CONSENT WORDING — client to confirm with Solidarity Tech or counsel]</p>`, 'bs-join__legal'),
+          text(`<p>By signing you agree to our <a href="${PRIVACY}">Privacy Policy</a>. <span>(draft, for client approval)</span></p><p class="bs-sms">${SMS}</p>`, 'bs-join__legal'),
         ], { id: 'sign' }),
       ], { id: 'petition', tag: 'section' }),
       con('bs-share', [
@@ -411,4 +401,65 @@ function contact(m) {
   ]);
 }
 
-module.exports = { header, footer, home, about, takeAction, petition, contact, URL };
+// Featured petition card (Home + Take Action). White card on the orange panel.
+function petitionCard(m) {
+  return con('bs-petition', [
+    image(m[PETITION.image], 'bs-petition__img', { link: URL.petition }),
+    heading('Featured petition', 'p', 'bs-eyebrow'),
+    heading(PETITION.title, 'h3', 'bs-h3'),
+    text(PETITION.summary, 'bs-small'),
+    button('Sign the petition', URL.petition, 'bs-btn bs-btn--dark'),
+  ]);
+}
+
+// The live petition page. To add another petition, duplicate this page in Elementor (or the hidden
+// "petition template" draft), change the copy and image, and paste the new petition's /embed URL.
+function petitionWind(m) {
+  const src = `${EMBED}/${PETITION.embed}/embed?breakout=true&utm_source=website&utm_medium=embed&utm_campaign=petition-war-on-wind`;
+  const enc = encodeURIComponent;
+  const shareText = 'Tell Congress: Stop the war on wind!';
+  return page([
+    pageHero(m, { photo: null, eyebrow: 'Petition', title: PETITION.title, lead: PETITION.summary, back: ['All actions', URL.action] }),
+    con('bs-wrap', [
+      con(`bs-panel bs-sign bs-panel--first${reveal()}`, [
+        con('bs-sign__left', [
+          heading('Wind is cheap, clean energy for everyone.', 'h2', 'bs-h2-long'),
+          text('<p>Countries with the highest levels of wind generation have the lowest power bills — sometimes even giving electricity away for free.</p><p><strong>But the Trump Administration is leading a corrupt war on wind that is raising energy bills.</strong></p><p>They’ve cancelled wind projects that were under construction, and used $4 billion of taxpayer money in a corporate payout to shut down wind farms that could be making cheap, clean energy. It doesn’t make any sense, and it’s a huge waste of money.</p><p>Congress can stop the war on wind, and deliver cheap clean energy for everyone. Add your name to our petition to tell Congress:</p><ol><li>Guarantee that all under-construction and leased wind projects will be completed.</li><li>Shut down the malicious regulatory attacks on wind.</li><li>Investigate the illegal use of taxpayer funds to pay fossil fuel companies to shut down wind farms.</li></ol>', 'bs-petition-body'),
+          con('bs-sticker bs-sticker--join bs-sticker--petition', [
+            image(m[PETITION.image], 'bs-photo'),
+            html(`<div class="bs-glints" aria-hidden="true">${glints()}</div>`, 'bs-sticker-glints'),
+          ]),
+        ]),
+        con('bs-join', [
+          heading('Sign the petition', 'h3', 'bs-join__h'),
+          text('Add your name:', 'bs-join__copy'),
+          html(`<iframe data-st-embed src="${src}" allow="payment *" title="Sign the petition: Stop the war on wind" style="width:100%;border:none;min-height:520px;"></iframe>\n<script src="${EMBED}/embed/v1.js" async></script>`, 'bs-join__embed'),
+          text(`<p>By signing you agree to our <a href="${PRIVACY}">Privacy Policy</a>. <span>(draft, for client approval)</span></p><p class="bs-sms">${SMS}</p>`, 'bs-join__legal'),
+        ], { id: 'sign' }),
+      ], { id: 'petition', tag: 'section' }),
+      con('bs-share', [
+        heading('Spread the word', 'h2', 'bs-h3'),
+        text('Share this petition with the people who love clean energy as much as you do.'),
+        // hrefs default to the launch URL; bs-site.js swaps in the current page URL.
+        con('bs-sharebtns', [
+          button('Share on Facebook', `https://www.facebook.com/sharer/sharer.php?u=${enc(PETITION.share)}`, 'bs-btn bs-btn--dark bs-btn--sm bs-share-fb'),
+          button('Share on Bluesky', `https://bsky.app/intent/compose?text=${enc(`${shareText} ${PETITION.share}`)}`, 'bs-btn bs-btn--dark bs-btn--sm bs-share-bsky'),
+          button('Share by email', `mailto:?subject=${enc(shareText)}&body=${enc(`${PETITION.summary} ${PETITION.share}`)}`, 'bs-btn bs-btn--dark bs-btn--sm bs-share-mail'),
+        ], { dir: 'row' }),
+        button('See all actions', URL.action, 'bs-textlink', { icon: m['bs-icon-arrow-right.svg'], iconAlign: 'right' }),
+      ], { tag: 'section', settings: { _title: 'Share' } }),
+    ]),
+  ]);
+}
+
+function privacy(m) {
+  const body = fs.readFileSync(path.join(__dirname, 'content/privacy-policy.html'), 'utf8');
+  return page([
+    pageHero(m, { photo: null, eyebrow: 'Legal', title: 'Privacy Policy' }),
+    con('bs-wrap', [
+      con('bs-panel bs-prose bs-panel--first', [text(body, 'bs-prose__body')], { id: 'privacy', tag: 'section' }),
+    ]),
+  ]);
+}
+
+module.exports = { header, footer, home, about, takeAction, petition, petitionWind, privacy, contact, URL };

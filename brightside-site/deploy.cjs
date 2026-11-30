@@ -1,6 +1,6 @@
 // Deploys the Brightside homepage to WordPress through the Elementor editor (Elementor validates the
 // data and regenerates CSS). Usage:
-//   WP_URL=... STATE=state.json PREP=prep.json node deploy.cjs [kit] [chrome] [home]   (no args = all)
+//   WP_URL=... STATE=state.json PREP=prep.json node deploy.cjs [kit] [chrome] [home] [about] [take-action] [petition] [wind] [privacy] [contact]   (no args = all)
 // kit    = Site Settings: breakpoints 980/600, global colors + fonts, stage background
 // chrome = "Brightside Header" / "Brightside Footer" Theme Builder templates (Entire Site)
 // home   = the Home page (front page)
@@ -40,7 +40,9 @@ const KIT = {
 const PAGES = [
   { key: 'about', slug: 'about', title: 'About', build: 'about' },
   { key: 'take-action', slug: 'take-action', title: 'Take Action', build: 'takeAction' },
-  { key: 'petition', slug: 'petition-template', title: '[Petition title] – petition template', build: 'petition', parent: 'take-action' },
+  { key: 'petition', slug: 'petition-template', title: '[Petition title] – petition template', build: 'petition', parent: 'take-action', status: 'draft' },
+  { key: 'wind', slug: 'tell-congress-stop-the-war-on-wind', title: 'Tell Congress: Stop the War on Wind!', build: 'petitionWind', parent: 'take-action' },
+  { key: 'privacy', slug: 'privacy-policy', title: 'Privacy Policy', build: 'privacy' },
   { key: 'contact', slug: 'contact', title: 'Contact', build: 'contact' },
 ];
 
@@ -148,6 +150,10 @@ async function setConditions(p, postId, conditions) {
     ids[def.key] = pid;
     await openEditor(p, pid);
     console.log(def.key, pid, 'elements:', await replaceContent(p, L[def.build](m), { hide_title: 'yes', template: 'elementor_header_footer' }));
+    if (def.status === 'draft') {
+      // Elementor's save publishes; put template pages back to draft so they stay hidden.
+      console.log('  ->', await p.evaluate(async ([id, nonceFn]) => (await (await fetch(`/wp-json/wp/v2/pages/${id}`, { method: 'POST', headers: { 'X-WP-Nonce': eval(`(${nonceFn})`)(), 'Content-Type': 'application/json' }, body: JSON.stringify({ status: 'draft' }) })).json()).status, [pid, nonce.toString()]));
+    }
   }
   await b.close();
 })().catch((e) => { console.error(e); process.exit(1); });
