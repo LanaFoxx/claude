@@ -18,14 +18,15 @@ function dwdfit_plan() {
 			array( 'id' => 's', 'name' => 'Snack', 'cut' => '1 apple and 1 oz almonds.', 'build' => 'Same snack.', 'add' => '' ),
 		),
 		'dinners' => 'Blackened salmon five nights, homemade hibachi chicken two nights. Swap the order whenever you want.',
-		'cutnote' => 'About 2,000–2,200 calories and 150 g protein a day. Count any extra oil or hibachi sauce. Waist shrinking? Keep the portions. No change in waist or weekly average weight after three consistent weeks? Take out 100–150 calories a day: extra oil, sauce, or a smaller rice portion first.',
+		'cutnote' => 'About 2,000–2,200 calories and 150 g protein a day. Count any extra oil or hibachi sauce. Waist shrinking? Keep the portions. No change in waist or 7-day average weight after three consistent weeks? Take out 100–150 calories a day: extra oil, sauce, or a smaller rice portion first.',
 		'buildnote' => 'The oats and extra rice add about 250 calories a day. If your weight is steady and your lifts keep improving, stay there. No need to force a bulk.',
 		// Planet Fitness machines (Smith machine, cables and selectorized machines). Third item: a setup tip.
 		'workouts' => array(
 			array( 'day' => 1, 'name' => 'Monday', 'ex' => array(
-				array( 'Smith machine hip thrust', '3×8–12', 'Back on a bench, pad on the bar across your hips. No Smith free? Use the glute machine.' ),
+				array( 'Smith machine hip thrust', '3×8–12', 'Back on a bench, pad on the bar across your hips.', 'Glute machine' ),
 				array( 'Chest press machine', '3×8–12', 'Handles at mid-chest height.' ),
 				array( 'Lat pulldown machine', '3×8–12', 'Pull the bar to your upper chest, elbows down.' ),
+				array( 'Cable lateral raise', '3×12–15', 'Low pulley, cable crossing in front of you, one arm at a time. Raise to shoulder height, leading with your elbow.', 'Dumbbell lateral raise' ),
 				array( 'Biceps curl machine', '3×10–15', 'Elbows lined up with the machine’s pivot.' ),
 				array( 'Cable triceps pushdown', '3×10–15', 'Rope or straight bar, elbows pinned at your sides.' ),
 			) ),
@@ -41,17 +42,18 @@ function dwdfit_plan() {
 			array( 'day' => 5, 'name' => 'Friday', 'ex' => array(
 				array( 'Leg press', '3×10–15', 'Feet high and wide on the platform for more glutes.' ),
 				array( 'Hip abductor machine', '2×12–20', 'Lean forward slightly for more glute.' ),
-				array( 'Smith machine incline press', '3×8–12', 'Incline bench under the Smith bar. Or the incline press machine.' ),
+				array( 'Smith machine incline press', '3×8–12', 'Incline bench under the Smith bar.', 'Incline press machine' ),
 				array( 'Lat pulldown machine (close grip)', '2×8–12', 'Use the V-handle if there is one.' ),
+				array( 'Cable lateral raise', '2×12–15', 'Low pulley, cable crossing in front of you, one arm at a time. Raise to shoulder height, leading with your elbow.', 'Dumbbell lateral raise' ),
 				array( 'Cable curl', '3×10–15', 'Straight bar on the low pulley.' ),
 				array( 'Cable triceps pushdown', '3×10–15', 'Rope or straight bar, elbows pinned at your sides.' ),
-				array( 'Captain’s chair knee raise', '2×10–15', 'Slow on the way down. Or the ab crunch machine.' ),
+				array( 'Captain’s chair knee raise', '2×10–15', 'Slow on the way down.', 'Ab crunch machine' ),
 			) ),
 		),
 		'rules'   => array(
 			'Fri, Jan 1: do the Monday workout. The normal schedule starts Mon, Jan 4.',
 			'First two weeks: two sets per exercise, ending each set with about three clean reps left.',
-			'After that, use the sets listed. Hit the top of the rep range on every set with good form? Add a little weight.',
+			'After that, use the sets listed and end each set with 1–2 good reps left. Hit the top of the rep range on every set? Add a little weight.',
 			'Most non-lifting days: a 25–30 minute walk.',
 		),
 		'groceries' => array(
@@ -261,6 +263,7 @@ function dwdfit_state() {
 		'log'   => (object) ( is_array( get_option( 'dwdfit_log' ) ) ? get_option( 'dwdfit_log' ) : array() ),
 		'chk'   => (object) dwdfit_chk_map(),
 		'body'  => (object) ( is_array( $s['body'] ?? null ) ? $s['body'] : array() ),
+		'setup' => (object) ( is_array( $s['setup'] ?? null ) ? $s['setup'] : array() ),
 	);
 }
 
@@ -271,7 +274,8 @@ add_action( 'rest_api_init', function () {
 		array( 'methods' => 'GET', 'permission_callback' => $can, 'callback' => $resp ),
 		// One change at a time: phase, a grocery check, clear all grocery checks, or a workout done/undone.
 		array( 'methods' => 'POST', 'permission_callback' => $can, 'callback' => function ( $r ) use ( $resp ) {
-			$s = (array) get_option( 'dwdfit_state', array() );
+			$s  = (array) get_option( 'dwdfit_state', array() );
+			$s0 = $s; // write the state only if this request changed it (a log save must not overwrite a grocery tick)
 			$p = (array) $r->get_json_params();
 			if ( isset( $p['phase'] ) ) {
 				$s['phase'] = 'build' === $p['phase'] ? 'build' : 'cut';
@@ -299,6 +303,20 @@ add_action( 'rest_api_init', function () {
 				ksort( $d );
 				$s['done'] = array_slice( $d, -400, null, true );
 				dwdfit_set_done( $p['done'], ! empty( $p['on'] ) );
+			}
+			// A setup note per exercise (seat, pin, attachment) that stays with the machine.
+			if ( isset( $p['setup'] ) ) {
+				$sk = substr( preg_replace( '/[^a-z0-9-]/', '', strtolower( (string) $p['setup'] ) ), 0, 60 );
+				$tx = mb_substr( sanitize_text_field( (string) ( $p['t'] ?? '' ) ), 0, 200 );
+				$su = (array) ( $s['setup'] ?? array() );
+				if ( '' !== $sk ) {
+					if ( '' === $tx ) {
+						unset( $su[ $sk ] );
+					} else {
+						$su[ $sk ] = $tx;
+					}
+				}
+				$s['setup'] = $su;
 			}
 			if ( isset( $p['chk'] ) ) {
 				$k = substr( sanitize_key( (string) $p['chk'] ), 0, 20 );
@@ -334,7 +352,10 @@ add_action( 'rest_api_init', function () {
 			// One exercise on one day: the sets (weight × reps) and a note.
 			if ( isset( $p['log'], $p['ex'] ) && preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) $p['log'] ) ) {
 				$L   = (array) get_option( 'dwdfit_log', array() );
-				$k   = substr( sanitize_title( (string) $p['ex'] ), 0, 60 );
+				$k   = substr( preg_replace( '/[^a-z0-9-]/', '', strtolower( (string) ( $p['k'] ?? '' ) ) ), 0, 60 ); // the browser's fitKey()
+				if ( '' === $k ) {
+					$k = substr( sanitize_title( (string) $p['ex'] ), 0, 60 );
+				}
 				$set = array();
 				foreach ( array_slice( (array) ( $p['s'] ?? array() ), 0, 8 ) as $x ) {
 					$x     = (array) $x;
@@ -353,7 +374,9 @@ add_action( 'rest_api_init', function () {
 				ksort( $L );
 				update_option( 'dwdfit_log', $L, false );
 			}
-			update_option( 'dwdfit_state', $s, false );
+			if ( $s !== $s0 ) {
+				update_option( 'dwdfit_state', $s, false );
+			}
 			return $resp();
 		} ),
 	) );
