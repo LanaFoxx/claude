@@ -2016,3 +2016,4 @@ body:has(.dd-calbar) .dwdc-main.dd-main{overflow:visible !important;overflow-x:c
 .dd-qf .dd-q-warn{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:rgba(245,158,11,.1);color:#f59e0b;font-size:13.5px;line-height:1.45;margin:0 0 12px}
 .dd-qf .dd-q-warn .lu{flex:0 0 auto;margin-top:2px}
 .dd-qf .dd-stm-b{flex-wrap:wrap}
+.dd-navs > *, .dd-navs .dd-nav{flex-shrink:0}
