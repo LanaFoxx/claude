@@ -1757,8 +1757,8 @@
 				var ds = calIso(cd), inM = cd.getMonth() === cmo - 1, its = inM ? calItems(D, ds) : [];
 				cells += '<div class="dd-mc' + (inM ? '' : ' out') + (ds === T ? ' today' : '') + (ds === sel ? ' sel' : '') + '" data-psel="' + ds + '" data-caldrop="' + ds + '">'
 					+ '<div class="dd-mn"><button type="button" data-calday="' + ds + '" aria-label="Open ' + ds + '">' + cd.getDate() + '</button>' + (ds === T ? '<span>Today</span>' : '') + '</div>'
-					+ its.slice(0, 3).map(calBlock).join('')
-					+ (its.length > 3 ? '<button type="button" class="dd-more" data-calmore="' + ds + '">+' + (its.length - 3) + ' more</button>' : '')
+					+ its.slice(0, 5).map(calBlock).join('')
+					+ (its.length > 5 ? '<button type="button" class="dd-more" data-calmore="' + ds + '">+' + (its.length - 5) + ' more</button>' : '')
 					+ (its.length ? '<span class="dd-mdots">' + its.slice(0, 3).map(function (x) { return '<i class="' + x.tint + (x.done ? ' done' : '') + '"></i>'; }).join('') + '</span>' : '')
 					+ (S.calMore === ds ? '<div class="dd-pop" role="dialog"><header><b>' + cd.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) + '</b><button type="button" class="dd-ibtn sm" data-calmore="">' + lu('x', 14) + '</button></header>' + its.map(calBlock).join('') + '</div>' : '')
 					+ '</div>';
@@ -1803,7 +1803,7 @@
 			var x = u.x, d = calD(u.ds);
 			return '<div class="dd-soon-r"' + calOpen(x) + ' role="button" tabindex="0"><div class="dd-stile"><small>' + d.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase() + '</small><b>' + d.getDate() + '</b></div><i class="dot ' + x.tint + '"></i><div class="dd-act-n"><b>' + esc(x.text) + '</b><small>' + esc(x.time ? calShort(x.time) : 'All day') + ' · ' + esc(x.kind === 'ev' ? 'Google Calendar' : kindL[x.kind]) + '</small></div></div>';
 		}).join('') + (up.length > 8 ? '<footer><button type="button" class="dd-lnk" data-calview="week" data-calgo="' + T + '">View all ' + up.length + '</button></footer>' : '') : '<p class="dd-empty-l">Nothing in the next week.</p>') + '</section>';
-		return head + '<div class="dd-calgrid"><div class="dd-calmain">' + main + '</div><aside class="dd-calside">' + side + soon + '</aside></div>';
+		return head + '<div class="dd-calgrid full"><div class="dd-calmain">' + main + '</div></div>'; // to-do panel removed: the calendar gets the full width
 	}
 	// Calendar: scroll the hour grid to 6am, drag a to-do to another day, keyboard M/W/D, arrows, T.
 	function calListScroll() { var td = app.querySelector('.dd-lday.today') || app.querySelector('.dd-lday:not(.past)'); if (td && !S.calListDone) { S.calListDone = 1; setTimeout(function () { td.scrollIntoView({ block: 'start' }); window.scrollBy(0, -70); }, 30); } }
