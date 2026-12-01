@@ -69,6 +69,7 @@ define( 'CTC_LR_HOUR', 13 );                        // send at 1 pm Pacific
 define( 'CTC_LR_REPLY_TO', 'help@cataxcourses.com' );
 define( 'CTC_LR_TAG_RENEWED', 'Renewed 2026' );
 define( 'CTC_LR_TAG_OPENED', 'Opened late-renewal (5 days)' );
+define( 'CTC_LR_TAG_SELF', 'Already renewed (told us)' );   // clicked "Tell us you already renewed" in the email
 define( 'CTC_LR_OPEN_WINDOW', 5 * DAY_IN_SECONDS );
 define( 'CTC_LR_MAX_UNSUB', 0.01 );                 // stop when a send gets 1% unsubscribes
 define( 'CTC_LR_MAX_ABUSE', 0.0008 );               // ... or 0.08% spam complaints (Mailchimp warns around 0.1%)
@@ -164,7 +165,8 @@ function ctc_lr_run( $dry = false ) {
 	// 2. Tags: renewed students, recent openers.
 	$renewed_tag = ctc_lr_tag_id( CTC_LR_TAG_RENEWED );
 	$opened_tag  = ctc_lr_tag_id( CTC_LR_TAG_OPENED );
-	if ( ! $renewed_tag || ! $opened_tag ) { ctc_lr_log( $s, 'Could not create the Mailchimp tags; nothing sent.' ); ctc_lr_save( $s ); return 'tag error'; }
+	$self_tag    = ctc_lr_tag_id( CTC_LR_TAG_SELF );
+	if ( ! $renewed_tag || ! $opened_tag || ! $self_tag ) { ctc_lr_log( $s, 'Could not create the Mailchimp tags; nothing sent.' ); ctc_lr_save( $s ); return 'tag error'; }
 	$have = ctc_lr_tag_members( $renewed_tag );
 	$add  = array_diff( ctc_lr_renewed_emails(), array_keys( $have ) );
 	$added_renewed = ctc_lr_tag_change( $renewed_tag, $add, array() );
@@ -181,6 +183,7 @@ function ctc_lr_run( $dry = false ) {
 		'recipients' => array( 'list_id' => $c['list'], 'segment_opts' => array( 'match' => 'all', 'conditions' => array(
 			array( 'condition_type' => 'StaticSegment', 'field' => 'static_segment', 'op' => 'static_not', 'value' => $renewed_tag ),
 			array( 'condition_type' => 'StaticSegment', 'field' => 'static_segment', 'op' => 'static_not', 'value' => $opened_tag ),
+			array( 'condition_type' => 'StaticSegment', 'field' => 'static_segment', 'op' => 'static_not', 'value' => $self_tag ),
 		) ) ),
 	) );
 	if ( ! empty( $upd['error'] ) ) { ctc_lr_log( $s, 'Could not set up the copy: ' . $upd['error'] ); ctc_lr_save( $s ); return 'update error'; }
@@ -188,6 +191,7 @@ function ctc_lr_run( $dry = false ) {
 	$body = ctc_lr_mc( 'GET', 'campaigns/' . $copy['id'] . '/content?fields=html' );
 	if ( ! empty( $body['html'] ) ) {
 		$html = preg_replace( '/\bMissed the CTEC deadline\?/i', 'Did you miss the CTEC deadline?', $body['html'] );
+		if ( false === strpos( $html, 'ctc_renewed=1' ) && false !== strpos( $html, '<!-- Key date -->' ) ) $html = str_replace( '<!-- Key date -->', ctc_lr_already_strip() . "\n<!-- Key date -->", $html );
 		if ( $html !== $body['html'] ) {
 			$put = ctc_lr_mc( 'PUT', 'campaigns/' . $copy['id'] . '/content', array( 'html' => $html ) );
 			if ( ! empty( $put['error'] ) ) { ctc_lr_log( $s, 'Could not update the headline: ' . $put['error'] ); ctc_lr_save( $s ); return 'content error'; }
@@ -205,6 +209,54 @@ function ctc_lr_run( $dry = false ) {
 	ctc_lr_save( $s );
 	return $summary;
 }
+
+/* ---------------------------------------------------------------- "Already renewed?" */
+// Strip under the main button: tells people who renewed to ignore the email, with a link to stop the reminders.
+// The link carries Mailchimp's own per-subscriber id (*|UNIQID|*) so only the real recipient can use it.
+function ctc_lr_already_strip() {
+	$url = home_url( '/' ) . '?ctc_renewed=1&u=*|UNIQID|*&e=*|URL:EMAIL|*';
+	return '<tr><td class="pad" style="background-color:#f7f5ef;padding:20px 48px;" align="left">'
+		. '<p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#131313;">'
+		. '&#10003; <strong>Already renewed?</strong> Thank you, you can ignore this email. '
+		. '<a href="' . $url . '" target="_blank" style="color:#8a6512;font-weight:700;text-decoration:underline;">Let us know you already renewed</a> and we&rsquo;ll stop sending these reminders.</p></td></tr>';
+}
+function ctc_lr_member( $email, $uniq ) {
+	$c = ctc_lr_mc_conn();
+	if ( ! $c || ! is_email( $email ) || ! preg_match( '/^[a-f0-9]{6,20}$/i', $uniq ) ) return null;
+	$hash = md5( strtolower( trim( $email ) ) );
+	$m = ctc_lr_mc( 'GET', 'lists/' . $c['list'] . '/members/' . $hash . '?fields=unique_email_id,email_address,merge_fields.FNAME' );
+	if ( empty( $m['unique_email_id'] ) || ! hash_equals( strtolower( $m['unique_email_id'] ), strtolower( $uniq ) ) ) return null;
+	return array( 'hash' => $hash, 'email' => $m['email_address'], 'name' => $m['merge_fields']['FNAME'] ?? '' );
+}
+function ctc_lr_page( $title, $body ) {
+	if ( ! defined( 'DONOTCACHEPAGE' ) ) define( 'DONOTCACHEPAGE', true );
+	nocache_headers();
+	status_header( 200 );
+	header( 'Content-Type: text/html; charset=utf-8' );
+	echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>' . esc_html( $title ) . ' | California Tax Courses</title>'
+		. '<style>body{margin:0;background:#f7f5ef;font-family:Arial,Helvetica,sans-serif;color:#1c2333}.w{max-width:560px;margin:48px auto;padding:0 20px}.c{background:#fff;border-radius:14px;padding:32px;border:1px solid #e6e3da}'
+		. 'h1{font-size:26px;line-height:1.25;margin:0 0 12px}p{font-size:17px;line-height:1.55;margin:0 0 14px}button,.b{display:inline-block;background:#d4a93a;color:#fff;border:0;border-radius:10px;padding:14px 26px;font-size:17px;font-weight:700;cursor:pointer;text-decoration:none}'
+		. '.l{display:block;margin:0 auto 22px;width:220px}.m{color:#646970;font-size:14px}</style></head><body><div class="w">'
+		. '<a href="' . esc_url( home_url( '/' ) ) . '"><img class="l" src="' . esc_url( content_url( '/uploads/2026/10/ctc-logo-gold.webp' ) ) . '" alt="California Tax Courses"></a><div class="c">' . $body . '</div></div></body></html>';
+	exit;
+}
+add_action( 'init', function () {
+	if ( empty( $_GET['ctc_renewed'] ) ) return;
+	$email = sanitize_email( wp_unslash( $_REQUEST['e'] ?? '' ) );
+	$uniq  = sanitize_key( wp_unslash( $_REQUEST['u'] ?? '' ) );
+	$m     = ctc_lr_member( $email, $uniq );
+	if ( ! $m ) ctc_lr_page( 'Link not recognized', '<h1>We couldn&rsquo;t match this link</h1><p>Please reply to the reminder email and let us know you already renewed. We&rsquo;ll take you off the list.</p><p class="m">Or email <a href="mailto:help@cataxcourses.com">help@cataxcourses.com</a>.</p>' );
+	if ( 'POST' === $_SERVER['REQUEST_METHOD'] ) {
+		$c   = ctc_lr_mc_conn();
+		$res = ctc_lr_mc( 'POST', 'lists/' . $c['list'] . '/members/' . $m['hash'] . '/tags', array( 'tags' => array( array( 'name' => CTC_LR_TAG_SELF, 'status' => 'active' ) ) ) );
+		if ( ! empty( $res['error'] ) ) ctc_lr_page( 'Something went wrong', '<h1>Sorry, that didn&rsquo;t go through</h1><p>Please reply to the reminder email and we&rsquo;ll take care of it.</p>' );
+		ctc_lr_page( 'Thank you', '<h1>Thank you, you&rsquo;re all set' . ( $m['name'] ? ', ' . esc_html( $m['name'] ) : '' ) . '</h1><p>We won&rsquo;t send you any more late-renewal reminders this season. Thanks for renewing your CTEC registration!</p><p class="m">You&rsquo;ll still get our regular updates and the reminder before next year&rsquo;s deadline.</p>' );
+	}
+	// Confirm with a button (email link scanners open links automatically but don't press buttons).
+	ctc_lr_page( 'Already renewed?', '<h1>Already renewed your CTEC registration?</h1><p>Confirm below and we&rsquo;ll stop sending late-renewal reminders to <strong>' . esc_html( $m['email'] ) . '</strong>.</p>'
+		. '<form method="post" action="' . esc_url( add_query_arg( array( 'ctc_renewed' => 1 ), home_url( '/' ) ) ) . '"><input type="hidden" name="e" value="' . esc_attr( $m['email'] ) . '"><input type="hidden" name="u" value="' . esc_attr( $uniq ) . '">'
+		. '<button type="submit">Yes, I already renewed</button></form>' );
+}, 1 );
 
 /* ---------------------------------------------------------------- schedule (checked hourly) */
 add_action( 'init', function () {
@@ -237,7 +289,7 @@ add_action( 'admin_menu', function () {
 		$days = ctc_lr_send_days(); $today = wp_date( 'Y-m-d', null, ctc_lr_tz() );
 		$next = ''; foreach ( $days as $d ) if ( $d >= $today && ! in_array( $d, wp_list_pluck( $s['sent'], 'date' ), true ) ) { $next = $d; break; }
 		echo '<div class="wrap"><h1>Late-Renewal Emails</h1><p>Every other day at 1 pm Pacific until January 15, 2027, Mailchimp sends "Missed the CTEC Deadline? You Can Still Renew" to the CTEC list, '
-			. 'except students who already bought the 2026 20 Hour course (tag <em>' . esc_html( CTC_LR_TAG_RENEWED ) . '</em>) and anyone who opened one of these emails in the last 5 days (tag <em>' . esc_html( CTC_LR_TAG_OPENED ) . '</em>). '
+			. 'except students who already bought the 2026 20 Hour course (tag <em>' . esc_html( CTC_LR_TAG_RENEWED ) . '</em>) anyone who opened one of these emails in the last 5 days (tag <em>' . esc_html( CTC_LR_TAG_OPENED ) . '</em>) and anyone who used the email\'s "already renewed" link (tag <em>' . esc_html( CTC_LR_TAG_SELF ) . '</em>). '
 			. 'It stops by itself if a send reaches 1% unsubscribes, 0.08% spam complaints or 2% hard bounces.</p>';
 		echo '<p><strong>Status:</strong> ' . ( $s['paused'] ? '<span style="color:#b32d2e">Paused</span> — ' . esc_html( $s['paused_reason'] ) : '<span style="color:#1a7f37">Running</span> · next send ' . esc_html( $next ? wp_date( 'D, M j', strtotime( $next ) ) . ' at 1 pm Pacific' : 'none (finished)' ) ) . '</p>';
 		echo '<form method="post">'; wp_nonce_field( 'ctc_lr' ); echo '<button class="button button-primary" name="ctc_lr_act" value="' . ( $s['paused'] ? 'resume' : 'pause' ) . '">' . ( $s['paused'] ? 'Resume' : 'Pause' ) . '</button></form>';
