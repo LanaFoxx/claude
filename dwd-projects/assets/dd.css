@@ -1999,3 +1999,7 @@ body:has(.dd-calbar) .dwdc-main.dd-main{overflow:visible !important;overflow-x:c
 .dd .dd-goal-tax{display:block;font-size:12.5px;color:var(--text-3);margin-top:2px}
 .dd .dd-goal-num{flex-wrap:wrap}
 @media (max-width:767px){.dd .dd-tax-r{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);}.dd .dd-tax-r em{grid-column:1/-1;text-align:left}.dd .dd-tax-r.h em{display:none}}
+.dd .dd-goals-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dd .dd-goal{padding:18px 18px}
+@media (max-width:1000px){.dd .dd-goals-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){.dd .dd-goals-grid{grid-template-columns:1fr}}
