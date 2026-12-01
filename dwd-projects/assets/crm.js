@@ -2870,7 +2870,7 @@
 			+ '<section class="dwdc-card pad dd-inc-card"><div class="dd-inc-h"><h2>Month by month</h2><span>Hover a month for the numbers</span></div>' + bars + '</section>'
 			+ '<h2 class="dwdc-sech">By month</h2>' + table
 			+ '<h2 class="dwdc-sech">Mojo’s Flight School</h2>' + mj
-			+ '<h2 class="dwdc-sech">CA Tax Courses transfers</h2>' + tx
+			+ '<h2 class="dwdc-sech">CA Tax Courses transfers</h2>' + tx + taxCard(yr)
 			+ '<p class="dwdc-mutp">Web design counts every project payment (Upwork once it reaches your bank, after fees). CA Tax Courses counts the Zelle pay transfers from SD TAX SERVICE in your bank feed (from ' + fmt(D.bank_from) + '); Mom’s ' + money(D.mom) + ' comes off once per paycheck, even when it arrives in two transfers. Bonuses keep their full amount; reimbursements are not counted as income. Website payments from SD TAX SERVICE are counted under web design. Mojo’s Flight School counts the payments you log above (your share as part owner).</p></div>';
 	}
 	// Google Ads: what was spent vs. the jobs won from ad leads (lead source "Google Ads").
@@ -3429,6 +3429,39 @@
 		}
 		return tiles.length ? '<div class="dd-well n' + tiles.length + '">' + tiles.join('') + '</div>' : '';
 	}
+	/* Tax return check (Income overview): last year's return from the CPA vs. what Dream Desk counted. */
+	function taxLoad() { if (!S.taxc && !S.taxLoading) { S.taxLoading = true; api('/taxcheck').then(function (x) { S.taxc = x; S.taxLoading = false; render(); }).catch(function () { S.taxLoading = false; }); } return S.taxc; }
+	function taxCard(yr) {
+		var X = taxLoad(); if (!X) { return ''; }
+		var R = X.years.filter(function (r) { return String(r.year) === String(yr); })[0];
+		if (!R || +yr >= +DWDC.today.slice(0, 4)) { return ''; }
+		var dd = R.dd || { total: 0 }, rd = R.read || {}, busy = S.taxBusy === String(yr);
+		var up = '<label class="dwdc-btn sm dd-tax-up' + (busy ? ' dis' : '') + '"><input type="file" accept="application/pdf,image/*" data-taxfile="' + yr + '" hidden' + (busy ? ' disabled' : '') + '>' + lu('upload', 14) + (busy ? 'Reading your return…' : (R.file ? 'Replace file' : 'Upload tax return')) + '</label>';
+		var man = '<form class="dd-tax-man" data-taxman="' + yr + '"><input name="amount" inputmode="decimal" placeholder="Or type the gross income on the return" value="' + (R.manual !== null && R.manual !== undefined ? esc(String(R.manual)) : '') + '"><button class="dwdc-btn2 sm" type="submit">Save</button></form>';
+		if (!R.file && (R.manual === null || R.manual === undefined)) {
+			return '<h2 class="dwdc-sech">Tax return check</h2><section class="dwdc-card pad dd-tax"><p>Once your CPA has filed your ' + yr + ' taxes, upload the return (PDF or photos of Form 1040 and Schedule C). Dream Desk reads the income on it and compares it with the <b>' + money(dd.total) + '</b> counted here for ' + yr + '.</p><div class="dd-tax-act">' + up + '</div>' + man + '</section>';
+		}
+		var rows = [], cmp = function (label, v, sub) { if (v === null || v === undefined) { return; } var d = v - dd.total, pc = dd.total ? Math.round(d / dd.total * 1000) / 10 : 0; rows.push('<div class="dd-tax-r"><span>' + esc(label) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span><b>' + money(v) + '</b><em class="' + (Math.abs(pc) <= 3 ? 'ok' : 'warn') + '">' + (d === 0 ? 'Matches' : (d > 0 ? '+' : '−') + money(Math.abs(d)) + ' (' + (d > 0 ? '+' : '') + pc + '%)') + '</em></div>'); };
+		cmp('Gross receipts', rd.gross_receipts, 'Schedule C line 1');
+		cmp('Total income', rd.total_income, 'Form 1040 line 9');
+		cmp('You typed in', R.manual, '');
+		var info = [];
+		if (rd.net_profit !== null && rd.net_profit !== undefined) { info.push('<div class="dd-tax-r i"><span>Net profit<small>Schedule C line 31, after expenses</small></span><b>' + money(rd.net_profit) + '</b><em></em></div>'); }
+		if (rd.agi !== null && rd.agi !== undefined) { info.push('<div class="dd-tax-r i"><span>Adjusted gross income<small>Form 1040 line 11</small></span><b>' + money(rd.agi) + '</b><em></em></div>'); }
+		(rd.other || []).forEach(function (o) { info.push('<div class="dd-tax-r i"><span>' + esc(o.label) + '</span><b>' + money(o.amount) + '</b><em></em></div>'); });
+		var main = rd.gross_receipts !== null && rd.gross_receipts !== undefined ? rd.gross_receipts : (R.manual !== null && R.manual !== undefined ? R.manual : rd.total_income), verdict = '';
+		if (main !== null && main !== undefined) { var dv = main - dd.total, p2 = dd.total ? Math.abs(dv / dd.total * 100) : 0; verdict = p2 <= 3 ? '<p class="dd-tax-v ok">' + lu('check', 14) + 'Your return and Dream Desk agree within ' + (Math.round(p2 * 10) / 10) + '%.</p>' : '<p class="dd-tax-v warn">' + lu('alert-circle', 14) + 'The return shows ' + money(Math.abs(dv)) + (dv > 0 ? ' more' : ' less') + ' than Dream Desk counted. ' + (dv > 0 ? 'Some income may not be logged here (for example payments that never went through a project, or Upwork fees, which the return counts and Dream Desk doesn’t).' : 'Dream Desk may be counting something the return leaves out, or a payment landed in a different year.') + '</p>'; }
+		return '<h2 class="dwdc-sech">Tax return check</h2><section class="dwdc-card pad dd-tax"><div class="dd-tax-r h"><span>' + yr + '</span><b>Amount</b><em>vs. Dream Desk</em></div><div class="dd-tax-r dd"><span>Dream Desk counted<small>Web design + CA Tax Courses + Mojo’s</small></span><b>' + money(dd.total) + '</b><em></em></div>' + rows.join('') + info.join('') + verdict + (rd.notes ? '<p class="dwdc-mutp">' + esc(rd.notes) + '</p>' : '')
+			+ '<div class="dd-tax-act">' + (R.file ? '<a class="dwdc-btn2 sm" href="' + esc(R.file.url) + '" target="_blank" rel="noopener">' + lu('file-text', 14) + 'View return</a>' : '') + up + '<button type="button" class="dd-hlink" data-taxdel="' + yr + '">Remove</button></div>' + man + '</section>';
+	}
+	document.addEventListener('change', function (e) {
+		var el = e.target; if (!el.matches || !el.matches('[data-taxfile]') || !el.files || !el.files[0]) { return; }
+		var yr = el.getAttribute('data-taxfile'), fd = new FormData(); fd.append('file', el.files[0]); S.taxBusy = yr; render();
+		var send = function (again) { return fetch(DWDC.api + '/taxcheck/' + yr, { method: 'POST', credentials: 'same-origin', headers: { 'X-WP-Nonce': DWDC.nonce }, body: fd }).then(function (r) { return r.json().then(function (j) { if (!r.ok && j && j.code === 'rest_cookie_invalid_nonce' && !again) { return apiNonce().then(function () { return send(true); }); } if (!r.ok) { throw new Error(j.message || 'Upload failed'); } return j; }); }); };
+		send().then(function (x) { S.taxBusy = null; S.taxc = x; render(); toast(x.warning || 'Tax return read and compared', !!x.warning); }).catch(function (er) { S.taxBusy = null; render(); fail(er); });
+	}, true);
+	document.addEventListener('submit', function (e) { var f = e.target; if (!f.matches || !f.matches('[data-taxman]')) { return; } e.preventDefault(); e.stopPropagation(); api('/taxcheck/' + f.getAttribute('data-taxman'), 'POST', { amount: f.querySelector('[name=amount]').value }).then(function (x) { S.taxc = x; render(); toast('Saved'); }).catch(fail); }, true);
+	document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-taxdel]'); if (!t) { return; } e.preventDefault(); e.stopPropagation(); if (!window.confirm('Remove the ' + t.getAttribute('data-taxdel') + ' tax return and its numbers?')) { return; } api('/taxcheck/' + t.getAttribute('data-taxdel'), 'DELETE').then(function (x) { S.taxc = x; render(); }).catch(fail); }, true);
 	/* Goals: one page per year (2027 first). Targets typed in or tracked from Dream Desk, quarterly milestones. */
 	function goalsYear() { var a = +(route().arg || 0); return a >= 2026 && a <= 2099 ? a : Math.max(2027, +String(DWDC.today || '').slice(0, 4) || 2027); }
 	function goalsLoad() {
@@ -3494,7 +3527,7 @@
 	function goalCard(g, G) {
 		if (S.goalEdit === g.id) { return '<article class="dd-goal on">' + goalEditForm(g, G) + '</article>'; }
 		var P = goalProgress(g, G), num = g.type !== 'check';
-		var big = num ? '<div class="dd-goal-num"><b>' + goalFmt(P.cur, P.unit === '$' ? '$' : '') + '</b><span>of ' + goalFmt(P.tgt, P.unit === '$' ? '$' : '') + (g.beat ? ' (' + (G.year - 1) + ')' : '') + (P.unit && P.unit !== '$' ? ' ' + esc(P.unit) : '') + '</span></div>' : '';
+		var big = num ? '<div class="dd-goal-num"><b>' + goalFmt(P.cur, P.unit === '$' ? '$' : '') + '</b><span>of ' + goalFmt(P.tgt, P.unit === '$' ? '$' : '') + (g.beat ? ' (' + (G.year - 1) + ')' : '') + '</span>' + (g.beat && G.auto.income && G.auto.income.prev_tax ? '<span class="dd-goal-tax">Tax return: ' + goalFmt(G.auto.income.prev_tax, '$') + '</span>' : '') + '<span hidden>' + (P.unit && P.unit !== '$' ? ' ' + esc(P.unit) : '') + '</span></div>' : '';
 		var bar = '<div class="dd-goal-bar"><i style="width:' + P.pct + '%"></i>' + (num && P.pace > 0 && P.pace < 100 && g.target !== '' ? '<em style="left:' + P.pace + '%" title="Where you’d be on an even pace"></em>' : '') + '</div>';
 		var upd = g.type === 'number' ? '<form class="dd-goal-upd" data-goalupd="' + esc(g.id) + '"><input name="cur" inputmode="decimal" placeholder="Update number" value=""><button class="dd-btn secondary sm" type="submit">Update</button></form>' : '';
 		var steps = '';

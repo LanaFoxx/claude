@@ -14,24 +14,11 @@ function dwdgoal_areas() {
 function dwdgoal_auto( $y ) {
 	$y   = (string) $y;
 	$out = array();
-	// Income: everything paid in that year (Upwork, Stripe, PayPal, other), same as Money.
-	$inc = 0;
-	if ( function_exists( 'dwdc_money_by_year' ) ) {
-		foreach ( (array) ( dwdc_money_by_year()[ $y ] ?? array() ) as $k => $v ) {
-			if ( 'm' !== $k && is_numeric( $v ) ) {
-				$inc += (float) $v;
-			}
-		}
-	}
-	$prev = 0;
-	if ( function_exists( 'dwdc_money_by_year' ) ) {
-		foreach ( (array) ( dwdc_money_by_year()[ (string) ( (int) $y - 1 ) ] ?? array() ) as $k => $v ) {
-			if ( 'm' !== $k && is_numeric( $v ) ) {
-				$prev += (float) $v;
-			}
-		}
-	}
-	$out['income'] = array( 'label' => 'Income paid in ' . $y, 'value' => round( $inc ), 'unit' => '$', 'prev' => round( $prev ), 'prev_year' => (int) $y - 1 );
+	// Income: the year's total from Income overview (web design + CA Tax Courses + Mojo's), all sources.
+	$tot  = function ( $yy ) { if ( function_exists( 'dwdio_overview' ) ) { $o = dwdio_overview( (string) $yy ); return (float) ( $o['total'] ?? 0 ); } return 0; };
+	$prev = (int) $y - 1;
+	$tax  = function_exists( 'dwdtax_all' ) ? (array) ( dwdtax_all()[ $prev ] ?? array() ) : array();
+	$out['income'] = array( 'label' => 'Total income in ' . $y . ' (all sources)', 'value' => round( $tot( $y ) ), 'unit' => '$', 'prev' => round( $tot( $prev ) ), 'prev_year' => $prev, 'prev_tax' => isset( $tax['read']['gross_receipts'] ) && null !== $tax['read']['gross_receipts'] ? (float) $tax['read']['gross_receipts'] : ( isset( $tax['manual'] ) && '' !== $tax['manual'] ? (float) $tax['manual'] : null ) );
 	// Workouts ticked off.
 	$w = 0;
 	if ( function_exists( 'dwdfit_done_map' ) ) {
