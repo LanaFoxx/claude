@@ -3538,7 +3538,7 @@
 		var qn = Math.min(4, Math.max(1, Math.floor(goalYearFrac(G.year) * 4) + 1));
 		var add = '<form class="dd-goal-add" data-goalstepadd="' + esc(g.id) + '"><input name="text" maxlength="200" placeholder="Add a milestone"><select name="q" aria-label="Quarter">' + [1, 2, 3, 4, 0].map(function (q) { return '<option value="' + q + '"' + (q === qn ? ' selected' : '') + '>' + (q ? 'Q' + q : 'Any') + '</option>'; }).join('') + '</select><button class="dd-btn secondary sm" type="submit">' + lu('plus', 14) + '</button></form>';
 		return '<article class="dd-goal a-' + esc(g.area) + (g.done || P.tone === 'ok' && P.pct >= 100 ? ' won' : '') + '">'
-			+ '<div class="dd-goal-h"><div><h3>' + esc(g.title) + '</h3>' + (g.why ? '<p>' + esc(g.why) + '</p>' : '') + '</div><div class="dd-goal-tools">' + (g.type === 'check' ? '<button type="button" class="dd-goal-done' + (g.done ? ' on' : '') + '" data-goaldone="' + esc(g.id) + '">' + lu('check', 14) + (g.done ? 'Done' : 'Mark done') + '</button>' : '') + '<button type="button" class="dd-goal-ed" data-goaledit="' + esc(g.id) + '" aria-label="Edit goal">' + lu('pencil', 15) + '</button></div></div>'
+			+ '<span class="dd-goal-area"><i></i>' + esc((G.areas || {})[g.area] || '') + '</span><div class="dd-goal-h"><div><h3>' + esc(g.title) + '</h3>' + (g.why ? '<p>' + esc(g.why) + '</p>' : '') + '</div><div class="dd-goal-tools">' + (g.type === 'check' ? '<button type="button" class="dd-goal-done' + (g.done ? ' on' : '') + '" data-goaldone="' + esc(g.id) + '">' + lu('check', 14) + (g.done ? 'Done' : 'Mark done') + '</button>' : '') + '<button type="button" class="dd-goal-ed" data-goaledit="' + esc(g.id) + '" aria-label="Edit goal">' + lu('pencil', 15) + '</button></div></div>'
 			+ big + bar + '<div class="dd-goal-line ' + P.tone + '">' + esc(P.line) + (g.type === 'auto' && G.auto[g.auto] ? '<small>Tracked automatically · ' + esc(G.auto[g.auto].label) + '</small>' : '') + '</div>'
 			+ upd + (steps ? '<div class="dd-goal-steps">' + steps + '</div>' : '') + add + '</article>';
 	}
@@ -3556,8 +3556,9 @@
 		var body = '', A = G.areas;
 		Object.keys(A).forEach(function (k) {
 			var list = D.goals.filter(function (g) { return g.area === k; }); if (!list.length) { return; }
-			body += '<div class="dd-goals-area a-' + k + '"><h2><i></i>' + esc(A[k]) + '<em>' + list.length + '</em></h2><div class="dd-goals-grid">' + list.map(function (g) { return goalCard(g, G); }).join('') + '</div></div>';
+			body += list.map(function (g) { return goalCard(g, G); }).join('');
 		});
+		if (body) { body = '<div class="dd-goals-grid">' + body + '</div>'; }
 		var addB = S.goalEdit === 'new' ? '<article class="dd-goal on">' + goalEditForm({ area: 'business', type: 'number', unit: '', dir: 'up', target: '', steps: [] }, G) + '</article>' : '<button type="button" class="dd-goals-new" data-goaledit="new">' + lu('plus', 16) + 'Add a goal</button>';
 		var years = '<div class="dd-goals-years">' + (y > 2027 ? '<a href="#goals/' + (y - 1) + '">' + lu('chevron-left', 14) + (y - 1) + '</a>' : '<span></span>') + '<a href="#goals/' + (y + 1) + '">' + (y + 1) + lu('chevron-right', 14) + '</a></div>';
 		return '<div class="dd-goalsw">' + head + addB + (body || '<section class="dd-card"><p class="dd-help">No goals yet. Add your first one above.</p></section>') + years + '</div>';
