@@ -187,3 +187,26 @@ add_action( 'admin_init', function () {
 	}
 	wp_send_json( $out );
 } );
+
+// Store -> Moodle course links (Enroll Course plugin), site admins.
+//   /wp-admin/?ctc_cfg=map_show                       read-only: the plugin's tables and the link rows
+//   /wp-admin/?ctc_cfg=map_set&product=ID&course=ID  point a product's existing link at another Moodle course (nonce)
+add_action( 'admin_init', function () {
+	$a = $_GET['ctc_cfg'] ?? '';
+	if ( ! in_array( $a, array( 'map_show', 'map_set' ), true ) || ! current_user_can( 'manage_options' ) ) return;
+	global $wpdb;
+	$tables = array_filter( $wpdb->get_col( 'SHOW TABLES' ), function ( $t ) { return (bool) preg_match( '/wootomoodle/i', $t ); } ); // product -> Moodle course links only (never the connection table: it holds credentials)
+	$out = array( 'tables' => array(), 'nonce' => wp_create_nonce( 'ctc_map_set' ) );
+	foreach ( $tables as $t ) $out['tables'][ $t ] = array( 'columns' => $wpdb->get_col( "SHOW COLUMNS FROM `$t`" ), 'rows' => $wpdb->get_results( "SELECT * FROM `$t` ORDER BY 1 DESC LIMIT 15", ARRAY_A ) );
+	if ( 'map_set' === $a ) {
+		check_admin_referer( 'ctc_map_set' );
+		$product = (int) ( $_GET['product'] ?? 0 ); $course = (int) ( $_GET['course'] ?? 0 );
+		$t = $wpdb->prefix . 'wootomoodle';
+		if ( ! $product || ! $course ) wp_send_json( array( 'error' => 'product and course required' ) );
+		$before = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM `$t` WHERE productid = %d", $product ), ARRAY_A );
+		if ( 1 !== count( $before ) ) wp_send_json( array( 'error' => 'expected exactly one link for this product', 'rows' => $before ) );
+		$n = $wpdb->update( $t, array( 'courseid' => $course ), array( 'productid' => $product ) );
+		$out = array( 'updated' => $n, 'before' => $before, 'after' => $wpdb->get_results( $wpdb->prepare( "SELECT * FROM `$t` WHERE productid = %d", $product ), ARRAY_A ) );
+	}
+	wp_send_json( $out );
+} );

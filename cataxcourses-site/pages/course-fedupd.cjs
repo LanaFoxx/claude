@@ -8,15 +8,16 @@ module.exports = coursePage({
   pill: 'Continuing Education Course',
   h1: 'Federal Tax Law Updates<span class="ctc-thin ctc-block" style="font-size:.6em;margin-top:8px">3 Hours Continuing Education</span>',
   intro: [
-    ['For CTEC Registered Tax Preparers who need only 3 hours of CE in Federal Tax Law Updates Category.'],
+    ['For CTEC Registered Tax Preparers who need only 3 hours of CE in Federal Tax Law Updates Category. Updated for tax year 2026, including the One Big Beautiful Bill Act.'],
+    ['CTEC Course Number 6280-CE-00006 &middot; IRS Course Number HPKCW-U-00007-24-S'],
     ['All earned credits will be reported to CTEC and the IRS.', true],
     ['This course is an online “Take at your own pace” interactive video and reading course. You can watch the videos online at your own pace, or if you prefer reading, you can download the PDF which can be read online or printed and read while away from the computer.'],
   ],
-  heroCta: 'Enroll Now — $29.95 →',
+  heroCta: 'Enroll Now — $19.95 →',
   caption: '24/7 Online Access to our video courses from your Computer, Laptop, Tablet, or even your smartphone. All Exams are Included. Additional Course PDF at no extra cost.',
   enrollTitle: '<span class="ctc-thin">Enroll</span> today.',
   packages: [
-    { name: 'Online Video Course', price: '29.95', desc: '24/7 Online Access to our video courses from your Computer, Laptop, Tablet, or even your smartphone. All Exams are Included. Additional Course PDF at no extra cost.', label: 'Order Now →', url: URL.order(105), soldOut: true }, // out of stock in WooCommerce
+    { name: 'Online Video Course', price: '19.95', desc: '24/7 Online Access to our video courses from your Computer, Laptop, Tablet, or even your smartphone. All Exams are Included. Course PDF included at no extra cost.', label: 'Order Now →', url: URL.order(105) },
   ],
   features: [
     ["CTEC &amp; IRS Approved", "California Tax Courses is Approved by the California Tax Education Council (CTEC) and the IRS to offer Continuing Education. Our CTEC Provider number is 6280. Our IRS Provider number is HPKCW."],
@@ -28,5 +29,5 @@ module.exports = coursePage({
     ["Unlimited Attempts At Exam!", "Don’t worry if you don’t pass your exam first try, you can re-take it as many times as needed."],
   ],
   after: ['What To Do After Completing the 20 Hour Continuing Education Course', URL.TODO_after20],
-  finalSmall: 'Federal Tax Law Updates 3 Hours — $29.95',
+  finalSmall: 'Federal Tax Law Updates 3 Hours — $19.95',
 });
