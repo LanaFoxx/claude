@@ -91,7 +91,7 @@ T = {
 88: "Fundadora y abogada principal",
 89: "Dos décadas en derecho de lesiones personales y millones recuperados para sus clientes. Habla español con fluidez.",
 90: "“Trato cada caso como algo personal, porque para mí lo es.”",
-91: "Soy Jennifer Cabrera-Torres, fundadora y abogada principal de Cabrera Torres Law Firm. Antes de ser abogada, trabajé más de 15 años como asistente legal en juicios de lesiones personales, donde aprendí a fondo la preparación, la perseverancia y la atención personal que requieren estos casos.",
+91: "Soy Jennifer Cabrera-Torres, fundadora y abogada principal de Cabrera Torres Law Firm. Antes de ser abogada, trabajé 20 años como asistente legal en juicios de lesiones personales, donde aprendí a fondo la preparación, la perseverancia y la atención personal que requieren estos casos.",
 92: "Nací en Atlanta y crecí en el condado de Gwinnett, hija de padres inmigrantes. Me enorgullece servir a la comunidad que por tanto tiempo ha sido mi hogar. Establecer mi firma en Norcross tiene un significado especial, porque me permite defender a personas y familias de la comunidad que me ayudó a ser quien soy.",
 93: "Como la primera de mi familia en graduarme de la universidad y de la escuela de derecho, mi camino ha estado marcado por pérdidas profundas, nuevos comienzos significativos y la determinación de seguir adelante.",
 94: "Tres días después de graduarme de la universidad, perdí a mi padre. Lo que debió ser un tiempo de celebración se convirtió en una etapa de duelo mientras me preparaba para el LSAT y perseguía mi meta de ser abogada. Esa experiencia me enseñó lo rápido que puede cambiar la vida y lo importante que es tener a alguien a su lado en los momentos difíciles.",

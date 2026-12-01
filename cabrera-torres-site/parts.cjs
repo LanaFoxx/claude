@@ -234,7 +234,7 @@ const LIT = [
 
 /* ------------------------------------------------------------ awards */
 // Jen's association / award emblems (Nov 12), full colour on a light band so their navy and blue read correctly.
-const AWARDS = ['awardStateBar', 'awardGtla', 'awardBestGeorgia', 'awardBestGwinnett', 'awardNtlTop40'];
+const AWARDS = ['awardMdaf', 'awardStateBar', 'awardGtla', 'awardBestGeorgia', 'awardBestGwinnett', 'awardNtlTop40'];
 function awardsStrip(m, o = {}) {
   return L.band(o.bg || C.ivory, [
     L.eyebrow('Recognition & Memberships', C.wood, 'center', { weight: 700, ls: 0.3, settings: { _margin: box(0, 0, 30, 0) } }),

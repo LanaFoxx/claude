@@ -179,7 +179,7 @@ function meetJen(m) {
       eyebrow('Meet your attorney', C.rose, 'left', { weight: 700, ls: 0.3 }),
       heading('Jennifer Cabrera-Torres, Esq.', 'h2', [40, 34, 30], C.ivory, 'left', { lh: 1.15 }),
       text('“Treat every case like it’s personal, because for me, it is.”', { color: C.rose, size: [21, 20, 19], lh: 1.45, family: L.HFONT, style: 'italic' }),
-      text('Born in Atlanta and raised in Gwinnett County by immigrant parents, Jennifer is proud to serve the community she has long called home. Before becoming an attorney, she spent more than 15 years as a personal injury trial paralegal, learning the preparation, persistence and personal attention injury cases require.', { color: C.ivory, size: 16, lh: 1.75 }),
+      text('Born in Atlanta and raised in Gwinnett County by immigrant parents, Jennifer is proud to serve the community she has long called home. Before becoming an attorney, she spent 20 years as a personal injury trial paralegal, learning the preparation, persistence and personal attention injury cases require.', { color: C.ivory, size: 16, lh: 1.75 }),
       text('Fluent in English and Spanish, she wants every client to feel heard, understand the process and know who is standing beside them.', { color: C.ivory, size: 16, lh: 1.75 }),
       button(`Talk to Jennifer: ${L.PHONE}`, L.TEL, 'gold', { size: 13, ls: 0.1, pad: box(18, 24, 18, 24), settings: { _margin: box(8, 0, 0, 0) } }),
     ], { gap: 16 }),
