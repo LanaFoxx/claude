@@ -56,6 +56,15 @@ function dwdgoal_auto( $y ) {
 			$first = (float) $wt;
 		}
 	}
+	// Bank: checking + savings balances (same as Home and the widget).
+	$bal  = get_option( 'dwdpl_balances', array() );
+	$bank = null;
+	foreach ( (array) ( $bal['accounts'] ?? array() ) as $ac ) {
+		if ( preg_match( '/checking|savings|money market|cd|depository/i', (string) ( $ac['type'] ?? '' ) ) ) {
+			$bank = (float) $bank + (float) ( isset( $ac['available'] ) && null !== $ac['available'] ? $ac['available'] : ( $ac['current'] ?? 0 ) );
+		}
+	}
+	$out['bank'] = array( 'label' => 'Bank balance (checking + savings)', 'value' => null === $bank ? null : round( $bank ), 'unit' => '$' );
 	$out['weight'] = array( 'label' => 'Latest weigh-in', 'value' => $last, 'start' => $first, 'unit' => 'lb' );
 	return $out;
 }
@@ -98,7 +107,7 @@ function dwdgoal_get( $y ) {
 function dwdgoal_clean( $in ) {
 	$in    = (array) $in;
 	$areas = dwdgoal_areas();
-	$autos = array( 'income', 'workouts', 'meditation', 'weight' );
+	$autos = array( 'income', 'bank', 'workouts', 'meditation', 'weight' );
 	$key   = function ( $v ) { $v = sanitize_key( (string) $v ); return $v ? substr( $v, 0, 16 ) : substr( md5( wp_generate_password( 12, false ) ), 0, 10 ); };
 	$num   = function ( $v ) { $v = preg_replace( '/[^\d.\-]/', '', (string) $v ); return '' === $v || ! is_numeric( $v ) ? '' : round( (float) $v, 2 ); };
 	$goals = array();

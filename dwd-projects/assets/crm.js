@@ -3481,7 +3481,7 @@
 	}
 	function goalEditForm(g, G) {
 		var a = G.areas, opts = Object.keys(a).map(function (k) { return '<option value="' + k + '"' + (g.area === k ? ' selected' : '') + '>' + esc(a[k]) + '</option>'; }).join('');
-		var src = { '': 'I’ll type it in', income: 'Income (from Money)', workouts: 'Workouts done (Fitness)', meditation: 'Days meditated (Mindfulness)', weight: 'Weight (Fitness weigh-ins)' };
+		var src = { '': 'I’ll type it in', income: 'Income (from Money)', bank: 'Bank balance (checking + savings)', workouts: 'Workouts done (Fitness)', meditation: 'Days meditated (Mindfulness)', weight: 'Weight (Fitness weigh-ins)' };
 		var kind = g.type === 'check' ? 'check' : (g.type === 'auto' ? g.auto : '');
 		var sopt = '<option value="check"' + (kind === 'check' ? ' selected' : '') + '>Milestones only (no number)</option>' + Object.keys(src).map(function (k) { return '<option value="' + k + '"' + (kind === k ? ' selected' : '') + '>' + src[k] + '</option>'; }).join('');
 		return '<form class="dd-goal-edit" data-goalform="' + esc(g.id || 'new') + '">'
@@ -3555,7 +3555,7 @@
 		if (!v('title')) { return; }
 		var vals = { title: v('title'), area: v('area'), why: v('why'), unit: v('unit'), dir: v('dir') === 'down' ? 'down' : 'up', target: kind === 'check' ? '' : n2(v('target')) };
 		if (kind === 'check') { vals.type = 'check'; vals.auto = ''; }
-		else if (kind) { vals.type = 'auto'; vals.auto = kind; if (kind === 'income') { vals.unit = '$'; } if (kind === 'weight' && !v('dir')) { vals.dir = 'down'; } }
+		else if (kind) { vals.type = 'auto'; vals.auto = kind; if (kind === 'income' || kind === 'bank') { vals.unit = '$'; } if (kind === 'weight' && !v('dir')) { vals.dir = 'down'; } }
 		else { vals.type = 'number'; vals.auto = ''; }
 		if (g) { Object.keys(vals).forEach(function (k) { g[k] = vals[k]; }); }
 		else { vals.id = gid(); vals.cur = ''; vals.start = ''; vals.done = false; vals.steps = []; G.data.goals.push(vals); }
