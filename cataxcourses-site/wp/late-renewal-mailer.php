@@ -50,7 +50,9 @@ add_action( 'admin_init', function () {
 		'recipients' => $c['recipients'] ?? null, 'error' => $c['error'] ?? null );
 	$html = ctc_lr_mc( 'GET', 'campaigns/' . $id . '/content?fields=html' );
 	$h    = (string) ( $html['html'] ?? '' );
-	$out['content'] = array( 'length' => strlen( $h ), 'has_jan15' => false !== strpos( $h, 'January 15, 2027' ), 'has_early2026' => false !== strpos( $h, 'EARLY2026' ), 'title_tag' => preg_match( '#<title>(.*?)</title>#', $h, $m ) ? $m[1] : '' );
+	$out['content'] = array( 'length' => strlen( $h ), 'has_jan15' => false !== strpos( $h, 'January 15, 2027' ), 'has_early2026' => false !== strpos( $h, 'EARLY2026' ), 'title_tag' => preg_match( '#<title>(.*?)</title>#', $h, $m ) ? $m[1] : '',
+		'old_headline' => false !== stripos( $h, 'Missed the CTEC deadline' ), 'new_headline' => false !== stripos( $h, 'Did you miss the CTEC deadline' ) );
+	if ( ! empty( $_GET['html'] ) ) $out['html'] = $h;
 	if ( 'sent' === ( $c['status'] ?? '' ) ) {
 		$r = ctc_lr_mc( 'GET', 'reports/' . $id . '?fields=emails_sent,unsubscribed,abuse_reports,bounces,opens.unique_opens,opens.open_rate,clicks.unique_subscriber_clicks' );
 		$out['report'] = $r;
@@ -59,6 +61,7 @@ add_action( 'admin_init', function () {
 } );
 
 /* ---------------------------------------------------------------- settings */
+define( 'CTC_LR_SUBJECT', 'Did You Miss the CTEC Deadline? You Can Still Renew' ); // Dec 1: softened ("Missed the…" read as an accusation)
 define( 'CTC_LR_TEMPLATE', 'bf9bd88718' );          // the late-renewal campaign (Jan 15 deadline) that is copied each time
 define( 'CTC_LR_FIRST', '2026-11-11' );             // first automated send (Pacific); then every other day
 define( 'CTC_LR_LAST', '2027-01-15' );              // last send (always included)
@@ -174,13 +177,22 @@ function ctc_lr_run( $dry = false ) {
 	$today = wp_date( 'Y-m-d', null, ctc_lr_tz() );
 	$upd = ctc_lr_mc( 'PATCH', 'campaigns/' . $copy['id'], array(
 		'settings'   => array( 'title' => 'Late renewal reminder ' . $today . ( $dry ? ' (test draft)' : '' ), 'reply_to' => CTC_LR_REPLY_TO,
-			'subject_line' => 'Missed the CTEC Deadline? You Can Still Renew', 'preview_text' => 'Late renewals are open through January 15, 2027. A late fee applies.', 'from_name' => 'California Tax Courses' ),
+			'subject_line' => CTC_LR_SUBJECT, 'preview_text' => 'Late renewals are open through January 15, 2027. A late fee applies.', 'from_name' => 'California Tax Courses' ),
 		'recipients' => array( 'list_id' => $c['list'], 'segment_opts' => array( 'match' => 'all', 'conditions' => array(
 			array( 'condition_type' => 'StaticSegment', 'field' => 'static_segment', 'op' => 'static_not', 'value' => $renewed_tag ),
 			array( 'condition_type' => 'StaticSegment', 'field' => 'static_segment', 'op' => 'static_not', 'value' => $opened_tag ),
 		) ) ),
 	) );
 	if ( ! empty( $upd['error'] ) ) { ctc_lr_log( $s, 'Could not set up the copy: ' . $upd['error'] ); ctc_lr_save( $s ); return 'update error'; }
+	// Headline in the copied email: "Missed the CTEC deadline?" -> "Did you miss the CTEC deadline?" (as a question, not a statement).
+	$body = ctc_lr_mc( 'GET', 'campaigns/' . $copy['id'] . '/content?fields=html' );
+	if ( ! empty( $body['html'] ) ) {
+		$html = preg_replace( '/\bMissed the CTEC deadline\?/i', 'Did you miss the CTEC deadline?', $body['html'] );
+		if ( $html !== $body['html'] ) {
+			$put = ctc_lr_mc( 'PUT', 'campaigns/' . $copy['id'] . '/content', array( 'html' => $html ) );
+			if ( ! empty( $put['error'] ) ) { ctc_lr_log( $s, 'Could not update the headline: ' . $put['error'] ); ctc_lr_save( $s ); return 'content error'; }
+		}
+	}
 	$count = (int) ( $upd['recipients']['recipient_count'] ?? 0 );
 	$summary = sprintf( '%d recipients (renewed tagged: %d, %d newly; opened in last 5 days: %d)', $count, count( $have ) + $added_renewed, $added_renewed, count( $open_now ) );
 	if ( $dry ) { ctc_lr_log( $s, 'Test draft created, not sent: ' . $summary ); ctc_lr_save( $s ); return array( 'draft' => $copy['id'], 'summary' => $summary ); }
