@@ -3459,8 +3459,8 @@
 			return { pct: g.done ? 100 : (n ? Math.round(d / n * 100) : 0), cur: null, line: g.done ? 'Done' : (n ? d + ' of ' + n + ' milestones' : 'Add milestones to track this'), tone: g.done ? 'ok' : '' };
 		}
 		var A = g.type === 'auto' ? (G.auto[g.auto] || {}) : {}, unit = g.type === 'auto' ? (A.unit || g.unit) : g.unit;
-		var cur = g.type === 'auto' ? A.value : g.cur, tgt = g.target, start = g.type === 'auto' && g.auto === 'weight' ? (g.start !== '' ? g.start : A.start) : g.start;
-		if (tgt === '' || tgt === null || cur === '' || cur === null || cur === undefined) { return { pct: 0, cur: cur, unit: unit, line: tgt === '' ? 'Set a target' : 'No number yet', tone: '' }; }
+		var cur = g.type === 'auto' ? A.value : g.cur, tgt = g.beat && A.prev ? A.prev : g.target, start = g.type === 'auto' && g.auto === 'weight' ? (g.start !== '' ? g.start : A.start) : g.start;
+		if (tgt === '' || tgt === null || cur === '' || cur === null || cur === undefined) { return { pct: 0, cur: cur, unit: unit, line: tgt === '' ? 'Set a target' : 'No number yet', tone: '', tgt: tgt }; }
 		var pct, exp;
 		if (g.dir === 'down') {
 			var s0 = start !== '' && start !== null && start !== undefined ? +start : +cur;
@@ -3477,12 +3477,12 @@
 			if (gap <= Math.abs(tgt) * 0.02) { line = 'On track' + (gap < 0 ? ' · ahead by ' + goalFmt(-gap, unit) : ''); tone = 'ok'; }
 			else { line = 'Behind pace by ' + goalFmt(gap, unit); tone = 'warn'; }
 		}
-		return { pct: pct, cur: cur, unit: unit, line: line, tone: tone, pace: Math.round(f * 100) };
+		return { pct: pct, cur: cur, unit: unit, line: line, tone: tone, pace: Math.round(f * 100), tgt: tgt };
 	}
 	function goalEditForm(g, G) {
 		var a = G.areas, opts = Object.keys(a).map(function (k) { return '<option value="' + k + '"' + (g.area === k ? ' selected' : '') + '>' + esc(a[k]) + '</option>'; }).join('');
-		var src = { '': 'I’ll type it in', income: 'Income (from Money)', bank: 'Bank balance (checking + savings)', workouts: 'Workouts done (Fitness)', meditation: 'Days meditated (Mindfulness)', weight: 'Weight (Fitness weigh-ins)' };
-		var kind = g.type === 'check' ? 'check' : (g.type === 'auto' ? g.auto : '');
+		var src = { '': 'I’ll type it in', beat: 'Income: beat last year', income: 'Income (from Money)', bank: 'Bank balance (checking + savings)', workouts: 'Workouts done (Fitness)', meditation: 'Days meditated (Mindfulness)', weight: 'Weight (Fitness weigh-ins)' };
+		var kind = g.type === 'check' ? 'check' : (g.beat ? 'beat' : g.type === 'auto' ? g.auto : '');
 		var sopt = '<option value="check"' + (kind === 'check' ? ' selected' : '') + '>Milestones only (no number)</option>' + Object.keys(src).map(function (k) { return '<option value="' + k + '"' + (kind === k ? ' selected' : '') + '>' + src[k] + '</option>'; }).join('');
 		return '<form class="dd-goal-edit" data-goalform="' + esc(g.id || 'new') + '">'
 			+ '<label><span>Goal</span><input name="title" required maxlength="140" value="' + esc(g.title || '') + '" placeholder="e.g. Launch a care plan with 20 clients"></label>'
@@ -3494,7 +3494,7 @@
 	function goalCard(g, G) {
 		if (S.goalEdit === g.id) { return '<article class="dd-goal on">' + goalEditForm(g, G) + '</article>'; }
 		var P = goalProgress(g, G), num = g.type !== 'check';
-		var big = num ? '<div class="dd-goal-num"><b>' + goalFmt(P.cur, P.unit === '$' ? '$' : '') + '</b><span>of ' + goalFmt(g.target, P.unit === '$' ? '$' : '') + (P.unit && P.unit !== '$' ? ' ' + esc(P.unit) : '') + '</span></div>' : '';
+		var big = num ? '<div class="dd-goal-num"><b>' + goalFmt(P.cur, P.unit === '$' ? '$' : '') + '</b><span>of ' + goalFmt(P.tgt, P.unit === '$' ? '$' : '') + (g.beat ? ' (' + (G.year - 1) + ')' : '') + (P.unit && P.unit !== '$' ? ' ' + esc(P.unit) : '') + '</span></div>' : '';
 		var bar = '<div class="dd-goal-bar"><i style="width:' + P.pct + '%"></i>' + (num && P.pace > 0 && P.pace < 100 && g.target !== '' ? '<em style="left:' + P.pace + '%" title="Where you’d be on an even pace"></em>' : '') + '</div>';
 		var upd = g.type === 'number' ? '<form class="dd-goal-upd" data-goalupd="' + esc(g.id) + '"><input name="cur" inputmode="decimal" placeholder="Update number" value=""><button class="dd-btn secondary sm" type="submit">Update</button></form>' : '';
 		var steps = '';
@@ -3555,7 +3555,7 @@
 		if (!v('title')) { return; }
 		var vals = { title: v('title'), area: v('area'), why: v('why'), unit: v('unit'), dir: v('dir') === 'down' ? 'down' : 'up', target: kind === 'check' ? '' : n2(v('target')) };
 		if (kind === 'check') { vals.type = 'check'; vals.auto = ''; }
-		else if (kind) { vals.type = 'auto'; vals.auto = kind; if (kind === 'income' || kind === 'bank') { vals.unit = '$'; } if (kind === 'weight' && !v('dir')) { vals.dir = 'down'; } }
+		else if (kind) { vals.type = 'auto'; vals.auto = kind === 'beat' ? 'income' : kind; vals.beat = kind === 'beat'; if (kind === 'beat') { vals.unit = '$'; } if (kind === 'income' || kind === 'bank') { vals.unit = '$'; } if (kind === 'weight' && !v('dir')) { vals.dir = 'down'; } }
 		else { vals.type = 'number'; vals.auto = ''; }
 		if (g) { Object.keys(vals).forEach(function (k) { g[k] = vals[k]; }); }
 		else { vals.id = gid(); vals.cur = ''; vals.start = ''; vals.done = false; vals.steps = []; G.data.goals.push(vals); }

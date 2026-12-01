@@ -23,7 +23,15 @@ function dwdgoal_auto( $y ) {
 			}
 		}
 	}
-	$out['income'] = array( 'label' => 'Income paid in ' . $y, 'value' => round( $inc ), 'unit' => '$' );
+	$prev = 0;
+	if ( function_exists( 'dwdc_money_by_year' ) ) {
+		foreach ( (array) ( dwdc_money_by_year()[ (string) ( (int) $y - 1 ) ] ?? array() ) as $k => $v ) {
+			if ( 'm' !== $k && is_numeric( $v ) ) {
+				$prev += (float) $v;
+			}
+		}
+	}
+	$out['income'] = array( 'label' => 'Income paid in ' . $y, 'value' => round( $inc ), 'unit' => '$', 'prev' => round( $prev ), 'prev_year' => (int) $y - 1 );
 	// Workouts ticked off.
 	$w = 0;
 	if ( function_exists( 'dwdfit_done_map' ) ) {
@@ -144,6 +152,7 @@ function dwdgoal_clean( $in ) {
 			'cur'    => 'number' === $type ? $num( $g['cur'] ?? '' ) : '',
 			'dir'    => 'down' === ( $g['dir'] ?? '' ) ? 'down' : 'up',
 			'done'   => ! empty( $g['done'] ),
+			'beat'   => 'auto' === $type && 'income' === $auto && ! empty( $g['beat'] ),
 			'steps'  => $steps,
 		);
 	}
