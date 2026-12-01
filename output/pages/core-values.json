@@ -4,7 +4,7 @@
  "type": "page",
  "content": [
   {
-   "id": "40a40f8",
+   "id": "f6f18dc",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -82,7 +82,7 @@
    },
    "elements": [
     {
-     "id": "ebf18a0",
+     "id": "fe79710",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -189,7 +189,7 @@
      },
      "elements": [
       {
-       "id": "f6f18dc",
+       "id": "18dfae4",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -241,7 +241,7 @@
        },
        "elements": [
         {
-         "id": "e744f40",
+         "id": "c1a1178",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -272,7 +272,7 @@
          "elements": []
         },
         {
-         "id": "93f713d",
+         "id": "878bcd5",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -319,7 +319,7 @@
          "elements": []
         },
         {
-         "id": "b167259",
+         "id": "e744f40",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -364,7 +364,7 @@
          "elements": []
         },
         {
-         "id": "fe79710",
+         "id": "ff19385",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -417,7 +417,7 @@
          },
          "elements": [
           {
-           "id": "ff19385",
+           "id": "93f713d",
            "elType": "widget",
            "widgetType": "button",
            "isInner": false,
@@ -469,7 +469,7 @@
            "elements": []
           },
           {
-           "id": "18dfae4",
+           "id": "b167259",
            "elType": "widget",
            "widgetType": "button",
            "isInner": false,
@@ -624,36 +624,36 @@
      "elType": "container",
      "isInner": true,
      "settings": {
-      "_title": "Intro / Text column",
+      "_title": "Intro / Layout",
       "content_width": "full",
       "flex_direction": "column",
       "flex_gap": {
-       "column": "24",
-       "row": "24",
-       "isLinked": true,
+       "column": "96",
+       "row": "48",
+       "isLinked": false,
        "unit": "px",
-       "size": 24
+       "size": 96
       },
       "flex_gap_laptop": {
-       "column": "24",
-       "row": "24",
-       "isLinked": true,
+       "column": "80",
+       "row": "48",
+       "isLinked": false,
        "unit": "px",
-       "size": 24
+       "size": 80
       },
       "flex_gap_tablet": {
-       "column": "24",
-       "row": "24",
-       "isLinked": true,
+       "column": "56",
+       "row": "48",
+       "isLinked": false,
        "unit": "px",
-       "size": 24
+       "size": 56
       },
       "flex_gap_mobile": {
-       "column": "24",
-       "row": "24",
+       "column": "40",
+       "row": "40",
        "isLinked": true,
        "unit": "px",
-       "size": 24
+       "size": 40
       },
       "width": {
        "unit": "%",
@@ -667,84 +667,279 @@
        "bottom": "0",
        "left": "0",
        "isLinked": true
-      }
+      },
+      "container_type": "grid",
+      "grid_auto_flow": "row",
+      "grid_rows_grid": {
+       "unit": "custom",
+       "size": "auto",
+       "sizes": []
+      },
+      "grid_columns_grid": {
+       "unit": "fr",
+       "size": 2,
+       "sizes": []
+      },
+      "grid_columns_grid_laptop": {
+       "unit": "fr",
+       "size": 2,
+       "sizes": []
+      },
+      "grid_columns_grid_tablet": {
+       "unit": "fr",
+       "size": 1,
+       "sizes": []
+      },
+      "grid_columns_grid_mobile": {
+       "unit": "fr",
+       "size": 1,
+       "sizes": []
+      },
+      "grid_gaps": {
+       "column": "96",
+       "row": "48",
+       "isLinked": false,
+       "unit": "px",
+       "size": 96
+      },
+      "grid_gaps_laptop": {
+       "column": "80",
+       "row": "48",
+       "isLinked": false,
+       "unit": "px",
+       "size": 80
+      },
+      "grid_gaps_tablet": {
+       "column": "56",
+       "row": "48",
+       "isLinked": false,
+       "unit": "px",
+       "size": 56
+      },
+      "grid_gaps_mobile": {
+       "column": "40",
+       "row": "40",
+       "isLinked": true,
+       "unit": "px",
+       "size": 40
+      },
+      "grid_align_items": "center"
      },
      "elements": [
       {
        "id": "b682c1c",
-       "elType": "widget",
-       "widgetType": "heading",
-       "isInner": false,
+       "elType": "container",
+       "isInner": true,
        "settings": {
-        "title": "Six values, one team",
-        "header_size": "h2",
-        "title_color": "#14110E",
-        "typography_typography": "custom",
-        "typography_font_family": "Young Serif",
-        "typography_font_size": {
+        "_title": "Intro / Text column",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "24",
+         "row": "24",
+         "isLinked": true,
          "unit": "px",
-         "size": 45,
-         "sizes": []
+         "size": 24
         },
-        "typography_font_size_laptop": {
+        "flex_gap_laptop": {
+         "column": "24",
+         "row": "24",
+         "isLinked": true,
          "unit": "px",
-         "size": 41,
-         "sizes": []
+         "size": 24
         },
-        "typography_font_size_tablet": {
+        "flex_gap_tablet": {
+         "column": "24",
+         "row": "24",
+         "isLinked": true,
          "unit": "px",
-         "size": 34,
-         "sizes": []
+         "size": 24
         },
-        "typography_font_size_mobile": {
+        "flex_gap_mobile": {
+         "column": "24",
+         "row": "24",
+         "isLinked": true,
          "unit": "px",
-         "size": 29,
+         "size": 24
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
          "sizes": []
         },
-        "typography_font_weight": "400",
-        "typography_line_height": {
-         "unit": "em",
-         "size": 1.04,
-         "sizes": []
-        },
-        "typography_letter_spacing": {
+        "padding": {
          "unit": "px",
-         "size": -0.6,
-         "sizes": []
-        },
-        "custom_css": "selector .elementor-heading-title{text-wrap:balance;}selector{max-width:640px !important;}",
-        "_css_classes": "tn-teeth",
-        "_title": "Intro / Title (H2)"
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
        },
-       "elements": []
+       "elements": [
+        {
+         "id": "ebf18a0",
+         "elType": "widget",
+         "widgetType": "heading",
+         "isInner": false,
+         "settings": {
+          "title": "Six values, one team",
+          "header_size": "h2",
+          "title_color": "#14110E",
+          "typography_typography": "custom",
+          "typography_font_family": "Young Serif",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 45,
+           "sizes": []
+          },
+          "typography_font_size_laptop": {
+           "unit": "px",
+           "size": 41,
+           "sizes": []
+          },
+          "typography_font_size_tablet": {
+           "unit": "px",
+           "size": 34,
+           "sizes": []
+          },
+          "typography_font_size_mobile": {
+           "unit": "px",
+           "size": 29,
+           "sizes": []
+          },
+          "typography_font_weight": "400",
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.04,
+           "sizes": []
+          },
+          "typography_letter_spacing": {
+           "unit": "px",
+           "size": -0.6,
+           "sizes": []
+          },
+          "custom_css": "selector .elementor-heading-title{text-wrap:balance;}selector{max-width:640px !important;}",
+          "_css_classes": "tn-teeth",
+          "_title": "Intro / Title (H2)"
+         },
+         "elements": []
+        },
+        {
+         "id": "40a40f8",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "isInner": false,
+         "settings": {
+          "editor": "<p>Top Notch Logworks builds log and timber structures and restores log homes, including rot mitigation. Top Notch Painting paints, stains, and finishes high-end mountain homes. Whether we're in a client's home, on a job site, or in our Gypsum yard, these six values guide how our whole team works. As an employee-owned company, we hold ourselves to them because they're ours.</p>",
+          "text_color": "#5B5046",
+          "paragraph_spacing": {
+           "unit": "px",
+           "size": 18,
+           "sizes": []
+          },
+          "typography_typography": "custom",
+          "typography_font_family": "Manrope",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 17,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.75,
+           "sizes": []
+          },
+          "custom_css": "selector p:last-child{margin-block-end:0;}selector{max-width:620px !important;}",
+          "_title": "Intro / Text"
+         },
+         "elements": []
+        }
+       ]
       },
       {
        "id": "b6b5571",
-       "elType": "widget",
-       "widgetType": "text-editor",
-       "isInner": false,
+       "elType": "container",
+       "isInner": true,
        "settings": {
-        "editor": "<p>Top Notch Logworks builds log and timber structures and restores log homes, including rot mitigation. Top Notch Painting paints, stains, and finishes high-end mountain homes. Whether we're in a client's home, on a job site, or in our Gypsum yard, these six values guide how our whole team works. As an employee-owned company, we hold ourselves to them because they're ours.</p>",
-        "text_color": "#5B5046",
-        "paragraph_spacing": {
+        "_title": "Intro / Photo",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "0",
+         "row": "0",
+         "isLinked": true,
          "unit": "px",
-         "size": 18,
-         "sizes": []
+         "size": 0
         },
-        "typography_typography": "custom",
-        "typography_font_family": "Manrope",
-        "typography_font_size": {
+        "flex_gap_laptop": {
+         "column": "0",
+         "row": "0",
+         "isLinked": true,
          "unit": "px",
-         "size": 17,
+         "size": 0
+        },
+        "flex_gap_tablet": {
+         "column": "0",
+         "row": "0",
+         "isLinked": true,
+         "unit": "px",
+         "size": 0
+        },
+        "flex_gap_mobile": {
+         "column": "0",
+         "row": "0",
+         "isLinked": true,
+         "unit": "px",
+         "size": 0
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
          "sizes": []
         },
-        "typography_line_height": {
-         "unit": "em",
-         "size": 1.75,
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "20",
+         "bottom": "18",
+         "left": "20",
+         "isLinked": false
+        },
+        "background_background": "classic",
+        "background_color": "#222B25",
+        "background_position": "center center",
+        "background_size": "cover",
+        "background_repeat": "no-repeat",
+        "flex_justify_content": "flex-end",
+        "css_classes": "tn-photo",
+        "min_height": {
+         "unit": "px",
+         "size": 520,
          "sizes": []
         },
-        "custom_css": "selector p:last-child{margin-block-end:0;}selector{max-width:620px !important;}",
-        "_title": "Intro / Text"
+        "min_height_laptop": {
+         "unit": "px",
+         "size": 480,
+         "sizes": []
+        },
+        "min_height_tablet": {
+         "unit": "px",
+         "size": 380,
+         "sizes": []
+        },
+        "min_height_mobile": {
+         "unit": "px",
+         "size": 300,
+         "sizes": []
+        },
+        "background_image": {
+         "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/12/tn-team-photo.jpg",
+         "id": 3182,
+         "size": "",
+         "alt": "The Top Notch team",
+         "source": "library"
+        }
        },
        "elements": []
       }
@@ -753,7 +948,7 @@
    ]
   },
   {
-   "id": "82888c5",
+   "id": "2d9dd13",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -831,7 +1026,7 @@
    },
    "elements": [
     {
-     "id": "f63e866",
+     "id": "9ff59cc",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -883,7 +1078,7 @@
      },
      "elements": [
       {
-       "id": "e797900",
+       "id": "47f30b2",
        "elType": "widget",
        "widgetType": "heading",
        "isInner": false,
@@ -914,7 +1109,7 @@
        "elements": []
       },
       {
-       "id": "b1819c0",
+       "id": "c4e6a88",
        "elType": "widget",
        "widgetType": "heading",
        "isInner": false,
@@ -957,7 +1152,7 @@
        "elements": []
       },
       {
-       "id": "2d9dd13",
+       "id": "c66ef9b",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1064,7 +1259,7 @@
        },
        "elements": [
         {
-         "id": "dd963f2",
+         "id": "e797900",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1095,7 +1290,7 @@
          "elements": []
         },
         {
-         "id": "c66ef9b",
+         "id": "b1819c0",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1126,7 +1321,7 @@
          "elements": []
         },
         {
-         "id": "9ff59cc",
+         "id": "dd963f2",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1348,7 +1543,7 @@
      },
      "elements": [
       {
-       "id": "6e55288",
+       "id": "2f46528",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1399,7 +1594,7 @@
        },
        "elements": [
         {
-         "id": "ee98ae7",
+         "id": "6a7cfed",
          "elType": "widget",
          "widgetType": "icon",
          "isInner": false,
@@ -1424,7 +1619,7 @@
          "elements": []
         },
         {
-         "id": "97c6b36",
+         "id": "951f34b",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1475,7 +1670,7 @@
          },
          "elements": [
           {
-           "id": "951f34b",
+           "id": "aa2ac84",
            "elType": "widget",
            "widgetType": "heading",
            "isInner": false,
@@ -1501,7 +1696,7 @@
            "elements": []
           },
           {
-           "id": "3a9695d",
+           "id": "ee98ae7",
            "elType": "widget",
            "widgetType": "heading",
            "isInner": false,
@@ -1529,7 +1724,7 @@
          ]
         },
         {
-         "id": "2f46528",
+         "id": "3a9695d",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1559,7 +1754,7 @@
          "elements": []
         },
         {
-         "id": "a010521",
+         "id": "97c6b36",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1591,7 +1786,7 @@
        ]
       },
       {
-       "id": "8510c36",
+       "id": "9dfe3a6",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1642,7 +1837,7 @@
        },
        "elements": [
         {
-         "id": "de4b8b0",
+         "id": "a010521",
          "elType": "widget",
          "widgetType": "icon",
          "isInner": false,
@@ -1667,7 +1862,7 @@
          "elements": []
         },
         {
-         "id": "23737a1",
+         "id": "478055f",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1718,7 +1913,7 @@
          },
          "elements": [
           {
-           "id": "478055f",
+           "id": "6e55288",
            "elType": "widget",
            "widgetType": "heading",
            "isInner": false,
@@ -1744,7 +1939,7 @@
            "elements": []
           },
           {
-           "id": "a629078",
+           "id": "de4b8b0",
            "elType": "widget",
            "widgetType": "heading",
            "isInner": false,
@@ -1772,7 +1967,7 @@
          ]
         },
         {
-         "id": "9dfe3a6",
+         "id": "a629078",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1802,7 +1997,7 @@
          "elements": []
         },
         {
-         "id": "3b893b4",
+         "id": "23737a1",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1834,7 +2029,7 @@
        ]
       },
       {
-       "id": "7a797f9",
+       "id": "2b0c6bb",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1885,7 +2080,7 @@
        },
        "elements": [
         {
-         "id": "77c851c",
+         "id": "3b893b4",
          "elType": "widget",
          "widgetType": "icon",
          "isInner": false,
@@ -1910,7 +2105,7 @@
          "elements": []
         },
         {
-         "id": "dd3e91d",
+         "id": "dec8c56",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1961,7 +2156,7 @@
          },
          "elements": [
           {
-           "id": "dec8c56",
+           "id": "8510c36",
            "elType": "widget",
            "widgetType": "heading",
            "isInner": false,
@@ -1987,7 +2182,7 @@
            "elements": []
           },
           {
-           "id": "2c6e5e6",
+           "id": "77c851c",
            "elType": "widget",
            "widgetType": "heading",
            "isInner": false,
@@ -2015,7 +2210,7 @@
          ]
         },
         {
-         "id": "2b0c6bb",
+         "id": "2c6e5e6",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -2045,7 +2240,7 @@
          "elements": []
         },
         {
-         "id": "de21626",
+         "id": "dd3e91d",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -2077,7 +2272,7 @@
        ]
       },
       {
-       "id": "d07382c",
+       "id": "1d15bba",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2128,7 +2323,7 @@
        },
        "elements": [
         {
-         "id": "76a27c0",
+         "id": "de21626",
          "elType": "widget",
          "widgetType": "icon",
          "isInner": false,
@@ -2153,7 +2348,7 @@
          "elements": []
         },
         {
-         "id": "425737a",
+         "id": "117a3ad",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -2204,7 +2399,7 @@
          },
          "elements": [
           {
-           "id": "117a3ad",
+           "id": "7a797f9",
            "elType": "widget",
            "widgetType": "heading",
            "isInner": false,
@@ -2230,7 +2425,7 @@
            "elements": []
           },
           {
-           "id": "4e8b798",
+           "id": "76a27c0",
            "elType": "widget",
            "widgetType": "heading",
            "isInner": false,
@@ -2258,7 +2453,7 @@
          ]
         },
         {
-         "id": "1d15bba",
+         "id": "4e8b798",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -2288,7 +2483,7 @@
          "elements": []
         },
         {
-         "id": "533ee1a",
+         "id": "425737a",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -2320,7 +2515,7 @@
        ]
       },
       {
-       "id": "25a535f",
+       "id": "f983f1e",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2371,7 +2566,7 @@
        },
        "elements": [
         {
-         "id": "dce719c",
+         "id": "533ee1a",
          "elType": "widget",
          "widgetType": "icon",
          "isInner": false,
@@ -2396,7 +2591,7 @@
          "elements": []
         },
         {
-         "id": "543214a",
+         "id": "3b4366b",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -2447,7 +2642,7 @@
          },
          "elements": [
           {
-           "id": "3b4366b",
+           "id": "d07382c",
            "elType": "widget",
            "widgetType": "heading",
            "isInner": false,
@@ -2473,7 +2668,7 @@
            "elements": []
           },
           {
-           "id": "965424a",
+           "id": "dce719c",
            "elType": "widget",
            "widgetType": "heading",
            "isInner": false,
@@ -2501,7 +2696,7 @@
          ]
         },
         {
-         "id": "f983f1e",
+         "id": "965424a",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -2531,7 +2726,7 @@
          "elements": []
         },
         {
-         "id": "6fce192",
+         "id": "543214a",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -2563,7 +2758,7 @@
        ]
       },
       {
-       "id": "c4e6a88",
+       "id": "194de00",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2614,7 +2809,7 @@
        },
        "elements": [
         {
-         "id": "515e9e8",
+         "id": "6fce192",
          "elType": "widget",
          "widgetType": "icon",
          "isInner": false,
@@ -2639,7 +2834,7 @@
          "elements": []
         },
         {
-         "id": "f9588f9",
+         "id": "3ae9da1",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -2690,7 +2885,7 @@
          },
          "elements": [
           {
-           "id": "3ae9da1",
+           "id": "25a535f",
            "elType": "widget",
            "widgetType": "heading",
            "isInner": false,
@@ -2716,7 +2911,7 @@
            "elements": []
           },
           {
-           "id": "ffcda3c",
+           "id": "515e9e8",
            "elType": "widget",
            "widgetType": "heading",
            "isInner": false,
@@ -2744,7 +2939,7 @@
          ]
         },
         {
-         "id": "194de00",
+         "id": "ffcda3c",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -2774,7 +2969,7 @@
          "elements": []
         },
         {
-         "id": "47f30b2",
+         "id": "f9588f9",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -2810,7 +3005,7 @@
    ]
   },
   {
-   "id": "878bcd5",
+   "id": "f1f721d",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -2906,7 +3101,7 @@
    },
    "elements": [
     {
-     "id": "c1a1178",
+     "id": "6b0d1e4",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -2958,7 +3153,7 @@
      },
      "elements": [
       {
-       "id": "9cb91ba",
+       "id": "f63e866",
        "elType": "widget",
        "widgetType": "heading",
        "isInner": false,
@@ -3007,7 +3202,7 @@
        "elements": []
       },
       {
-       "id": "bac179f",
+       "id": "82888c5",
        "elType": "widget",
        "widgetType": "text-editor",
        "isInner": false,
@@ -3038,7 +3233,7 @@
        "elements": []
       },
       {
-       "id": "f1f721d",
+       "id": "191b59f",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -3092,7 +3287,7 @@
        },
        "elements": [
         {
-         "id": "191b59f",
+         "id": "9cb91ba",
          "elType": "widget",
          "widgetType": "button",
          "isInner": false,
@@ -3144,7 +3339,7 @@
          "elements": []
         },
         {
-         "id": "6b0d1e4",
+         "id": "bac179f",
          "elType": "widget",
          "widgetType": "button",
          "isInner": false,

@@ -629,7 +629,7 @@
    ]
   },
   {
-   "id": "71b1c6f",
+   "id": "89ef801",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -707,7 +707,7 @@
    },
    "elements": [
     {
-     "id": "a72e6a6",
+     "id": "a69fa23",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -945,7 +945,7 @@
        ]
       },
       {
-       "id": "89ef801",
+       "id": "2d1c91e",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1019,70 +1019,23 @@
          "unit": "px",
          "size": 300,
          "sizes": []
+        },
+        "background_image": {
+         "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/12/tn-yard-rainbow.jpg",
+         "id": 3183,
+         "size": "",
+         "alt": "Top Notch yard in Gypsum under a double rainbow",
+         "source": "library"
         }
        },
-       "elements": [
-        {
-         "id": "a69fa23",
-         "elType": "widget",
-         "widgetType": "icon-list",
-         "isInner": false,
-         "settings": {
-          "icon_list": [
-           {
-            "_id": "2d1c91e",
-            "text": "Photo: the Gypsum yard",
-            "selected_icon": {
-             "value": {
-              "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/camera.svg",
-              "id": 1433
-             },
-             "library": "svg"
-            }
-           }
-          ],
-          "icon_color": "#F2ECE399",
-          "text_color": "#F2ECE399",
-          "icon_size": {
-           "unit": "px",
-           "size": 14,
-           "sizes": []
-          },
-          "text_indent": {
-           "unit": "px",
-           "size": 8,
-           "sizes": []
-          },
-          "space_between": {
-           "unit": "px",
-           "size": 0,
-           "sizes": []
-          },
-          "icon_typography_typography": "custom",
-          "icon_typography_font_family": "Manrope",
-          "icon_typography_font_size": {
-           "unit": "px",
-           "size": 12,
-           "sizes": []
-          },
-          "icon_typography_font_weight": "400",
-          "icon_typography_line_height": {
-           "unit": "em",
-           "size": 1.4,
-           "sizes": []
-          },
-          "_title": "Photo label (delete when photo added)"
-         },
-         "elements": []
-        }
-       ]
+       "elements": []
       }
      ]
     }
    ]
   },
   {
-   "id": "727d12f",
+   "id": "8fbb836",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -1160,7 +1113,7 @@
    },
    "elements": [
     {
-     "id": "47f3ebf",
+     "id": "142f786",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -1267,7 +1220,7 @@
      },
      "elements": [
       {
-       "id": "8fbb836",
+       "id": "97a8720",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1343,17 +1296,17 @@
          "sizes": []
         },
         "background_image": {
-         "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-media-blasting-log-wall.jpg",
-         "id": 2748,
+         "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/12/tn-team-photo.jpg",
+         "id": 3182,
          "size": "",
-         "alt": "Crew media blasting a log wall",
+         "alt": "The Top Notch team",
          "source": "library"
         }
        },
        "elements": []
       },
       {
-       "id": "142f786",
+       "id": "8b9b341",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1404,7 +1357,7 @@
        },
        "elements": [
         {
-         "id": "8b9b341",
+         "id": "a72e6a6",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1452,7 +1405,7 @@
          "elements": []
         },
         {
-         "id": "97a8720",
+         "id": "71b1c6f",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1488,7 +1441,7 @@
    ]
   },
   {
-   "id": "8725d85",
+   "id": "18b6f76",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -1566,7 +1519,7 @@
    },
    "elements": [
     {
-     "id": "978fc1d",
+     "id": "caf0f07",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -1617,7 +1570,7 @@
      },
      "elements": [
       {
-       "id": "caf0f07",
+       "id": "47f3ebf",
        "elType": "widget",
        "widgetType": "heading",
        "isInner": false,
@@ -1665,7 +1618,7 @@
        "elements": []
       },
       {
-       "id": "18b6f76",
+       "id": "727d12f",
        "elType": "widget",
        "widgetType": "text-editor",
        "isInner": false,
@@ -1699,7 +1652,7 @@
    ]
   },
   {
-   "id": "d459318",
+   "id": "605a311",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -1777,7 +1730,7 @@
    },
    "elements": [
     {
-     "id": "546e48a",
+     "id": "9577297",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -1884,7 +1837,7 @@
      },
      "elements": [
       {
-       "id": "33e9eb5",
+       "id": "8725d85",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1935,7 +1888,7 @@
        },
        "elements": [
         {
-         "id": "d8dbb03",
+         "id": "978fc1d",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1985,7 +1938,7 @@
        ]
       },
       {
-       "id": "605a311",
+       "id": "ec4f32a",
        "elType": "widget",
        "widgetType": "icon-list",
        "isInner": false,
@@ -1999,7 +1952,7 @@
         "text_color_hover": "#D9A66B",
         "icon_list": [
          {
-          "_id": "5b6fa57",
+          "_id": "d8dbb03",
           "text": "Core Values",
           "link": {
            "url": "/core-values/",
@@ -2012,7 +1965,7 @@
           }
          },
          {
-          "_id": "4db4882",
+          "_id": "33e9eb5",
           "text": "Reviews",
           "link": {
            "url": "/reviews/",
@@ -2025,7 +1978,7 @@
           }
          },
          {
-          "_id": "ec4f32a",
+          "_id": "5b6fa57",
           "text": "Service Area",
           "link": {
            "url": "/areas-we-serve/",
@@ -2038,7 +1991,7 @@
           }
          },
          {
-          "_id": "9577297",
+          "_id": "4db4882",
           "text": "For Builders",
           "link": {
            "url": "/for-builders/",
@@ -2082,7 +2035,7 @@
    ]
   },
   {
-   "id": "aa2ac84",
+   "id": "16bb72f",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -2178,7 +2131,7 @@
    },
    "elements": [
     {
-     "id": "6a7cfed",
+     "id": "a491733",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -2230,7 +2183,7 @@
      },
      "elements": [
       {
-       "id": "7e84840",
+       "id": "546e48a",
        "elType": "widget",
        "widgetType": "heading",
        "isInner": false,
@@ -2279,7 +2232,7 @@
        "elements": []
       },
       {
-       "id": "ed1706f",
+       "id": "d459318",
        "elType": "widget",
        "widgetType": "text-editor",
        "isInner": false,
@@ -2310,7 +2263,7 @@
        "elements": []
       },
       {
-       "id": "16bb72f",
+       "id": "cc3a3d5",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2364,7 +2317,7 @@
        },
        "elements": [
         {
-         "id": "cc3a3d5",
+         "id": "7e84840",
          "elType": "widget",
          "widgetType": "button",
          "isInner": false,
@@ -2416,7 +2369,7 @@
          "elements": []
         },
         {
-         "id": "a491733",
+         "id": "ed1706f",
          "elType": "widget",
          "widgetType": "button",
          "isInner": false,

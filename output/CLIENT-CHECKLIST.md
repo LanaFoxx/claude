@@ -27,7 +27,7 @@ The site has no visible placeholders. Every item below is **temporary copy we wr
 | 21 | Font | Young Serif applied to every heading (team pick, Nov 25) | Nothing, unless you want the bold/thin title emphasis back in another form (Young Serif has one weight). |
 | 22 | Project stories | Placeholder stories built from reviews | Blake is sending stories and photos by Friday. |
 | 23 | Launch | Staging only | Go-live target: this weekend or Monday. Need the live domain/host access and final OK. |
-| 24 | Yard, team and hotel-beam photos | Placeholder slots marked "(coming)" on Our Story, Commercial & HOA (hero) and For Builders (tile + photo band). Core Values gets the team photo when it arrives. | The three photos. |
+| 24 | Hotel-beam photo | Yard and team photos placed (Dec 1). Hotel-beam slots still show placeholders on Commercial & HOA (hero) and For Builders (tile + photo band). | The hotel beam photo. |
 | 25 | Google reviews | Not added: Google, HomeAdvisor and Angi block automated copying | Paste 4–6 Logworks Google reviews (name, town, project type) and we'll add them to Reviews, and to the builder/commercial carousels where they fit. |
 | 26 | Project stories | Page built with photos but set to draft (hidden; menu links removed) | Stories when ready; then we publish and restore the menu link. |
 | 27 | Our Work menu | "Our Work" dropdown now has a single item (Gallery) | Fine as is, or we can make Our Work a plain link. |

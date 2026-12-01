@@ -426,3 +426,5 @@ Container `Seasonal Offer`: change the H2 to **Talk to us about your project** a
 - Project Stories: the page (2591) is a draft. Its menu items (ids 2113 main, 2131 mobile) were deleted and the Our Work link removed. Story photos are set for later. To publish, set the status back to publish and re-add the menu items.
 - Still waiting on: the yard photo (Our Story, Builders first), the team photo (Core Values intro, Our Story, Employee owned) and the hotel beam photo (Commercial hero, Builders tile and photo band lead). These are placeholder slots labelled "(coming)".
 - Google reviews: Google, HomeAdvisor and Angi block automated access, so the client needs to paste the reviews they want.
+
+- Dec 1: the client sent the team (media 3182), yard/rainbow (3183) and yard sunset (3184) photos. The team photo is on Core Values (intro) and Our Story (Employee owned). The yard photo is on Our Story (Builders first). The sunset is the Service Area hero. Only the hotel-beam photo is still outstanding.

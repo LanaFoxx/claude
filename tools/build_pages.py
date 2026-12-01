@@ -1054,14 +1054,14 @@ def pages():
                "Top Notch Painting grew out of that work. Our management team has more than 100 years of "
                "combined experience in the log and timber industry, and our office and production yard are in "
                "Gypsum, at 4722 Hwy US-6."],
-              photo=("#3A281B", "Photo: the Gypsum yard", None)),
+              photo=("#3A281B", "Photo: the Gypsum yard", "tn-yard-rainbow")),
         prose("Employee Owned", "<b>Employee</b> owned",
               ["We're an employee-owned company. That helps us keep skilled people, the ones with the know-how "
                "to make a finish last, and it means the person working on your home has a stake in doing it "
                "right.",
                "Our goal is to transform the experience of everyone who deals with us: clients, employees and "
                "vendors alike. We believe ethical practice and strong partnerships matter as much as quality "
-               "work."], bg=CHARRED, photo=("#222B25", "Photo: crew at work", "tn-media-blasting-log-wall"), flip=True),
+               "work."], bg=CHARRED, photo=("#222B25", "Photo: the Top Notch team", "tn-team-photo"), flip=True),
         prose("Giving Back", "<b>Improving</b> where we live",
               ["We match employee donations to charities up to $500 per employee each year. Through our Dollars "
                "for Doers program, when an employee or their family gives 30 or more volunteer hours to a "
@@ -1162,7 +1162,7 @@ def pages():
               ["Top Notch Logworks builds log and timber structures and restores log homes, including rot "
                "mitigation. Top Notch Painting paints, stains, and finishes high-end mountain homes. Whether we're "
                "in a client's home, on a job site, or in our Gypsum yard, these six values guide how our whole team "
-               "works. As an employee-owned company, we hold ourselves to them because they're ours."]),
+               "works. As an employee-owned company, we hold ourselves to them because they're ours."], photo=("#222B25", "Photo: the Top Notch team", "tn-team-photo")),
         statement,
         section("Values", [grid("Values / Grid", cells, cols=(3, 3, 2, 1), gap_col=0, gap_row=0,
                                 css=bt.WHY_GRID_LINES)], bg=SPRUCE),
@@ -1220,7 +1220,7 @@ def pages():
     P["areas-we-serve"] = page("TN areas-we-serve", [
         page_hero("Page Header", "Service Area", "<b>Where</b> we work",
                   "From our yard in Gypsum we serve homes and businesses across the Vail, Roaring Fork and Grand "
-                  "valleys."),
+                  "valleys.", ("#3A281B", "Photo: the Gypsum yard", "tn-yard-sunset")),
         section("Areas", [grid("Areas / Grid", acells, cols=(3, 3, 3, 1), gap_col=(64, 56, 40, 0),
                                gap_row=48)], bg=SPRUCE),
         prose("Not Listed", "<b>Don't see</b> your town?",

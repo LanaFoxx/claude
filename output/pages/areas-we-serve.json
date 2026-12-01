@@ -4,7 +4,7 @@
  "type": "page",
  "content": [
   {
-   "id": "2306540",
+   "id": "cf71ca1",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -82,7 +82,7 @@
    },
    "elements": [
     {
-     "id": "68260a3",
+     "id": "2306540",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -138,23 +138,23 @@
        "sizes": []
       },
       "grid_columns_grid": {
-       "unit": "fr",
-       "size": 1,
+       "unit": "custom",
+       "size": "minmax(0,1.1fr) minmax(0,1fr)",
        "sizes": []
       },
       "grid_columns_grid_laptop": {
-       "unit": "fr",
-       "size": 1,
+       "unit": "custom",
+       "size": "minmax(0,1.1fr) minmax(0,1fr)",
        "sizes": []
       },
       "grid_columns_grid_tablet": {
-       "unit": "fr",
-       "size": 1,
+       "unit": "custom",
+       "size": "1fr",
        "sizes": []
       },
       "grid_columns_grid_mobile": {
-       "unit": "fr",
-       "size": 1,
+       "unit": "custom",
+       "size": "1fr",
        "sizes": []
       },
       "grid_gaps": {
@@ -537,13 +537,99 @@
          ]
         }
        ]
+      },
+      {
+       "id": "68260a3",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "Page Header / Photo",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "0",
+         "row": "0",
+         "isLinked": true,
+         "unit": "px",
+         "size": 0
+        },
+        "flex_gap_laptop": {
+         "column": "0",
+         "row": "0",
+         "isLinked": true,
+         "unit": "px",
+         "size": 0
+        },
+        "flex_gap_tablet": {
+         "column": "0",
+         "row": "0",
+         "isLinked": true,
+         "unit": "px",
+         "size": 0
+        },
+        "flex_gap_mobile": {
+         "column": "0",
+         "row": "0",
+         "isLinked": true,
+         "unit": "px",
+         "size": 0
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "20",
+         "bottom": "18",
+         "left": "20",
+         "isLinked": false
+        },
+        "background_background": "classic",
+        "background_color": "#3A281B",
+        "background_position": "center center",
+        "background_size": "cover",
+        "background_repeat": "no-repeat",
+        "flex_justify_content": "flex-end",
+        "css_classes": "tn-photo",
+        "min_height": {
+         "unit": "px",
+         "size": 480,
+         "sizes": []
+        },
+        "min_height_laptop": {
+         "unit": "px",
+         "size": 440,
+         "sizes": []
+        },
+        "min_height_tablet": {
+         "unit": "px",
+         "size": 360,
+         "sizes": []
+        },
+        "min_height_mobile": {
+         "unit": "px",
+         "size": 280,
+         "sizes": []
+        },
+        "background_image": {
+         "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/12/tn-yard-sunset.jpg",
+         "id": 3184,
+         "size": "",
+         "alt": "Sunset over the Top Notch yard and log stacks in Gypsum",
+         "source": "library"
+        }
+       },
+       "elements": []
       }
      ]
     }
    ]
   },
   {
-   "id": "d0bcc26",
+   "id": "315ac63",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -621,7 +707,7 @@
    },
    "elements": [
     {
-     "id": "cf71ca1",
+     "id": "d0bcc26",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -1061,7 +1147,7 @@
    ]
   },
   {
-   "id": "944e30e",
+   "id": "d769eae",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -1139,7 +1225,7 @@
    },
    "elements": [
     {
-     "id": "ecd83b7",
+     "id": "944e30e",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -1190,7 +1276,7 @@
      },
      "elements": [
       {
-       "id": "315ac63",
+       "id": "a11fcb8",
        "elType": "widget",
        "widgetType": "heading",
        "isInner": false,
@@ -1238,7 +1324,7 @@
        "elements": []
       },
       {
-       "id": "a11fcb8",
+       "id": "ecd83b7",
        "elType": "widget",
        "widgetType": "text-editor",
        "isInner": false,
@@ -1272,7 +1358,7 @@
    ]
   },
   {
-   "id": "c185238",
+   "id": "3623d53",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -1368,7 +1454,7 @@
    },
    "elements": [
     {
-     "id": "eeddc34",
+     "id": "c185238",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -1420,7 +1506,7 @@
      },
      "elements": [
       {
-       "id": "d769eae",
+       "id": "4e42e33",
        "elType": "widget",
        "widgetType": "heading",
        "isInner": false,
@@ -1469,7 +1555,7 @@
        "elements": []
       },
       {
-       "id": "4e42e33",
+       "id": "e2a0c9c",
        "elType": "widget",
        "widgetType": "text-editor",
        "isInner": false,
@@ -1500,7 +1586,7 @@
        "elements": []
       },
       {
-       "id": "896fb3e",
+       "id": "eeddc34",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1554,7 +1640,7 @@
        },
        "elements": [
         {
-         "id": "e2a0c9c",
+         "id": "e16d8fd",
          "elType": "widget",
          "widgetType": "button",
          "isInner": false,
@@ -1606,7 +1692,7 @@
          "elements": []
         },
         {
-         "id": "e16d8fd",
+         "id": "896fb3e",
          "elType": "widget",
          "widgetType": "button",
          "isInner": false,
