@@ -288,10 +288,10 @@ add_action( 'admin_menu', function () {
 		}
 		$days = ctc_lr_send_days(); $today = wp_date( 'Y-m-d', null, ctc_lr_tz() );
 		$next = ''; foreach ( $days as $d ) if ( $d >= $today && ! in_array( $d, wp_list_pluck( $s['sent'], 'date' ), true ) ) { $next = $d; break; }
-		echo '<div class="wrap"><h1>Late-Renewal Emails</h1><p>Every other day at 1 pm Pacific until January 15, 2027, Mailchimp sends "Missed the CTEC Deadline? You Can Still Renew" to the CTEC list, '
+		echo '<div class="wrap"><h1>Late-Renewal Emails</h1><p>Every other day at 1 pm Pacific until January 15, 2027, Mailchimp sends "' . esc_html( CTC_LR_SUBJECT ) . '" to the CTEC list, '
 			. 'except students who already bought the 2026 20 Hour course (tag <em>' . esc_html( CTC_LR_TAG_RENEWED ) . '</em>) anyone who opened one of these emails in the last 5 days (tag <em>' . esc_html( CTC_LR_TAG_OPENED ) . '</em>) and anyone who used the email\'s "already renewed" link (tag <em>' . esc_html( CTC_LR_TAG_SELF ) . '</em>). '
 			. 'It stops by itself if a send reaches 1% unsubscribes, 0.08% spam complaints or 2% hard bounces.</p>';
-		echo '<p><strong>Status:</strong> ' . ( $s['paused'] ? '<span style="color:#b32d2e">Paused</span> — ' . esc_html( $s['paused_reason'] ) : '<span style="color:#1a7f37">Running</span> · next send ' . esc_html( $next ? wp_date( 'D, M j', strtotime( $next ) ) . ' at 1 pm Pacific' : 'none (finished)' ) ) . '</p>';
+		echo '<p><strong>Status:</strong> ' . ( $s['paused'] ? '<span style="color:#b32d2e">Paused</span> — ' . esc_html( $s['paused_reason'] ) : '<span style="color:#1a7f37">Running</span> · next send ' . esc_html( $next ? ( new DateTime( $next, ctc_lr_tz() ) )->format( 'D, M j' ) . ' at 1 pm Pacific' : 'none (finished)' ) ) . '</p>';
 		echo '<form method="post">'; wp_nonce_field( 'ctc_lr' ); echo '<button class="button button-primary" name="ctc_lr_act" value="' . ( $s['paused'] ? 'resume' : 'pause' ) . '">' . ( $s['paused'] ? 'Resume' : 'Pause' ) . '</button></form>';
 		echo '<h2>Sends</h2><table class="widefat striped"><thead><tr><th>Date</th><th>Recipients</th><th>Mailchimp</th></tr></thead><tbody>';
 		foreach ( array_reverse( $s['sent'] ) as $x ) echo '<tr><td>' . esc_html( $x['date'] ) . '</td><td>' . (int) $x['recipients'] . '</td><td><a target="_blank" href="https://us1.admin.mailchimp.com/campaigns/">' . esc_html( $x['id'] ) . '</a></td></tr>';
