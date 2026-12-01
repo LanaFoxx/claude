@@ -306,7 +306,7 @@
 	/* ---------- routing ---------- */
 	var TITLES = {
 		home: ['', '', 'Dream Web Digital'], leads: ['Clients', 'All', 'Leads'], onboarding: ['Clients', 'Onboarding', 'Forms'],
-		todos: ['Plan', '', 'To-Dos'], mindfulness: ['Plan', '', 'Mindfulness'], fitness: ['Plan', '', 'Fitness'], travel: ['Plan', '', 'Travel'], connections: ['Settings', 'Connections', ''], hosting: ['Clients', 'Hosting', 'Clients'], archive: ['More', 'Archive', ''],
+		todos: ['Plan', '', 'To-Dos'], goals: ['Plan', '', 'Goals'], mindfulness: ['Plan', '', 'Mindfulness'], fitness: ['Plan', '', 'Fitness'], travel: ['Plan', '', 'Travel'], connections: ['Settings', 'Connections', ''], hosting: ['Clients', 'Hosting', 'Clients'], archive: ['More', 'Archive', ''],
 		search: ['Search', 'Search', 'Results'], personal: ['Personal', 'To-Do', 'List'], money: ['Money', 'Business', 'Revenue'], income: ['Money', 'Income', 'Overview'], reviews: ['Clients', 'Get', 'Reviews'], claude: ['', 'Claude', ''], clients: ['Clients', 'All', 'Clients'], projects: ['Projects', 'All', 'Projects']
 	};
 	var OLD = { dashboard: 'home', jobs: 'projects/active', completed: 'projects/complete', forms: 'leads' };
@@ -897,7 +897,7 @@
 		return '<aside class="dd-side">'
 			+ '<div class="dd-brand"><a href="#home" class="dd-brand-a"><img class="dd-mk-l" src="' + esc(DWDC.mark) + '" alt=""><img class="dd-mk-d" src="' + esc(String(DWDC.mark).replace('db-mark.png', 'db-mark-dark.png')) + '" alt=""><b>Dream Desk</b></a><button type="button" class="dd-ibtn dd-collapse" data-ddcollapse aria-label="Collapse sidebar">' + lu('panel-left') + '</button><button type="button" class="dd-ibtn dd-mclose" data-ddmenu aria-label="Close menu">' + lu('x', 18) + '</button></div>'
 			+ '<nav class="dd-navs">' + item('home', 'home', 'Home')
-			+ group('plan', 'Plan', item('personal/calendar', 'calendar', 'Calendar') + item('todos', 'circle-check', 'To-dos', openTasks().length + pOpen) + item('mindfulness', 'leaf', 'Mindfulness') + item('fitness', 'dumbbell', 'Fitness') + item('travel', 'plane', 'Travel'))
+			+ group('plan', 'Plan', item('personal/calendar', 'calendar', 'Calendar') + item('todos', 'circle-check', 'To-dos', openTasks().length + pOpen) + item('goals', 'target', 'Goals') + item('mindfulness', 'leaf', 'Mindfulness') + item('fitness', 'dumbbell', 'Fitness') + item('travel', 'plane', 'Travel'))
 			+ group('projects', 'Projects', item('projects/active', 'play', 'Active', by('active').length) + item('leads', 'user-plus', 'Leads', leadList().length) + item('onboarding', 'clipboard-list', 'Onboarding', onboardList().length) + item('projects/paused', 'pause', 'Paused', by('hold').length + by('limbo').length) + item('projects/complete', 'check', 'Completed', by('complete').length))
 			+ group('clients', 'Clients', item('clients', 'users', 'All clients', S.clients.length) + item('hosting', 'cloud', 'Hosting', hosting().length) + item('reviews', 'star', 'Get reviews'))
 			+ group('money', 'Money', item('income', 'dollar-sign', 'Income overview') + item('money', 'bar-chart-3', 'Business revenue') + item('personal/spending', 'pie-chart', 'Spending') + item('personal/bills', 'repeat', 'Bills & subscriptions') + item('personal/suggestions', 'zap', 'Suggestions'))
@@ -2435,7 +2435,7 @@
 			+ '<a class="dwdc-brand" href="#home"><span class="dwdc-mark"><img src="' + esc(DWDC.mark) + '" alt=""></span><span><strong>Dream Desk</strong><small>Dream Web Digital</small></span></a>'
 			+ (true ? '' : '<label class="dwdc-ssearch">' + ic('search', 16) + '<input type="search" placeholder="Search..." value="' + esc(S.q) + '"><kbd>Ctrl K</kbd></label>')
 			+ '<nav>' + nav('home', 'home', 'Home')
-			+ '<div class="dwdc-navh"><i class="b1"></i>Plan</div>' + nav('personal/calendar', 'clock', 'Calendar') + nav('todos', 'todo', 'To-Dos', openTasks().length + (S.pers ? S.pers.todos.filter(function (x) { return !x.done && !x.gevent && !((x.source === 'Fitness' || x.source === 'Travel') && x.due > DWDC.today); }).length : 0)) + nav('mindfulness', 'todo', 'Mindfulness') + nav('fitness', 'todo', 'Fitness') + nav('travel', 'todo', 'Travel')
+			+ '<div class="dwdc-navh"><i class="b1"></i>Plan</div>' + nav('personal/calendar', 'clock', 'Calendar') + nav('todos', 'todo', 'To-Dos', openTasks().length + (S.pers ? S.pers.todos.filter(function (x) { return !x.done && !x.gevent && !((x.source === 'Fitness' || x.source === 'Travel') && x.due > DWDC.today); }).length : 0)) + nav('goals', 'todo', 'Goals') + nav('mindfulness', 'todo', 'Mindfulness') + nav('fitness', 'todo', 'Fitness') + nav('travel', 'todo', 'Travel')
 			+ '<div class="dwdc-navh"><i class="b1"></i>Projects</div>'
 			+ nav('projects/active', 'bolt', 'Active', by('active').length) + nav('leads', 'user', 'Leads', leadList().length) + nav('onboarding', 'filter', 'Onboarding', onboardList().length)
 			+ nav('projects/paused', 'pause', 'Paused', by('hold').length + by('limbo').length) + nav('projects/complete', 'done', 'Completed', by('complete').length)
@@ -2539,7 +2539,7 @@
 			t = ['Client', kw[0], kw.slice(1).join(' ')];
 			body = personView(r.id);
 		} else {
-			body = r.view === 'personal' ? (r.arg === 'spending' ? personalView(r) + '<h2 class="dwdc-sech">Money in &amp; out (logged by hand)</h2>' + personalView({ view: 'personal', arg: 'finances' }) : r.arg === 'bills' ? ddBills() : r.arg === 'suggestions' ? ddSuggest() : personalView(r)) : ({ home: ddHome, clients: ddClients, projects: projectsView, leads: leadsList, onboarding: onboardView, todos: ddTodos, mindfulness: mindView, fitness: fitView, travel: travelView, connections: connectionsView, hosting: hostingView, money: moneyView, income: incomeView, reviews: ddReviews, claude: ddClaude, archive: archiveView, search: searchView }[r.view] || home)();
+			body = r.view === 'personal' ? (r.arg === 'spending' ? personalView(r) + '<h2 class="dwdc-sech">Money in &amp; out (logged by hand)</h2>' + personalView({ view: 'personal', arg: 'finances' }) : r.arg === 'bills' ? ddBills() : r.arg === 'suggestions' ? ddSuggest() : personalView(r)) : ({ home: ddHome, clients: ddClients, projects: projectsView, leads: leadsList, onboarding: onboardView, todos: ddTodos, goals: goalsView, mindfulness: mindView, fitness: fitView, travel: travelView, connections: connectionsView, hosting: hostingView, money: moneyView, income: incomeView, reviews: ddReviews, claude: ddClaude, archive: archiveView, search: searchView }[r.view] || home)();
 		}
 		app.setAttribute('data-view', r.view);
 		app.classList.add('dd');
@@ -3429,6 +3429,139 @@
 		}
 		return tiles.length ? '<div class="dd-well n' + tiles.length + '">' + tiles.join('') + '</div>' : '';
 	}
+	/* Goals: one page per year (2027 first). Targets typed in or tracked from Dream Desk, quarterly milestones. */
+	function goalsYear() { var a = +(route().arg || 0); return a >= 2026 && a <= 2099 ? a : Math.max(2027, +String(DWDC.today || '').slice(0, 4) || 2027); }
+	function goalsLoad() {
+		var y = goalsYear();
+		if ((!S.goals || S.goals.year !== y || Date.now() - (S.goalsAt || 0) > 60000) && !S.goalsLoading) { S.goalsLoading = true; api('/goals/' + y).then(function (x) { S.goals = x; S.goalsAt = Date.now(); S.goalsLoading = false; render(); }).catch(function (e) { S.goalsLoading = false; fail(e); }); }
+		return S.goals && S.goals.year === y ? S.goals : null;
+	}
+	var GSAVE = null;
+	function goalsSave(now) {
+		clearTimeout(GSAVE); var G = S.goals; if (!G) { return; }
+		var go = function () { api('/goals/' + G.year, 'POST', { data: G.data }).then(function (x) { if (S.goals && S.goals.year === x.year) { S.goals.auto = x.auto; S.goals.data = x.data; } }).catch(fail); };
+		if (now) { go(); } else { GSAVE = setTimeout(go, 700); }
+	}
+	function goalFind(id) { var G = S.goals; return G ? G.data.goals.filter(function (g) { return g.id === id; })[0] : null; }
+	function gid() { return Math.random().toString(36).slice(2, 12); }
+	function goalYearFrac(y) { var t = new Date((DWDC.today || '') + 'T12:00:00'), a = new Date(y + '-01-01T00:00:00'), b = new Date((y + 1) + '-01-01T00:00:00'); if (t < a) { return 0; } if (t >= b) { return 1; } return (t - a) / (b - a); }
+	function goalFmt(v, unit) {
+		if (v === '' || v === null || v === undefined || isNaN(+v)) { return '–'; }
+		v = +v;
+		if (unit === '$') { return v >= 10000 ? '$' + (Math.round(v / 100) / 10).toLocaleString() + 'k' : '$' + Math.round(v).toLocaleString(); }
+		return (Math.round(v * 10) / 10).toLocaleString() + (unit ? ' ' + unit : '');
+	}
+	// { pct, cur, line, tone } for a goal
+	function goalProgress(g, G) {
+		var f = goalYearFrac(G.year), started = f > 0;
+		if (g.type === 'check') {
+			var n = g.steps.length, d = g.steps.filter(function (s) { return s.done; }).length;
+			return { pct: g.done ? 100 : (n ? Math.round(d / n * 100) : 0), cur: null, line: g.done ? 'Done' : (n ? d + ' of ' + n + ' milestones' : 'Add milestones to track this'), tone: g.done ? 'ok' : '' };
+		}
+		var A = g.type === 'auto' ? (G.auto[g.auto] || {}) : {}, unit = g.type === 'auto' ? (A.unit || g.unit) : g.unit;
+		var cur = g.type === 'auto' ? A.value : g.cur, tgt = g.target, start = g.type === 'auto' && g.auto === 'weight' ? (g.start !== '' ? g.start : A.start) : g.start;
+		if (tgt === '' || tgt === null || cur === '' || cur === null || cur === undefined) { return { pct: 0, cur: cur, unit: unit, line: tgt === '' ? 'Set a target' : 'No number yet', tone: '' }; }
+		var pct, exp;
+		if (g.dir === 'down') {
+			var s0 = start !== '' && start !== null && start !== undefined ? +start : +cur;
+			pct = s0 === +tgt ? 100 : Math.max(0, Math.min(100, Math.round((s0 - cur) / (s0 - tgt) * 100)));
+			exp = s0 - (s0 - tgt) * f;
+		} else {
+			pct = Math.max(0, Math.min(100, Math.round(cur / tgt * 100))); exp = tgt * f;
+		}
+		var done = g.dir === 'down' ? +cur <= +tgt : +cur >= +tgt, line, tone = '';
+		if (done) { line = 'Target reached'; tone = 'ok'; }
+		else if (!started) { line = 'Starts Jan 1'; }
+		else {
+			var gap = g.dir === 'down' ? cur - exp : exp - cur;
+			if (gap <= Math.abs(tgt) * 0.02) { line = 'On track' + (gap < 0 ? ' · ahead by ' + goalFmt(-gap, unit) : ''); tone = 'ok'; }
+			else { line = 'Behind pace by ' + goalFmt(gap, unit); tone = 'warn'; }
+		}
+		return { pct: pct, cur: cur, unit: unit, line: line, tone: tone, pace: Math.round(f * 100) };
+	}
+	function goalEditForm(g, G) {
+		var a = G.areas, opts = Object.keys(a).map(function (k) { return '<option value="' + k + '"' + (g.area === k ? ' selected' : '') + '>' + esc(a[k]) + '</option>'; }).join('');
+		var src = { '': 'I’ll type it in', income: 'Income (from Money)', workouts: 'Workouts done (Fitness)', meditation: 'Days meditated (Mindfulness)', weight: 'Weight (Fitness weigh-ins)' };
+		var kind = g.type === 'check' ? 'check' : (g.type === 'auto' ? g.auto : '');
+		var sopt = '<option value="check"' + (kind === 'check' ? ' selected' : '') + '>Milestones only (no number)</option>' + Object.keys(src).map(function (k) { return '<option value="' + k + '"' + (kind === k ? ' selected' : '') + '>' + src[k] + '</option>'; }).join('');
+		return '<form class="dd-goal-edit" data-goalform="' + esc(g.id || 'new') + '">'
+			+ '<label><span>Goal</span><input name="title" required maxlength="140" value="' + esc(g.title || '') + '" placeholder="e.g. Launch a care plan with 20 clients"></label>'
+			+ '<div class="dd-goal-row"><label><span>Area</span><select name="area">' + opts + '</select></label><label><span>Track it by</span><select name="kind">' + sopt + '</select></label></div>'
+			+ '<div class="dd-goal-row"><label><span>Target</span><input name="target" inputmode="decimal" value="' + esc(g.target === '' || g.target === undefined ? '' : g.target) + '" placeholder="e.g. 300000"></label><label><span>Unit</span><input name="unit" maxlength="20" value="' + esc(g.unit || '') + '" placeholder="$, clients, lb…"></label><label><span>Direction</span><select name="dir"><option value="up"' + (g.dir !== 'down' ? ' selected' : '') + '>Go up</option><option value="down"' + (g.dir === 'down' ? ' selected' : '') + '>Go down</option></select></label></div>'
+			+ '<label><span>Why it matters</span><textarea name="why" maxlength="600" placeholder="One line to come back to when it gets hard">' + esc(g.why || '') + '</textarea></label>'
+			+ '<div class="dd-goal-act"><button class="dd-btn primary" type="submit">' + (g.id ? 'Save' : 'Add goal') + '</button><button class="dd-btn ghost" type="button" data-goalcancel>Cancel</button>' + (g.id ? '<button class="dd-btn ghost dd-goal-del" type="button" data-goaldel="' + esc(g.id) + '">' + lu('trash-2', 14) + 'Delete</button>' : '') + '</div></form>';
+	}
+	function goalCard(g, G) {
+		if (S.goalEdit === g.id) { return '<article class="dd-goal on">' + goalEditForm(g, G) + '</article>'; }
+		var P = goalProgress(g, G), num = g.type !== 'check';
+		var big = num ? '<div class="dd-goal-num"><b>' + goalFmt(P.cur, P.unit === '$' ? '$' : '') + '</b><span>of ' + goalFmt(g.target, P.unit === '$' ? '$' : '') + (P.unit && P.unit !== '$' ? ' ' + esc(P.unit) : '') + '</span></div>' : '';
+		var bar = '<div class="dd-goal-bar"><i style="width:' + P.pct + '%"></i>' + (num && P.pace > 0 && P.pace < 100 && g.target !== '' ? '<em style="left:' + P.pace + '%" title="Where you’d be on an even pace"></em>' : '') + '</div>';
+		var upd = g.type === 'number' ? '<form class="dd-goal-upd" data-goalupd="' + esc(g.id) + '"><input name="cur" inputmode="decimal" placeholder="Update number" value=""><button class="dd-btn secondary sm" type="submit">Update</button></form>' : '';
+		var steps = '';
+		[1, 2, 3, 4, 0].forEach(function (q) {
+			var list = g.steps.filter(function (s) { return s.q === q; }); if (!list.length) { return; }
+			steps += '<div class="dd-goal-q"><small>' + (q ? 'Q' + q : 'Anytime') + '</small>' + list.map(function (s) { return '<div class="dd-goal-st' + (s.done ? ' done' : '') + '"><button type="button" class="dd-goal-ck" data-goalstep="' + esc(g.id) + ':' + esc(s.id) + '" aria-label="' + (s.done ? 'Mark not done' : 'Mark done') + '">' + (s.done ? lu('check', 13) : '') + '</button><span>' + esc(s.text) + '</span><button type="button" class="dd-goal-x" data-goalstepdel="' + esc(g.id) + ':' + esc(s.id) + '" aria-label="Remove milestone">' + lu('x', 13) + '</button></div>'; }).join('') + '</div>';
+		});
+		var qn = Math.min(4, Math.max(1, Math.floor(goalYearFrac(G.year) * 4) + 1));
+		var add = '<form class="dd-goal-add" data-goalstepadd="' + esc(g.id) + '"><input name="text" maxlength="200" placeholder="Add a milestone"><select name="q" aria-label="Quarter">' + [1, 2, 3, 4, 0].map(function (q) { return '<option value="' + q + '"' + (q === qn ? ' selected' : '') + '>' + (q ? 'Q' + q : 'Any') + '</option>'; }).join('') + '</select><button class="dd-btn secondary sm" type="submit">' + lu('plus', 14) + '</button></form>';
+		return '<article class="dd-goal a-' + esc(g.area) + (g.done || P.tone === 'ok' && P.pct >= 100 ? ' won' : '') + '">'
+			+ '<div class="dd-goal-h"><div><h3>' + esc(g.title) + '</h3>' + (g.why ? '<p>' + esc(g.why) + '</p>' : '') + '</div><div class="dd-goal-tools">' + (g.type === 'check' ? '<button type="button" class="dd-goal-done' + (g.done ? ' on' : '') + '" data-goaldone="' + esc(g.id) + '">' + lu('check', 14) + (g.done ? 'Done' : 'Mark done') + '</button>' : '') + '<button type="button" class="dd-goal-ed" data-goaledit="' + esc(g.id) + '" aria-label="Edit goal">' + lu('pencil', 15) + '</button></div></div>'
+			+ big + bar + '<div class="dd-goal-line ' + P.tone + '">' + esc(P.line) + (g.type === 'auto' && G.auto[g.auto] ? '<small>Tracked automatically · ' + esc(G.auto[g.auto].label) + '</small>' : '') + '</div>'
+			+ upd + (steps ? '<div class="dd-goal-steps">' + steps + '</div>' : '') + add + '</article>';
+	}
+	function goalsView() {
+		var G = goalsLoad();
+		if (!G) { return '<section class="dd-card"><p class="dd-help">Loading…</p></section>'; }
+		var D = G.data, y = G.year, f = goalYearFrac(y), T = new Date(G.today + 'T12:00:00');
+		var days = Math.round((new Date(y + '-01-01T12:00:00') - T) / 86400000);
+		var when = f === 0 ? (days === 1 ? 'Starts tomorrow' : 'Starts in ' + days + ' days') : f === 1 ? y + ' is done' : 'Day ' + (Math.floor(f * (y % 4 === 0 ? 366 : 365)) + 1) + ' · ' + Math.round(f * 100) + '% through the year';
+		var P = D.goals.map(function (g) { return goalProgress(g, G); }), won = P.filter(function (p) { return p.pct >= 100; }).length, track = P.filter(function (p) { return p.tone === 'ok'; }).length;
+		var head = '<section class="dd-card dd-goals-hero"><div class="dd-goals-yr"><small>' + lu('target', 14) + 'Your year</small><h1>' + y + '</h1><span>' + esc(when) + '</span>' + '<div class="dd-goals-ybar"><i style="width:' + Math.round(f * 100) + '%"></i></div></div>'
+			+ '<div class="dd-goals-meta"><label class="dd-goals-word"><span>Word of the year</span><input data-goalfield="word" maxlength="40" value="' + esc(D.word) + '" placeholder="One word, e.g. Steady"></label>'
+			+ '<div class="dd-goals-stats"><div><b>' + D.goals.length + '</b><small>goals</small></div><div><b>' + (f > 0 ? track : '–') + '</b><small>on track</small></div><div><b>' + won + '</b><small>reached</small></div></div></div>'
+			+ '<label class="dd-goals-vis"><span>What does a great ' + y + ' look like?</span><textarea data-goalfield="vision" maxlength="1500" placeholder="A few lines about how you want this year to feel and what you want to be true by December.">' + esc(D.vision) + '</textarea></label></section>';
+		var body = '', A = G.areas;
+		Object.keys(A).forEach(function (k) {
+			var list = D.goals.filter(function (g) { return g.area === k; }); if (!list.length) { return; }
+			body += '<div class="dd-goals-area a-' + k + '"><h2><i></i>' + esc(A[k]) + '<em>' + list.length + '</em></h2><div class="dd-goals-grid">' + list.map(function (g) { return goalCard(g, G); }).join('') + '</div></div>';
+		});
+		var addB = S.goalEdit === 'new' ? '<article class="dd-goal on">' + goalEditForm({ area: 'business', type: 'number', unit: '', dir: 'up', target: '', steps: [] }, G) + '</article>' : '<button type="button" class="dd-goals-new" data-goaledit="new">' + lu('plus', 16) + 'Add a goal</button>';
+		var years = '<div class="dd-goals-years">' + (y > 2027 ? '<a href="#goals/' + (y - 1) + '">' + lu('chevron-left', 14) + (y - 1) + '</a>' : '<span></span>') + '<a href="#goals/' + (y + 1) + '">' + (y + 1) + lu('chevron-right', 14) + '</a></div>';
+		return '<div class="dd-goalsw">' + head + addB + (body || '<section class="dd-card"><p class="dd-help">No goals yet. Add your first one above.</p></section>') + years + '</div>';
+	}
+	document.addEventListener('click', function (e) {
+		var t = e.target.closest && e.target.closest('[data-goaledit],[data-goalcancel],[data-goaldel],[data-goalstep],[data-goalstepdel],[data-goaldone]'); if (!t || !S.goals) { return; }
+		e.preventDefault(); e.stopPropagation(); var G = S.goals, a;
+		if ((a = t.getAttribute('data-goaledit'))) { S.goalEdit = a; render(); setTimeout(function () { var i = document.querySelector('.dd-goal.on [name=title]'); if (i) { i.focus(); } }, 30); return; }
+		if (t.hasAttribute('data-goalcancel')) { S.goalEdit = null; render(); return; }
+		if ((a = t.getAttribute('data-goaldel'))) {
+			var ix = G.data.goals.findIndex(function (g) { return g.id === a; }); if (ix < 0) { return; }
+			var gone = G.data.goals.splice(ix, 1)[0]; S.goalEdit = null; render();
+			delUndo('Goal deleted', function () { G.data.goals.splice(ix, 0, gone); render(); }, function () { goalsSave(true); });
+			return;
+		}
+		if ((a = t.getAttribute('data-goaldone'))) { var gd = goalFind(a); if (gd) { gd.done = !gd.done; render(); goalsSave(); if (gd.done) { toast('Goal reached 🎉'); } } return; }
+		var p = (t.getAttribute('data-goalstep') || t.getAttribute('data-goalstepdel') || '').split(':'), g = goalFind(p[0]); if (!g) { return; }
+		var si = g.steps.findIndex(function (s) { return s.id === p[1]; }); if (si < 0) { return; }
+		if (t.hasAttribute('data-goalstep')) { g.steps[si].done = !g.steps[si].done; } else { g.steps.splice(si, 1); }
+		render(); goalsSave();
+	}, true);
+	document.addEventListener('submit', function (e) {
+		var f = e.target; if (!f.matches || !f.matches('[data-goalform],[data-goalupd],[data-goalstepadd]') || !S.goals) { return; }
+		e.preventDefault(); e.stopPropagation(); var G = S.goals, v = function (n) { var el = f.querySelector('[name=' + n + ']'); return el ? el.value.trim() : ''; }, n2 = function (x) { x = String(x).replace(/[^\d.\-]/g, ''); return x === '' || isNaN(+x) ? '' : +x; };
+		if (f.matches('[data-goalupd]')) { var gu = goalFind(f.getAttribute('data-goalupd')); if (gu && v('cur') !== '') { gu.cur = n2(v('cur')); render(); goalsSave(true); toast('Updated'); } return; }
+		if (f.matches('[data-goalstepadd]')) { var gs = goalFind(f.getAttribute('data-goalstepadd')); if (gs && v('text')) { gs.steps.push({ id: gid(), q: +v('q') || 0, text: v('text'), done: false }); render(); goalsSave(); setTimeout(function () { var i = document.querySelector('[data-goalstepadd="' + gs.id + '"] [name=text]'); if (i) { i.focus(); } }, 30); } return; }
+		var id = f.getAttribute('data-goalform'), kind = v('kind'), g = id === 'new' ? null : goalFind(id);
+		if (!v('title')) { return; }
+		var vals = { title: v('title'), area: v('area'), why: v('why'), unit: v('unit'), dir: v('dir') === 'down' ? 'down' : 'up', target: kind === 'check' ? '' : n2(v('target')) };
+		if (kind === 'check') { vals.type = 'check'; vals.auto = ''; }
+		else if (kind) { vals.type = 'auto'; vals.auto = kind; if (kind === 'income') { vals.unit = '$'; } if (kind === 'weight' && !v('dir')) { vals.dir = 'down'; } }
+		else { vals.type = 'number'; vals.auto = ''; }
+		if (g) { Object.keys(vals).forEach(function (k) { g[k] = vals[k]; }); }
+		else { vals.id = gid(); vals.cur = ''; vals.start = ''; vals.done = false; vals.steps = []; G.data.goals.push(vals); }
+		S.goalEdit = null; render(); goalsSave(true); toast(g ? 'Goal saved' : 'Goal added');
+	}, true);
+	document.addEventListener('change', function (e) { var el = e.target; if (!el.getAttribute || !el.getAttribute('data-goalfield') || !S.goals) { return; } S.goals.data[el.getAttribute('data-goalfield')] = el.value; goalsSave(true); }, true);
 	/* Mindfulness: a daily meditation log (minutes + a note), streaks, a calendar, a timer and a quote for the day. */
 	function mindLoad() {
 		if ((!S.mind || Date.now() - (S.mindAt || 0) > 20000) && !S.mindLoading) { S.mindLoading = true; api('/mindfulness').then(function (x) { var same = S.mind && JSON.stringify(S.mind.log) === JSON.stringify(x.log); S.mind = x; S.mindAt = Date.now(); S.mindLoading = false; if (!same) { render(); } }).catch(function (er) { S.mindLoading = false; fail(er); }); }
