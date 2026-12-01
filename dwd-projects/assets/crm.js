@@ -3429,6 +3429,100 @@
 		}
 		return tiles.length ? '<div class="dd-well n' + tiles.length + '">' + tiles.join('') + '</div>' : '';
 	}
+	/* Send quote: an email in Mike's usual quote wording, built from the price typed in, plus (optionally) an
+	   invoice for the first half. Upwork leads get the text to paste into Upwork instead (payments must go through Upwork). */
+	function quoteUpwork(c) {
+		var isUp = function (x) { return /upwork/i.test(String((x.lead_source || '') + ' ' + (x.source || '') + ' ' + (x.pay_method || ''))); };
+		if (isUp(c)) { return true; }
+		// Same person reached out on Upwork first (e.g. "Melanie W." on Upwork, "Melanie West" on the website form)?
+		var key = function (n) { var p = String(n || '').toLowerCase().replace(/[^a-z\s]/g, ' ').trim().split(/\s+/); return p.length > 1 && p[0] ? p[0] + ' ' + p[p.length - 1].charAt(0) : ''; }, me = key(c.person);
+		return !!me && (S.contacts || []).some(function (x) { return x.id !== c.id && isUp(x) && key(x.person) === me; });
+	}
+	function qMoney(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+	function quoteText(v) {
+		var amt = num(v.amount), half = Math.round(amt / 2), lines = [];
+		var site = v.site ? v.site : 'your website';
+		lines.push('Hi ' + (v.first || 'there') + ',', '', v.opener || 'Thanks for meeting with me today. Here’s the quote, as discussed.', '');
+		lines.push('For the full ' + (v.kind || 'design and development') + ' of ' + site + ', my fixed quote is ' + (amt ? qMoney(amt) : '$___') + '. Here’s what that includes:', '');
+		String(v.extra || '').split(/\r?\n/).map(function (x) { return x.replace(/^[\s•\-*✅]+/, '').trim(); }).filter(Boolean).forEach(function (x) { lines.push('✅ ' + x); });
+		lines.push('✅ Custom design & full development (no pre-made templates)',
+			'✅ Unlimited revisions. I work until it’s exactly how you want it',
+			'✅ Fully responsive across desktop, tablet and mobile, so the site looks great on any device',
+			'✅ Automated site backups configured',
+			'✅ 1-on-1 training so you can confidently manage your own site',
+			'✅ 2 months of post-launch support. If you need help with anything at all once the site is live, reach out and I’ll help, free of charge. This is my promise that I won’t go MIA once I’m paid. Many freelancers do; I don’t.', '');
+		lines.push('I always start with just the homepage first, so you can review the look and feel before I build the rest of the pages. From there I’ll build the full site on a private staging link for you to review, and we launch when you’re 100% happy with it.', '');
+		lines.push('Payment: I usually do half to start and half when finished: ' + (amt ? qMoney(half) : '$___') + ' up front to kick things off, and the remaining ' + (amt ? qMoney(amt - half) : '$___') + ' once the site is live and you’re 100% happy with it.');
+		if (v.miles && amt) {
+			var a = Math.round(amt * 0.37 / 50) * 50, b = a, cc = amt - a - b;
+			lines.push('', 'Since this is a larger, more time-consuming project, I’m also comfortable splitting it into 3 milestones if you’d prefer:', '1. Site map and homepage design: ' + qMoney(a), '2. Full site built on a private staging link for your review: ' + qMoney(b), '3. Final revisions, testing and launch: ' + qMoney(cc), '', 'Whichever works best for you is fine with me.');
+		}
+		if (v.invoice && amt) { lines.push('', 'I’ve also sent over an invoice for the first half (' + qMoney(half) + ') in a separate email, so we can get started as soon as you’re ready.'); }
+		lines.push('', 'I go above and beyond for each client that I work with, giving you my full time and attention until the project is completed exactly as you envision, or better. This is the reason for my 100% job success on Upwork and 5 stars on Google.', '');
+		lines.push('Hope this helps. Let me know if you have any questions or want to hop on another call to discuss kick off. I can start on this right away, just give me the green light and we can rock and roll.');
+		return lines.join('\n');
+	}
+	function openQuote(pid) {
+		var c = S.full[pid] || contact(pid); if (!c) { return; }
+		var k = clientOf(c) || {}, who = c.person || k.name || '', up = quoteUpwork(c);
+		var site = String(c.website || k.website || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
+		var v = { to: c.email || k.email || '', first: String(who).trim().split(/\s+/)[0] || '', site: site, kind: c.ptype_now === 'build' || /new/i.test(c.ptype || '') ? 'design and development' : 'redesign and development', amount: num(c.price) ? String(num(c.price)) : '', extra: '', opener: 'Thanks for meeting with me today. Here’s the quote, as discussed.', miles: num(c.price) >= 6000, invoice: !up, via: c.pay_method === 'PayPal' ? 'paypal' : 'stripe' };
+		v.subject = 'Website quote' + (site ? ' for ' + site : '');
+		v.text = quoteText(v);
+		S.modal = { type: 'quote', pid: pid, up: up, vals: v, edited: false };
+		render(); focusIn('[name=amount]');
+	}
+	function quoteModal(m) {
+		var v = m.vals, amt = num(v.amount), half = Math.round(amt / 2), c = contact(m.pid) || {};
+		return '<div class="dwdc-overlay" data-close-modal></div><form class="dwdc-modal dd-drawer dd-emm dd-qf"><button type="button" class="dwdc-mx" data-close-modal>' + ic('x', 20) + '</button>'
+			+ '<p class="dd-stm-k">Quote · ' + esc(c.name || '') + '</p><h2 class="dd-dh">Send a quote</h2>'
+			+ (m.up ? '<p class="dd-q-warn">' + lu('alert-circle', 14) + '<span>This lead came through Upwork, so payment has to go through an Upwork contract. Copy the text below into your Upwork message instead of emailing an invoice.</span></p>' : '')
+			+ '<div class="dd-q-row"><label class="dd-eml"><span>Price</span><input name="amount" inputmode="decimal" required value="' + esc(v.amount) + '" placeholder="e.g. 4000"></label><label class="dd-eml"><span>Website</span><input name="site" value="' + esc(v.site) + '" placeholder="theirsite.com"></label></div>'
+			+ '<label class="dd-eml"><span>To</span><input type="email" name="to" value="' + esc(v.to) + '" placeholder="client@email.com"></label>'
+			+ '<label class="dd-eml"><span>Subject</span><input name="subject" value="' + esc(v.subject) + '"></label>'
+			+ '<label class="dd-eml"><span>What’s specific to this project (optional, one per line)</span><textarea name="extra" rows="3" placeholder="FareHarbor booking on every trip&#10;Redirects from all your current pages">' + esc(v.extra) + '</textarea></label>'
+			+ '<div class="dd-q-opts"><label><input type="checkbox" name="miles"' + (v.miles ? ' checked' : '') + '> Also offer 3 milestones (bigger jobs)</label>'
+			+ (m.up ? '' : '<label><input type="checkbox" name="invoice"' + (v.invoice ? ' checked' : '') + '> Also send an invoice for the first half <b data-qhalf>' + (amt ? qMoney(half) : '') + '</b> by <select name="via"><option value="stripe"' + (v.via !== 'paypal' ? ' selected' : '') + '>Stripe</option><option value="paypal"' + (v.via === 'paypal' ? ' selected' : '') + '>PayPal</option></select></label>') + '</div>'
+			+ '<label class="dd-eml"><span>Message' + (m.edited ? ' · edited by you' : ' · fills in from the fields above') + '</span><textarea name="text" rows="14">' + esc(v.text) + '</textarea></label>'
+			+ '<p class="dd-stm-n">' + (m.up ? 'Copy this into your Upwork message.' : 'Sent from <b>mike@dreamwebdigital.com</b> with your signature. A copy is saved in the project notes and the price is saved on the project.') + '</p>'
+			+ '<div class="dd-stm-b">' + (m.up ? '' : '<button class="dd-btn primary" type="submit">' + lu('mail', 14) + 'Send quote</button>') + '<button type="button" class="dd-btn ' + (m.up ? 'primary' : 'secondary') + '" data-qcopy>' + lu('copy', 14) + 'Copy text</button><button type="button" class="dd-btn ghost" data-close-modal>Cancel</button></div></form>';
+	}
+	document.addEventListener('input', function (e) {
+		var f = e.target.closest && e.target.closest('.dd-qf'); if (!f || !S.modal || S.modal.type !== 'quote') { return; }
+		var m = S.modal, v = m.vals, el = e.target;
+		if (el.name === 'text') { v.text = el.value; m.edited = true; return; }
+		v[el.name] = el.type === 'checkbox' ? el.checked : el.value;
+		var hb = f.querySelector('[data-qhalf]'); if (hb) { hb.textContent = num(v.amount) ? qMoney(Math.round(num(v.amount) / 2)) : ''; }
+		if (!m.edited) { v.text = quoteText(v); var ta = f.querySelector('[name=text]'); if (ta) { ta.value = v.text; } }
+	}, true);
+	document.addEventListener('change', function (e) { var f = e.target.closest && e.target.closest('.dd-qf'); if (!f || !S.modal || S.modal.type !== 'quote' || e.target.type !== 'checkbox' && e.target.tagName !== 'SELECT') { return; } e.target.dispatchEvent(new Event('input', { bubbles: true })); }, true);
+	document.addEventListener('click', function (e) {
+		var t = e.target.closest && e.target.closest('[data-quote],[data-qcopy]'); if (!t) { return; }
+		e.preventDefault(); e.stopPropagation();
+		if (t.hasAttribute('data-quote')) { var qid = +t.getAttribute('data-quote'); if (!S.full[qid]) { load(qid); } openQuote(qid); return; }
+		var tx = S.modal && S.modal.vals ? S.modal.vals.text : ''; if (navigator.clipboard) { navigator.clipboard.writeText(tx).then(function () { toast('Quote copied'); }).catch(function () { toast('Couldn’t copy, select the text and copy it', true); }); }
+	}, true);
+	document.addEventListener('submit', function (e) {
+		var f = e.target; if (!f.classList || !f.classList.contains('dd-qf') || !S.modal || S.modal.type !== 'quote') { return; }
+		e.preventDefault(); e.stopPropagation();
+		var m = S.modal, v = m.vals, amt = num(v.amount), half = Math.round(amt / 2), btn = f.querySelector('.dd-btn.primary');
+		if (m.up) { return; }
+		if (!amt) { toast('Type the price first', true); focusIn('[name=amount]'); return; }
+		if (!/^\S+@\S+\.\S+$/.test(v.to)) { toast('Add their email address', true); focusIn('[name=to]'); return; }
+		if (/\$___/.test(v.text)) { toast('The message still has a blank price. Turn off your edits or fix it in the message.', true); return; }
+		btn.disabled = true; btn.lastChild.textContent = 'Sending…';
+		var c = S.full[m.pid] || contact(m.pid) || {};
+		api('/send-email', 'POST', { to: v.to, subject: v.subject, text: v.text, contact: m.pid }).then(function (x) {
+			if (!x.sent) { throw new Error('The email didn’t go out. Check the email connection under Settings.'); }
+			var jobs = [api('/contact/' + m.pid, 'POST', { price: String(amt) }).then(upsert).catch(function () {})];
+			if (v.invoice) { jobs.push(api('/contact/' + m.pid + '/invoices', 'POST', { via: v.via || 'stripe', due: '7', email: v.to, name: c.person || '', memo: 'First half to get started. The remaining ' + qMoney(amt - half) + ' is due once the site is live.', items: [{ d: (c.name || 'Website') + ': first half (50%)', a: String(half) }], send: true }).then(function () { return 'inv'; }).catch(function (er) { return er; })); }
+			return Promise.all(jobs);
+		}).then(function (r) {
+			var ie = r[1] && r[1] !== 'inv' ? r[1] : null;
+			S.modal = null; delete S.full[m.pid]; render();
+			toast(ie ? 'Quote sent, but the invoice failed: ' + (ie.message || 'try + Invoice') : 'Quote sent to ' + v.to + (v.invoice ? ' with an invoice for ' + qMoney(half) : ''), !!ie);
+		}).catch(function (er) { btn.disabled = false; btn.lastChild.textContent = 'Send quote'; fail(er); });
+	}, true);
 	/* Tax return check (Income overview): last year's return from the CPA vs. what Dream Desk counted. */
 	function taxLoad() { if (!S.taxc && !S.taxLoading) { S.taxLoading = true; api('/taxcheck').then(function (x) { S.taxc = x; S.taxLoading = false; render(); }).catch(function () { S.taxLoading = false; }); } return S.taxc; }
 	function taxCard(yr) {
@@ -4578,8 +4672,9 @@
 			main = (ow ? btn('data-paid', 'Mark paid') : '') + btn('data-set="active"', 'Reopen');
 			menu += (rvAttr ? mi(rvAttr, 'Ask for a review') : '') + mi('data-plog="' + c.id + '"', 'Log payment') + mi('data-act="job" data-client="' + (c.client || 0) + '"', 'New project for this client');
 		} else if (st === 'leads') {
-			main = btn('data-leadinvite="' + c.id + '"', lu('mail') + (c.stage === 'onboarding' ? 'Resend onboarding form' : 'Send onboarding form')) + btn('data-set="active"', 'Start the job', 'primary');
+			main = btn('data-quote="' + c.id + '"', lu('dollar-sign') + 'Send quote') + btn('data-leadinvite="' + c.id + '"', lu('mail') + (c.stage === 'onboarding' ? 'Resend onboarding form' : 'Send onboarding form')) + btn('data-set="active"', 'Start the job', 'primary');
 			menu += mi('data-leadinvite="' + c.id + '" data-form="kickoff"', 'Send Project Kickoff form');
+			menu += mi('data-invnew="' + c.id + '"', 'Send an invoice');
 			menu += mi('data-set="archive"', 'Archive lead') + mi('data-purge="' + c.id + '"', 'Delete lead', 'danger') + mi('data-purge="' + c.id + '" data-block="1"', 'Spam: delete & block email', 'danger');
 		} else {
 			main = btn('data-set="leads"', 'Restore to leads', 'primary');
@@ -4712,7 +4807,7 @@
 		var hosting = num(c.hosting) ? hostCard(c) : '';
 		return '<div class="dd-pp">' + head + strip
 			+ (S.edit ? '<div class="dd-pp-edit" id="pv3-edit">' + details + peopleCard(c) + '</div>' : '')
-			+ '<div class="dd-pp-grid"><div class="dd-pp-col">' + (st === 'leads' ? '' : projTodayBox(c)) + sumBox + (full && ['active', 'hold', 'limbo', 'leads'].indexOf(st) > -1 ? readyBox(c) : '') + (full ? '<div class="dd-mt2">' + mailBox('p' + c.id, c.email || (clientOf(c) || {}).email || '', c.id) + textsBox(c) + '</div>' + meetBox(c) + assetsBox(c) : '') + stgBox + mkBox + formBox + (S.edit ? '' : '<div class="dd-pp-mob">' + details + '</div>') + '<div class="dd-tn">' + todos + notesBox + '</div>' + '</div><div class="dd-pp-col side">' + (S.edit ? '' : '<div class="dd-pp-desk">' + details + '</div>') + zoomBox('p' + c.id, [c.id]) + (S.edit ? '' : contacts) + (st === 'leads' ? '' : paysBox) + hosting + '</div></div></div>';
+			+ '<div class="dd-pp-grid"><div class="dd-pp-col">' + (st === 'leads' ? '' : projTodayBox(c)) + sumBox + (full && ['active', 'hold', 'limbo', 'leads'].indexOf(st) > -1 ? readyBox(c) : '') + (full ? '<div class="dd-mt2">' + mailBox('p' + c.id, c.email || (clientOf(c) || {}).email || '', c.id) + textsBox(c) + '</div>' + meetBox(c) + assetsBox(c) : '') + stgBox + mkBox + formBox + (S.edit ? '' : '<div class="dd-pp-mob">' + details + '</div>') + '<div class="dd-tn">' + todos + notesBox + '</div>' + '</div><div class="dd-pp-col side">' + (S.edit ? '' : '<div class="dd-pp-desk">' + details + '</div>') + zoomBox('p' + c.id, [c.id]) + (S.edit ? '' : contacts) + paysBox + hosting + '</div></div></div>';
 	}
 	// Ready to build (ready.php): what's in hand, what's missing from the client, and open questions, before AI Instructions.
 	function readyBox(c) {
@@ -5042,7 +5137,7 @@
 		}
 		if (m.type === 'billadd') { return billForm(m); }
 		if (m.type === 'schedtask') { return schedTaskModal(m); }
-		if (m.type === 'email') { return emailModal(m); }
+		if (m.type === 'email') { return emailModal(m); } if (m.type === 'quote') { return quoteModal(m); }
 		if (m.type === 'spend') { // Ad spend tile: Google Ads and Upwork Connects together
 			var GS = (S.ads || {}).google, KS = (S.ads || {}).connects || {}, gm = GS ? GS.month.cost : 0, km = KS.month || 0;
 			var gPart = '';
