@@ -107,7 +107,7 @@ function dwdm_by_title( $title ) {
 			}
 		}
 	}
-	return 1 === count( $hits ) ? (int) array_keys( $hits )[0] : 0;
+	return dwds_pick( $hits );
 }
 
 /** "Snow B." → a project whose person/client is Snow B…, only when exactly one matches. */
@@ -127,7 +127,7 @@ function dwdm_by_person( $person ) {
 			}
 		}
 	}
-	return 1 === count( $hits ) ? (int) array_keys( $hits )[0] : 0;
+	return dwds_pick( $hits );
 }
 
 /**
@@ -185,6 +185,14 @@ function dwdm_apply( $messages, $dry = false ) {
 				if ( ! $pid && $person ) {
 					$pid = dwdm_by_person( $person );
 					$how = 'client name';
+				}
+				if ( $pid && 'contract' !== $how ) {
+					// Returning client whose new project was already added by hand: use that, not the finished one.
+					$sib = dwds_open_sibling( $pid );
+					if ( $sib !== $pid ) {
+						$pid  = $sib;
+						$how .= ' → the client’s open project';
+					}
 				}
 				if ( $pid && 'contract' === $how ) {
 					$out['skipped'][] = array( 'project' => html_entity_decode( get_the_title( $pid ), ENT_QUOTES ), 'id' => $pid, 'email' => $label, 'why' => 'Already added from this Upwork contract' );

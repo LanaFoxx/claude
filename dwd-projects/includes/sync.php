@@ -324,7 +324,44 @@ function dwds_upwork_project( $team ) {
 			}
 		}
 	}
-	return 1 === count( $hits ) ? (int) array_keys( $hits )[0] : 0;
+	return dwds_pick( $hits );
+}
+
+/** One project from a set of matches: the only one, else the only open (active/hold/limbo) one, else none. */
+function dwds_pick( $hits ) {
+	$ids = array_map( 'intval', array_keys( (array) $hits ) );
+	if ( 1 === count( $ids ) ) {
+		return $ids[0];
+	}
+	$open = array_values( array_filter( $ids, function ( $id ) { return in_array( get_post_meta( $id, '_dwdc_list', true ), array( 'active', 'hold', 'limbo' ), true ); } ) );
+	return 1 === count( $open ) ? $open[0] : 0;
+}
+
+/**
+ * A returning client's new work belongs on their open project, not the finished one Upwork's client
+ * name points at: when $pid is finished and the same client has exactly one open project (started on
+ * or before $date, if given), that one. Otherwise $pid.
+ */
+function dwds_open_sibling( $pid, $date = '' ) {
+	$pid = (int) $pid;
+	if ( ! $pid || in_array( get_post_meta( $pid, '_dwdc_list', true ), array( 'active', 'hold', 'limbo' ), true ) ) {
+		return $pid;
+	}
+	$cid = (int) get_post_meta( $pid, '_dwdc_client', true );
+	if ( ! $cid ) {
+		return $pid;
+	}
+	$hits = array();
+	foreach ( get_posts( array( 'post_type' => DWDC_CONTACT, 'post_status' => 'private', 'posts_per_page' => -1, 'fields' => 'ids', 'meta_key' => '_dwdc_client', 'meta_value' => (string) $cid ) ) as $id ) { // phpcs:ignore
+		if ( (int) $id === $pid || ! in_array( get_post_meta( $id, '_dwdc_list', true ), array( 'active', 'hold', 'limbo' ), true ) ) {
+			continue;
+		}
+		if ( $date && substr( (string) get_post_field( 'post_date', $id ), 0, 10 ) > $date ) {
+			continue; // payment from before this project existed
+		}
+		$hits[] = (int) $id;
+	}
+	return 1 === count( $hits ) ? $hits[0] : $pid;
 }
 
 function dwds_upwork_import( $csv ) {
@@ -375,7 +412,7 @@ function dwds_upwork_import( $csv ) {
 			continue;
 		}
 		$team = trim( (string) ( $x['Client team'] ?? '' ) );
-		$pid  = dwds_upwork_project( $team );
+		$pid  = dwds_open_sibling( dwds_upwork_project( $team ), $d );
 		$a    = $amt( $x['Amount $'] );
 		$net  = $a + ( $fees[ $x['Transaction ID'] ?? '' ] ?? 0 );
 		if ( ! $pid ) {
@@ -704,7 +741,7 @@ function dwds_upwork_rebuild() {
 	$by        = array();
 	$unmatched = array();
 	foreach ( $earn as $e ) {
-		$pid = dwds_upwork_project( $e['team'] );
+		$pid = dwds_open_sibling( dwds_upwork_project( $e['team'] ), $e['date'] );
 		if ( ! $pid ) {
 			$unmatched[ $e['team'] ] = ( $unmatched[ $e['team'] ] ?? 0 ) + $e['net'];
 			continue;

@@ -49,7 +49,7 @@ function dwduf_add( $rows ) {
 			continue;
 		}
 		$client = sanitize_text_field( (string) ( $r['client'] ?? '' ) );
-		$pid    = 'earning' === $kind && $client && function_exists( 'dwds_upwork_project' ) ? dwds_upwork_project( $client ) : 0;
+		$pid    = 'earning' === $kind && $client && function_exists( 'dwds_upwork_project' ) ? dwds_open_sibling( dwds_upwork_project( $client ), $date ) : 0;
 		$state  = 'new';
 		// Already logged by hand (same amount within $1, within 10 days)? Then there's nothing to suggest.
 		if ( $pid && function_exists( 'dwds_manual_twin' ) ) {
