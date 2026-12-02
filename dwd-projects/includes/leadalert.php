@@ -6,8 +6,11 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-function dwdla_flag( $cid, $mailed = null ) {
+function dwdla_flag( $cid, $mailed = null, $again = false ) {
 	$cid = (int) $cid;
+	if ( $cid && $again ) {
+		delete_post_meta( $cid, '_dwdc_lead_ack' ); // a new onboarding form pops up even if this lead was confirmed before
+	}
 	if ( ! $cid || get_post_meta( $cid, '_dwdc_lead_ack', true ) ) {
 		return;
 	}
@@ -67,7 +70,10 @@ add_action( 'rest_api_init', function () {
 		$id = (int) $r['id'];
 		update_post_meta( $id, '_dwdc_lead_ack', current_time( 'mysql' ) );
 		$notes   = (array) get_post_meta( $id, '_dwdc_notes', true );
-		$notes[] = array( 'date' => current_time( 'mysql', true ), 'text' => 'Quote reviewed and customer contacted (confirmed in Dream Desk).' );
+		$entries = (array) get_post_meta( $id, '_dwdc_entries', true );
+		$last    = $entries ? end( $entries ) : array();
+		$onb     = false !== stripos( (string) ( $last['form'] ?? '' ), 'onboard' );
+		$notes[] = array( 'date' => current_time( 'mysql', true ), 'text' => $onb ? 'Onboarding form reviewed (confirmed in Dream Desk).' : 'Quote reviewed and customer contacted (confirmed in Dream Desk).' );
 		update_post_meta( $id, '_dwdc_notes', array_values( array_filter( $notes ) ) );
 		return array( 'leads' => dwdla_list() );
 	} ) );

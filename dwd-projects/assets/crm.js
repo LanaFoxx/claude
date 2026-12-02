@@ -5211,7 +5211,7 @@
 				+ '<p class="dwdc-mutp">' + esc([L0.when ? 'Came in ' + fmt(String(L0.when).slice(0, 10)) + ' at ' + new Date(String(L0.when).replace(' ', 'T')).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : '', String(L0.source || '').replace(/\s*·\s*[a-z0-9-]+-[a-z0-9-]+\s*·/i, ' ·')].filter(Boolean).join(' · ')) + (L0.mail === 'failed' ? ' · <b class="dd-nl-warn">the email about this lead failed to send</b>' : '') + '</p>'
 				+ '<div class="dd-nl-act">' + (tel ? '<a class="dwdc-btn2 sm" href="tel:' + esc(tel) + '">Call ' + esc(tel.replace(/^\+?1?(\d{3})(\d{3})(\d{4})$/, '($1) $2-$3')) + '</a>' : '') + (L0.email ? '<a class="dwdc-btn2 sm" href="mailto:' + esc(L0.email) + '">Email ' + esc(L0.email) + '</a>' : '') + '<a class="dwdc-btn2 sm" href="#client/' + L0.id + '" data-nlopen>Open the lead</a></div>'
 				+ '<div class="dd-nl-ans">' + (L0.answers || []).map(function (a) { return '<div><span>' + esc(a[0]) + '</span><b>' + esc(a[1]) + '</b></div>'; }).join('') + '</div>'
-				+ '<button type="button" class="dwdc-btn dd-nl-ok" data-nlack="' + L0.id + '">' + lu('circle-check', 16) + 'I’ve reviewed this quote and contacted the customer</button>'
+				+ '<button type="button" class="dwdc-btn dd-nl-ok" data-nlack="' + L0.id + '">' + lu('circle-check', 16) + (/onboard/i.test(L0.form || '') ? 'I’ve reviewed this onboarding form' : 'I’ve reviewed this quote and contacted the customer') + '</button>'
 				+ '<p class="dd-nl-foot">This keeps popping up until you click the button above.</p></div>';
 		}
 		if (m.type === 'payrm') {

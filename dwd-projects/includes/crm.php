@@ -632,21 +632,108 @@ add_action( 'elementor_pro/forms/new_record', function ( $record ) {
 		}
 		$fields[] = array( 'id' => $id, 'label' => $f['title'] ? $f['title'] : ucfirst( str_replace( '_', ' ', $id ) ), 'value' => is_array( $f['value'] ) ? implode( ', ', $f['value'] ) : (string) $f['value'] );
 	}
-	$cid = dwdc_file_entry( $form, $fields );
+	$onboard = false !== stripos( $form, 'onboard' );
+	$cid     = 0;
+	try {
+		$cid = (int) dwdc_file_entry( $form, $fields );
+	} catch ( \Throwable $e ) {
+		dwdc_form_error( 'Filing the ' . $form . ' form failed: ' . $e->getMessage() );
+	}
+	// Email Mike FIRST, before anything else in this request can fail or time out. A background check a few
+	// minutes later sends it again if this request never got that far (the Drive email comes the same way).
+	$n = $cid ? count( (array) get_post_meta( $cid, '_dwdc_entries', true ) ) - 1 : -1;
 	if ( $cid ) {
-		dwdc_ensure_client( $cid );
-		do_action( 'dwdc_entry_filed', $cid, $form ); // e.g. Google Drive upload folder for onboarding forms
-		$name = get_the_title( $cid );
-		// Only onboarding forms (sent to real clients) get a to-do. Quote/contact forms can be spam, so no automatic "Reply to …".
-		if ( false !== stripos( $form, 'onboard' ) ) {
-			dwdc_add_task( 'Review onboarding form from ' . $name, $cid, current_time( 'Y-m-d' ) );
+		wp_schedule_single_event( time() + 3 * MINUTE_IN_SECONDS, 'dwdc_form_mail_check', array( $cid, $n ) );
+	}
+	$sent = dwdc_notify_form_safe( $form, $fields, $cid, $n );
+	if ( $cid ) {
+		// Pop-up in Dream Desk until Mike confirms (onboarding forms too, even on a lead he already confirmed).
+		if ( function_exists( 'dwdla_flag' ) ) {
+			dwdla_flag( $cid, $sent, $onboard );
+		}
+		try {
+			dwdc_ensure_client( $cid );
+			do_action( 'dwdc_entry_filed', $cid, $form ); // e.g. Google Drive upload folder for onboarding forms
+			// Only onboarding forms (sent to real clients) get a to-do. Quote/contact forms can be spam, so no automatic "Reply to …".
+			if ( $onboard ) {
+				dwdc_add_task( 'Review onboarding form from ' . get_the_title( $cid ), $cid, current_time( 'Y-m-d' ) );
+			}
+		} catch ( \Throwable $e ) {
+			dwdc_form_error( 'After filing the ' . $form . ' form for project ' . $cid . ': ' . $e->getMessage() );
 		}
 	}
-	$sent = dwdc_notify_form( $form, $fields, $cid );
-	if ( $cid && false === stripos( $form, 'onboard' ) && function_exists( 'dwdla_flag' ) ) {
-		dwdla_flag( $cid, $sent ); // pop-up in Dream Desk until Mike confirms he contacted them
-	}
 }, 20 );
+
+/** Keep the last 20 form problems (shown with the failed-email log in Dream Desk's new-lead check). */
+function dwdc_form_error( $msg ) {
+	$log   = (array) get_option( 'dwdla_mail_errors', array() );
+	$log[] = array( 'at' => current_time( 'mysql' ), 'error' => (string) $msg, 'to' => '', 'subject' => '' );
+	update_option( 'dwdla_mail_errors', array_slice( $log, -20 ), false );
+}
+
+/**
+ * Email Mike about a form: the full email, then a plain one if that fails, then once more. Marks the entry
+ * as emailed so the background check doesn't send it twice. True when an email went out.
+ */
+function dwdc_notify_form_safe( $form, $fields, $cid, $n = -1 ) {
+	$mailed = $cid && $n >= 0 ? (array) get_post_meta( $cid, '_dwdc_form_mailed', true ) : array();
+	if ( $cid && $n >= 0 && ! empty( $mailed[ $n ] ) ) {
+		return true;
+	}
+	$sent = false;
+	try {
+		$sent = dwdc_notify_form( $form, $fields, $cid );
+	} catch ( \Throwable $e ) {
+		dwdc_form_error( 'Form email for ' . $form . ' failed: ' . $e->getMessage() );
+	}
+	$who   = '';
+	$email = '';
+	$body  = '';
+	foreach ( $fields as $f ) {
+		$v = trim( (string) ( $f['value'] ?? '' ) );
+		if ( '' === $v ) {
+			continue;
+		}
+		if ( ! $who && in_array( $f['id'] ?? '', array( 'name', 'full_name', 'first_name' ), true ) ) {
+			$who = $v;
+		}
+		if ( ! $email && is_email( $v ) ) {
+			$email = $v;
+		}
+		$body .= ( $f['label'] ?? $f['id'] ?? '' ) . ': ' . $v . "\n";
+	}
+	$onboard = false !== stripos( $form, 'onboard' );
+	$subject = ( $onboard ? 'Onboarding form filled out: ' : 'New lead: ' ) . ( $who ? $who : ( $email ? $email : 'Someone' ) );
+	$body   .= $cid ? "\nOpen in Dream Desk: " . admin_url( 'admin.php?page=client-desk#client/' . $cid ) . "\n" : '';
+	for ( $try = 0; ! $sent && $try < 2; $try++ ) {
+		$sent = wp_mail( 'mike@dreamwebdigital.com', $subject, $body, array( 'X-DWD-Own: 1' ) );
+	}
+	if ( $cid && $n >= 0 ) {
+		$mailed       = (array) get_post_meta( $cid, '_dwdc_form_mailed', true );
+		$mailed[ $n ] = $sent ? current_time( 'mysql' ) : '';
+		update_post_meta( $cid, '_dwdc_form_mailed', $mailed );
+		$notes   = (array) get_post_meta( $cid, '_dwdc_notes', true );
+		$notes[] = array( 'date' => current_time( 'mysql', true ), 'text' => $sent ? 'Emailed you about the ' . $form . ' form.' : 'The email about the ' . $form . ' form failed to send (will retry).' );
+		update_post_meta( $cid, '_dwdc_notes', array_values( array_filter( $notes ) ) );
+	}
+	return $sent;
+}
+
+/* Background check a few minutes after each form: if the email about it never went out, send it now (and retry once more). */
+add_action( 'dwdc_form_mail_check', function ( $cid, $n, $retry = 0 ) {
+	$entries = (array) get_post_meta( $cid, '_dwdc_entries', true );
+	$e       = $entries[ $n ] ?? null;
+	if ( ! is_array( $e ) ) {
+		return;
+	}
+	$sent = dwdc_notify_form_safe( (string) ( $e['form'] ?? '' ), (array) ( $e['fields'] ?? array() ), (int) $cid, (int) $n );
+	if ( ! $sent && $retry < 3 ) {
+		wp_schedule_single_event( time() + 15 * MINUTE_IN_SECONDS, 'dwdc_form_mail_check', array( (int) $cid, (int) $n, $retry + 1 ) );
+	}
+	if ( ! $sent && function_exists( 'dwdla_flag' ) ) {
+		dwdla_flag( (int) $cid, false, false !== stripos( (string) ( $e['form'] ?? '' ), 'onboard' ) );
+	}
+}, 10, 3 );
 
 /** Email Mike every website form submission (the answers, where it came from, and a link to the lead). */
 function dwdc_notify_form( $form, $fields, $cid ) {
