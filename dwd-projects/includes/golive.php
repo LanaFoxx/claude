@@ -86,3 +86,64 @@ add_filter( 'dwdc_contact_row', function ( $c, $pid ) {
 	$c['golive_sent'] = (string) get_post_meta( $pid, '_dwdc_golive_sent', true );
 	return $c;
 }, 10, 2 );
+
+/*
+ * After a client's first hosting purchase (not a yearly renewal), email them asking for access to
+ * wherever their domain is registered, so Mike can point the domain at the new hosting.
+ * Runs after dwdc_from_order (priority 20) so the order is already filed on the client's project.
+ */
+function dwdgl_domain_html( $first ) {
+	return dwdp_email_html( array(
+		'eyebrow' => 'Next step',
+		'title'   => 'Thanks for choosing my hosting!',
+		'intro'   => 'Hi' . ( $first ? ' ' . esc_html( $first ) : ' there' ) . ',<br><br>Thank you for setting up hosting with me. Your hosting is being set up now. To get your website live on it, I need to point your domain name (your web address) to the new server.<br><br>'
+			. '<strong>What I need from you</strong><br>Access to wherever your domain is registered, for example GoDaddy, Namecheap, Network Solutions, Squarespace Domains, Google/Squarespace, Bluehost or IONOS. Either option works:<br><br>'
+			. '• <strong>Add me as a user</strong> (often called a delegate, team member or account access). This is the most secure option, and you never have to share your password.<br>'
+			. '• <strong>Or reply with the login</strong> (username and password) for that account. You can change the password once your site is live.<br><br>'
+			. 'All I’ll change is where the domain points. Your domain stays registered to you and stays in your name.<br><br>'
+			. '<strong>Not sure where your domain is registered?</strong> No problem. Just reply and let me know, and I’ll look it up and tell you exactly what to do.',
+		'outro'   => 'Just reply to this email with the access or any questions.<br>Michael Tarr, Dream Web Digital',
+		'footer'  => 'Dream Web Digital ·',
+	) );
+}
+
+function dwdgl_domain_request( $order_id ) {
+	$o = function_exists( 'wc_get_order' ) ? wc_get_order( $order_id ) : null;
+	if ( ! $o || $o->get_meta( '_dwdgl_domain_sent' ) ) {
+		return;
+	}
+	if ( $o->get_meta( '_wps_sfw_renewal_order' ) || $o->get_meta( 'wps_sfw_renewal_order' ) || $o->get_parent_id() ) {
+		return; // yearly renewal: the domain already points here
+	}
+	$pid     = function_exists( 'dwdp_hosting_product_id' ) ? dwdp_hosting_product_id() : 0;
+	$hosting = false;
+	foreach ( $o->get_items() as $item ) {
+		if ( $pid && ( (int) $item->get_product_id() === $pid || (int) $item->get_variation_id() === $pid ) ) {
+			$hosting = true;
+			break;
+		}
+	}
+	$email = sanitize_email( $o->get_billing_email() );
+	if ( ! $hosting || ! is_email( $email ) ) {
+		return;
+	}
+	$cid = (int) $o->get_meta( '_dwdc_contact' );
+	if ( $cid && get_post_meta( $cid, '_dwdgl_domain_sent', true ) ) {
+		return; // this client was already asked (e.g. a second hosting order)
+	}
+	$sent = wp_mail( $email, 'Next step: access to your domain so I can put your website live', dwdgl_domain_html( trim( (string) $o->get_billing_first_name() ) ), array( 'Content-Type: text/html; charset=UTF-8', 'Reply-To: Michael Tarr <mike@dreamwebdigital.com>', 'X-DWD-Own: 1' ) );
+	if ( ! $sent ) {
+		return; // the processing → completed status change gets a second try
+	}
+	$o->update_meta_data( '_dwdgl_domain_sent', current_time( 'mysql' ) );
+	$o->save();
+	if ( $cid && DWDC_CONTACT === get_post_type( $cid ) ) {
+		update_post_meta( $cid, '_dwdgl_domain_sent', current_time( 'Y-m-d' ) );
+		$notes   = (array) get_post_meta( $cid, '_dwdc_notes', true );
+		$notes[] = array( 'date' => current_time( 'mysql', true ), 'text' => 'Hosting purchased: emailed ' . $email . ' asking for access to their domain registrar (login or add you as a user) to point the domain to the new hosting.' );
+		update_post_meta( $cid, '_dwdc_notes', array_values( array_filter( $notes ) ) );
+		wp_update_post( array( 'ID' => $cid ) );
+	}
+}
+add_action( 'woocommerce_order_status_processing', 'dwdgl_domain_request', 20 );
+add_action( 'woocommerce_order_status_completed', 'dwdgl_domain_request', 20 );
