@@ -185,16 +185,18 @@ function dwdc_find_by_email( $email ) {
 	return $ids ? (int) $ids[0] : 0;
 }
 
-/** The Markup review email: first draft is up, leave notes right on the site in Markup. */
-function dwdc_markup_email_html( $first, $project, $link ) {
-	$html = dwdp_email_html( array(
+/** The Markup review email: first draft is up (staging URL on its own), leave notes right on the site in Markup. */
+function dwdc_markup_email_html( $first, $project, $link, $staging = '' ) {
+	$staging = $staging ? esc_url( $staging ) : '';
+	$html    = dwdp_email_html( array(
 		'eyebrow' => 'First draft',
 		'title'   => 'Your first draft is ready',
 		'intro'   => 'Hi ' . esc_html( $first ?: 'there' ) . ',<br><br>'
 			. 'Good news: the first draft of <strong>' . esc_html( $project ) . '</strong> is up and ready for you to look through.<br><br>'
-			. 'I’ve set it up in Markup, so you can review the actual site and leave notes right on it. Just click any spot on the page and type what you’d like changed. Each note is pinned to that exact spot, and I see them in real time, so I can start on your changes right away.<br><br>'
-			. '<strong>Please keep all your notes and revisions in Markup.</strong> That way nothing gets lost in email threads, and we get your site launched sooner.',
-		'buttons' => array( array( 'View your draft & leave notes', $link ) ),
+			. ( $staging ? '<strong>Your draft website:</strong><br><a href="' . $staging . '" style="color:#2563eb;font-weight:600;word-break:break-all">' . esc_html( preg_replace( '#^https?://|/$#', '', $staging ) ) . '</a><br>Feel free to click around and look through it any time.<br><br>' : '' )
+			. '<strong>When you’re ready to leave notes or revisions, please use your Markup link</strong> (the button below). It opens the same site, and you can click any spot on the page and type what you’d like changed. Each note is pinned to that exact spot.<br><br>'
+			. 'I get a notification every time you leave a new note or revision in Markup, so I see it right away and can get started on it. That makes it the best way for us to get work done together. Nothing gets lost in email threads, and we get your site launched sooner.',
+		'buttons' => array( array( 'Leave notes in Markup', $link ) ),
 		'outro'   => 'Questions? Just reply to this email.<br>Michael Tarr, Dream Web Digital',
 		'footer'  => 'Dream Web Digital ·',
 	) );
@@ -207,7 +209,7 @@ add_action( 'rest_api_init', function () {
 		$cid = $id ? (int) get_post_meta( $id, '_dwdc_client', true ) : 0;
 		$who = $id ? ( ( $cid ? get_post_field( 'post_title', $cid ) : '' ) ?: get_post_meta( $id, '_dwdc_person', true ) ) : 'Nick Ponte';
 		header( 'Content-Type: text/html; charset=UTF-8' );
-		echo dwdc_markup_email_html( trim( strtok( (string) $who, ' ' ) ), $id ? get_post_field( 'post_title', $id ) : 'Nick Ponte Realty', $id && get_post_meta( $id, '_dwdc_markup', true ) ? get_post_meta( $id, '_dwdc_markup', true ) : 'https://app.markup.io/' ); // phpcs:ignore
+		echo dwdc_markup_email_html( trim( strtok( (string) $who, ' ' ) ), $id ? get_post_field( 'post_title', $id ) : 'Nick Ponte Realty', $id && get_post_meta( $id, '_dwdc_markup', true ) ? get_post_meta( $id, '_dwdc_markup', true ) : 'https://app.markup.io/', $id ? (string) get_post_meta( $id, '_dwdc_staging', true ) : 'https://staging.example.com/' ); // phpcs:ignore
 		exit;
 	} ) );
 } );
@@ -1601,7 +1603,7 @@ add_action( 'rest_api_init', function () {
 		$who     = ( $cid ? get_post_field( 'post_title', $cid ) : '' ) ?: ( get_post_meta( $id, '_dwdc_person', true ) ?: get_post_field( 'post_title', $id ) );
 		$first   = trim( strtok( (string) $who, ' ' ) );
 		$project = get_post_field( 'post_title', $id );
-		$html    = dwdc_markup_email_html( $first, $project, $link );
+		$html    = dwdc_markup_email_html( $first, $project, $link, (string) get_post_meta( $id, '_dwdc_staging', true ) );
 		$sent = wp_mail( $email, 'The first draft of ' . $project . ' is ready for you', $html, array( 'Content-Type: text/html; charset=UTF-8', 'Reply-To: Michael Tarr <mike@dreamwebdigital.com>' ) );
 		if ( ! $sent ) {
 			return new WP_Error( 'dwdc_mail', 'The email didn’t send. Copy the link and send it yourself.', array( 'status' => 500 ) );
