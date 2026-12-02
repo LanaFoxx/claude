@@ -31,6 +31,7 @@ function dwdgl_html( $id ) {
 			. '• Fast servers in a central US location<br>'
 			. '• WordPress updates and security looked after for you<br>'
 			. '• No contract. You can leave at any time, and I’ll help you move.<br><br>'
+			. 'And to be clear: <strong>you own your website completely</strong>. The site, the domain and all the content are yours. I don’t own any of it, I just host it for you.<br><br>'
 			. 'Use the first button below to set up hosting in a couple of minutes, or see all the details on my hosting page.',
 		'buttons' => array(
 			array( 'Set up my hosting', $signup ),
