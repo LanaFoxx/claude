@@ -4666,11 +4666,11 @@
 		var xb = (S.xBusy || {})[c.id], xbtn = function (cls) { return btn('data-xport="' + c.id + '"' + (xb ? ' disabled' : '') + ' title="One zip for Claude Code: design brief, instructions, onboarding answers, meeting transcripts, emails, texts and files"', lu('download') + (xb ? 'Building the zip…' : 'AI Instructions'), cls); };
 		if (st === 'active' || st === 'hold' || st === 'limbo') {
 			main = (ow ? btn('data-paid', 'Mark paid') : '') + btn('data-plog="' + c.id + '"', lu('credit-card') + 'Log payment') + (c.ready && c.ready.items ? '' : xbtn('secondary')); // no "Ready to build" box (custom job, or no Website Onboarding): AI Instructions up here
-			menu += mi('data-leadinvite="' + c.id + '"', c.onboarded ? 'Send Website Onboarding form again' : (c.stage === 'onboarding' ? 'Resend Website Onboarding form' : 'Send Website Onboarding form')) + mi('data-leadinvite="' + c.id + '" data-form="kickoff"', 'Send Project Kickoff form') + mi('data-xport="' + c.id + '"', 'Download AI Instructions') + (rvAttr ? mi(rvAttr, 'Ask for a review') : '') + mi('data-complete', 'Mark complete')
+			menu += mi('data-leadinvite="' + c.id + '"', c.onboarded ? 'Send Website Onboarding form again' : (c.stage === 'onboarding' ? 'Resend Website Onboarding form' : 'Send Website Onboarding form')) + mi('data-leadinvite="' + c.id + '" data-form="kickoff"', 'Send Project Kickoff form') + mi('data-xport="' + c.id + '"', 'Download AI Instructions') + mi('data-golive="' + c.id + '"', c.golive_sent ? 'Email: ready to go live (sent ' + fmt(c.golive_sent) + ')' : 'Email: ready to go live') + (rvAttr ? mi(rvAttr, 'Ask for a review') : '') + mi('data-complete', 'Mark complete')
 				+ mi(st === 'hold' ? 'data-set="active"' : 'data-set="hold"', st === 'hold' ? 'Resume project' : 'Pause (on hold)') + mi(st === 'limbo' ? 'data-set="active"' : 'data-set="limbo"', st === 'limbo' ? 'Take out of limbo' : 'Move to limbo') + mi('data-act="job" data-client="' + (c.client || 0) + '"', 'New project for this client') + mi('data-set="archive"', 'Archive');
 		} else if (st === 'complete') {
 			main = (ow ? btn('data-paid', 'Mark paid') : '') + btn('data-set="active"', 'Reopen');
-			menu += (rvAttr ? mi(rvAttr, 'Ask for a review') : '') + mi('data-plog="' + c.id + '"', 'Log payment') + mi('data-act="job" data-client="' + (c.client || 0) + '"', 'New project for this client');
+			menu += mi('data-golive="' + c.id + '"', c.golive_sent ? 'Email: ready to go live (sent ' + fmt(c.golive_sent) + ')' : 'Email: ready to go live') + (rvAttr ? mi(rvAttr, 'Ask for a review') : '') + mi('data-plog="' + c.id + '"', 'Log payment') + mi('data-act="job" data-client="' + (c.client || 0) + '"', 'New project for this client');
 		} else if (st === 'leads') {
 			main = btn('data-quote="' + c.id + '"', lu('dollar-sign') + 'Send quote') + btn('data-leadinvite="' + c.id + '"', lu('mail') + (c.stage === 'onboarding' ? 'Resend onboarding form' : 'Send onboarding form')) + btn('data-set="active"', 'Start the job', 'primary');
 			menu += mi('data-leadinvite="' + c.id + '" data-form="kickoff"', 'Send Project Kickoff form');
@@ -6441,6 +6441,17 @@
 			el.disabled = true; el.textContent = 'Creating…';
 			api('/contact/' + rid2 + '/markup-create', 'POST', { url: su }).then(function (x) { upsert(x); S.full[x.id] = x; render(); toast('Markup link created'); })
 				.catch(function (er) { if (er.data && er.data.needs_key) { DWDC.mkReady = false; render(); } else { el.disabled = false; el.textContent = 'Create markup link'; } fail(er); });
+			return;
+		}
+		if ((el = t.closest('[data-golive]'))) {
+			var glid = el.getAttribute('data-golive'), glc = S.full[glid] || contact(glid) || {}, glem = glc.email || (clientOf(glc) || {}).email || '';
+			if (!glem) { glem = (prompt('Client’s email address for the go-live email:') || '').trim(); if (!glem) { return; } }
+			var glw = window.open(DWDC.api + '/contact/' + glid + '/golive-email?_wpnonce=' + encodeURIComponent(DWDC.nonce), '_blank'); // preview of exactly what they'll get
+			setTimeout(function () {
+				if (!confirm('Send the "ready to go live" email to ' + glem + '?\n\nA preview opened in a new tab.')) { return; }
+				el.disabled = true;
+				api('/contact/' + glid + '/golive-email', 'POST', { email: glem }).then(function (x) { if (glw) { try { glw.close(); } catch (e) {} } upsert(x); S.full[x.id] = x; render(); toast('Go-live email sent to ' + glem); }).catch(function (er) { el.disabled = false; fail(er); });
+			}, 400);
 			return;
 		}
 		if ((el = t.closest('[data-mksend]'))) {
