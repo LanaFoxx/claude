@@ -277,7 +277,7 @@
          "widgetType": "heading",
          "isInner": false,
          "settings": {
-          "title": "Our core values",
+          "title": "Our Core Values",
           "header_size": "h1",
           "title_color": "#F2ECE3",
           "typography_typography": "custom",
@@ -324,7 +324,7 @@
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>How we build, how we paint, and how we treat people.</p>",
+          "editor": "<p>The standards behind every job, every crew and every client.</p>",
           "text_color": "#D7CFC4",
           "paragraph_spacing": {
            "unit": "px",
@@ -831,7 +831,7 @@
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>Top Notch Logworks builds log and timber structures and restores log homes, including rot mitigation. Top Notch Painting paints, stains, and finishes high-end mountain homes. Whether we're in a client's home, on a job site, or in our Gypsum yard, these six values guide how our whole team works. As an employee-owned company, we hold ourselves to them because they're ours.</p>",
+          "editor": "<p>Top Notch Logworks builds log and timber structures and restores log homes. Top Notch Painting paints, stains and finishes fine mountain homes. Our crews work inside people's homes, on busy job sites beside other trades, and side by side in our Gypsum yard. These six values are how we hold each other to the same standard in every one of those places. We're employee-owned, so they aren't rules handed down to us. They're promises we've made to each other and to the people we work for.</p>",
           "text_color": "#5B5046",
           "paragraph_spacing": {
            "unit": "px",
@@ -1264,7 +1264,7 @@
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>Customers enjoy their homes more.</p>",
+          "editor": "<p>Clients enjoy their homes more because we worked on them.</p>",
           "text_color": "#5B5046",
           "paragraph_spacing": {
            "unit": "px",
@@ -1295,7 +1295,7 @@
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>Our team leaves better off than they arrived.</p>",
+          "editor": "<p>Our people leave better off than when they started.</p>",
           "text_color": "#5B5046",
           "paragraph_spacing": {
            "unit": "px",
@@ -1326,7 +1326,7 @@
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>Our community thinks better of our industry.</p>",
+          "editor": "<p>Our community thinks more of the trades because of how we work.</p>",
           "text_color": "#5B5046",
           "paragraph_spacing": {
            "unit": "px",
@@ -1701,7 +1701,7 @@
            "widgetType": "heading",
            "isInner": false,
            "settings": {
-            "title": "Do the Right Thing",
+            "title": "Do the right thing",
             "header_size": "div",
             "title_color": "#C68B4E",
             "typography_typography": "custom",
@@ -1729,7 +1729,7 @@
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>Honest work doesn't cut corners, even when no one is watching. We'd rather stay an extra hour than leave work we aren't proud of.</p>",
+          "editor": "<p>Honest work is the work no one checks. We build to code when no inspector is coming, and we stay the extra hour when a finish isn't right.</p>",
           "text_color": "#C9D1C4",
           "paragraph_spacing": {
            "unit": "px",
@@ -1759,7 +1759,7 @@
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<ul><li>We build to code even when no inspection requires it.</li><li>We treat every client's home and privacy with complete respect.</li><li>We only promise what we can deliver, and we deliver what we promise.</li></ul>",
+          "editor": "<ul><li><strong>For our clients:</strong> we only promise what we can deliver, and we treat your home and your privacy with complete respect.</li><li><strong>On our crews:</strong> if we're not sure, we ask. A second opinion beats a callback.</li></ul>",
           "text_color": "#F2ECE3",
           "paragraph_spacing": {
            "unit": "px",
@@ -1778,7 +1778,7 @@
            "size": 1.55,
            "sizes": []
           },
-          "custom_css": "selector p:last-child{margin-block-end:0;}selector ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;}selector li{position:relative;padding-left:26px;}selector li::before{content:'';position:absolute;left:0;top:.72em;width:12px;height:2px;background:#C68B4E;}selector li{text-wrap:balance;}",
+          "custom_css": "selector p:last-child{margin-block-end:0;}selector ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;}selector li{position:relative;padding-left:26px;}selector li::before{content:'';position:absolute;left:0;top:.72em;width:12px;height:2px;background:#C68B4E;}selector li{text-wrap:pretty;}selector strong{color:#C68B4E;font-weight:600;}",
           "_title": "Values / Ethical Practice / Points"
          },
          "elements": []
@@ -1944,7 +1944,7 @@
            "widgetType": "heading",
            "isInner": false,
            "settings": {
-            "title": "Making Each Other Better",
+            "title": "Making each other better",
             "header_size": "div",
             "title_color": "#C68B4E",
             "typography_typography": "custom",
@@ -1972,7 +1972,7 @@
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>Helping a coworker succeed never puts them ahead of you. It makes the whole team better.</p>",
+          "editor": "<p>Every skill on a Top Notch crew was taught by someone, from cutting a clean line to tooling a chinking joint.</p>",
           "text_color": "#C9D1C4",
           "paragraph_spacing": {
            "unit": "px",
@@ -2002,7 +2002,7 @@
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<ul><li>We train each other and share the tricks of the trade.</li><li>We correct privately and praise publicly.</li><li>Every role counts, from the office to the yard to the job site.</li></ul>",
+          "editor": "<ul><li><strong>For our clients:</strong> better-trained crews mean better, more consistent work on your home.</li><li><strong>On our crews:</strong> experienced hands train newer ones, we correct privately and praise publicly, and every role counts, from the office to the yard to the job site.</li></ul>",
           "text_color": "#F2ECE3",
           "paragraph_spacing": {
            "unit": "px",
@@ -2021,7 +2021,7 @@
            "size": 1.55,
            "sizes": []
           },
-          "custom_css": "selector p:last-child{margin-block-end:0;}selector ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;}selector li{position:relative;padding-left:26px;}selector li::before{content:'';position:absolute;left:0;top:.72em;width:12px;height:2px;background:#C68B4E;}selector li{text-wrap:balance;}",
+          "custom_css": "selector p:last-child{margin-block-end:0;}selector ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;}selector li{position:relative;padding-left:26px;}selector li::before{content:'';position:absolute;left:0;top:.72em;width:12px;height:2px;background:#C68B4E;}selector li{text-wrap:pretty;}selector strong{color:#C68B4E;font-weight:600;}",
           "_title": "Values / Team Development / Points"
          },
          "elements": []
@@ -2187,7 +2187,7 @@
            "widgetType": "heading",
            "isInner": false,
            "settings": {
-            "title": "A Good Reputation",
+            "title": "A good reputation",
             "header_size": "div",
             "title_color": "#C68B4E",
             "typography_typography": "custom",
@@ -2215,7 +2215,7 @@
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>For more than 25 years we've been known for finishing on time and doing Top Notch work. Most of our work still comes from repeat clients, referrals, and builders who keep calling.</p>",
+          "editor": "<p>Since 1999, Top Notch has been known for finishing when we said we would and doing work worth recommending. Most of our work still comes from repeat clients, referrals and builders who keep calling.</p>",
           "text_color": "#C9D1C4",
           "paragraph_spacing": {
            "unit": "px",
@@ -2245,7 +2245,7 @@
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<ul><li>We follow through on every promise, no matter who made it.</li><li>Quality comes before speed.</li><li>We leave clean, safe job sites every day.</li></ul>",
+          "editor": "<ul><li><strong>For our clients:</strong> we follow through on every promise, no matter who in the company made it, and we put quality before speed.</li><li><strong>On our crews:</strong> clean, safe job sites every day, and staying current on products, codes and methods so we lead the trade instead of following it.</li></ul>",
           "text_color": "#F2ECE3",
           "paragraph_spacing": {
            "unit": "px",
@@ -2264,7 +2264,7 @@
            "size": 1.55,
            "sizes": []
           },
-          "custom_css": "selector p:last-child{margin-block-end:0;}selector ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;}selector li{position:relative;padding-left:26px;}selector li::before{content:'';position:absolute;left:0;top:.72em;width:12px;height:2px;background:#C68B4E;}selector li{text-wrap:balance;}",
+          "custom_css": "selector p:last-child{margin-block-end:0;}selector ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;}selector li{position:relative;padding-left:26px;}selector li::before{content:'';position:absolute;left:0;top:.72em;width:12px;height:2px;background:#C68B4E;}selector li{text-wrap:pretty;}selector strong{color:#C68B4E;font-weight:600;}",
           "_title": "Values / Long-Lasting Partnerships / Points"
          },
          "elements": []
@@ -2430,7 +2430,7 @@
            "widgetType": "heading",
            "isInner": false,
            "settings": {
-            "title": "Improve Where We Live",
+            "title": "Improve where we live",
             "header_size": "div",
             "title_color": "#C68B4E",
             "typography_typography": "custom",
@@ -2458,7 +2458,7 @@
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>We live where we work, so we treat every job site like it's part of our home.</p>",
+          "editor": "<p>We live in the valleys we work in. The homes we build, paint and stain are part of our own neighborhoods.</p>",
           "text_color": "#C9D1C4",
           "paragraph_spacing": {
            "unit": "px",
@@ -2488,7 +2488,7 @@
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<ul><li>We buy from local businesses whenever we can.</li><li>We match employee donations to the causes they care about.</li><li>Through Dollars for Doers, we donate to the organizations where our team volunteers.</li></ul>",
+          "editor": "<ul><li><strong>For our clients:</strong> we treat your property, and your neighbors, the way we'd want ours treated.</li><li><strong>On our crews:</strong> we buy from local businesses when we can, match employee donations to the causes they care about, and donate to the nonprofits our team volunteers with through Dollars for Doers.</li></ul>",
           "text_color": "#F2ECE3",
           "paragraph_spacing": {
            "unit": "px",
@@ -2507,7 +2507,7 @@
            "size": 1.55,
            "sizes": []
           },
-          "custom_css": "selector p:last-child{margin-block-end:0;}selector ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;}selector li{position:relative;padding-left:26px;}selector li::before{content:'';position:absolute;left:0;top:.72em;width:12px;height:2px;background:#C68B4E;}selector li{text-wrap:balance;}",
+          "custom_css": "selector p:last-child{margin-block-end:0;}selector ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;}selector li{position:relative;padding-left:26px;}selector li::before{content:'';position:absolute;left:0;top:.72em;width:12px;height:2px;background:#C68B4E;}selector li{text-wrap:pretty;}selector strong{color:#C68B4E;font-weight:600;}",
           "_title": "Values / Community Enhancement / Points"
          },
          "elements": []
@@ -2673,7 +2673,7 @@
            "widgetType": "heading",
            "isInner": false,
            "settings": {
-            "title": "Everyone Benefits",
+            "title": "Everyone benefits",
             "header_size": "div",
             "title_color": "#C68B4E",
             "typography_typography": "custom",
@@ -2701,7 +2701,7 @@
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>As an employee-owned company, we share in the outcome. We fix problems instead of assigning blame.</p>",
+          "editor": "<p>When a job goes well, everyone at Top Notch shares in it. When something goes wrong, we fix it together instead of looking for someone to blame.</p>",
           "text_color": "#C9D1C4",
           "paragraph_spacing": {
            "unit": "px",
@@ -2731,7 +2731,7 @@
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<ul><li>Every job counts, no matter the size.</li><li>We share what we learn so mistakes aren't repeated.</li><li>We keep training and improving our craft.</li></ul>",
+          "editor": "<ul><li><strong>For our clients:</strong> every job counts, no matter the size, and problems get solved, not explained away.</li><li><strong>On our crews:</strong> we share what we learn on each job so the next one goes better.</li></ul>",
           "text_color": "#F2ECE3",
           "paragraph_spacing": {
            "unit": "px",
@@ -2750,7 +2750,7 @@
            "size": 1.55,
            "sizes": []
           },
-          "custom_css": "selector p:last-child{margin-block-end:0;}selector ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;}selector li{position:relative;padding-left:26px;}selector li::before{content:'';position:absolute;left:0;top:.72em;width:12px;height:2px;background:#C68B4E;}selector li{text-wrap:balance;}",
+          "custom_css": "selector p:last-child{margin-block-end:0;}selector ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;}selector li{position:relative;padding-left:26px;}selector li::before{content:'';position:absolute;left:0;top:.72em;width:12px;height:2px;background:#C68B4E;}selector li{text-wrap:pretty;}selector strong{color:#C68B4E;font-weight:600;}",
           "_title": "Values / Positive Outcomes / Points"
          },
          "elements": []
@@ -2916,7 +2916,7 @@
            "widgetType": "heading",
            "isInner": false,
            "settings": {
-            "title": "Long-Term Wellbeing",
+            "title": "Long-term wellbeing",
             "header_size": "div",
             "title_color": "#C68B4E",
             "typography_typography": "custom",
@@ -2944,7 +2944,7 @@
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>People who feel supported do their best work, and they stay.</p>",
+          "editor": "<p>Good craftsmen stay where they're supported, and our clients feel that consistency on every project.</p>",
           "text_color": "#C9D1C4",
           "paragraph_spacing": {
            "unit": "px",
@@ -2974,7 +2974,7 @@
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<ul><li>Family first: work hard, then be present at home.</li><li>We share the workload so no one burns out.</li><li>Employee ownership helps build retirement security for everyone.</li></ul>",
+          "editor": "<ul><li><strong>For our clients:</strong> familiar faces on your job, year after year.</li><li><strong>On our crews:</strong> family comes first. We plan projects well up front, share the workload so no one burns out, and build retirement security through employee ownership.</li></ul>",
           "text_color": "#F2ECE3",
           "paragraph_spacing": {
            "unit": "px",
@@ -2993,7 +2993,7 @@
            "size": 1.55,
            "sizes": []
           },
-          "custom_css": "selector p:last-child{margin-block-end:0;}selector ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;}selector li{position:relative;padding-left:26px;}selector li::before{content:'';position:absolute;left:0;top:.72em;width:12px;height:2px;background:#C68B4E;}selector li{text-wrap:balance;}",
+          "custom_css": "selector p:last-child{margin-block-end:0;}selector ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;}selector li{position:relative;padding-left:26px;}selector li::before{content:'';position:absolute;left:0;top:.72em;width:12px;height:2px;background:#C68B4E;}selector li{text-wrap:pretty;}selector strong{color:#C68B4E;font-weight:600;}",
           "_title": "Values / Better Life Quality / Points"
          },
          "elements": []
@@ -3207,7 +3207,7 @@
        "widgetType": "text-editor",
        "isInner": false,
        "settings": {
-        "editor": "<p>Skills can be taught. Character is harder. We hire people who are honest when no one is watching, take pride in clean work, help without being asked, and treat a client's home with care. That's how our clients get crews they can trust, and how our team gets coworkers they're glad to work beside.</p>",
+        "editor": "<p>We can teach someone to stain a log home or paint a great room. We can't teach someone to care. So we hire people who are honest when no one's watching, take pride in clean work, help a coworker without being asked, and treat every client's home like their own. That's how our clients get crews they trust in their homes, builders get a partner who shows up, and our team gets coworkers they're glad to work beside.</p>",
         "text_color": "#D7CFC4",
         "paragraph_spacing": {
          "unit": "px",
@@ -3292,7 +3292,7 @@
          "widgetType": "button",
          "isInner": false,
          "settings": {
-          "text": "View Careers →",
+          "text": "Join Our Team →",
           "link": {
            "url": "/#estimate",
            "is_external": "",

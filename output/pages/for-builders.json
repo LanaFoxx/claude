@@ -1165,7 +1165,7 @@
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<ul><li>Interior and exterior painting on new construction</li><li>Log and timber staining and preservatives</li><li>Chinking and sealing on new log homes</li><li>Specialty finishes and interior wood</li><li>Work sequenced around other trades</li></ul>",
+          "editor": "<ul><li>Interior and exterior painting on new construction</li><li>Log and timber staining and preservatives</li><li>Chinking and sealing on log homes and structures</li><li>Specialty finishes and interior wood</li><li>Work sequenced around other trades</li></ul>",
           "text_color": "#14110E",
           "paragraph_spacing": {
            "unit": "px",

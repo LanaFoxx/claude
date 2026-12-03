@@ -989,7 +989,7 @@ def pages():
                "You get a clear written bid, a crew that shows up when scheduled, and one point of contact who "
                "coordinates with your superintendent."],
               ["Interior and exterior painting on new construction", "Log and timber staining and preservatives",
-               "Chinking and sealing on new log homes", "Specialty finishes and interior wood",
+               "Chinking and sealing on log homes and structures", "Specialty finishes and interior wood",
                "Work sequenced around other trades"]),
         photo_tiles("What We Handle", "<b>What we handle</b> on new construction", [
             ("New log &amp; timber staining", "tn-log-home-restained"),
@@ -1072,40 +1072,41 @@ def pages():
                                                      ("For Builders", "/for-builders/")]),
         cta()])
 
-    # Core Values: Blake's statement (Nov 25), word for word.
+    # Core Values: Blake's revised statement (Dec 3), word for word.
+    C, W = "For our clients:", "On our crews:"
     values = [
-        ("shield-check-light", "Ethical Practice", "Do the Right Thing",
-         "Honest work doesn't cut corners, even when no one is watching. We'd rather stay an extra hour than leave "
-         "work we aren't proud of.",
-         ["We build to code even when no inspection requires it.",
-          "We treat every client's home and privacy with complete respect.",
-          "We only promise what we can deliver, and we deliver what we promise."]),
-        ("user-circle-check-light", "Team Development", "Making Each Other Better",
-         "Helping a coworker succeed never puts them ahead of you. It makes the whole team better.",
-         ["We train each other and share the tricks of the trade.",
-          "We correct privately and praise publicly.",
-          "Every role counts, from the office to the yard to the job site."]),
-        ("certificate-light", "Long-Lasting Partnerships", "A Good Reputation",
-         "For more than 25 years we've been known for finishing on time and doing Top Notch work. Most of our work "
-         "still comes from repeat clients, referrals, and builders who keep calling.",
-         ["We follow through on every promise, no matter who made it.",
-          "Quality comes before speed.",
-          "We leave clean, safe job sites every day."]),
-        ("house-line-light", "Community Enhancement", "Improve Where We Live",
-         "We live where we work, so we treat every job site like it's part of our home.",
-         ["We buy from local businesses whenever we can.",
-          "We match employee donations to the causes they care about.",
-          "Through Dollars for Doers, we donate to the organizations where our team volunteers."]),
-        ("sparkle-light", "Positive Outcomes", "Everyone Benefits",
-         "As an employee-owned company, we share in the outcome. We fix problems instead of assigning blame.",
-         ["Every job counts, no matter the size.",
-          "We share what we learn so mistakes aren't repeated.",
-          "We keep training and improving our craft."]),
-        ("calendar-check-light", "Better Life Quality", "Long-Term Wellbeing",
-         "People who feel supported do their best work, and they stay.",
-         ["Family first: work hard, then be present at home.",
-          "We share the workload so no one burns out.",
-          "Employee ownership helps build retirement security for everyone."]),
+        ("shield-check-light", "Ethical Practice", "Do the right thing",
+         "Honest work is the work no one checks. We build to code when no inspector is coming, and we stay the extra "
+         "hour when a finish isn't right.",
+         [(C, "we only promise what we can deliver, and we treat your home and your privacy with complete respect."),
+          (W, "if we're not sure, we ask. A second opinion beats a callback.")]),
+        ("user-circle-check-light", "Team Development", "Making each other better",
+         "Every skill on a Top Notch crew was taught by someone, from cutting a clean line to tooling a chinking joint.",
+         [(C, "better-trained crews mean better, more consistent work on your home."),
+          (W, "experienced hands train newer ones, we correct privately and praise publicly, and every role counts, "
+              "from the office to the yard to the job site.")]),
+        ("certificate-light", "Long-Lasting Partnerships", "A good reputation",
+         "Since 1999, Top Notch has been known for finishing when we said we would and doing work worth recommending. "
+         "Most of our work still comes from repeat clients, referrals and builders who keep calling.",
+         [(C, "we follow through on every promise, no matter who in the company made it, and we put quality before "
+              "speed."),
+          (W, "clean, safe job sites every day, and staying current on products, codes and methods so we lead the "
+              "trade instead of following it.")]),
+        ("house-line-light", "Community Enhancement", "Improve where we live",
+         "We live in the valleys we work in. The homes we build, paint and stain are part of our own neighborhoods.",
+         [(C, "we treat your property, and your neighbors, the way we'd want ours treated."),
+          (W, "we buy from local businesses when we can, match employee donations to the causes they care about, and "
+              "donate to the nonprofits our team volunteers with through Dollars for Doers.")]),
+        ("sparkle-light", "Positive Outcomes", "Everyone benefits",
+         "When a job goes well, everyone at Top Notch shares in it. When something goes wrong, we fix it together "
+         "instead of looking for someone to blame.",
+         [(C, "every job counts, no matter the size, and problems get solved, not explained away."),
+          (W, "we share what we learn on each job so the next one goes better.")]),
+        ("calendar-check-light", "Better Life Quality", "Long-term wellbeing",
+         "Good craftsmen stay where they're supported, and our clients feel that consistency on every project.",
+         [(C, "familiar faces on your job, year after year."),
+          (W, "family comes first. We plan projects well up front, share the workload so no one burns out, and build "
+              "retirement security through employee ownership.")]),
     ]
     cells = []
     for ic, t, sub, body, pts in values:
@@ -1120,9 +1121,10 @@ def pages():
                         typ=typo(size=14, weight=600, lh=1.4))], gap=6),
             text("Values / %s / Text" % t, "<p>%s</p>" % body, color=SPRUCE_TEXT, size=15, lh=1.75, max_w=400,
                  pretty=False),
-            text("Values / %s / Points" % t, "<ul>%s</ul>" % "".join("<li>%s</li>" % x for x in pts),
+            text("Values / %s / Points" % t, "<ul>%s</ul>" % "".join("<li><strong>%s</strong> %s</li>" % x for x in pts),
                  color=bt.BONE, size=15, lh=1.55, pretty=False,
-                 custom_css=TICKS_CSS.replace("gap:12px", "gap:10px") + "selector li{text-wrap:balance;}")], gap=18))
+                 custom_css=TICKS_CSS.replace("gap:12px", "gap:14px") + "selector li{text-wrap:pretty;}"
+                            "selector strong{color:#C68B4E;font-weight:600;}")], gap=18))
     statement = section("Value Statement", [container("Value Statement / Content", [
         eyebrow("Value Statement", "Our value statement", bt.DEEP),
         heading("Value Statement / Quote", "We transform others' experience by building something better.",
@@ -1132,22 +1134,23 @@ def pages():
         grid("Value Statement / Outcomes", [
             text("Value Statement / Outcome %d" % (i + 1), "<p>%s</p>" % o, color=BARK, size=17, lh=1.6,
                  pretty=False, align="center")
-            for i, o in enumerate(["Customers enjoy their homes more.",
-                                   "Our team leaves better off than they arrived.",
-                                   "Our community thinks better of our industry."])],
+            for i, o in enumerate(["Clients enjoy their homes more because we worked on them.",
+                                   "Our people leave better off than when they started.",
+                                   "Our community thinks more of the trades because of how we work."])],
             cols=(3, 3, 3, 1), gap_col=32, gap_row=12,
             css="selector{max-width:960px;margin:0 auto;border-top:1px solid #DCD2C4;padding-top:28px;}")],
         gap=28, flex_align_items="center")], bg=BONE)
     culture = section("Hire For Culture", [container("Hire For Culture / Content", [
         h2("Hire For Culture / Title (H2)", "Why we hire for culture", sizes=H2_INNER, max_w=760, align="center"),
         text("Hire For Culture / Text",
-             "<p>Skills can be taught. Character is harder. We hire people who are honest when no one is watching, "
-             "take pride in clean work, help without being asked, and treat a client's home with care. That's how "
-             "our clients get crews they can trust, and how our team gets coworkers they're glad to work "
+             "<p>We can teach someone to stain a log home or paint a great room. We can't teach someone to care. So we "
+             "hire people who are honest when no one's watching, take pride in clean work, help a coworker without "
+             "being asked, and treat every client's home like their own. That's how our clients get crews they trust "
+             "in their homes, builders get a partner who shows up, and our team gets coworkers they're glad to work "
              "beside.</p>", color=bt.HERO_TEXT, size=18, lh=1.7, max_w=720, align="center",
              custom_css="selector{margin:0 auto;}"),
         container("Hire For Culture / Actions", [
-            pill("Hire For Culture / Careers", "View Careers →", "/#estimate"),
+            pill("Hire For Culture / Careers", "Join Our Team →", "/#estimate"),
             pill("Hire For Culture / Contact", "Contact Us →", "/#estimate", background_color=bt.TRANSPARENT,
                  button_text_color=BONE, hover_color=CHARRED, button_background_hover_color=BONE,
                  border_border="solid", border_width=dims(1), border_color=BONE)],
@@ -1156,13 +1159,14 @@ def pages():
         bg=EST_BROWN, **(dict(bt.wood_texture(EST_BROWN, 0.65), background_attachment="fixed")
                          if bt.TEXTURE else {}))
     P["core-values"] = page("TN core-values", [
-        page_hero("Page Header", "About", "Our core values",
-                  "How we build, how we paint, and how we treat people."),
+        page_hero("Page Header", "About", "Our Core Values",
+                  "The standards behind every job, every crew and every client."),
         prose("Intro", "Six values, one team",
-              ["Top Notch Logworks builds log and timber structures and restores log homes, including rot "
-               "mitigation. Top Notch Painting paints, stains, and finishes high-end mountain homes. Whether we're "
-               "in a client's home, on a job site, or in our Gypsum yard, these six values guide how our whole team "
-               "works. As an employee-owned company, we hold ourselves to them because they're ours."], photo=("#222B25", "Photo: the Top Notch team", "tn-team-photo")),
+              ["Top Notch Logworks builds log and timber structures and restores log homes. Top Notch Painting paints, "
+               "stains and finishes fine mountain homes. Our crews work inside people's homes, on busy job sites beside "
+               "other trades, and side by side in our Gypsum yard. These six values are how we hold each other to the "
+               "same standard in every one of those places. We're employee-owned, so they aren't rules handed down to "
+               "us. They're promises we've made to each other and to the people we work for."], photo=("#222B25", "Photo: the Top Notch team", "tn-team-photo")),
         statement,
         section("Values", [grid("Values / Grid", cells, cols=(3, 3, 2, 1), gap_col=0, gap_row=0,
                                 css=bt.WHY_GRID_LINES)], bg=SPRUCE),

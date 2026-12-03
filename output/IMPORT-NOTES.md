@@ -428,3 +428,9 @@ Container `Seasonal Offer`: change the H2 to **Talk to us about your project** a
 - Google reviews: Google, HomeAdvisor and Angi block automated access, so the client needs to paste the reviews they want.
 
 - Dec 1: the client sent the team (media 3182), yard/rainbow (3183) and yard sunset (3184) photos. The team photo is on Core Values (intro) and Our Story (Employee owned). The yard photo is on Our Story (Builders first). The sunset is the Service Area hero. Only the hotel-beam photo is still outstanding.
+
+## Dec 3 notes
+- Core Values: Blake's revised copy, word for word. New title and subline, intro, the three value-statement outcomes, and the six values (sentence-case subtitles, each with "For our clients:" and "On our crews:" bullets in amber bold). New "Why we hire for culture" text. The button reads "Join Our Team →" (still /#estimate).
+- Main menu: "For Builders" (item 3194) added between Log & Timber Staining and Our Work. It fits on one line at 1360px.
+- Header "Builder Bids" button → /for-builders/ (the page buttons still jump to #bid).
+- For Builders "What's included": "Chinking and sealing on log homes and structures".

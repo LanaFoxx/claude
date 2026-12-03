@@ -562,7 +562,7 @@ def build_header():
 
     actions = container(
         "Header / Actions",
-        [pill("Header / Builder Bids", "Builder Bids", "/for-builders/#bid", height=46, size=14, pad_x=22,
+        [pill("Header / Builder Bids", "Builder Bids", "/for-builders/", height=46, size=14, pad_x=22,
               classes="tn-hide-sm", background_color=TRANSPARENT, button_text_color="#FFFFFF",
               hover_color="#14110E", button_background_hover_color="#FFFFFF",
               border_border="solid", border_width=dims(1), border_color="#FFFFFF",
