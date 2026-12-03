@@ -5199,9 +5199,12 @@
 				+ '<p class="dd-trm-eb">' + lu(KI2[IT.kind] || 'calendar', 16) + esc(KN[IT.kind] || 'Plan') + '</p><h2>' + esc(IT.title || '') + '</h2>'
 				+ '<dl class="dd-trm-dl"><div><dt>When</dt><dd>' + esc([IT.date ? trDay(IT.date) : '', IT.time || ''].filter(Boolean).join(' · ')) + '</dd></div>'
 				+ (addr ? '<div><dt>Address</dt><dd><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(addr) + '">' + esc(addr) + '</a></dd></div>' : '')
-				+ parts.filter(function (p) { return !addr || addr.indexOf(p) !== 0; }).map(function (p) { return '<div><dt></dt><dd>' + esc(p).replace(/(\+\d[\d ]{7,}\d)/g, function (n) { return '<a href="tel:' + n.replace(/ /g, '') + '">' + n + '</a>'; }) + '</dd></div>'; }).join('') + '</dl>'
+				+ parts.concat(String(IT.more || '').split(/\n+/)).filter(function (p) { return p && (!addr || addr.indexOf(p) !== 0); }).map(function (p) { return '<div><dt></dt><dd>' + esc(p).replace(/(\+\d[\d ]{7,}\d)/g, function (n) { return '<a href="tel:' + n.replace(/ /g, '') + '">' + n + '</a>'; }) + '</dd></div>'; }).join('')
+				+ (IT.src ? '<div><dt>From</dt><dd>' + esc(IT.src) + '</dd></div>' : '') + '</dl>'
 				+ '<div class="dd-trm-act">' + (addr ? '<a class="dwdc-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(addr) + '">' + lu('map', 16) + 'Directions</a>' : '')
-				+ (q ? '<a class="dwdc-btn' + (addr ? '2' : '') + '" target="_blank" rel="noopener" href="https://mail.google.com/mail/' + (acct ? '?authuser=' + encodeURIComponent(acct) : '') + '#search/' + encodeURIComponent(q) + '">' + lu('mail', 16) + 'Open booking email</a>' : '') + '</div></div>';
+				+ (q ? (/Android/i.test(navigator.userAgent)
+					? '<a class="dwdc-btn' + (addr ? '2' : '') + '" data-copyq="' + esc(q) + '" href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.google.android.gm;end">' + lu('mail', 16) + 'Open Gmail app</a><p class="dd-help">Booking code <b>' + esc(q) + '</b> is copied when you tap. Paste it in Gmail search.</p>'
+					: '<a class="dwdc-btn' + (addr ? '2' : '') + '" target="_blank" rel="noopener" href="https://mail.google.com/mail/' + (acct ? '?authuser=' + encodeURIComponent(acct) : '') + '#search/' + encodeURIComponent(q) + '">' + lu('mail', 16) + 'Open booking email</a>') : '') + '</div></div>';
 		}
 		if (m.type === 'trfl') {
 			var FI = ((S.travel || {}).finfo || {})[m.code] || {}, ff = m.f || {}, Gm = DWDC.gmail || {};
@@ -5637,6 +5640,7 @@
 		if ((el = t.closest('[data-trtddel]'))) { var tp2 = trTrip(); if (!tp2) { return; } tp2.todos = tp2.todos.filter(function (x) { return x.id !== el.getAttribute('data-trtddel'); }); render(); trSave(tp2, 'To-do deleted'); return; }
 		if ((el = t.closest('[data-trrec]'))) { var tq = trTrip(); if (!tq) { return; } (tq.recs || []).forEach(function (x) { if (x.id === el.getAttribute('data-trrec')) { x.done = !x.done; } }); render(); trSave(tq); return; }
 		if ((el = t.closest('[data-trrecdel]'))) { var tq2 = trTrip(); if (!tq2) { return; } tq2.recs = (tq2.recs || []).filter(function (x) { return x.id !== el.getAttribute('data-trrecdel'); }); render(); trSave(tq2, 'Removed'); return; }
+		if ((el = t.closest('[data-copyq]'))) { try { navigator.clipboard.writeText(el.getAttribute('data-copyq')); } catch (e) {} return; }
 		if ((el = t.closest('[data-trit]'))) { var tp3 = trTrip(), itx = tp3 && (tp3.items || []).filter(function (x) { return x.id === el.getAttribute('data-trit'); })[0]; if (itx) { S.modal = { type: 'trit', it: itx }; render(); } return; }
 		if ((el = t.closest('[data-smtpnew]'))) { S.smtpNew = !S.smtpNew; render(); return; }
 		if ((el = t.closest('[data-smtpsave], [data-smtptest]'))) {
