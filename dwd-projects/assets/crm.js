@@ -4018,12 +4018,16 @@
 		var items = (trip.items || []).slice().sort(function (a, b) { return ((a.date || '9') + (a.time ? tm24(a.time) : '99')) < ((b.date || '9') + (b.time ? tm24(b.time) : '99')) ? -1 : 1; });
 		var days = {}, order = [];
 		items.forEach(function (x) { var k = x.date || ''; if (!days[k]) { days[k] = []; order.push(k); } days[k].push(x); });
-		var itin = order.length ? order.map(function (d) {
+		var now0 = new Date(), tdy = now0.getFullYear() + '-' + ('0' + (now0.getMonth() + 1)).slice(-2) + '-' + ('0' + now0.getDate()).slice(-2);
+		var dayHtml = function (d) {
 			return '<div class="dd-tr-day"><h3>' + esc(trDay(d)) + '</h3>' + days[d].map(function (x) {
 				var xc = x.kind === 'flight' ? (/\b([A-Z]{2})\s?(\d{2,4})\b/.exec(x.title || '') || []) : [], xk = xc[1] ? xc[1] + xc[2] : '';
 				return '<div id="tri-' + esc(x.id) + '" class="dd-tr-it k-' + esc(x.kind) + (xk && (T.finfo || {})[xk] ? ' click" role="button" tabindex="0" data-trflc="' + esc(xk) : '') + '"><span class="ico">' + lu(KI[x.kind] || 'calendar', 16) + '</span><span class="w"><b>' + (x.time ? '<em>' + esc(x.time) + '</em> ' : '') + esc(x.title) + '</b>' + (x.detail ? '<small>' + (function () { var fi = xk && (T.finfo || {})[xk], nx = fi ? trNext(fi.dep, fi.arr) : 0, h = esc(x.detail); return nx > 0 ? h.replace(/(lands \d{1,2}:\d{2}\s?[AP]M)/i, '$1 <sup class="dd-tr-nx">+' + nx + '</sup>') : h; })() + '</small>' : '') + '</span><button type="button" class="dwdc-del" data-tritdel="' + esc(x.id) + '" title="Remove">' + ic('x', 14) + '</button></div>';
 			}).join('') + '</div>';
-		}).join('') : '<p class="dd-help">No itinerary yet. Paste it below.</p>';
+		};
+		var pastD = order.filter(function (d) { return d && d < tdy; }), upD = order.filter(function (d) { return !d || d >= tdy; });
+		var itin = order.length ? (pastD.length ? '<details class="dd-tr-past"><summary>Past days (' + pastD.length + ')</summary>' + pastD.map(dayHtml).join('') + '</details>' : '')
+			+ (upD.length ? upD.map(dayHtml).join('') : '<p class="dd-help">Nothing left on this trip.</p>') : '<p class="dd-help">No itinerary yet. Paste it below.</p>';
 		var td = (trip.todos || []).slice().sort(function (a, b) { return (a.done - b.done) || ((a.due || '9') < (b.due || '9') ? -1 : 1); });
 		var open = td.filter(function (x) { return !x.done; }).length;
 		var todos = td.map(function (x) {
@@ -4033,7 +4037,6 @@
 			: '<div class="dd-tr-title"><h2>' + esc(trip.name) + '</h2><small>' + esc([trip.start ? trDay(trip.start) : '', trip.end ? trDay(trip.end) : ''].filter(Boolean).join(' → ')) + '</small><button type="button" class="dwdc-lnk" data-tredit>Edit</button></div>';
 		return chips
 			+ '<section class="dd-card dd-tr">' + head
-			+ (trip.notes ? '<p class="dd-tr-notes">' + esc(trip.notes).replace(/\n/g, '<br>') + '</p>' : '')
 			+ '<div class="dd-tr-grid"><div><h2 class="dd-tr-sub">' + lu('map', 18) + 'Itinerary</h2>' + itin + '</div>'
 			+ '<div><h2 class="dd-tr-sub">' + lu('circle-check', 18) + 'To-do list <span class="dwdc-cnt">' + open + '</span></h2>'
 			+ '<form class="dd-tr-add" data-tradd><input name="text" placeholder="New to-do" autocomplete="off" required><input type="date" name="due" title="Due date (optional)"><button class="dwdc-btn sm">Add</button></form>'
