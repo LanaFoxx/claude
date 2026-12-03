@@ -1,5 +1,8 @@
 <?php
 // Site admin: individual courses split from the 20 Hour course.
+// RULE for every new course (see moodle/COURSE-RULES.md): every section after "Enter Your CTEC ID and PTIN" waits for
+// that form, and course completion includes it, so no certificate is issued before the CTEC ID / PTIN is entered.
+// Existing courses (20 Hour, 5 Hour, 60 Hour, 15 Hour) are left as they are.
 //   ?do=inspect&id=38   read-only: sections, activities (completion + availability), course completion criteria,
 //                       certificate elements, course files. Plain text.
 //   ?do=build3h (POST, sesskey; files pdf + cert)  create "Federal Tax Law Updates - 3 Hours | 2026 Updated" from the
@@ -120,9 +123,9 @@ if ($do === 'build3h') {
     $modinfo = get_fast_modinfo($course->id);
     $secof = function ($cm) use ($modinfo) { return $modinfo->get_cm($cm->id)->get_section_info(); };
     $plan4 = [[$feedback, 'Federal Tax Law Updates - 3 Hours (2026)', null], [$pdf, 'Course PDF Download', null],
-        [$q1, 'Federal Tax Law Updates - 3 Hours', null],
+        [$q1, 'Federal Tax Law Updates - 3 Hours', json_encode(['op' => '&', 'c' => [['type' => 'completion', 'cm' => (int) $feedback->id, 'e' => 1]], 'showc' => [true]])],
         [$cert, 'Certificates, Your Next Steps, and Student Evaluation Form',
-            json_encode(['op' => '&', 'c' => [['type' => 'completion', 'cm' => (int) $q1->id, 'e' => 2], ['type' => 'completion', 'cm' => (int) $q2->id, 'e' => 2]], 'showc' => [true, true]])]];
+            json_encode(['op' => '&', 'c' => [['type' => 'completion', 'cm' => (int) $q1->id, 'e' => 2], ['type' => 'completion', 'cm' => (int) $q2->id, 'e' => 2], ['type' => 'completion', 'cm' => (int) $feedback->id, 'e' => 1]], 'showc' => [true, true, true]])]];
     foreach ($plan4 as [$cm, $name, $avail]) {
         $sec = $secof($cm);
         $upd = (object) ['id' => $sec->id, 'name' => $name];
@@ -230,4 +233,28 @@ if ($do === 'gate') {
         $done = $DB->get_field('course_completions', 'timecompleted', ['course' => $id, 'userid' => $u->id]);
         echo "  user {$u->id} {$u->firstname} {$u->lastname}: form " . $st($form) . " quizzes [$qs] certificate " . ($issued ? 'issued' : 'no') . " course " . ($done ? 'complete' : 'not complete') . "\n";
     }
+}
+
+// ?do=ungate&id=N&sections=2,3 (sesskey): undo do=gate on the listed sections — removes only the "CTEC ID form
+// submitted" condition, everything else in the section's conditions stays.
+if ($do === 'ungate') {
+    require_sesskey();
+    $list = array_filter(array_map('intval', explode(',', optional_param('sections', '', PARAM_SEQUENCE))));
+    $course = get_course($id);
+    $modinfo = get_fast_modinfo($course);
+    $form = null;
+    foreach ($modinfo->get_cms() as $cm) { if ($cm->modname === 'feedback' && stripos($cm->name, 'CTEC ID') !== false) { $form = $cm; break; } }
+    foreach ($modinfo->get_section_info_all() as $sec) {
+        if (!in_array((int) $sec->section, $list, true) || !$form || !$sec->availability) { continue; }
+        $tree = json_decode($sec->availability, true);
+        $keep = []; $show = [];
+        foreach ($tree['c'] as $i => $c) {
+            if (($c['type'] ?? '') === 'completion' && (int) ($c['cm'] ?? 0) === (int) $form->id) { continue; }
+            $keep[] = $c; $show[] = $tree['showc'][$i] ?? true;
+        }
+        $tree['c'] = $keep; $tree['showc'] = $show;
+        $DB->set_field('course_sections', 'availability', json_encode($tree), ['id' => $sec->id]);
+        echo "section {$sec->section} '" . get_section_name($course, $sec) . "': form condition removed -> " . json_encode($tree) . "\n";
+    }
+    rebuild_course_cache($id, true);
 }
