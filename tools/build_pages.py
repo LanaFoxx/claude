@@ -203,10 +203,10 @@ PREP_STEPS = [
 
 
 def service(slug, crumb, title_html, intro, photo, about_h2, about, bullets, quote_=None, steps_=None,
-            steps_h2="<b>How we</b> work", more=None, faqs=None):
+            steps_h2="<b>How we</b> work", more=None, faqs=None, about_photo=None):
     others = [x for x in (PAINTING if crumb == "Fine Painting" else STAINING) if x[1] != "/%s/" % slug]
     blocks = [page_hero("Page Header", crumb, title_html, intro, photo),
-              prose("About", about_h2, about, bullets),
+              prose("About", about_h2, about, bullets, photo=about_photo),
               steps("Process", steps_h2, steps_ or PREP_STEPS)]
     if more:
         blocks.append(more)
@@ -525,10 +525,10 @@ def pages():
             "The room is fully masked while the old texture comes off. The ceiling is skimmed smooth, primed and "
             "painted, and the beams are left crisp and clean."),
         strip=("<b>Recent</b> interior work", [
-            ("tn-doors", "Painted interior doors"),
+            ("tn-stairwell-tg-ceiling", "Stairwell under a tongue-and-groove ceiling"),
             ("tn-accent-wall", "Deep plum accent wall"),
-            ("tn-stairwell", "Stairwell walls and trim"),
-            ("tn-stock-gray-kitchen-cabinets", "Sprayed gray cabinets")]),
+            ("tn-cabinets-painted-kitchen", "Painted kitchen cabinets"),
+            ("tn-doors", "Painted interior doors")]),
         reviews=("cathy", "karen"),
         faqs=[
             ("How long does an interior painting project take?",
@@ -615,6 +615,7 @@ def pages():
          "keep a finish consistent across a room."],
         ["Trim, doors and built-ins", "Stairs and railings in custom colors", "Accent walls",
          "Staining and clear finishes on beams, ceilings and paneling", "Interior log walls"],
+        about_photo=("#33261C", "Photo: painted cabinets", "tn-cabinets-painted-kitchen"),
         steps_=[("Walkthrough &amp; samples", "We look at the work with you, talk through colors and sheens, and put "
                  "samples on your own wood so you see the real result before we start."),
                 ("Protect", "Floors, furniture and fixtures are covered, and dust is kept to a minimum."),
@@ -670,7 +671,7 @@ def pages():
             ("Daily cleanup &amp; walkthrough", "Areas are cleaned and reopened each day, and we walk the finished work "
              "with your manager or board.")]),
         photo_band("On The Job", ["tn-timber-frame-construction", "tn-crew-log-wall", "tn-masking-log-windows",
-                                  "tn-log-home-stained-exterior"]),
+                                  "tn-masking-commercial-interior"]),
         featured_project("Featured Project", "Colorado Mountain College: hallway repaint",
                          "Hallways repainted around the school's class schedule, with work areas cleaned and reopened "
                          "daily.", "Commercial · Interior painting"),
@@ -723,7 +724,7 @@ def pages():
             ("tn-log-home-restained", "Large log home after restaining"),
             ("tn-log-cabin-chinked", "Restored cabin with new chinking"),
             ("tn-masking-log-windows", "Windows masked before staining"),
-            ("tn-crew-log-wall", "Crew staining and sealing a log wall")]),
+            ("tn-log-home-dark-stain", "Dark restain with fresh chinking")]),
         reviews=("lee", "hervey"),
         faqs=[
             ("How often should a log home be restained?",
@@ -863,7 +864,10 @@ def pages():
                 ("tn-ceiling-smooth-3", "Smooth ceiling with stained beams"),
                 ("tn-ceiling-smooth-2", "Smooth ceiling and fresh walls"),
                 ("tn-masking-interior", "Room masked before painting"),
-                ("tn-doors", "Painted interior doors")]
+                ("tn-doors", "Painted interior doors"),
+                ("tn-stairwell-tg-ceiling", "Stairwell under a tongue-and-groove ceiling"),
+                ("tn-cabinets-painted-kitchen", "Painted kitchen cabinets"),
+                ("tn-masking-commercial-interior", "Full masking before painting")]
     staining = [("tn-log-home-winter", "Log home restain"),
                 ("tn-log-home-restained", "Large log home after restaining"),
                 ("tn-log-home-stained-exterior", "Log home and wraparound deck"),
@@ -875,7 +879,10 @@ def pages():
                 ("tn-stained-deck-rail", "Deck and rail restain"),
                 ("tn-log-home-garage", "Stained log home and garage"),
                 ("tn-media-blasting-log-wall", "Media blasting"),
-                ("tn-log-wall-long", "Long log wall, freshly stained")]
+                ("tn-log-wall-long", "Long log wall, freshly stained"),
+                ("tn-log-home-railings", "Log home and railings restained"),
+                ("tn-log-garage-stained", "Stained log garage"),
+                ("tn-log-interior-entry", "Clear-coated log entry")]
     order = [x for pair in zip(painting, staining) for x in pair]
     tiles = [container("Gallery / Photo %d" % (i + 1), [
         img("Gallery / Photo %d / Image" % (i + 1), key, (320, 280, 170)),

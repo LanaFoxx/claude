@@ -3952,9 +3952,9 @@
          "isInner": false,
          "settings": {
           "image": {
-           "id": 2839,
-           "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-doors.jpg",
-           "alt": "Painted interior doors",
+           "id": 3212,
+           "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/12/tn-stairwell-tg-ceiling.jpg",
+           "alt": "Painted stairwell under a white tongue-and-groove ceiling",
            "source": "library"
           },
           "image_size": "full",
@@ -3969,7 +3969,7 @@
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>Painted interior doors</p>",
+          "editor": "<p>Stairwell under a tongue-and-groove ceiling</p>",
           "text_color": "#5B5046",
           "paragraph_spacing": {
            "unit": "px",
@@ -4154,9 +4154,9 @@
          "isInner": false,
          "settings": {
           "image": {
-           "id": 2838,
-           "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-stairwell.jpg",
-           "alt": "Freshly painted stairwell with clean lines",
+           "id": 3215,
+           "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/12/tn-cabinets-painted-kitchen.jpg",
+           "alt": "Painted kitchen cabinets with granite counters",
            "source": "library"
           },
           "image_size": "full",
@@ -4171,7 +4171,7 @@
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>Stairwell walls and trim</p>",
+          "editor": "<p>Painted kitchen cabinets</p>",
           "text_color": "#5B5046",
           "paragraph_spacing": {
            "unit": "px",
@@ -4255,9 +4255,9 @@
          "isInner": false,
          "settings": {
           "image": {
-           "id": 2821,
-           "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-stock-gray-kitchen-cabinets.jpg",
-           "alt": "Kitchen with smooth gray painted cabinets",
+           "id": 2839,
+           "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-doors.jpg",
+           "alt": "Painted interior doors",
            "source": "library"
           },
           "image_size": "full",
@@ -4272,7 +4272,7 @@
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>Sprayed gray cabinets</p>",
+          "editor": "<p>Painted interior doors</p>",
           "text_color": "#5B5046",
           "paragraph_spacing": {
            "unit": "px",

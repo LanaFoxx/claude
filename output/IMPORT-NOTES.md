@@ -434,3 +434,12 @@ Container `Seasonal Offer`: change the H2 to **Talk to us about your project** a
 - Main menu: "For Builders" (item 3194) added between Log & Timber Staining and Our Work. It fits on one line at 1360px.
 - Header "Builder Bids" button → /for-builders/ (the page buttons still jump to #bid).
 - For Builders "What's included": "Chinking and sealing on log homes and structures".
+
+## Dec 3 photos (Drive IMG_8756–8770)
+- Uploaded as media 3211–3219.
+- Interior strip: stairwell under the T&G ceiling, accent wall, painted cabinets, doors. The stock gray kitchen is gone.
+- Specialty Finishes: the about section now shows the painted kitchen cabinets.
+- Commercial "On the job": the masked commercial interior replaces the stained exterior.
+- Log page strip: the dark restain replaces the crew photo.
+- Our Work gallery is now 30 photos (15 painting, 15 staining, alternating).
+- Missing from the upload: the "after" photo for the exterior before shot IMG_8760 (uploaded as tn-ext-before-2, not yet used) and the cabinet masking shots. File numbers 8757, 8759 and 8762–8765 were skipped.
