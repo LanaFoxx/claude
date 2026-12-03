@@ -5199,7 +5199,7 @@
 				+ '<p class="dd-trm-eb">' + lu(KI2[IT.kind] || 'calendar', 16) + esc(KN[IT.kind] || 'Plan') + '</p><h2>' + esc(IT.title || '') + '</h2>'
 				+ '<dl class="dd-trm-dl"><div><dt>When</dt><dd>' + esc([IT.date ? trDay(IT.date) : '', IT.time || ''].filter(Boolean).join(' · ')) + '</dd></div>'
 				+ (addr ? '<div><dt>Address</dt><dd><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(addr) + '">' + esc(addr) + '</a></dd></div>' : '')
-				+ parts.filter(function (p) { return p !== addr; }).map(function (p) { return '<div><dt></dt><dd>' + esc(p) + '</dd></div>'; }).join('') + '</dl>'
+				+ parts.filter(function (p) { return !addr || addr.indexOf(p) !== 0; }).map(function (p) { return '<div><dt></dt><dd>' + esc(p).replace(/(\+\d[\d ]{7,}\d)/g, function (n) { return '<a href="tel:' + n.replace(/ /g, '') + '">' + n + '</a>'; }) + '</dd></div>'; }).join('') + '</dl>'
 				+ '<div class="dd-trm-act">' + (addr ? '<a class="dwdc-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(addr) + '">' + lu('map', 16) + 'Directions</a>' : '')
 				+ (q ? '<a class="dwdc-btn' + (addr ? '2' : '') + '" target="_blank" rel="noopener" href="https://mail.google.com/mail/' + (acct ? '?authuser=' + encodeURIComponent(acct) : '') + '#search/' + encodeURIComponent(q) + '">' + lu('mail', 16) + 'Open booking email</a>' : '') + '</div></div>';
 		}
