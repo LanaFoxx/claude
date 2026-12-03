@@ -5219,7 +5219,8 @@
 				+ '<div class="dd-trm-act">' + (addr ? '<a class="dwdc-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(addr) + '">' + lu('map', 16) + 'Directions</a>' : '')
 				+ (q ? (/Android/i.test(navigator.userAgent)
 					? '<a class="dwdc-btn' + (addr ? '2' : '') + '" data-copyq="' + esc(q) + '" href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.google.android.gm;end">' + lu('mail', 16) + 'Open Gmail app</a><p class="dd-help">Booking code <b>' + esc(q) + '</b> is copied when you tap. Paste it in Gmail search.</p>'
-					: '<a class="dwdc-btn' + (addr ? '2' : '') + '" target="_blank" rel="noopener" href="https://mail.google.com/mail/' + (acct ? '?authuser=' + encodeURIComponent(acct) : '') + '#search/' + encodeURIComponent(q) + '">' + lu('mail', 16) + 'Open booking email</a>') : '') + '</div></div>';
+					: '<a class="dwdc-btn' + (addr ? '2' : '') + '" target="_blank" rel="noopener" href="https://mail.google.com/mail/' + (acct ? '?authuser=' + encodeURIComponent(acct) : '') + '#search/' + encodeURIComponent(q) + '">' + lu('mail', 16) + 'Open booking email</a>') : '')
+				+ '<button type="button" class="dd-trm-del" data-tritrm="' + esc(IT.id) + '">' + lu('trash-2', 15) + 'Delete from itinerary</button></div></div>';
 		}
 		if (m.type === 'trfl') {
 			var FI = ((S.travel || {}).finfo || {})[m.code] || {}, ff = m.f || {}, Gm = DWDC.gmail || {};
@@ -5656,6 +5657,7 @@
 		if ((el = t.closest('[data-trrec]'))) { var tq = trTrip(); if (!tq) { return; } (tq.recs || []).forEach(function (x) { if (x.id === el.getAttribute('data-trrec')) { x.done = !x.done; } }); render(); trSave(tq); return; }
 		if ((el = t.closest('[data-trrecdel]'))) { var tq2 = trTrip(); if (!tq2) { return; } tq2.recs = (tq2.recs || []).filter(function (x) { return x.id !== el.getAttribute('data-trrecdel'); }); render(); trSave(tq2, 'Removed'); return; }
 		if ((el = t.closest('[data-copyq]'))) { try { navigator.clipboard.writeText(el.getAttribute('data-copyq')); } catch (e) {} return; }
+		if ((el = t.closest('[data-tritrm]'))) { var tp4 = trTrip(), rid = el.getAttribute('data-tritrm'), rit = tp4 && (tp4.items || []).filter(function (x) { return x.id === rid; })[0]; if (!rit || !confirm('Delete “' + rit.title + '” from the itinerary?')) { return; } tp4.items = tp4.items.filter(function (x) { return x.id !== rid; }); S.modal = null; render(); trSave(tp4, 'Deleted from the itinerary'); return; }
 		if ((el = t.closest('[data-trit]'))) { var tp3 = trTrip(), itx = tp3 && (tp3.items || []).filter(function (x) { return x.id === el.getAttribute('data-trit'); })[0]; if (itx) { S.modal = { type: 'trit', it: itx }; render(); } return; }
 		if ((el = t.closest('[data-smtpnew]'))) { S.smtpNew = !S.smtpNew; render(); return; }
 		if ((el = t.closest('[data-smtpsave], [data-smtptest]'))) {
