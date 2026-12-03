@@ -4889,8 +4889,8 @@
 			return '<div class="dd-acc-e"><div class="dd-acc-h"><b>' + esc(e.prov) + '</b> ' + ddPill(what[e.what] || '', 'neutral') + ' ' + ddPill(how[e.how] || '', e.how === 'user' ? 'success' : 'info') + '<span class="dd-sp"></span><small>' + fmt(String(e.date).slice(0, 10)) + '</small><button type="button" class="dwdc-del" data-accdel="' + c.id + ':' + e.i + '" title="Delete this login">' + ic('x', 14) + '</button></div>'
 				+ (e.url ? '<div class="dd-acc-f"><small>Login page</small><a href="' + esc(e.url) + '" target="_blank" rel="noopener">' + esc(e.url) + '</a></div>' : '') + cp(e.user, 'Username') + cp(e.pass, 'Password') + (e.notes ? '<p class="dd-acc-n">' + esc(e.notes) + '</p>' : '') + '</div>';
 		}).join('');
-		return card('k-acc', 'Website access', sent ? 'Requested ' + fmt(sent) : '', '<button type="button" class="dd-btn secondary sm" data-access="' + c.id + '">' + lu('key-round', 14) + (sent ? 'Send again' : 'Request access') + '</button>',
-			'<div class="dd-acc">' + (rows || '<p class="dd-help">Email the client a secure form to add you as a user on their hosting/domain, or share a login. What they send shows up here, encrypted.</p>') + '</div>');
+		return '<section class="dd-card dd-pc2 k-acc"><header><h2>' + lu('lock', 16) + 'Website access</h2>' + (sent ? '<span class="sum">Requested ' + fmt(sent) + '</span>' : '') + '<span class="dd-sp"></span><a href="#" class="dd-hlink" data-access="' + c.id + '">' + (sent ? 'Send again' : 'Request access') + '</a></header>'
+			+ '<div class="dd-acc">' + (rows || '<p class="dd-help">Email the client a secure form to add you as a user on their hosting or domain, or share a login. What they send shows up here, encrypted.</p>') + '</div></section>';
 	}
 	// Markup: open the workspace, paste the client's review link, and email it to them.
 	function markupCard(c) {
@@ -6483,6 +6483,7 @@
 		if ((el = t.closest('[data-accshow]'))) { var pw = el.parentNode.querySelector('[data-accpw]'); if (pw) { pw.hidden = !pw.hidden; pw.nextSibling.hidden = !pw.hidden; el.textContent = pw.hidden ? 'Hide' : 'Show'; } return; }
 		if ((el = t.closest('[data-accdel]'))) { var ad = el.getAttribute('data-accdel').split(':'); if (!confirm('Delete this login from Dream Desk?')) { return; } api('/contact/' + ad[0] + '/access', 'POST', { act: 'del', i: +ad[1] }).then(function () { S.acc[ad[0]] = undefined; render(); }).catch(fail); return; }
 		if ((el = t.closest('[data-access]'))) {
+			e.preventDefault();
 			var acid = el.getAttribute('data-access'), acc = S.full[acid] || contact(acid) || {}, acem = acc.email || (clientOf(acc) || {}).email || '';
 			if (!acem) { acem = (prompt('Client’s email address:') || '').trim(); if (!acem) { return; } }
 			var acw = window.open(DWDC.api + '/contact/' + acid + '/access-email?_wpnonce=' + encodeURIComponent(DWDC.nonce), '_blank');

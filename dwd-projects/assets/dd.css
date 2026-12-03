@@ -2032,3 +2032,5 @@ body:has(.dd-calbar) .dwdc-main.dd-main{overflow:visible !important;overflow-x:c
 .dd-acc-n{margin:6px 0 0;color:var(--text-2);font-size:13px;white-space:pre-wrap}
 .dd-mind-saved{margin:8px 0 0}
 .dd-trm-del{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:10px;padding:10px;border:0;background:none;color:#e5484d;font:inherit;font-weight:600;cursor:pointer}
+.k-acc .dd-acc{padding:0 16px 14px}
+.k-acc .dd-acc .dd-help{margin:0}
