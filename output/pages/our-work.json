@@ -4,7 +4,7 @@
  "type": "page",
  "content": [
   {
-   "id": "f355a10",
+   "id": "7eff8ce",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -82,7 +82,7 @@
    },
    "elements": [
     {
-     "id": "6d39610",
+     "id": "b41f7aa",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -189,7 +189,7 @@
      },
      "elements": [
       {
-       "id": "93bb591",
+       "id": "441d057",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -241,7 +241,7 @@
        },
        "elements": [
         {
-         "id": "8d5fc05",
+         "id": "bdd4650",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -272,7 +272,7 @@
          "elements": []
         },
         {
-         "id": "f991c58",
+         "id": "af47892",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -320,7 +320,7 @@
          "elements": []
         },
         {
-         "id": "9bcb452",
+         "id": "c01aedf",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -365,7 +365,7 @@
          "elements": []
         },
         {
-         "id": "488f4c2",
+         "id": "3c102d7",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -418,7 +418,7 @@
          },
          "elements": [
           {
-           "id": "176d2d3",
+           "id": "38770c0",
            "elType": "widget",
            "widgetType": "button",
            "isInner": false,
@@ -470,7 +470,7 @@
            "elements": []
           },
           {
-           "id": "5cf7476",
+           "id": "2d7a466",
            "elType": "widget",
            "widgetType": "button",
            "isInner": false,
@@ -543,7 +543,7 @@
    ]
   },
   {
-   "id": "278c98e",
+   "id": "f6445bb",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -621,7 +621,7 @@
    },
    "elements": [
     {
-     "id": "9af1654",
+     "id": "4075ea8",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -727,7 +727,7 @@
      },
      "elements": [
       {
-       "id": "ed0e4de",
+       "id": "c46ef08",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -778,7 +778,7 @@
        },
        "elements": [
         {
-         "id": "23fc42e",
+         "id": "ab556bf",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -796,7 +796,7 @@
          "elements": []
         },
         {
-         "id": "9fe20a2",
+         "id": "9d2292d",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -828,7 +828,7 @@
        ]
       },
       {
-       "id": "d263064",
+       "id": "34dbbef",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -879,7 +879,7 @@
        },
        "elements": [
         {
-         "id": "dc451cc",
+         "id": "373210d",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -897,7 +897,7 @@
          "elements": []
         },
         {
-         "id": "3ca20ba",
+         "id": "ca8ed76",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -929,7 +929,7 @@
        ]
       },
       {
-       "id": "972a8bd",
+       "id": "e0de0fc",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -980,7 +980,7 @@
        },
        "elements": [
         {
-         "id": "51eadf9",
+         "id": "319a09b",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -998,7 +998,7 @@
          "elements": []
         },
         {
-         "id": "ef1cb9d",
+         "id": "dc1cdc7",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1030,7 +1030,7 @@
        ]
       },
       {
-       "id": "72010d6",
+       "id": "a2ac5a0",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1081,7 +1081,7 @@
        },
        "elements": [
         {
-         "id": "954241c",
+         "id": "dc9563d",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -1099,7 +1099,7 @@
          "elements": []
         },
         {
-         "id": "ee49078",
+         "id": "b82ff8b",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1131,7 +1131,7 @@
        ]
       },
       {
-       "id": "fceddc6",
+       "id": "baa927e",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1182,7 +1182,7 @@
        },
        "elements": [
         {
-         "id": "b16b28b",
+         "id": "1fa2ccb",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -1200,7 +1200,7 @@
          "elements": []
         },
         {
-         "id": "2b3aafe",
+         "id": "dd463d4",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1232,7 +1232,7 @@
        ]
       },
       {
-       "id": "176467e",
+       "id": "57c624d",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1283,7 +1283,7 @@
        },
        "elements": [
         {
-         "id": "abfeb0c",
+         "id": "ed8c2c7",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -1301,7 +1301,7 @@
          "elements": []
         },
         {
-         "id": "46fffed",
+         "id": "18d68e5",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1333,7 +1333,7 @@
        ]
       },
       {
-       "id": "45acf14",
+       "id": "e1d503a",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1384,7 +1384,7 @@
        },
        "elements": [
         {
-         "id": "86bc370",
+         "id": "da1d687",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -1402,7 +1402,7 @@
          "elements": []
         },
         {
-         "id": "4dab50b",
+         "id": "5ca1b5f",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1434,7 +1434,7 @@
        ]
       },
       {
-       "id": "eb0102d",
+       "id": "547eb77",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1485,7 +1485,7 @@
        },
        "elements": [
         {
-         "id": "7dd229a",
+         "id": "3dd20c3",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -1503,7 +1503,7 @@
          "elements": []
         },
         {
-         "id": "920e892",
+         "id": "33a1dea",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1535,7 +1535,7 @@
        ]
       },
       {
-       "id": "9380a16",
+       "id": "6b4d786",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1586,7 +1586,7 @@
        },
        "elements": [
         {
-         "id": "96cdbae",
+         "id": "9a525be",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -1604,7 +1604,7 @@
          "elements": []
         },
         {
-         "id": "30615b8",
+         "id": "c16531e",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1636,7 +1636,7 @@
        ]
       },
       {
-       "id": "ec7ef9e",
+       "id": "3b15545",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1687,7 +1687,7 @@
        },
        "elements": [
         {
-         "id": "4616551",
+         "id": "30c3e9d",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -1705,7 +1705,7 @@
          "elements": []
         },
         {
-         "id": "daaba2c",
+         "id": "85113b5",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1737,7 +1737,7 @@
        ]
       },
       {
-       "id": "efb1dd4",
+       "id": "1dbb888",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1788,7 +1788,7 @@
        },
        "elements": [
         {
-         "id": "554b78f",
+         "id": "3fc32fd",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -1806,7 +1806,7 @@
          "elements": []
         },
         {
-         "id": "d699d5e",
+         "id": "c167344",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1838,7 +1838,7 @@
        ]
       },
       {
-       "id": "32ff7c2",
+       "id": "be0fa71",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1889,7 +1889,7 @@
        },
        "elements": [
         {
-         "id": "c7653cc",
+         "id": "d059085",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -1907,7 +1907,7 @@
          "elements": []
         },
         {
-         "id": "8d13d00",
+         "id": "3f85b87",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1939,7 +1939,7 @@
        ]
       },
       {
-       "id": "e730871",
+       "id": "b427545",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1990,7 +1990,7 @@
        },
        "elements": [
         {
-         "id": "9f133ee",
+         "id": "3765e3b",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -2008,7 +2008,7 @@
          "elements": []
         },
         {
-         "id": "bdb1999",
+         "id": "79f67a9",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -2040,7 +2040,7 @@
        ]
       },
       {
-       "id": "6d1e70f",
+       "id": "f991c58",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2091,7 +2091,7 @@
        },
        "elements": [
         {
-         "id": "eb57ca8",
+         "id": "af6fc52",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -2109,7 +2109,7 @@
          "elements": []
         },
         {
-         "id": "63650be",
+         "id": "8d5fc05",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -2141,7 +2141,7 @@
        ]
       },
       {
-       "id": "985f376",
+       "id": "5cf7476",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2192,7 +2192,7 @@
        },
        "elements": [
         {
-         "id": "b69fce9",
+         "id": "9bcb452",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -2210,7 +2210,7 @@
          "elements": []
         },
         {
-         "id": "745a3f7",
+         "id": "176d2d3",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -2242,7 +2242,7 @@
        ]
       },
       {
-       "id": "9a020c5",
+       "id": "6d39610",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2293,7 +2293,7 @@
        },
        "elements": [
         {
-         "id": "ad80268",
+         "id": "488f4c2",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -2311,7 +2311,7 @@
          "elements": []
         },
         {
-         "id": "c9e5113",
+         "id": "93bb591",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -2343,7 +2343,7 @@
        ]
       },
       {
-       "id": "ab556bf",
+       "id": "278c98e",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2394,7 +2394,7 @@
        },
        "elements": [
         {
-         "id": "4065cf7",
+         "id": "f355a10",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -2412,7 +2412,7 @@
          "elements": []
         },
         {
-         "id": "36e8ffd",
+         "id": "9af1654",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -2444,7 +2444,7 @@
        ]
       },
       {
-       "id": "373210d",
+       "id": "cf450b3",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2495,7 +2495,7 @@
        },
        "elements": [
         {
-         "id": "9d2292d",
+         "id": "87342c5",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -2513,7 +2513,7 @@
          "elements": []
         },
         {
-         "id": "c46ef08",
+         "id": "be2e514",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -2545,7 +2545,7 @@
        ]
       },
       {
-       "id": "319a09b",
+       "id": "f66f018",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2596,7 +2596,7 @@
        },
        "elements": [
         {
-         "id": "ca8ed76",
+         "id": "7823c7a",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -2614,7 +2614,7 @@
          "elements": []
         },
         {
-         "id": "34dbbef",
+         "id": "37af415",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -2646,7 +2646,7 @@
        ]
       },
       {
-       "id": "dc9563d",
+       "id": "c6fe3f3",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2697,7 +2697,7 @@
        },
        "elements": [
         {
-         "id": "dc1cdc7",
+         "id": "6312a6c",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -2715,7 +2715,7 @@
          "elements": []
         },
         {
-         "id": "e0de0fc",
+         "id": "35490c7",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -2747,7 +2747,7 @@
        ]
       },
       {
-       "id": "1fa2ccb",
+       "id": "8888cb2",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2798,7 +2798,7 @@
        },
        "elements": [
         {
-         "id": "b82ff8b",
+         "id": "921be28",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -2816,7 +2816,7 @@
          "elements": []
         },
         {
-         "id": "a2ac5a0",
+         "id": "1a4f54d",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -2848,7 +2848,7 @@
        ]
       },
       {
-       "id": "ed8c2c7",
+       "id": "283b60e",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2899,7 +2899,7 @@
        },
        "elements": [
         {
-         "id": "dd463d4",
+         "id": "11efc27",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -2917,7 +2917,7 @@
          "elements": []
         },
         {
-         "id": "baa927e",
+         "id": "1ee42d4",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -2949,7 +2949,7 @@
        ]
       },
       {
-       "id": "da1d687",
+       "id": "e805d62",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -3000,7 +3000,7 @@
        },
        "elements": [
         {
-         "id": "18d68e5",
+         "id": "6a5fea3",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -3018,7 +3018,7 @@
          "elements": []
         },
         {
-         "id": "57c624d",
+         "id": "a604bf3",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -3050,7 +3050,7 @@
        ]
       },
       {
-       "id": "3dd20c3",
+       "id": "e03ea6e",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -3101,7 +3101,7 @@
        },
        "elements": [
         {
-         "id": "5ca1b5f",
+         "id": "c463702",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -3119,7 +3119,7 @@
          "elements": []
         },
         {
-         "id": "e1d503a",
+         "id": "c2cedc0",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -3151,7 +3151,7 @@
        ]
       },
       {
-       "id": "9a525be",
+       "id": "642a617",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -3202,7 +3202,7 @@
        },
        "elements": [
         {
-         "id": "33a1dea",
+         "id": "e120ce5",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -3220,7 +3220,7 @@
          "elements": []
         },
         {
-         "id": "547eb77",
+         "id": "51d9acb",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -3252,7 +3252,7 @@
        ]
       },
       {
-       "id": "30c3e9d",
+       "id": "39ef7ab",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -3303,7 +3303,7 @@
        },
        "elements": [
         {
-         "id": "c16531e",
+         "id": "d1bad5e",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -3321,7 +3321,7 @@
          "elements": []
         },
         {
-         "id": "6b4d786",
+         "id": "1730c35",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -3353,7 +3353,7 @@
        ]
       },
       {
-       "id": "3fc32fd",
+       "id": "ee7c8fd",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -3404,7 +3404,7 @@
        },
        "elements": [
         {
-         "id": "85113b5",
+         "id": "90d5de4",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -3422,7 +3422,7 @@
          "elements": []
         },
         {
-         "id": "3b15545",
+         "id": "40facd5",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -3454,7 +3454,7 @@
        ]
       },
       {
-       "id": "d059085",
+       "id": "7c3f40a",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -3505,7 +3505,7 @@
        },
        "elements": [
         {
-         "id": "c167344",
+         "id": "e103286",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -3523,7 +3523,7 @@
          "elements": []
         },
         {
-         "id": "1dbb888",
+         "id": "270dc4b",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -3555,7 +3555,7 @@
        ]
       },
       {
-       "id": "3765e3b",
+       "id": "430e377",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -3606,7 +3606,7 @@
        },
        "elements": [
         {
-         "id": "3f85b87",
+         "id": "b9d487c",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -3624,7 +3624,7 @@
          "elements": []
         },
         {
-         "id": "be0fa71",
+         "id": "7ee1bd2",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -3656,7 +3656,7 @@
        ]
       },
       {
-       "id": "af6fc52",
+       "id": "3bb0f86",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -3707,7 +3707,7 @@
        },
        "elements": [
         {
-         "id": "79f67a9",
+         "id": "e546601",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -3725,7 +3725,7 @@
          "elements": []
         },
         {
-         "id": "b427545",
+         "id": "e780f5c",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -3755,13 +3755,1225 @@
          "elements": []
         }
        ]
+      },
+      {
+       "id": "b960199",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "Gallery / Photo 31",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_laptop": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_tablet": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_mobile": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "4dba179",
+         "elType": "widget",
+         "widgetType": "image",
+         "isInner": false,
+         "settings": {
+          "image": {
+           "id": 3252,
+           "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/12/tn-great-room-finished.jpg",
+           "alt": "Great room with painted walls and stained wood ceiling",
+           "source": "library"
+          },
+          "image_size": "full",
+          "custom_css": "selector img{width:100%;display:block;border-radius:4px;height:320px;object-fit:cover;}@media (max-width:980px){selector img{height:280px;}}@media (max-width:600px){selector img{height:170px;}}",
+          "_title": "Gallery / Photo 31 / Image"
+         },
+         "elements": []
+        },
+        {
+         "id": "4982dbf",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "isInner": false,
+         "settings": {
+          "editor": "<p>Great room: painted walls, stained ceiling</p>",
+          "text_color": "#B3A99C",
+          "paragraph_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_typography": "custom",
+          "typography_font_family": "Manrope",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 13,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.4,
+           "sizes": []
+          },
+          "custom_css": "selector p:last-child{margin-block-end:0;}",
+          "_title": "Gallery / Photo 31 / Caption"
+         },
+         "elements": []
+        }
+       ]
+      },
+      {
+       "id": "6f524fc",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "Gallery / Photo 32",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_laptop": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_tablet": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_mobile": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "8e9b56d",
+         "elType": "widget",
+         "widgetType": "image",
+         "isInner": false,
+         "settings": {
+          "image": {
+           "id": 3242,
+           "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/12/tn-log-stain-after.jpg",
+           "alt": "Log home after restaining",
+           "source": "library"
+          },
+          "image_size": "full",
+          "custom_css": "selector img{width:100%;display:block;border-radius:4px;height:320px;object-fit:cover;}@media (max-width:980px){selector img{height:280px;}}@media (max-width:600px){selector img{height:170px;}}",
+          "_title": "Gallery / Photo 32 / Image"
+         },
+         "elements": []
+        },
+        {
+         "id": "4674673",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "isInner": false,
+         "settings": {
+          "editor": "<p>Log home after restaining</p>",
+          "text_color": "#B3A99C",
+          "paragraph_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_typography": "custom",
+          "typography_font_family": "Manrope",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 13,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.4,
+           "sizes": []
+          },
+          "custom_css": "selector p:last-child{margin-block-end:0;}",
+          "_title": "Gallery / Photo 32 / Caption"
+         },
+         "elements": []
+        }
+       ]
+      },
+      {
+       "id": "eed258f",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "Gallery / Photo 33",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_laptop": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_tablet": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_mobile": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "3894503",
+         "elType": "widget",
+         "widgetType": "image",
+         "isInner": false,
+         "settings": {
+          "image": {
+           "id": 3240,
+           "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/12/tn-ext-after-3.jpg",
+           "alt": "Exterior after repaint",
+           "source": "library"
+          },
+          "image_size": "full",
+          "custom_css": "selector img{width:100%;display:block;border-radius:4px;height:320px;object-fit:cover;}@media (max-width:980px){selector img{height:280px;}}@media (max-width:600px){selector img{height:170px;}}",
+          "_title": "Gallery / Photo 33 / Image"
+         },
+         "elements": []
+        },
+        {
+         "id": "992e3a2",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "isInner": false,
+         "settings": {
+          "editor": "<p>Exterior repaint</p>",
+          "text_color": "#B3A99C",
+          "paragraph_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_typography": "custom",
+          "typography_font_family": "Manrope",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 13,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.4,
+           "sizes": []
+          },
+          "custom_css": "selector p:last-child{margin-block-end:0;}",
+          "_title": "Gallery / Photo 33 / Caption"
+         },
+         "elements": []
+        }
+       ]
+      },
+      {
+       "id": "7c555cb",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "Gallery / Photo 34",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_laptop": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_tablet": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_mobile": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "7c066c6",
+         "elType": "widget",
+         "widgetType": "image",
+         "isInner": false,
+         "settings": {
+          "image": {
+           "id": 3256,
+           "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/12/tn-log-home-stained-2.jpg",
+           "alt": "Restained log home",
+           "source": "library"
+          },
+          "image_size": "full",
+          "custom_css": "selector img{width:100%;display:block;border-radius:4px;height:320px;object-fit:cover;}@media (max-width:980px){selector img{height:280px;}}@media (max-width:600px){selector img{height:170px;}}",
+          "_title": "Gallery / Photo 34 / Image"
+         },
+         "elements": []
+        },
+        {
+         "id": "c89aa45",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "isInner": false,
+         "settings": {
+          "editor": "<p>Restained log home</p>",
+          "text_color": "#B3A99C",
+          "paragraph_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_typography": "custom",
+          "typography_font_family": "Manrope",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 13,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.4,
+           "sizes": []
+          },
+          "custom_css": "selector p:last-child{margin-block-end:0;}",
+          "_title": "Gallery / Photo 34 / Caption"
+         },
+         "elements": []
+        }
+       ]
+      },
+      {
+       "id": "6cfa186",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "Gallery / Photo 35",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_laptop": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_tablet": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_mobile": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "859a5eb",
+         "elType": "widget",
+         "widgetType": "image",
+         "isInner": false,
+         "settings": {
+          "image": {
+           "id": 3238,
+           "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/12/tn-townhomes-repaint.jpg",
+           "alt": "Townhome exterior repaint in winter",
+           "source": "library"
+          },
+          "image_size": "full",
+          "custom_css": "selector img{width:100%;display:block;border-radius:4px;height:320px;object-fit:cover;}@media (max-width:980px){selector img{height:280px;}}@media (max-width:600px){selector img{height:170px;}}",
+          "_title": "Gallery / Photo 35 / Image"
+         },
+         "elements": []
+        },
+        {
+         "id": "eb2dcfa",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "isInner": false,
+         "settings": {
+          "editor": "<p>Townhome repaint</p>",
+          "text_color": "#B3A99C",
+          "paragraph_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_typography": "custom",
+          "typography_font_family": "Manrope",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 13,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.4,
+           "sizes": []
+          },
+          "custom_css": "selector p:last-child{margin-block-end:0;}",
+          "_title": "Gallery / Photo 35 / Caption"
+         },
+         "elements": []
+        }
+       ]
+      },
+      {
+       "id": "5f07711",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "Gallery / Photo 36",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_laptop": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_tablet": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_mobile": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "c47da86",
+         "elType": "widget",
+         "widgetType": "image",
+         "isInner": false,
+         "settings": {
+          "image": {
+           "id": 3248,
+           "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/12/tn-chinking-tall-windows.jpg",
+           "alt": "Chinked log home with tall windows",
+           "source": "library"
+          },
+          "image_size": "full",
+          "custom_css": "selector img{width:100%;display:block;border-radius:4px;height:320px;object-fit:cover;}@media (max-width:980px){selector img{height:280px;}}@media (max-width:600px){selector img{height:170px;}}",
+          "_title": "Gallery / Photo 36 / Image"
+         },
+         "elements": []
+        },
+        {
+         "id": "458ce41",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "isInner": false,
+         "settings": {
+          "editor": "<p>Chinking and restain</p>",
+          "text_color": "#B3A99C",
+          "paragraph_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_typography": "custom",
+          "typography_font_family": "Manrope",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 13,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.4,
+           "sizes": []
+          },
+          "custom_css": "selector p:last-child{margin-block-end:0;}",
+          "_title": "Gallery / Photo 36 / Caption"
+         },
+         "elements": []
+        }
+       ]
+      },
+      {
+       "id": "80c313a",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "Gallery / Photo 37",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_laptop": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_tablet": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_mobile": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "b11cd71",
+         "elType": "widget",
+         "widgetType": "image",
+         "isInner": false,
+         "settings": {
+          "image": {
+           "id": 3251,
+           "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/12/tn-great-room-stair.jpg",
+           "alt": "Painted stairwell under a dark stained ceiling",
+           "source": "library"
+          },
+          "image_size": "full",
+          "custom_css": "selector img{width:100%;display:block;border-radius:4px;height:320px;object-fit:cover;}@media (max-width:980px){selector img{height:280px;}}@media (max-width:600px){selector img{height:170px;}}",
+          "_title": "Gallery / Photo 37 / Image"
+         },
+         "elements": []
+        },
+        {
+         "id": "cd085c5",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "isInner": false,
+         "settings": {
+          "editor": "<p>Painted stairwell, stained ceiling</p>",
+          "text_color": "#B3A99C",
+          "paragraph_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_typography": "custom",
+          "typography_font_family": "Manrope",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 13,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.4,
+           "sizes": []
+          },
+          "custom_css": "selector p:last-child{margin-block-end:0;}",
+          "_title": "Gallery / Photo 37 / Caption"
+         },
+         "elements": []
+        }
+       ]
+      },
+      {
+       "id": "ab4ab5a",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "Gallery / Photo 38",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_laptop": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_tablet": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_mobile": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "ff642b5",
+         "elType": "widget",
+         "widgetType": "image",
+         "isInner": false,
+         "settings": {
+          "image": {
+           "id": 3247,
+           "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/12/tn-chinking-log-wall.jpg",
+           "alt": "Log wall with new white chinking",
+           "source": "library"
+          },
+          "image_size": "full",
+          "custom_css": "selector img{width:100%;display:block;border-radius:4px;height:320px;object-fit:cover;}@media (max-width:980px){selector img{height:280px;}}@media (max-width:600px){selector img{height:170px;}}",
+          "_title": "Gallery / Photo 38 / Image"
+         },
+         "elements": []
+        },
+        {
+         "id": "9f1bbae",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "isInner": false,
+         "settings": {
+          "editor": "<p>New white chinking</p>",
+          "text_color": "#B3A99C",
+          "paragraph_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_typography": "custom",
+          "typography_font_family": "Manrope",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 13,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.4,
+           "sizes": []
+          },
+          "custom_css": "selector p:last-child{margin-block-end:0;}",
+          "_title": "Gallery / Photo 38 / Caption"
+         },
+         "elements": []
+        }
+       ]
+      },
+      {
+       "id": "f0f3224",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "Gallery / Photo 39",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_laptop": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_tablet": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_mobile": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "8b57af6",
+         "elType": "widget",
+         "widgetType": "image",
+         "isInner": false,
+         "settings": {
+          "image": {
+           "id": 3253,
+           "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/12/tn-masking-great-room-windows.jpg",
+           "alt": "Great room windows masked before painting",
+           "source": "library"
+          },
+          "image_size": "full",
+          "custom_css": "selector img{width:100%;display:block;border-radius:4px;height:320px;object-fit:cover;}@media (max-width:980px){selector img{height:280px;}}@media (max-width:600px){selector img{height:170px;}}",
+          "_title": "Gallery / Photo 39 / Image"
+         },
+         "elements": []
+        },
+        {
+         "id": "277dd1c",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "isInner": false,
+         "settings": {
+          "editor": "<p>Windows masked before painting</p>",
+          "text_color": "#B3A99C",
+          "paragraph_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_typography": "custom",
+          "typography_font_family": "Manrope",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 13,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.4,
+           "sizes": []
+          },
+          "custom_css": "selector p:last-child{margin-block-end:0;}",
+          "_title": "Gallery / Photo 39 / Caption"
+         },
+         "elements": []
+        }
+       ]
+      },
+      {
+       "id": "cd328e8",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "Gallery / Photo 40",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_laptop": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_tablet": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_mobile": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "f59d756",
+         "elType": "widget",
+         "widgetType": "image",
+         "isInner": false,
+         "settings": {
+          "image": {
+           "id": 3246,
+           "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/12/tn-blasting-two-crew.jpg",
+           "alt": "Two crew members media blasting a log home",
+           "source": "library"
+          },
+          "image_size": "full",
+          "custom_css": "selector img{width:100%;display:block;border-radius:4px;height:320px;object-fit:cover;}@media (max-width:980px){selector img{height:280px;}}@media (max-width:600px){selector img{height:170px;}}",
+          "_title": "Gallery / Photo 40 / Image"
+         },
+         "elements": []
+        },
+        {
+         "id": "46079a2",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "isInner": false,
+         "settings": {
+          "editor": "<p>Media blasting</p>",
+          "text_color": "#B3A99C",
+          "paragraph_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_typography": "custom",
+          "typography_font_family": "Manrope",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 13,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.4,
+           "sizes": []
+          },
+          "custom_css": "selector p:last-child{margin-block-end:0;}",
+          "_title": "Gallery / Photo 40 / Caption"
+         },
+         "elements": []
+        }
+       ]
+      },
+      {
+       "id": "d18caf1",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "Gallery / Photo 41",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_laptop": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_tablet": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_mobile": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "4208c76",
+         "elType": "widget",
+         "widgetType": "image",
+         "isInner": false,
+         "settings": {
+          "image": {
+           "id": 3255,
+           "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/12/tn-drywall-repair-great-room.jpg",
+           "alt": "Great room drywall repair in progress",
+           "source": "library"
+          },
+          "image_size": "full",
+          "custom_css": "selector img{width:100%;display:block;border-radius:4px;height:320px;object-fit:cover;}@media (max-width:980px){selector img{height:280px;}}@media (max-width:600px){selector img{height:170px;}}",
+          "_title": "Gallery / Photo 41 / Image"
+         },
+         "elements": []
+        },
+        {
+         "id": "2da8886",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "isInner": false,
+         "settings": {
+          "editor": "<p>Drywall repair in progress</p>",
+          "text_color": "#B3A99C",
+          "paragraph_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_typography": "custom",
+          "typography_font_family": "Manrope",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 13,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.4,
+           "sizes": []
+          },
+          "custom_css": "selector p:last-child{margin-block-end:0;}",
+          "_title": "Gallery / Photo 41 / Caption"
+         },
+         "elements": []
+        }
+       ]
+      },
+      {
+       "id": "c6fd8e2",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "Gallery / Photo 42",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_laptop": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_tablet": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "flex_gap_mobile": {
+         "column": "10",
+         "row": "10",
+         "isLinked": true,
+         "unit": "px",
+         "size": 10
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "242d773",
+         "elType": "widget",
+         "widgetType": "image",
+         "isInner": false,
+         "settings": {
+          "image": {
+           "id": 3244,
+           "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/12/tn-blasting-log-gable.jpg",
+           "alt": "Log gable during media blasting",
+           "source": "library"
+          },
+          "image_size": "full",
+          "custom_css": "selector img{width:100%;display:block;border-radius:4px;height:320px;object-fit:cover;}@media (max-width:980px){selector img{height:280px;}}@media (max-width:600px){selector img{height:170px;}}",
+          "_title": "Gallery / Photo 42 / Image"
+         },
+         "elements": []
+        },
+        {
+         "id": "6a9b82c",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "isInner": false,
+         "settings": {
+          "editor": "<p>Log gable mid-blast</p>",
+          "text_color": "#B3A99C",
+          "paragraph_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_typography": "custom",
+          "typography_font_family": "Manrope",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 13,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.4,
+           "sizes": []
+          },
+          "custom_css": "selector p:last-child{margin-block-end:0;}",
+          "_title": "Gallery / Photo 42 / Caption"
+         },
+         "elements": []
+        }
+       ]
       }
      ]
     }
    ]
   },
   {
-   "id": "6312a6c",
+   "id": "f9e646d",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -3839,7 +5051,7 @@
    },
    "elements": [
     {
-     "id": "f66f018",
+     "id": "f551700",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -3946,7 +5158,7 @@
      },
      "elements": [
       {
-       "id": "be2e514",
+       "id": "17cef7b",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -3997,7 +5209,7 @@
        },
        "elements": [
         {
-         "id": "87342c5",
+         "id": "7d8aa70",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -4047,7 +5259,7 @@
        ]
       },
       {
-       "id": "37af415",
+       "id": "b5eff5d",
        "elType": "widget",
        "widgetType": "icon-list",
        "isInner": false,
@@ -4061,7 +5273,7 @@
         "text_color_hover": "#D9A66B",
         "icon_list": [
          {
-          "_id": "cf450b3",
+          "_id": "9c01dd1",
           "text": "Read our client reviews",
           "link": {
            "url": "/reviews/",
@@ -4074,7 +5286,7 @@
           }
          },
          {
-          "_id": "7823c7a",
+          "_id": "3516f92",
           "text": "See our core values",
           "link": {
            "url": "/core-values/",
@@ -4118,7 +5330,7 @@
    ]
   },
   {
-   "id": "1ee42d4",
+   "id": "75f71bd",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -4214,7 +5426,7 @@
    },
    "elements": [
     {
-     "id": "11efc27",
+     "id": "6d7f847",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -4266,7 +5478,7 @@
      },
      "elements": [
       {
-       "id": "35490c7",
+       "id": "b25ff7a",
        "elType": "widget",
        "widgetType": "heading",
        "isInner": false,
@@ -4315,7 +5527,7 @@
        "elements": []
       },
       {
-       "id": "c6fe3f3",
+       "id": "da19716",
        "elType": "widget",
        "widgetType": "text-editor",
        "isInner": false,
@@ -4346,7 +5558,7 @@
        "elements": []
       },
       {
-       "id": "8888cb2",
+       "id": "cd37cd9",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -4400,7 +5612,7 @@
        },
        "elements": [
         {
-         "id": "921be28",
+         "id": "54cb95a",
          "elType": "widget",
          "widgetType": "button",
          "isInner": false,
@@ -4452,7 +5664,7 @@
          "elements": []
         },
         {
-         "id": "1a4f54d",
+         "id": "598079b",
          "elType": "widget",
          "widgetType": "button",
          "isInner": false,

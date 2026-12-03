@@ -443,3 +443,11 @@ Container `Seasonal Offer`: change the H2 to **Talk to us about your project** a
 - Log page strip: the dark restain replaces the crew photo.
 - Our Work gallery is now 30 photos (15 painting, 15 staining, alternating).
 - Missing from the upload: the "after" photo for the exterior before shot IMG_8760 (uploaded as tn-ext-before-2, not yet used) and the cabinet masking shots. File numbers 8757, 8759 and 8762–8765 were skipped.
+
+## Dec 3 desktop photos (IMG_8772–8790, media 3238–3256)
+- Homepage hero slides: the great room (painted walls, stained ceiling) first, then the log home, then the painted vaulted room. The wood great-room stock photo is dropped.
+- Exterior: a second before/after (ba2). Log page: a restain before/after (8775 to 8776), plus the composites as "More before & afters".
+- Chinking: about photo plus a 3-photo strip. Media Blasting: rotating hero with the blasting crew, plus an "On the job" strip.
+- Specialty: "Drywall repair & texture matching" strip. Interior strip: the masked great-room windows.
+- Commercial: Lionshead beams as the hero, the townhome repaint tile, and a Lionshead lead in the photo band. For Builders: Lionshead tile and photo-band lead, plus the masked windows for Punch list.
+- Our Work gallery is now 42 photos (21 painting, 21 staining).

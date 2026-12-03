@@ -203,13 +203,15 @@ PREP_STEPS = [
 
 
 def service(slug, crumb, title_html, intro, photo, about_h2, about, bullets, quote_=None, steps_=None,
-            steps_h2="<b>How we</b> work", more=None, faqs=None, about_photo=None):
+            steps_h2="<b>How we</b> work", more=None, faqs=None, about_photo=None, strip=None):
     others = [x for x in (PAINTING if crumb == "Fine Painting" else STAINING) if x[1] != "/%s/" % slug]
     blocks = [page_hero("Page Header", crumb, title_html, intro, photo),
               prose("About", about_h2, about, bullets, photo=about_photo),
               steps("Process", steps_h2, steps_ or PREP_STEPS)]
     if more:
         blocks.append(more)
+    if strip:
+        blocks.append(photo_strip("Photo Strip", *strip))
     if quote_:
         blocks.append(quote("Client Quote", *quote_))
     if faqs:
@@ -350,7 +352,7 @@ def winter_banner(name="Winter Offer"):
 
 def service_v2(slug, crumb, title_html, intro, photo, about_h2, about, bullets=None, about_photo=None,
                cards_=None, steps_=None, strip=None, ba=None, ba_composites=None, reviews=None, faqs=None,
-               winter=False):
+               winter=False, ba2=None):
     """Interior / exterior / log page layout requested by Blake (Markup #17–#22)."""
     others = [x for x in (PAINTING if crumb == "Fine Painting" else STAINING) if x[1] != "/%s/" % slug]
     blocks = [page_hero("Page Header", crumb, title_html, intro, photo),
@@ -360,6 +362,8 @@ def service_v2(slug, crumb, title_html, intro, photo, about_h2, about, bullets=N
     blocks.append(steps("Process", "<b>How we</b> work", steps_))
     if ba:
         blocks.append(before_after("Before After", *ba))
+    if ba2:
+        blocks.append(before_after("Before After 2", *ba2))
     if ba_composites:
         blocks.append(photo_strip("Before After", *ba_composites, bg=CHARRED, natural=True))
     if strip:
@@ -414,10 +418,13 @@ def photo_tiles(name, h2_html, items, bg=CHARRED):
         bg=bg, gap=(48, 44, 40, 32))
 
 
-def photo_band(name, keys, lead_placeholder=None):
+def photo_band(name, keys, lead_placeholder=None, lead_key=None):
     """Wide strip of photos. lead_placeholder = caption for a larger first slot awaiting a client photo."""
     cells = []
-    if lead_placeholder:
+    if lead_key:
+        cells.append(img(name + " / Lead", lead_key, (360, 320, 240), _css_classes="tn-band-lead"))
+        lead_placeholder = True
+    elif lead_placeholder:
         cells.append(photo_slot(name + " / Lead", "#3A281B", (360, 320, 260, 240),
                                 "Photo: " + lead_placeholder + " (coming)", css_classes="tn-photo tn-band-lead"))
     cells += [img("%s / Photo %d" % (name, i + 1), k, (360, 320, 240)) for i, k in enumerate(keys)]
@@ -528,7 +535,7 @@ def pages():
             ("tn-stairwell-tg-ceiling", "Stairwell under a tongue-and-groove ceiling"),
             ("tn-accent-wall", "Deep plum accent wall"),
             ("tn-cabinets-painted-kitchen", "Painted kitchen cabinets"),
-            ("tn-doors", "Painted interior doors")]),
+            ("tn-masking-great-room-windows", "Windows masked before painting")]),
         reviews=("cathy", "karen"),
         faqs=[
             ("How long does an interior painting project take?",
@@ -583,6 +590,8 @@ def pages():
                 ("Clean up &amp; walk through", "Masking comes off, the site is cleaned and we walk the finished work with you.")],
         ba=("<b>Before</b> &amp; after", "tn-ext-before", "tn-ext-after",
             "A dated exterior refreshed with clean white siding, navy shutters and a matching garage door."),
+        ba2=("<b>Another</b> before &amp; after", "tn-ext-before-3", "tn-ext-after-3",
+             "Faded siding and trim brought back with a fresh, even finish."),
         strip=("<b>Recent</b> exterior work", [
             ("tn-ext-gray-garage", "Dark gray repaint with black garage doors"),
             ("tn-ext-after-front", "White and navy front elevation"),
@@ -616,6 +625,10 @@ def pages():
         ["Trim, doors and built-ins", "Stairs and railings in custom colors", "Accent walls",
          "Staining and clear finishes on beams, ceilings and paneling", "Interior log walls"],
         about_photo=("#33261C", "Photo: painted cabinets", "tn-cabinets-painted-kitchen"),
+        strip=("<b>Drywall repair</b> &amp; texture matching", [
+            ("tn-drywall-repair-great-room", "Great room walls patched and prepped"),
+            ("tn-drywall-repair-stair", "Repairs sanded smooth before paint"),
+            ("tn-great-room-stair", "The finished stairwell")]),
         steps_=[("Walkthrough &amp; samples", "We look at the work with you, talk through colors and sheens, and put "
                  "samples on your own wood so you see the real result before we start."),
                 ("Protect", "Floors, furniture and fixtures are covered, and dust is kept to a minimum."),
@@ -630,7 +643,7 @@ def pages():
     P["commercial-hoa"] = page("TN commercial-hoa", [
         page_hero("Page Header", "Fine Painting", "Commercial &amp; HOA",
                   "Painting and staining for lodges, condominiums, HOAs and commercial buildings, scheduled around "
-                  "the people who use them.", ("#3A281B", "Photo: hotel beams (coming)", None)),
+                  "the people who use them.", ("#3A281B", "Photo: Lionshead timber beams", "tn-lionshead-beams")),
         trust_strip(),
         prose("About", "<b>Planned</b> around your residents and guests",
               ["Commercial and association work comes with schedules, budgets and boards to answer to. We give you "
@@ -643,7 +656,7 @@ def pages():
                "Written scope and estimate for board approval"]),
         photo_tiles("What We Handle", "<b>What</b> we handle", [
             ("Log &amp; timber lodge restains", "tn-log-home-restained"),
-            ("Exterior repaints", "tn-ext-gray-repaint"),
+            ("Exterior repaints", "tn-townhomes-repaint"),
             ("Hallways, lobbies &amp; common areas", "tn-stairwell"),
             ("Decks, railings &amp; balconies", "tn-covered-deck-log-rail"),
             ("Chinking &amp; sealing on log buildings", "tn-log-cabin-chinked"),
@@ -670,8 +683,8 @@ def pages():
              "and finished to the manufacturer's specifications."),
             ("Daily cleanup &amp; walkthrough", "Areas are cleaned and reopened each day, and we walk the finished work "
              "with your manager or board.")]),
-        photo_band("On The Job", ["tn-timber-frame-construction", "tn-crew-log-wall", "tn-masking-log-windows",
-                                  "tn-masking-commercial-interior"]),
+        photo_band("On The Job", ["tn-crew-log-wall", "tn-masking-log-windows", "tn-masking-commercial-interior"],
+                   lead_key="tn-lionshead-beams-2"),
         featured_project("Featured Project", "Colorado Mountain College: hallway repaint",
                          "Hallways repainted around the school's class schedule, with work areas cleaned and reopened "
                          "daily.", "Commercial · Interior painting"),
@@ -717,7 +730,9 @@ def pages():
                 ("Prepare", "Media blasting, cleaning, brightening and sanding take the logs back to clean wood."),
                 ("Stain &amp; seal", "Preservative, stain and topcoat applied to the manufacturer's specifications."),
                 ("Maintain", "We tell you honestly when the next maintenance coat is due.")],
-        ba_composites=("<b>Before</b> &amp; after", [
+        ba=("<b>Restain</b> before &amp; after", "tn-log-stain-before", "tn-log-stain-after",
+            "Sun-faded logs cleaned, prepped and restained to a rich, even finish."),
+        ba_composites=("<b>More</b> before &amp; afters", [
             ("tn-log-before-after-1", "Weathered logs brought back to a rich, even finish"),
             ("tn-log-before-after-2", "Gray, faded logs restained and sealed")]),
         strip=("<b>Recent</b> log &amp; timber work", [
@@ -754,6 +769,10 @@ def pages():
         ["Finding air leaks, including with thermal imaging", "Rodent-proofing with copper wool",
          "New chinking and repair of failed chinking", "Sealing upward-facing checks",
          "Perma-Chink and Sashco Log Jam products"],
+        about_photo=("#33261C", "Photo: chinking", "tn-chinking-log-wall"),
+        strip=("<b>Recent</b> chinking work", [("tn-chinking-tall-windows", "Chinked log home with tall windows"),
+                                              ("tn-chinking-log-wall", "New white chinking on a log wall"),
+                                              ("tn-log-home-dark-stain", "Dark restain with fresh chinking")]),
         steps_=[("Inspect", "We walk the home with you and use thermal imaging to find where air is getting in. We check "
                  "existing chinking, gaps around windows and doors, and upward-facing checks in the logs."),
                 ("Prepare the joints", "Failed or loose chinking is removed and joints are cleaned. Backer rod is "
@@ -834,7 +853,7 @@ def pages():
         "media-blasting", "Log &amp; Timber Staining", "<b>Media</b> blasting",
         "The best way to take a log home back to clean, bright wood before it's restained.",
         ("#33261C", "Photo: media blasting a log wall",
-         ["tn-media-blasting-log-wall", "tn-log-before-after-1", "tn-log-before-after-2"]),
+         ["tn-blasting-two-crew", "tn-media-blasting-log-wall", "tn-blasting-crew-ladder"]),
         "<b>Back to</b> clean wood",
         ["Old, damaged finishes have to come off before a new one can last. Media blasting strips them away "
          "and opens up the wood so new stain penetrates and bonds.",
@@ -842,6 +861,10 @@ def pages():
          "we clean up completely when we're done."],
         ["Removing failed stains and finishes", "Opening up weathered wood before restaining",
          "Full protection of windows, doors and interiors", "Followed by staining and sealing"],
+        strip=("<b>On</b> the job", [("tn-blasting-crew-ladder", "Blasting a log wall down to clean wood"),
+                                    ("tn-blasting-log-gable", "Gable end mid-blast"),
+                                    ("tn-blasting-masked-shrubs", "Landscaping covered and protected"),
+                                    ("tn-log-before-after-1", "The finished result after restaining")]),
         steps_=[("Seal &amp; protect", "Windows, doors, vents and landscaping are covered and sealed, and the interior is "
                  "protected so nothing gets inside."),
                 ("Blast", "The old, failing finish is removed down to clean, bare wood."),
@@ -867,7 +890,13 @@ def pages():
                 ("tn-doors", "Painted interior doors"),
                 ("tn-stairwell-tg-ceiling", "Stairwell under a tongue-and-groove ceiling"),
                 ("tn-cabinets-painted-kitchen", "Painted kitchen cabinets"),
-                ("tn-masking-commercial-interior", "Full masking before painting")]
+                ("tn-masking-commercial-interior", "Full masking before painting"),
+                ("tn-great-room-finished", "Great room: painted walls, stained ceiling"),
+                ("tn-ext-after-3", "Exterior repaint"),
+                ("tn-townhomes-repaint", "Townhome repaint"),
+                ("tn-great-room-stair", "Painted stairwell, stained ceiling"),
+                ("tn-masking-great-room-windows", "Windows masked before painting"),
+                ("tn-drywall-repair-great-room", "Drywall repair in progress")]
     staining = [("tn-log-home-winter", "Log home restain"),
                 ("tn-log-home-restained", "Large log home after restaining"),
                 ("tn-log-home-stained-exterior", "Log home and wraparound deck"),
@@ -882,7 +911,13 @@ def pages():
                 ("tn-log-wall-long", "Long log wall, freshly stained"),
                 ("tn-log-home-railings", "Log home and railings restained"),
                 ("tn-log-garage-stained", "Stained log garage"),
-                ("tn-log-interior-entry", "Clear-coated log entry")]
+                ("tn-log-interior-entry", "Clear-coated log entry"),
+                ("tn-log-stain-after", "Log home after restaining"),
+                ("tn-log-home-stained-2", "Restained log home"),
+                ("tn-chinking-tall-windows", "Chinking and restain"),
+                ("tn-chinking-log-wall", "New white chinking"),
+                ("tn-blasting-two-crew", "Media blasting"),
+                ("tn-blasting-log-gable", "Log gable mid-blast")]
     order = [x for pair in zip(painting, staining) for x in pair]
     tiles = [container("Gallery / Photo %d" % (i + 1), [
         img("Gallery / Photo %d / Image" % (i + 1), key, (320, 280, 170)),
@@ -1000,11 +1035,11 @@ def pages():
                "Work sequenced around other trades"]),
         photo_tiles("What We Handle", "<b>What we handle</b> on new construction", [
             ("New log &amp; timber staining", "tn-log-home-restained"),
-            ("Commercial &amp; lodging", None),
+            ("Commercial &amp; lodging", "tn-lionshead-beams"),
             ("Interior painting", "tn-ceiling-smooth-beams"),
             ("Exterior paint &amp; stain", "tn-ext-gray-repaint"),
             ("Chinking &amp; check sealing", "tn-log-cabin-chinked"),
-            ("Punch list &amp; protection", "tn-masking-log-windows")]),
+            ("Punch list &amp; protection", "tn-masking-great-room-windows")]),
         cards("Why Builders Choose Us", "<b>Why builders</b> work with us", [
             ("calendar-check-light", "We keep your schedule",
              "We plan around the other trades and keep your superintendent updated."),
@@ -1028,7 +1063,7 @@ def pages():
              "timeline."),
             ("Punch list &amp; closeout", "We walk the job, finish every item, and leave it ready for your client.")]),
         photo_band("On The Job", ["tn-timber-frame-construction", "tn-crew-log-wall", "tn-media-blasting-log-wall",
-                                  "tn-masking-log-windows"], lead_placeholder="hotel beams"),
+                                  "tn-masking-log-windows"], lead_key="tn-lionshead-beams-2"),
         review_carousel("Testimonials", ["david", "hervey"], "<b>What</b> builders say"),
         faq("FAQ", [
             ("Do you provide a certificate of insurance and W-9?", "Yes, on request, before we start."),

@@ -4,7 +4,7 @@
  "type": "page",
  "content": [
   {
-   "id": "321ba4c",
+   "id": "adcd0c9",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -82,7 +82,7 @@
    },
    "elements": [
     {
-     "id": "8d70f3e",
+     "id": "8b8b7da",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -189,7 +189,7 @@
      },
      "elements": [
       {
-       "id": "19662f3",
+       "id": "eba6f47",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -241,7 +241,7 @@
        },
        "elements": [
         {
-         "id": "515e973",
+         "id": "b53c952",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -272,7 +272,7 @@
          "elements": []
         },
         {
-         "id": "8d02487",
+         "id": "b941c30",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -320,7 +320,7 @@
          "elements": []
         },
         {
-         "id": "f21d59b",
+         "id": "924b46c",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -365,7 +365,7 @@
          "elements": []
         },
         {
-         "id": "5006b2b",
+         "id": "d40e949",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -418,7 +418,7 @@
          },
          "elements": [
           {
-           "id": "63b8750",
+           "id": "be9b41b",
            "elType": "widget",
            "widgetType": "button",
            "isInner": false,
@@ -470,7 +470,7 @@
            "elements": []
           },
           {
-           "id": "e6c6216",
+           "id": "9842f8b",
            "elType": "widget",
            "widgetType": "button",
            "isInner": false,
@@ -539,7 +539,7 @@
        ]
       },
       {
-       "id": "b4c2cc1",
+       "id": "5c716f5",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -590,16 +590,16 @@
         "background_background": "slideshow",
         "background_slideshow_gallery": [
          {
+          "id": 3246,
+          "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/12/tn-blasting-two-crew.jpg"
+         },
+         {
           "id": 2748,
           "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-media-blasting-log-wall.jpg"
          },
          {
-          "id": 2841,
-          "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-log-before-after-1.jpg"
-         },
-         {
-          "id": 2842,
-          "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-log-before-after-2.jpg"
+          "id": 3243,
+          "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/12/tn-blasting-crew-ladder.jpg"
          }
         ],
         "background_slideshow_loop": "yes",
@@ -611,7 +611,7 @@
         "background_slideshow_lazyload": "",
         "background_color": "#33261C",
         "css_classes": "tn-photo",
-        "_attributes": "role|img\naria-label|Crew media blasting a log wall / Log home before and after restaining / Log home before and after restaining",
+        "_attributes": "role|img\naria-label|Two crew members media blasting a log home / Crew media blasting a log wall / Crew media blasting a log wall",
         "min_height": {
          "unit": "px",
          "size": 480,
@@ -640,7 +640,7 @@
    ]
   },
   {
-   "id": "875371c",
+   "id": "616438f",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -718,7 +718,7 @@
    },
    "elements": [
     {
-     "id": "d1453db",
+     "id": "8d3e7a2",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -825,7 +825,7 @@
      },
      "elements": [
       {
-       "id": "6dbe75b",
+       "id": "95bed1d",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -876,7 +876,7 @@
        },
        "elements": [
         {
-         "id": "1592fd5",
+         "id": "2739508",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -924,7 +924,7 @@
          "elements": []
         },
         {
-         "id": "8b0dc70",
+         "id": "ea61785",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -956,7 +956,7 @@
        ]
       },
       {
-       "id": "e625fe9",
+       "id": "633996d",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1049,7 +1049,7 @@
        },
        "elements": [
         {
-         "id": "50fc7f1",
+         "id": "a8885a6",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1080,7 +1080,7 @@
          "elements": []
         },
         {
-         "id": "df176b3",
+         "id": "927761f",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1117,7 +1117,7 @@
    ]
   },
   {
-   "id": "b941c30",
+   "id": "fceddc6",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -1195,7 +1195,7 @@
    },
    "elements": [
     {
-     "id": "c8d92d9",
+     "id": "b16b28b",
      "elType": "widget",
      "widgetType": "heading",
      "isInner": false,
@@ -1243,7 +1243,7 @@
      "elements": []
     },
     {
-     "id": "b53c952",
+     "id": "2b3aafe",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -1350,7 +1350,7 @@
      },
      "elements": [
       {
-       "id": "9325ae9",
+       "id": "3e608e3",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1401,7 +1401,7 @@
        },
        "elements": [
         {
-         "id": "42e03ce",
+         "id": "b91a562",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1427,7 +1427,7 @@
          "elements": []
         },
         {
-         "id": "6e1736f",
+         "id": "66f0a1e",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1453,7 +1453,7 @@
          "elements": []
         },
         {
-         "id": "560cee0",
+         "id": "6c2e282",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1485,7 +1485,7 @@
        ]
       },
       {
-       "id": "5dd75f6",
+       "id": "dc451cc",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1536,7 +1536,7 @@
        },
        "elements": [
         {
-         "id": "e79d81c",
+         "id": "23fc42e",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1562,7 +1562,7 @@
          "elements": []
         },
         {
-         "id": "cb6de8f",
+         "id": "9fe20a2",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1588,7 +1588,7 @@
          "elements": []
         },
         {
-         "id": "76618c3",
+         "id": "ed0e4de",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1620,7 +1620,7 @@
        ]
       },
       {
-       "id": "e09fe29",
+       "id": "ef1cb9d",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1671,7 +1671,7 @@
        },
        "elements": [
         {
-         "id": "47e2214",
+         "id": "3ca20ba",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1697,7 +1697,7 @@
          "elements": []
         },
         {
-         "id": "a4ed1f6",
+         "id": "d263064",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1723,7 +1723,7 @@
          "elements": []
         },
         {
-         "id": "1ddf3e1",
+         "id": "51eadf9",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1755,7 +1755,7 @@
        ]
       },
       {
-       "id": "c9d3fbd",
+       "id": "72010d6",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1806,7 +1806,7 @@
        },
        "elements": [
         {
-         "id": "792e086",
+         "id": "972a8bd",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1832,7 +1832,7 @@
          "elements": []
         },
         {
-         "id": "ece937e",
+         "id": "954241c",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -1858,7 +1858,7 @@
          "elements": []
         },
         {
-         "id": "2086a15",
+         "id": "ee49078",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1894,7 +1894,648 @@
    ]
   },
   {
-   "id": "d40e949",
+   "id": "ec7ef9e",
+   "elType": "container",
+   "isInner": false,
+   "settings": {
+    "_title": "Photo Strip",
+    "content_width": "boxed",
+    "flex_direction": "column",
+    "flex_gap": {
+     "column": "48",
+     "row": "48",
+     "isLinked": true,
+     "unit": "px",
+     "size": 48
+    },
+    "flex_gap_laptop": {
+     "column": "44",
+     "row": "44",
+     "isLinked": true,
+     "unit": "px",
+     "size": 44
+    },
+    "flex_gap_tablet": {
+     "column": "40",
+     "row": "40",
+     "isLinked": true,
+     "unit": "px",
+     "size": 40
+    },
+    "flex_gap_mobile": {
+     "column": "32",
+     "row": "32",
+     "isLinked": true,
+     "unit": "px",
+     "size": 32
+    },
+    "boxed_width": {
+     "unit": "px",
+     "size": 1280,
+     "sizes": []
+    },
+    "padding": {
+     "unit": "px",
+     "top": "128",
+     "right": "48",
+     "bottom": "128",
+     "left": "48",
+     "isLinked": false
+    },
+    "padding_laptop": {
+     "unit": "px",
+     "top": "117",
+     "right": "48",
+     "bottom": "117",
+     "left": "48",
+     "isLinked": false
+    },
+    "padding_tablet": {
+     "unit": "px",
+     "top": "88",
+     "right": "32",
+     "bottom": "88",
+     "left": "32",
+     "isLinked": false
+    },
+    "padding_mobile": {
+     "unit": "px",
+     "top": "80",
+     "right": "20",
+     "bottom": "80",
+     "left": "20",
+     "isLinked": false
+    },
+    "background_background": "classic",
+    "background_color": "#F2ECE3",
+    "html_tag": "section"
+   },
+   "elements": [
+    {
+     "id": "4616551",
+     "elType": "widget",
+     "widgetType": "heading",
+     "isInner": false,
+     "settings": {
+      "title": "<b>On</b> the job",
+      "header_size": "h2",
+      "title_color": "#14110E",
+      "typography_typography": "custom",
+      "typography_font_family": "Young Serif",
+      "typography_font_size": {
+       "unit": "px",
+       "size": 45,
+       "sizes": []
+      },
+      "typography_font_size_laptop": {
+       "unit": "px",
+       "size": 41,
+       "sizes": []
+      },
+      "typography_font_size_tablet": {
+       "unit": "px",
+       "size": 34,
+       "sizes": []
+      },
+      "typography_font_size_mobile": {
+       "unit": "px",
+       "size": 29,
+       "sizes": []
+      },
+      "typography_font_weight": "400",
+      "typography_line_height": {
+       "unit": "em",
+       "size": 1.04,
+       "sizes": []
+      },
+      "typography_letter_spacing": {
+       "unit": "px",
+       "size": -0.6,
+       "sizes": []
+      },
+      "custom_css": "selector .elementor-heading-title{text-wrap:balance;}selector{max-width:720px !important;}",
+      "_css_classes": "tn-teeth tn-contrast",
+      "_title": "Photo Strip / Title (H2)"
+     },
+     "elements": []
+    },
+    {
+     "id": "daaba2c",
+     "elType": "container",
+     "isInner": true,
+     "settings": {
+      "_title": "Photo Strip / Grid",
+      "content_width": "full",
+      "flex_direction": "column",
+      "flex_gap": {
+       "column": "20",
+       "row": "28",
+       "isLinked": false,
+       "unit": "px",
+       "size": 20
+      },
+      "flex_gap_laptop": {
+       "column": "20",
+       "row": "28",
+       "isLinked": false,
+       "unit": "px",
+       "size": 20
+      },
+      "flex_gap_tablet": {
+       "column": "20",
+       "row": "28",
+       "isLinked": false,
+       "unit": "px",
+       "size": 20
+      },
+      "flex_gap_mobile": {
+       "column": "20",
+       "row": "28",
+       "isLinked": false,
+       "unit": "px",
+       "size": 20
+      },
+      "width": {
+       "unit": "%",
+       "size": 100,
+       "sizes": []
+      },
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      },
+      "container_type": "grid",
+      "grid_auto_flow": "row",
+      "grid_rows_grid": {
+       "unit": "custom",
+       "size": "auto",
+       "sizes": []
+      },
+      "grid_columns_grid": {
+       "unit": "fr",
+       "size": 4,
+       "sizes": []
+      },
+      "grid_columns_grid_laptop": {
+       "unit": "fr",
+       "size": 4,
+       "sizes": []
+      },
+      "grid_columns_grid_tablet": {
+       "unit": "fr",
+       "size": 2,
+       "sizes": []
+      },
+      "grid_columns_grid_mobile": {
+       "unit": "fr",
+       "size": 2,
+       "sizes": []
+      },
+      "grid_gaps": {
+       "column": "20",
+       "row": "28",
+       "isLinked": false,
+       "unit": "px",
+       "size": 20
+      },
+      "grid_gaps_laptop": {
+       "column": "20",
+       "row": "28",
+       "isLinked": false,
+       "unit": "px",
+       "size": 20
+      },
+      "grid_gaps_tablet": {
+       "column": "20",
+       "row": "28",
+       "isLinked": false,
+       "unit": "px",
+       "size": 20
+      },
+      "grid_gaps_mobile": {
+       "column": "20",
+       "row": "28",
+       "isLinked": false,
+       "unit": "px",
+       "size": 20
+      },
+      "grid_align_items": "start"
+     },
+     "elements": [
+      {
+       "id": "176467e",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "Photo Strip / Photo 1",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "12",
+         "row": "12",
+         "isLinked": true,
+         "unit": "px",
+         "size": 12
+        },
+        "flex_gap_laptop": {
+         "column": "12",
+         "row": "12",
+         "isLinked": true,
+         "unit": "px",
+         "size": 12
+        },
+        "flex_gap_tablet": {
+         "column": "12",
+         "row": "12",
+         "isLinked": true,
+         "unit": "px",
+         "size": 12
+        },
+        "flex_gap_mobile": {
+         "column": "12",
+         "row": "12",
+         "isLinked": true,
+         "unit": "px",
+         "size": 12
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "abfeb0c",
+         "elType": "widget",
+         "widgetType": "image",
+         "isInner": false,
+         "settings": {
+          "image": {
+           "id": 3243,
+           "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/12/tn-blasting-crew-ladder.jpg",
+           "alt": "Crew media blasting a log wall",
+           "source": "library"
+          },
+          "image_size": "full",
+          "custom_css": "selector img{width:100%;display:block;border-radius:4px;height:300px;object-fit:cover;}@media (max-width:980px){selector img{height:280px;}}@media (max-width:600px){selector img{height:200px;}}",
+          "_title": "Photo Strip / Photo 1 / Image"
+         },
+         "elements": []
+        },
+        {
+         "id": "46fffed",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "isInner": false,
+         "settings": {
+          "editor": "<p>Blasting a log wall down to clean wood</p>",
+          "text_color": "#5B5046",
+          "paragraph_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_typography": "custom",
+          "typography_font_family": "Manrope",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 14,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.5,
+           "sizes": []
+          },
+          "custom_css": "selector p:last-child{margin-block-end:0;}",
+          "_title": "Photo Strip / Photo 1 / Caption"
+         },
+         "elements": []
+        }
+       ]
+      },
+      {
+       "id": "45acf14",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "Photo Strip / Photo 2",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "12",
+         "row": "12",
+         "isLinked": true,
+         "unit": "px",
+         "size": 12
+        },
+        "flex_gap_laptop": {
+         "column": "12",
+         "row": "12",
+         "isLinked": true,
+         "unit": "px",
+         "size": 12
+        },
+        "flex_gap_tablet": {
+         "column": "12",
+         "row": "12",
+         "isLinked": true,
+         "unit": "px",
+         "size": 12
+        },
+        "flex_gap_mobile": {
+         "column": "12",
+         "row": "12",
+         "isLinked": true,
+         "unit": "px",
+         "size": 12
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "86bc370",
+         "elType": "widget",
+         "widgetType": "image",
+         "isInner": false,
+         "settings": {
+          "image": {
+           "id": 3244,
+           "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/12/tn-blasting-log-gable.jpg",
+           "alt": "Log gable during media blasting",
+           "source": "library"
+          },
+          "image_size": "full",
+          "custom_css": "selector img{width:100%;display:block;border-radius:4px;height:300px;object-fit:cover;}@media (max-width:980px){selector img{height:280px;}}@media (max-width:600px){selector img{height:200px;}}",
+          "_title": "Photo Strip / Photo 2 / Image"
+         },
+         "elements": []
+        },
+        {
+         "id": "4dab50b",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "isInner": false,
+         "settings": {
+          "editor": "<p>Gable end mid-blast</p>",
+          "text_color": "#5B5046",
+          "paragraph_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_typography": "custom",
+          "typography_font_family": "Manrope",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 14,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.5,
+           "sizes": []
+          },
+          "custom_css": "selector p:last-child{margin-block-end:0;}",
+          "_title": "Photo Strip / Photo 2 / Caption"
+         },
+         "elements": []
+        }
+       ]
+      },
+      {
+       "id": "eb0102d",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "Photo Strip / Photo 3",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "12",
+         "row": "12",
+         "isLinked": true,
+         "unit": "px",
+         "size": 12
+        },
+        "flex_gap_laptop": {
+         "column": "12",
+         "row": "12",
+         "isLinked": true,
+         "unit": "px",
+         "size": 12
+        },
+        "flex_gap_tablet": {
+         "column": "12",
+         "row": "12",
+         "isLinked": true,
+         "unit": "px",
+         "size": 12
+        },
+        "flex_gap_mobile": {
+         "column": "12",
+         "row": "12",
+         "isLinked": true,
+         "unit": "px",
+         "size": 12
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "7dd229a",
+         "elType": "widget",
+         "widgetType": "image",
+         "isInner": false,
+         "settings": {
+          "image": {
+           "id": 3245,
+           "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/12/tn-blasting-masked-shrubs.jpg",
+           "alt": "Landscaping protected during media blasting",
+           "source": "library"
+          },
+          "image_size": "full",
+          "custom_css": "selector img{width:100%;display:block;border-radius:4px;height:300px;object-fit:cover;}@media (max-width:980px){selector img{height:280px;}}@media (max-width:600px){selector img{height:200px;}}",
+          "_title": "Photo Strip / Photo 3 / Image"
+         },
+         "elements": []
+        },
+        {
+         "id": "920e892",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "isInner": false,
+         "settings": {
+          "editor": "<p>Landscaping covered and protected</p>",
+          "text_color": "#5B5046",
+          "paragraph_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_typography": "custom",
+          "typography_font_family": "Manrope",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 14,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.5,
+           "sizes": []
+          },
+          "custom_css": "selector p:last-child{margin-block-end:0;}",
+          "_title": "Photo Strip / Photo 3 / Caption"
+         },
+         "elements": []
+        }
+       ]
+      },
+      {
+       "id": "9380a16",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "_title": "Photo Strip / Photo 4",
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "12",
+         "row": "12",
+         "isLinked": true,
+         "unit": "px",
+         "size": 12
+        },
+        "flex_gap_laptop": {
+         "column": "12",
+         "row": "12",
+         "isLinked": true,
+         "unit": "px",
+         "size": 12
+        },
+        "flex_gap_tablet": {
+         "column": "12",
+         "row": "12",
+         "isLinked": true,
+         "unit": "px",
+         "size": 12
+        },
+        "flex_gap_mobile": {
+         "column": "12",
+         "row": "12",
+         "isLinked": true,
+         "unit": "px",
+         "size": 12
+        },
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "96cdbae",
+         "elType": "widget",
+         "widgetType": "image",
+         "isInner": false,
+         "settings": {
+          "image": {
+           "id": 2841,
+           "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-log-before-after-1.jpg",
+           "alt": "Log home before and after restaining",
+           "source": "library"
+          },
+          "image_size": "full",
+          "custom_css": "selector img{width:100%;display:block;border-radius:4px;height:300px;object-fit:cover;}@media (max-width:980px){selector img{height:280px;}}@media (max-width:600px){selector img{height:200px;}}",
+          "_title": "Photo Strip / Photo 4 / Image"
+         },
+         "elements": []
+        },
+        {
+         "id": "30615b8",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "isInner": false,
+         "settings": {
+          "editor": "<p>The finished result after restaining</p>",
+          "text_color": "#5B5046",
+          "paragraph_spacing": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "typography_typography": "custom",
+          "typography_font_family": "Manrope",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 14,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.5,
+           "sizes": []
+          },
+          "custom_css": "selector p:last-child{margin-block-end:0;}",
+          "_title": "Photo Strip / Photo 4 / Caption"
+         },
+         "elements": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c7653cc",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -1972,7 +2613,7 @@
    },
    "elements": [
     {
-     "id": "9842f8b",
+     "id": "efb1dd4",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -2024,7 +2665,7 @@
      },
      "elements": [
       {
-       "id": "924b46c",
+       "id": "554b78f",
        "elType": "widget",
        "widgetType": "heading",
        "isInner": false,
@@ -2067,7 +2708,7 @@
        "elements": []
       },
       {
-       "id": "be9b41b",
+       "id": "d699d5e",
        "elType": "widget",
        "widgetType": "heading",
        "isInner": false,
@@ -2098,7 +2739,7 @@
    ]
   },
   {
-   "id": "a8885a6",
+   "id": "b69fce9",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -2176,7 +2817,7 @@
    },
    "elements": [
     {
-     "id": "95bed1d",
+     "id": "6d1e70f",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -2283,7 +2924,7 @@
      },
      "elements": [
       {
-       "id": "5c716f5",
+       "id": "32ff7c2",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2334,7 +2975,7 @@
        },
        "elements": [
         {
-         "id": "eba6f47",
+         "id": "8d13d00",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -2384,7 +3025,7 @@
        ]
       },
       {
-       "id": "927761f",
+       "id": "63650be",
        "elType": "widget",
        "widgetType": "icon-list",
        "isInner": false,
@@ -2398,7 +3039,7 @@
         "text_color_hover": "#D9A66B",
         "icon_list": [
          {
-          "_id": "8b8b7da",
+          "_id": "9f133ee",
           "text": "Log Home Staining &amp; Restoration",
           "link": {
            "url": "/log-home-staining-restoration/",
@@ -2411,7 +3052,7 @@
           }
          },
          {
-          "_id": "adcd0c9",
+          "_id": "bdb1999",
           "text": "Chinking &amp; Check Sealing",
           "link": {
            "url": "/chinking-check-sealing/",
@@ -2424,7 +3065,7 @@
           }
          },
          {
-          "_id": "2739508",
+          "_id": "e730871",
           "text": "Rot Repair &amp; Prevention",
           "link": {
            "url": "/rot-repair-prevention/",
@@ -2437,7 +3078,7 @@
           }
          },
          {
-          "_id": "ea61785",
+          "_id": "eb57ca8",
           "text": "Deck Staining",
           "link": {
            "url": "/deck-staining/",
@@ -2481,7 +3122,7 @@
    ]
   },
   {
-   "id": "3e608e3",
+   "id": "36e8ffd",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -2577,7 +3218,7 @@
    },
    "elements": [
     {
-     "id": "6c2e282",
+     "id": "4065cf7",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -2629,7 +3270,7 @@
      },
      "elements": [
       {
-       "id": "633996d",
+       "id": "745a3f7",
        "elType": "widget",
        "widgetType": "heading",
        "isInner": false,
@@ -2678,7 +3319,7 @@
        "elements": []
       },
       {
-       "id": "8d3e7a2",
+       "id": "985f376",
        "elType": "widget",
        "widgetType": "text-editor",
        "isInner": false,
@@ -2709,7 +3350,7 @@
        "elements": []
       },
       {
-       "id": "66f0a1e",
+       "id": "9a020c5",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2763,7 +3404,7 @@
        },
        "elements": [
         {
-         "id": "616438f",
+         "id": "ad80268",
          "elType": "widget",
          "widgetType": "button",
          "isInner": false,
@@ -2815,7 +3456,7 @@
          "elements": []
         },
         {
-         "id": "b91a562",
+         "id": "c9e5113",
          "elType": "widget",
          "widgetType": "button",
          "isInner": false,

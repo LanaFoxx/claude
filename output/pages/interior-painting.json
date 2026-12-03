@@ -4255,9 +4255,9 @@
          "isInner": false,
          "settings": {
           "image": {
-           "id": 2839,
-           "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-doors.jpg",
-           "alt": "Painted interior doors",
+           "id": 3253,
+           "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/12/tn-masking-great-room-windows.jpg",
+           "alt": "Great room windows masked before painting",
            "source": "library"
           },
           "image_size": "full",
@@ -4272,7 +4272,7 @@
          "widgetType": "text-editor",
          "isInner": false,
          "settings": {
-          "editor": "<p>Painted interior doors</p>",
+          "editor": "<p>Windows masked before painting</p>",
           "text_color": "#5B5046",
           "paragraph_spacing": {
            "unit": "px",
