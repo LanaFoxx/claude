@@ -4,7 +4,7 @@
  "type": "page",
  "content": [
   {
-   "id": "38bd454",
+   "id": "35cb4dc",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -82,7 +82,7 @@
    },
    "elements": [
     {
-     "id": "d0205f0",
+     "id": "5fa33e0",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -189,7 +189,7 @@
      },
      "elements": [
       {
-       "id": "88b1cb6",
+       "id": "9707727",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -241,7 +241,7 @@
        },
        "elements": [
         {
-         "id": "c6e5741",
+         "id": "8a65e4e",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -272,7 +272,7 @@
          "elements": []
         },
         {
-         "id": "854b82d",
+         "id": "2cf65d2",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -320,7 +320,7 @@
          "elements": []
         },
         {
-         "id": "a704364",
+         "id": "2148da6",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -365,7 +365,7 @@
          "elements": []
         },
         {
-         "id": "ba1bc2e",
+         "id": "aced469",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -418,7 +418,7 @@
          },
          "elements": [
           {
-           "id": "28da990",
+           "id": "308e7c0",
            "elType": "widget",
            "widgetType": "button",
            "isInner": false,
@@ -470,7 +470,7 @@
            "elements": []
           },
           {
-           "id": "4e1e8bd",
+           "id": "1104a2f",
            "elType": "widget",
            "widgetType": "button",
            "isInner": false,
@@ -543,7 +543,7 @@
    ]
   },
   {
-   "id": "90ab2e4",
+   "id": "50868dc",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -621,7 +621,7 @@
    },
    "elements": [
     {
-     "id": "ab7839e",
+     "id": "785fcb5",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -727,7 +727,7 @@
      },
      "elements": [
       {
-       "id": "a75cd6d",
+       "id": "be1e66a",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -822,7 +822,7 @@
        },
        "elements": [
         {
-         "id": "254dfd6",
+         "id": "a83bab2",
          "elType": "widget",
          "widgetType": "rating",
          "isInner": false,
@@ -854,7 +854,7 @@
          "elements": []
         },
         {
-         "id": "ce19e26",
+         "id": "bceb11b",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -899,7 +899,7 @@
          "elements": []
         },
         {
-         "id": "be80d8a",
+         "id": "a38538f",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -931,7 +931,7 @@
        ]
       },
       {
-       "id": "4ced268",
+       "id": "cf1c026",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1026,7 +1026,7 @@
        },
        "elements": [
         {
-         "id": "1561167",
+         "id": "a101b70",
          "elType": "widget",
          "widgetType": "rating",
          "isInner": false,
@@ -1058,7 +1058,7 @@
          "elements": []
         },
         {
-         "id": "b679256",
+         "id": "3dfcdea",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1103,7 +1103,7 @@
          "elements": []
         },
         {
-         "id": "50960cf",
+         "id": "5e8f7fe",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1135,7 +1135,7 @@
        ]
       },
       {
-       "id": "4ea87f1",
+       "id": "67b1699",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1230,7 +1230,7 @@
        },
        "elements": [
         {
-         "id": "2d96bf6",
+         "id": "98000e8",
          "elType": "widget",
          "widgetType": "rating",
          "isInner": false,
@@ -1262,7 +1262,7 @@
          "elements": []
         },
         {
-         "id": "7092d29",
+         "id": "12af2ef",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1307,7 +1307,7 @@
          "elements": []
         },
         {
-         "id": "f0aef10",
+         "id": "174f30e",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1339,7 +1339,7 @@
        ]
       },
       {
-       "id": "a38538f",
+       "id": "c6e5741",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1434,7 +1434,7 @@
        },
        "elements": [
         {
-         "id": "5dc1de0",
+         "id": "fb951e7",
          "elType": "widget",
          "widgetType": "rating",
          "isInner": false,
@@ -1466,7 +1466,7 @@
          "elements": []
         },
         {
-         "id": "a83bab2",
+         "id": "cc7a882",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1511,7 +1511,7 @@
          "elements": []
         },
         {
-         "id": "bceb11b",
+         "id": "3ceeed8",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1543,7 +1543,7 @@
        ]
       },
       {
-       "id": "5e8f7fe",
+       "id": "4e1e8bd",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1638,7 +1638,7 @@
        },
        "elements": [
         {
-         "id": "be1e66a",
+         "id": "854b82d",
          "elType": "widget",
          "widgetType": "rating",
          "isInner": false,
@@ -1670,7 +1670,7 @@
          "elements": []
         },
         {
-         "id": "a101b70",
+         "id": "a704364",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1715,7 +1715,7 @@
          "elements": []
         },
         {
-         "id": "3dfcdea",
+         "id": "28da990",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1747,7 +1747,7 @@
        ]
       },
       {
-       "id": "174f30e",
+       "id": "38bd454",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1842,7 +1842,7 @@
        },
        "elements": [
         {
-         "id": "cf1c026",
+         "id": "ba1bc2e",
          "elType": "widget",
          "widgetType": "rating",
          "isInner": false,
@@ -1874,7 +1874,7 @@
          "elements": []
         },
         {
-         "id": "98000e8",
+         "id": "88b1cb6",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1919,7 +1919,7 @@
          "elements": []
         },
         {
-         "id": "12af2ef",
+         "id": "d0205f0",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -1951,7 +1951,7 @@
        ]
       },
       {
-       "id": "3ceeed8",
+       "id": "b981ddf",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2046,7 +2046,7 @@
        },
        "elements": [
         {
-         "id": "67b1699",
+         "id": "ab7839e",
          "elType": "widget",
          "widgetType": "rating",
          "isInner": false,
@@ -2078,7 +2078,7 @@
          "elements": []
         },
         {
-         "id": "fb951e7",
+         "id": "90ab2e4",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -2123,7 +2123,7 @@
          "elements": []
         },
         {
-         "id": "cc7a882",
+         "id": "fec88df",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -2159,7 +2159,7 @@
    ]
   },
   {
-   "id": "1104a2f",
+   "id": "b22e9ca",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -2255,7 +2255,7 @@
    },
    "elements": [
     {
-     "id": "308e7c0",
+     "id": "71924dd",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -2307,7 +2307,7 @@
      },
      "elements": [
       {
-       "id": "fec88df",
+       "id": "1531b3a",
        "elType": "widget",
        "widgetType": "heading",
        "isInner": false,
@@ -2356,7 +2356,7 @@
        "elements": []
       },
       {
-       "id": "b981ddf",
+       "id": "81be4d8",
        "elType": "widget",
        "widgetType": "text-editor",
        "isInner": false,
@@ -2387,7 +2387,7 @@
        "elements": []
       },
       {
-       "id": "2148da6",
+       "id": "368b6be",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2441,7 +2441,7 @@
        },
        "elements": [
         {
-         "id": "8a65e4e",
+         "id": "abc7d0e",
          "elType": "widget",
          "widgetType": "button",
          "isInner": false,
@@ -2493,7 +2493,7 @@
          "elements": []
         },
         {
-         "id": "2cf65d2",
+         "id": "5ba535d",
          "elType": "widget",
          "widgetType": "button",
          "isInner": false,

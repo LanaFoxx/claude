@@ -451,3 +451,5 @@ Container `Seasonal Offer`: change the H2 to **Talk to us about your project** a
 - Specialty: "Drywall repair & texture matching" strip. Interior strip: the masked great-room windows.
 - Commercial: Lionshead beams as the hero, the townhome repaint tile, and a Lionshead lead in the photo band. For Builders: Lionshead tile and photo-band lead, plus the masked windows for Punch list.
 - Our Work gallery is now 42 photos (21 painting, 21 staining).
+
+- Dec 3 late: IMG_8759 is the exterior AFTER (media 3294). The stone-porch pair now leads Exterior Painting (labels baked into the photos, so the overlay labels are skipped via PRELABELED). The white/navy and 8773/8774 pairs follow as ba2/ba3. Gallery is 44 photos.

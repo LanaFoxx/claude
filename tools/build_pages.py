@@ -275,6 +275,9 @@ def photo_strip(name, h2_html, items, bg=BONE, natural=False, cols=None):
         bg=bg, gap=(48, 44, 40, 32))
 
 
+PRELABELED = {"tn-ext-before-2", "tn-ext-after-2"}
+
+
 def before_after(name, h2_html, before, after, note, bg=CHARRED):
     """Two photos side by side, labelled Before and After."""
     dark = bg != BONE
@@ -283,8 +286,9 @@ def before_after(name, h2_html, before, after, note, bg=CHARRED):
            "border-radius:999px;}")
     cells = [img(name + " / " + lbl, key, (460, 380, 300), _attributes="data-label|" + lbl)
              for lbl, key in (("Before", before), ("After", after))]
-    for c in cells:
-        c["settings"]["custom_css"] = lab + c["settings"]["custom_css"]
+    for c, key in zip(cells, (before, after)):
+        if key not in PRELABELED:       # these photos already have BEFORE/AFTER printed on them
+            c["settings"]["custom_css"] = lab + c["settings"]["custom_css"]
     return section(name, [
         container(name + " / Heading", [
             h2(name + " / Title (H2)", h2_html, color=BONE if dark else CHARRED, sizes=H2_INNER, max_w=720),
@@ -352,7 +356,7 @@ def winter_banner(name="Winter Offer"):
 
 def service_v2(slug, crumb, title_html, intro, photo, about_h2, about, bullets=None, about_photo=None,
                cards_=None, steps_=None, strip=None, ba=None, ba_composites=None, reviews=None, faqs=None,
-               winter=False, ba2=None):
+               winter=False, ba2=None, ba3=None):
     """Interior / exterior / log page layout requested by Blake (Markup #17–#22)."""
     others = [x for x in (PAINTING if crumb == "Fine Painting" else STAINING) if x[1] != "/%s/" % slug]
     blocks = [page_hero("Page Header", crumb, title_html, intro, photo),
@@ -364,6 +368,8 @@ def service_v2(slug, crumb, title_html, intro, photo, about_h2, about, bullets=N
         blocks.append(before_after("Before After", *ba))
     if ba2:
         blocks.append(before_after("Before After 2", *ba2))
+    if ba3:
+        blocks.append(before_after("Before After 3", *ba3))
     if ba_composites:
         blocks.append(photo_strip("Before After", *ba_composites, bg=CHARRED, natural=True))
     if strip:
@@ -588,9 +594,11 @@ def pages():
                 ("Prepare", "Surfaces are washed, scraped, sanded, caulked and primed to the manufacturer's specifications."),
                 ("Apply the finish", "Premium coatings sprayed and back-brushed, or brushed and rolled, for a proper bond."),
                 ("Clean up &amp; walk through", "Masking comes off, the site is cleaned and we walk the finished work with you.")],
-        ba=("<b>Before</b> &amp; after", "tn-ext-before", "tn-ext-after",
-            "A dated exterior refreshed with clean white siding, navy shutters and a matching garage door."),
-        ba2=("<b>Another</b> before &amp; after", "tn-ext-before-3", "tn-ext-after-3",
+        ba=("<b>Before</b> &amp; after", "tn-ext-before-2", "tn-ext-after-2",
+            "A new mountain home finished in a deep green, with the timber trim and posts stained to match."),
+        ba2=("<b>Another</b> before &amp; after", "tn-ext-before", "tn-ext-after",
+             "A dated exterior refreshed with clean white siding, navy shutters and a matching garage door."),
+        ba3=("<b>One more</b> before &amp; after", "tn-ext-before-3", "tn-ext-after-3",
              "Faded siding and trim brought back with a fresh, even finish."),
         strip=("<b>Recent</b> exterior work", [
             ("tn-ext-gray-garage", "Dark gray repaint with black garage doors"),
@@ -893,6 +901,7 @@ def pages():
                 ("tn-masking-commercial-interior", "Full masking before painting"),
                 ("tn-great-room-finished", "Great room: painted walls, stained ceiling"),
                 ("tn-ext-after-3", "Exterior repaint"),
+                ("tn-ext-after-2", "Green repaint with stained timber trim"),
                 ("tn-townhomes-repaint", "Townhome repaint"),
                 ("tn-great-room-stair", "Painted stairwell, stained ceiling"),
                 ("tn-masking-great-room-windows", "Windows masked before painting"),
@@ -917,7 +926,8 @@ def pages():
                 ("tn-chinking-tall-windows", "Chinking and restain"),
                 ("tn-chinking-log-wall", "New white chinking"),
                 ("tn-blasting-two-crew", "Media blasting"),
-                ("tn-blasting-log-gable", "Log gable mid-blast")]
+                ("tn-blasting-log-gable", "Log gable mid-blast"),
+                ("tn-log-home-railings", "Log railings restained")]
     order = [x for pair in zip(painting, staining) for x in pair]
     tiles = [container("Gallery / Photo %d" % (i + 1), [
         img("Gallery / Photo %d / Image" % (i + 1), key, (320, 280, 170)),

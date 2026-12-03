@@ -3558,7 +3558,7 @@
        "widgetType": "text-editor",
        "isInner": false,
        "settings": {
-        "editor": "<p>A dated exterior refreshed with clean white siding, navy shutters and a matching garage door.</p>",
+        "editor": "<p>A new mountain home finished in a deep green, with the timber trim and posts stained to match.</p>",
         "text_color": "#B3A99C",
         "paragraph_spacing": {
          "unit": "px",
@@ -3697,13 +3697,13 @@
        "isInner": false,
        "settings": {
         "image": {
-         "id": 2826,
-         "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-ext-before.jpg",
+         "id": 3219,
+         "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/12/tn-ext-before-2.jpg",
          "alt": "Exterior before repaint",
          "source": "library"
         },
         "image_size": "full",
-        "custom_css": "selector{position:relative;}selector::after{content:attr(data-label);position:absolute;left:14px;top:14px;background:rgba(20,17,14,.82);color:#F2ECE3;font:600 13px/1 Manrope,sans-serif;padding:8px 12px;border-radius:999px;}selector img{width:100%;display:block;border-radius:4px;height:460px;object-fit:cover;}@media (max-width:980px){selector img{height:380px;}}@media (max-width:600px){selector img{height:300px;}}",
+        "custom_css": "selector img{width:100%;display:block;border-radius:4px;height:460px;object-fit:cover;}@media (max-width:980px){selector img{height:380px;}}@media (max-width:600px){selector img{height:300px;}}",
         "_attributes": "data-label|Before",
         "_title": "Before After / Before"
        },
@@ -3716,13 +3716,13 @@
        "isInner": false,
        "settings": {
         "image": {
-         "id": 2827,
-         "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-ext-after.jpg",
-         "alt": "Exterior after repaint in white with navy shutters",
+         "id": 3294,
+         "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/12/tn-ext-after-2.jpg",
+         "alt": "Exterior after repaint in green with stained timber trim",
          "source": "library"
         },
         "image_size": "full",
-        "custom_css": "selector{position:relative;}selector::after{content:attr(data-label);position:absolute;left:14px;top:14px;background:rgba(20,17,14,.82);color:#F2ECE3;font:600 13px/1 Manrope,sans-serif;padding:8px 12px;border-radius:999px;}selector img{width:100%;display:block;border-radius:4px;height:460px;object-fit:cover;}@media (max-width:980px){selector img{height:380px;}}@media (max-width:600px){selector img{height:300px;}}",
+        "custom_css": "selector img{width:100%;display:block;border-radius:4px;height:460px;object-fit:cover;}@media (max-width:980px){selector img{height:380px;}}@media (max-width:600px){selector img{height:300px;}}",
         "_attributes": "data-label|After",
         "_title": "Before After / After"
        },
@@ -3915,7 +3915,7 @@
        "widgetType": "text-editor",
        "isInner": false,
        "settings": {
-        "editor": "<p>Faded siding and trim brought back with a fresh, even finish.</p>",
+        "editor": "<p>A dated exterior refreshed with clean white siding, navy shutters and a matching garage door.</p>",
         "text_color": "#B3A99C",
         "paragraph_spacing": {
          "unit": "px",
@@ -4054,8 +4054,8 @@
        "isInner": false,
        "settings": {
         "image": {
-         "id": 3239,
-         "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/12/tn-ext-before-3.jpg",
+         "id": 2826,
+         "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-ext-before.jpg",
          "alt": "Exterior before repaint",
          "source": "library"
         },
@@ -4073,9 +4073,9 @@
        "isInner": false,
        "settings": {
         "image": {
-         "id": 3240,
-         "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/12/tn-ext-after-3.jpg",
-         "alt": "Exterior after repaint",
+         "id": 2827,
+         "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/11/tn-ext-after.jpg",
+         "alt": "Exterior after repaint in white with navy shutters",
          "source": "library"
         },
         "image_size": "full",
@@ -4090,7 +4090,364 @@
    ]
   },
   {
-   "id": "fcbc053",
+   "id": "b02fb00",
+   "elType": "container",
+   "isInner": false,
+   "settings": {
+    "_title": "Before After 3",
+    "content_width": "boxed",
+    "flex_direction": "column",
+    "flex_gap": {
+     "column": "48",
+     "row": "48",
+     "isLinked": true,
+     "unit": "px",
+     "size": 48
+    },
+    "flex_gap_laptop": {
+     "column": "44",
+     "row": "44",
+     "isLinked": true,
+     "unit": "px",
+     "size": 44
+    },
+    "flex_gap_tablet": {
+     "column": "40",
+     "row": "40",
+     "isLinked": true,
+     "unit": "px",
+     "size": 40
+    },
+    "flex_gap_mobile": {
+     "column": "32",
+     "row": "32",
+     "isLinked": true,
+     "unit": "px",
+     "size": 32
+    },
+    "boxed_width": {
+     "unit": "px",
+     "size": 1280,
+     "sizes": []
+    },
+    "padding": {
+     "unit": "px",
+     "top": "128",
+     "right": "48",
+     "bottom": "128",
+     "left": "48",
+     "isLinked": false
+    },
+    "padding_laptop": {
+     "unit": "px",
+     "top": "117",
+     "right": "48",
+     "bottom": "117",
+     "left": "48",
+     "isLinked": false
+    },
+    "padding_tablet": {
+     "unit": "px",
+     "top": "88",
+     "right": "32",
+     "bottom": "88",
+     "left": "32",
+     "isLinked": false
+    },
+    "padding_mobile": {
+     "unit": "px",
+     "top": "80",
+     "right": "20",
+     "bottom": "80",
+     "left": "20",
+     "isLinked": false
+    },
+    "background_background": "classic",
+    "background_color": "#14110E",
+    "html_tag": "section"
+   },
+   "elements": [
+    {
+     "id": "84bf589",
+     "elType": "container",
+     "isInner": true,
+     "settings": {
+      "_title": "Before After 3 / Heading",
+      "content_width": "full",
+      "flex_direction": "column",
+      "flex_gap": {
+       "column": "20",
+       "row": "20",
+       "isLinked": true,
+       "unit": "px",
+       "size": 20
+      },
+      "flex_gap_laptop": {
+       "column": "20",
+       "row": "20",
+       "isLinked": true,
+       "unit": "px",
+       "size": 20
+      },
+      "flex_gap_tablet": {
+       "column": "20",
+       "row": "20",
+       "isLinked": true,
+       "unit": "px",
+       "size": 20
+      },
+      "flex_gap_mobile": {
+       "column": "20",
+       "row": "20",
+       "isLinked": true,
+       "unit": "px",
+       "size": 20
+      },
+      "width": {
+       "unit": "%",
+       "size": 100,
+       "sizes": []
+      },
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      }
+     },
+     "elements": [
+      {
+       "id": "60a22a1",
+       "elType": "widget",
+       "widgetType": "heading",
+       "isInner": false,
+       "settings": {
+        "title": "<b>One more</b> before &amp; after",
+        "header_size": "h2",
+        "title_color": "#F2ECE3",
+        "typography_typography": "custom",
+        "typography_font_family": "Young Serif",
+        "typography_font_size": {
+         "unit": "px",
+         "size": 45,
+         "sizes": []
+        },
+        "typography_font_size_laptop": {
+         "unit": "px",
+         "size": 41,
+         "sizes": []
+        },
+        "typography_font_size_tablet": {
+         "unit": "px",
+         "size": 34,
+         "sizes": []
+        },
+        "typography_font_size_mobile": {
+         "unit": "px",
+         "size": 29,
+         "sizes": []
+        },
+        "typography_font_weight": "400",
+        "typography_line_height": {
+         "unit": "em",
+         "size": 1.04,
+         "sizes": []
+        },
+        "typography_letter_spacing": {
+         "unit": "px",
+         "size": -0.6,
+         "sizes": []
+        },
+        "custom_css": "selector .elementor-heading-title{text-wrap:balance;}selector{max-width:720px !important;}",
+        "_css_classes": "tn-teeth tn-contrast",
+        "_title": "Before After 3 / Title (H2)"
+       },
+       "elements": []
+      },
+      {
+       "id": "d79e23d",
+       "elType": "widget",
+       "widgetType": "text-editor",
+       "isInner": false,
+       "settings": {
+        "editor": "<p>Faded siding and trim brought back with a fresh, even finish.</p>",
+        "text_color": "#B3A99C",
+        "paragraph_spacing": {
+         "unit": "px",
+         "size": 0,
+         "sizes": []
+        },
+        "typography_typography": "custom",
+        "typography_font_family": "Manrope",
+        "typography_font_size": {
+         "unit": "px",
+         "size": 17,
+         "sizes": []
+        },
+        "typography_line_height": {
+         "unit": "em",
+         "size": 1.75,
+         "sizes": []
+        },
+        "custom_css": "selector p:last-child{margin-block-end:0;}selector{max-width:620px !important;}",
+        "_title": "Before After 3 / Note"
+       },
+       "elements": []
+      }
+     ]
+    },
+    {
+     "id": "ab75115",
+     "elType": "container",
+     "isInner": true,
+     "settings": {
+      "_title": "Before After 3 / Grid",
+      "content_width": "full",
+      "flex_direction": "column",
+      "flex_gap": {
+       "column": "20",
+       "row": "20",
+       "isLinked": true,
+       "unit": "px",
+       "size": 20
+      },
+      "flex_gap_laptop": {
+       "column": "20",
+       "row": "20",
+       "isLinked": true,
+       "unit": "px",
+       "size": 20
+      },
+      "flex_gap_tablet": {
+       "column": "20",
+       "row": "20",
+       "isLinked": true,
+       "unit": "px",
+       "size": 20
+      },
+      "flex_gap_mobile": {
+       "column": "20",
+       "row": "20",
+       "isLinked": true,
+       "unit": "px",
+       "size": 20
+      },
+      "width": {
+       "unit": "%",
+       "size": 100,
+       "sizes": []
+      },
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      },
+      "container_type": "grid",
+      "grid_auto_flow": "row",
+      "grid_rows_grid": {
+       "unit": "custom",
+       "size": "auto",
+       "sizes": []
+      },
+      "grid_columns_grid": {
+       "unit": "fr",
+       "size": 2,
+       "sizes": []
+      },
+      "grid_columns_grid_laptop": {
+       "unit": "fr",
+       "size": 2,
+       "sizes": []
+      },
+      "grid_columns_grid_tablet": {
+       "unit": "fr",
+       "size": 2,
+       "sizes": []
+      },
+      "grid_columns_grid_mobile": {
+       "unit": "fr",
+       "size": 1,
+       "sizes": []
+      },
+      "grid_gaps": {
+       "column": "20",
+       "row": "20",
+       "isLinked": true,
+       "unit": "px",
+       "size": 20
+      },
+      "grid_gaps_laptop": {
+       "column": "20",
+       "row": "20",
+       "isLinked": true,
+       "unit": "px",
+       "size": 20
+      },
+      "grid_gaps_tablet": {
+       "column": "20",
+       "row": "20",
+       "isLinked": true,
+       "unit": "px",
+       "size": 20
+      },
+      "grid_gaps_mobile": {
+       "column": "20",
+       "row": "20",
+       "isLinked": true,
+       "unit": "px",
+       "size": 20
+      }
+     },
+     "elements": [
+      {
+       "id": "eb813e2",
+       "elType": "widget",
+       "widgetType": "image",
+       "isInner": false,
+       "settings": {
+        "image": {
+         "id": 3239,
+         "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/12/tn-ext-before-3.jpg",
+         "alt": "Exterior before repaint",
+         "source": "library"
+        },
+        "image_size": "full",
+        "custom_css": "selector{position:relative;}selector::after{content:attr(data-label);position:absolute;left:14px;top:14px;background:rgba(20,17,14,.82);color:#F2ECE3;font:600 13px/1 Manrope,sans-serif;padding:8px 12px;border-radius:999px;}selector img{width:100%;display:block;border-radius:4px;height:460px;object-fit:cover;}@media (max-width:980px){selector img{height:380px;}}@media (max-width:600px){selector img{height:300px;}}",
+        "_attributes": "data-label|Before",
+        "_title": "Before After 3 / Before"
+       },
+       "elements": []
+      },
+      {
+       "id": "69adb53",
+       "elType": "widget",
+       "widgetType": "image",
+       "isInner": false,
+       "settings": {
+        "image": {
+         "id": 3240,
+         "url": "https://staging197.dreamwebdigital.com/wp-content/uploads/2026/12/tn-ext-after-3.jpg",
+         "alt": "Exterior after repaint",
+         "source": "library"
+        },
+        "image_size": "full",
+        "custom_css": "selector{position:relative;}selector::after{content:attr(data-label);position:absolute;left:14px;top:14px;background:rgba(20,17,14,.82);color:#F2ECE3;font:600 13px/1 Manrope,sans-serif;padding:8px 12px;border-radius:999px;}selector img{width:100%;display:block;border-radius:4px;height:460px;object-fit:cover;}@media (max-width:980px){selector img{height:380px;}}@media (max-width:600px){selector img{height:300px;}}",
+        "_attributes": "data-label|After",
+        "_title": "Before After 3 / After"
+       },
+       "elements": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "7d1675c",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -4168,7 +4525,7 @@
    },
    "elements": [
     {
-     "id": "ad7a21c",
+     "id": "a814261",
      "elType": "widget",
      "widgetType": "heading",
      "isInner": false,
@@ -4216,7 +4573,7 @@
      "elements": []
     },
     {
-     "id": "19bb145",
+     "id": "867187f",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -4323,7 +4680,7 @@
      },
      "elements": [
       {
-       "id": "60a22a1",
+       "id": "ad7a21c",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -4374,7 +4731,7 @@
        },
        "elements": [
         {
-         "id": "eb813e2",
+         "id": "b79b8a2",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -4392,7 +4749,7 @@
          "elements": []
         },
         {
-         "id": "69adb53",
+         "id": "c6d6e11",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -4424,7 +4781,7 @@
        ]
       },
       {
-       "id": "ab75115",
+       "id": "7779082",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -4475,7 +4832,7 @@
        },
        "elements": [
         {
-         "id": "d79e23d",
+         "id": "19bb145",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -4493,7 +4850,7 @@
          "elements": []
         },
         {
-         "id": "84bf589",
+         "id": "fcbc053",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -4525,7 +4882,7 @@
        ]
       },
       {
-       "id": "c6d6e11",
+       "id": "4733ef9",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -4576,7 +4933,7 @@
        },
        "elements": [
         {
-         "id": "b02fb00",
+         "id": "60e98d6",
          "elType": "widget",
          "widgetType": "image",
          "isInner": false,
@@ -4594,7 +4951,7 @@
          "elements": []
         },
         {
-         "id": "b79b8a2",
+         "id": "ab97d72",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -4630,7 +4987,7 @@
    ]
   },
   {
-   "id": "bfbc11c",
+   "id": "73989ab",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -4708,7 +5065,7 @@
    },
    "elements": [
     {
-     "id": "7779082",
+     "id": "bd090b9",
      "elType": "widget",
      "widgetType": "heading",
      "isInner": false,
@@ -4756,7 +5113,7 @@
      "elements": []
     },
     {
-     "id": "2e93a2f",
+     "id": "5067633",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -4863,7 +5220,7 @@
      },
      "elements": [
       {
-       "id": "a814261",
+       "id": "6fc816f",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -4959,7 +5316,7 @@
        },
        "elements": [
         {
-         "id": "60e98d6",
+         "id": "f0df084",
          "elType": "widget",
          "widgetType": "rating",
          "isInner": false,
@@ -4991,7 +5348,7 @@
          "elements": []
         },
         {
-         "id": "ab97d72",
+         "id": "2e93a2f",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -5036,7 +5393,7 @@
          "elements": []
         },
         {
-         "id": "4733ef9",
+         "id": "bfbc11c",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -5068,7 +5425,7 @@
        ]
       },
       {
-       "id": "f0df084",
+       "id": "fc79b3b",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -5164,7 +5521,7 @@
        },
        "elements": [
         {
-         "id": "867187f",
+         "id": "ec7e351",
          "elType": "widget",
          "widgetType": "rating",
          "isInner": false,
@@ -5196,7 +5553,7 @@
          "elements": []
         },
         {
-         "id": "7d1675c",
+         "id": "9052b13",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -5241,7 +5598,7 @@
          "elements": []
         },
         {
-         "id": "bd090b9",
+         "id": "be7078e",
          "elType": "widget",
          "widgetType": "text-editor",
          "isInner": false,
@@ -5277,7 +5634,7 @@
    ]
   },
   {
-   "id": "fc79b3b",
+   "id": "cc42513",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -5355,7 +5712,7 @@
    },
    "elements": [
     {
-     "id": "be7078e",
+     "id": "1ec0e2e",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -5462,7 +5819,7 @@
      },
      "elements": [
       {
-       "id": "ec7e351",
+       "id": "e11ad49",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -5513,7 +5870,7 @@
        },
        "elements": [
         {
-         "id": "6fc816f",
+         "id": "5ab8bd1",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -5563,7 +5920,7 @@
        ]
       },
       {
-       "id": "9052b13",
+       "id": "6b37a69",
        "elType": "widget",
        "widgetType": "html",
        "isInner": false,
@@ -5578,7 +5935,7 @@
    ]
   },
   {
-   "id": "c7158e9",
+   "id": "5a20526",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -5656,7 +6013,7 @@
    },
    "elements": [
     {
-     "id": "cc42513",
+     "id": "649ecc0",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -5763,7 +6120,7 @@
      },
      "elements": [
       {
-       "id": "73989ab",
+       "id": "7fce480",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -5814,7 +6171,7 @@
        },
        "elements": [
         {
-         "id": "5067633",
+         "id": "c7158e9",
          "elType": "widget",
          "widgetType": "heading",
          "isInner": false,
@@ -5864,7 +6221,7 @@
        ]
       },
       {
-       "id": "1ec0e2e",
+       "id": "c1ff38d",
        "elType": "widget",
        "widgetType": "icon-list",
        "isInner": false,
@@ -5878,7 +6235,7 @@
         "text_color_hover": "#D9A66B",
         "icon_list": [
          {
-          "_id": "5ab8bd1",
+          "_id": "f0dff70",
           "text": "Interior Painting",
           "link": {
            "url": "/interior-painting/",
@@ -5891,7 +6248,7 @@
           }
          },
          {
-          "_id": "e11ad49",
+          "_id": "160ecc8",
           "text": "Specialty Finishes &amp; Interior Wood",
           "link": {
            "url": "/specialty-finishes-interior-wood/",
@@ -5904,7 +6261,7 @@
           }
          },
          {
-          "_id": "6b37a69",
+          "_id": "580bdb8",
           "text": "Commercial &amp; HOA",
           "link": {
            "url": "/commercial-hoa/",
@@ -5948,7 +6305,7 @@
    ]
   },
   {
-   "id": "5a20526",
+   "id": "d494a9b",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -6044,7 +6401,7 @@
    },
    "elements": [
     {
-     "id": "649ecc0",
+     "id": "5c04646",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -6096,7 +6453,7 @@
      },
      "elements": [
       {
-       "id": "7fce480",
+       "id": "ca24f8b",
        "elType": "widget",
        "widgetType": "heading",
        "isInner": false,
@@ -6145,7 +6502,7 @@
        "elements": []
       },
       {
-       "id": "f0dff70",
+       "id": "d4e70d7",
        "elType": "widget",
        "widgetType": "text-editor",
        "isInner": false,
@@ -6176,7 +6533,7 @@
        "elements": []
       },
       {
-       "id": "c1ff38d",
+       "id": "2f500d1",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -6230,7 +6587,7 @@
        },
        "elements": [
         {
-         "id": "160ecc8",
+         "id": "dcc284d",
          "elType": "widget",
          "widgetType": "button",
          "isInner": false,
@@ -6282,7 +6639,7 @@
          "elements": []
         },
         {
-         "id": "580bdb8",
+         "id": "fa75e25",
          "elType": "widget",
          "widgetType": "button",
          "isInner": false,
