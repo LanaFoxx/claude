@@ -4022,7 +4022,7 @@
 		var dayHtml = function (d) {
 			return '<div class="dd-tr-day"><h3>' + esc(trDay(d)) + '</h3>' + days[d].map(function (x) {
 				var xc = x.kind === 'flight' ? (/\b([A-Z]{2})\s?(\d{2,4})\b/.exec(x.title || '') || []) : [], xk = xc[1] ? xc[1] + xc[2] : '';
-				return '<div id="tri-' + esc(x.id) + '" class="dd-tr-it k-' + esc(x.kind) + (xk && (T.finfo || {})[xk] ? ' click" role="button" tabindex="0" data-trflc="' + esc(xk) : '') + '"><span class="ico">' + lu(KI[x.kind] || 'calendar', 16) + '</span><span class="w"><b>' + (x.time ? '<em>' + esc(x.time) + '</em> ' : '') + esc(x.title) + '</b>' + (x.detail ? '<small>' + (function () { var fi = xk && (T.finfo || {})[xk], nx = fi ? trNext(fi.dep, fi.arr) : 0, h = esc(x.detail); return nx > 0 ? h.replace(/(lands \d{1,2}:\d{2}\s?[AP]M)/i, '$1 <sup class="dd-tr-nx">+' + nx + '</sup>') : h; })() + '</small>' : '') + '</span><button type="button" class="dwdc-del" data-tritdel="' + esc(x.id) + '" title="Remove">' + ic('x', 14) + '</button></div>';
+				return '<div id="tri-' + esc(x.id) + '" class="dd-tr-it click k-' + esc(x.kind) + '" role="button" tabindex="0" ' + (xk && (T.finfo || {})[xk] && !x.q ? 'data-trflc="' + esc(xk) + '"' : 'data-trit="' + esc(x.id) + '"') + '><span class="ico">' + lu(KI[x.kind] || 'calendar', 16) + '</span><span class="w"><b>' + (x.time ? '<em>' + esc(x.time) + '</em> ' : '') + esc(x.title) + '</b>' + (x.detail ? '<small>' + (function () { var fi = xk && (T.finfo || {})[xk], nx = fi ? trNext(fi.dep, fi.arr) : 0, h = esc(x.detail); return nx > 0 ? h.replace(/(lands \d{1,2}:\d{2}\s?[AP]M)/i, '$1 <sup class="dd-tr-nx">+' + nx + '</sup>') : h; })() + '</small>' : '') + '</span>' + lu('chevron-right', 16) + '</div>';
 			}).join('') + '</div>';
 		};
 		var pastD = order.filter(function (d) { return d && d < tdy; }), upD = order.filter(function (d) { return !d || d >= tdy; });
@@ -5190,6 +5190,19 @@
 		if (m.type === 'zoom') {
 			return '<div class="dwdc-overlay" data-close-modal></div><div class="dwdc-modal dd-zmodal" role="dialog"><button type="button" class="dwdc-mx" data-close-modal>' + ic('x', 20) + '</button>' + zoomBox('home') + '</div>';
 		}
+		if (m.type === 'trit') {
+			var IT = m.it || {}, Gm2 = DWDC.gmail || {}, KI2 = { flight: 'plane', hotel: 'bed', transport: 'train', activity: 'map', food: 'utensils', other: 'calendar' }, KN = { flight: 'Flight', hotel: 'Stay', transport: 'Getting there', activity: 'Activity', food: 'Food', other: 'Plan' };
+			var parts = String(IT.detail || '').split(/\s*·\s*/).filter(Boolean);
+			var addr = IT.addr || (parts.filter(function (p) { return /\d{4}\s+\S|gate \d|vegen \d|veien \d|gata \d|street|road/i.test(p); })[0] || '');
+			var acct = Gm2.personal || Gm2.work, q = IT.q || '';
+			return '<div class="dwdc-overlay" data-close-modal></div><div class="dwdc-modal dd-trm" role="dialog"><button type="button" class="dwdc-mx" data-close-modal>' + ic('x', 20) + '</button>'
+				+ '<p class="dd-trm-eb">' + lu(KI2[IT.kind] || 'calendar', 16) + esc(KN[IT.kind] || 'Plan') + '</p><h2>' + esc(IT.title || '') + '</h2>'
+				+ '<dl class="dd-trm-dl"><div><dt>When</dt><dd>' + esc([IT.date ? trDay(IT.date) : '', IT.time || ''].filter(Boolean).join(' · ')) + '</dd></div>'
+				+ (addr ? '<div><dt>Address</dt><dd><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(addr) + '">' + esc(addr) + '</a></dd></div>' : '')
+				+ parts.filter(function (p) { return p !== addr; }).map(function (p) { return '<div><dt></dt><dd>' + esc(p) + '</dd></div>'; }).join('') + '</dl>'
+				+ '<div class="dd-trm-act">' + (addr ? '<a class="dwdc-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(addr) + '">' + lu('map', 16) + 'Directions</a>' : '')
+				+ (q ? '<a class="dwdc-btn' + (addr ? '2' : '') + '" target="_blank" rel="noopener" href="https://mail.google.com/mail/' + (acct ? '?authuser=' + encodeURIComponent(acct) : '') + '#search/' + encodeURIComponent(q) + '">' + lu('mail', 16) + 'Open booking email</a>' : '') + '</div></div>';
+		}
 		if (m.type === 'trfl') {
 			var FI = ((S.travel || {}).finfo || {})[m.code] || {}, ff = m.f || {}, Gm = DWDC.gmail || {};
 			var macct = FI.acct === 'work' ? Gm.work : (Gm.personal || Gm.work), oacct = macct === Gm.work ? Gm.personal : Gm.work;
@@ -5624,7 +5637,7 @@
 		if ((el = t.closest('[data-trtddel]'))) { var tp2 = trTrip(); if (!tp2) { return; } tp2.todos = tp2.todos.filter(function (x) { return x.id !== el.getAttribute('data-trtddel'); }); render(); trSave(tp2, 'To-do deleted'); return; }
 		if ((el = t.closest('[data-trrec]'))) { var tq = trTrip(); if (!tq) { return; } (tq.recs || []).forEach(function (x) { if (x.id === el.getAttribute('data-trrec')) { x.done = !x.done; } }); render(); trSave(tq); return; }
 		if ((el = t.closest('[data-trrecdel]'))) { var tq2 = trTrip(); if (!tq2) { return; } tq2.recs = (tq2.recs || []).filter(function (x) { return x.id !== el.getAttribute('data-trrecdel'); }); render(); trSave(tq2, 'Removed'); return; }
-		if ((el = t.closest('[data-tritdel]'))) { var tp3 = trTrip(); if (!tp3) { return; } tp3.items = tp3.items.filter(function (x) { return x.id !== el.getAttribute('data-tritdel'); }); render(); trSave(tp3, 'Removed from the itinerary'); return; }
+		if ((el = t.closest('[data-trit]'))) { var tp3 = trTrip(), itx = tp3 && (tp3.items || []).filter(function (x) { return x.id === el.getAttribute('data-trit'); })[0]; if (itx) { S.modal = { type: 'trit', it: itx }; render(); } return; }
 		if ((el = t.closest('[data-smtpnew]'))) { S.smtpNew = !S.smtpNew; render(); return; }
 		if ((el = t.closest('[data-smtpsave], [data-smtptest]'))) {
 			var spi = app.querySelector('[data-smtppass]'), sTest = el.hasAttribute('data-smtptest'), slab = el.innerHTML;

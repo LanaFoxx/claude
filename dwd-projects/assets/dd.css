@@ -2020,3 +2020,6 @@ body:has(.dd-calbar) .dwdc-main.dd-main{overflow:visible !important;overflow-x:c
 .dd-tr-past{margin:0 0 18px;border:1px solid var(--border,rgba(127,127,127,.25));border-radius:10px;padding:0 14px}
 .dd-tr-past>summary{cursor:pointer;padding:12px 0;font-size:13px;font-weight:600;color:var(--text-3)}
 .dd-tr-past[open]>summary{margin-bottom:6px}
+.dd-tr-it.click{cursor:pointer}
+.dd-tr-it.click>svg:last-child{margin-left:auto;flex:none;align-self:center;opacity:.45}
+.dd-trm-dl dd a{color:var(--accent,#4f6bff);text-decoration:underline}

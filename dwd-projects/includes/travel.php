@@ -425,6 +425,8 @@ function dwdtr_clean_item( $x ) {
 		'time'   => sanitize_text_field( (string) ( $x['time'] ?? '' ) ),
 		'title'  => sanitize_text_field( (string) ( $x['title'] ?? '' ) ),
 		'detail' => sanitize_textarea_field( (string) ( $x['detail'] ?? '' ) ),
+		'addr'   => sanitize_text_field( (string) ( $x['addr'] ?? '' ) ),
+		'q'      => sanitize_text_field( (string) ( $x['q'] ?? '' ) ),
 		'kind'   => in_array( $kind, array( 'flight', 'hotel', 'transport', 'activity', 'food', 'other' ), true ) ? $kind : 'other',
 	);
 }
