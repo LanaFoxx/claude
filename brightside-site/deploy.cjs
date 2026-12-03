@@ -12,6 +12,11 @@ const SITE = process.env.WP_URL || 'https://staging161.dreamweb.digital';
 const prep = JSON.parse(fs.readFileSync(process.env.PREP, 'utf8'));
 const m = Object.fromEntries(Object.entries(prep.media).filter(([, v]) => v.id).map(([k, v]) => [k, { id: v.id, url: v.source_url }]));
 const args = process.argv.slice(2);
+// CHROME_IN_PAGE=1: for sites without Elementor Pro. The header (with the site CSS/JS) and footer are
+// built into every page, which uses the blank Elementor Canvas template instead of Theme Builder.
+const IN_PAGE = process.env.CHROME_IN_PAGE === '1';
+const TPL = IN_PAGE ? 'elementor_canvas' : 'elementor_header_footer';
+const wrap = (els) => (IN_PAGE ? [...L.header(m), ...els, ...L.footer(m)] : els);
 const want = (k) => args.length === 0 || args.includes(k);
 const nonce = () => window.wpApiSettings?.nonce || window.elementorCommon?.config?.rest?.nonce || elementor.config.rest?.nonce;
 
@@ -97,14 +102,14 @@ async function setConditions(p, postId, conditions) {
   await p.goto(`${SITE}/wp-admin/`, { waitUntil: 'domcontentloaded' });
 
   // Home page (create if missing) + front page + site title.
-  const homeId = await p.evaluate(async ([nonceFn, icon]) => {
+  const homeId = await p.evaluate(async ([nonceFn, icon, tpl]) => {
     const h = { 'X-WP-Nonce': eval(`(${nonceFn})`)(), 'Content-Type': 'application/json' };
     const ex = await (await fetch('/wp-json/wp/v2/pages?slug=home&status=publish,draft,private&_fields=id', { headers: h })).json();
     const id = ex.length ? ex[0].id : (await (await fetch('/wp-json/wp/v2/pages', { method: 'POST', headers: h, body: JSON.stringify({ title: 'Home', slug: 'home', status: 'draft' }) })).json()).id;
-    await fetch(`/wp-json/wp/v2/pages/${id}`, { method: 'POST', headers: h, body: JSON.stringify({ template: 'elementor_header_footer', status: 'publish', title: 'Home' }) });
+    await fetch(`/wp-json/wp/v2/pages/${id}`, { method: 'POST', headers: h, body: JSON.stringify({ template: tpl, status: 'publish', title: 'Home' }) });
     await fetch('/wp-json/wp/v2/settings', { method: 'POST', headers: h, body: JSON.stringify({ show_on_front: 'page', page_on_front: id, title: 'Brightside', description: 'The Movement for People Who Love Clean Energy', ...(icon ? { site_icon: icon } : {}) }) });
     return id;
-  }, [nonce.toString(), m['brightside-favicon.png']?.id || 0]);
+  }, [nonce.toString(), m['brightside-favicon.png']?.id || 0, TPL]);
   console.log('home page', homeId);
 
   if (want('kit')) {
@@ -120,7 +125,7 @@ async function setConditions(p, postId, conditions) {
     }, KIT));
   }
 
-  if (want('chrome')) {
+  if (want('chrome') && !IN_PAGE) {
     const entireSite = [{ type: 'include', name: 'general', sub_name: '', sub_id: '' }];
     for (const [type, title, els] of [['header', 'Brightside Header', L.header(m)], ['footer', 'Brightside Footer', L.footer(m)]]) {
       const tid = await findOrCreateTemplate(p, type, title);
@@ -131,7 +136,7 @@ async function setConditions(p, postId, conditions) {
 
   if (want('home')) {
     await openEditor(p, homeId);
-    console.log('home', homeId, 'elements:', await replaceContent(p, L.home(m), { hide_title: 'yes', template: 'elementor_header_footer' }));
+    console.log('home', homeId, 'elements:', await replaceContent(p, wrap(L.home(m)), { hide_title: 'yes', template: TPL }));
   }
 
   // Inner pages. parent = slug of the parent page (petition pages live under /take-action/).
@@ -143,13 +148,13 @@ async function setConditions(p, postId, conditions) {
       const h = { 'X-WP-Nonce': eval(`(${nonceFn})`)(), 'Content-Type': 'application/json' };
       const ex = (await (await fetch(`/wp-json/wp/v2/pages?slug=${def.slug}&status=publish,draft,private&_fields=id,parent`, { headers: h })).json())
         .find((x) => x.parent === (parentId || 0));
-      const body = { title: def.title, slug: def.slug, status: 'publish', template: 'elementor_header_footer', parent: parentId || 0 };
+      const body = { title: def.title, slug: def.slug, status: 'publish', template: def.tpl, parent: parentId || 0 };
       const r = await (await fetch(`/wp-json/wp/v2/pages${ex ? `/${ex.id}` : ''}`, { method: 'POST', headers: h, body: JSON.stringify(body) })).json();
       return r.id;
-    }, [def, def.parent ? ids[def.parent] || (await p.evaluate(async ([slug, nonceFn]) => (await (await fetch(`/wp-json/wp/v2/pages?slug=${slug}&_fields=id`, { headers: { 'X-WP-Nonce': eval(`(${nonceFn})`)() } })).json())[0]?.id, [def.parent, nonce.toString()])) : 0, nonce.toString()]);
+    }, [{ ...def, tpl: TPL }, def.parent ? ids[def.parent] || (await p.evaluate(async ([slug, nonceFn]) => (await (await fetch(`/wp-json/wp/v2/pages?slug=${slug}&_fields=id`, { headers: { 'X-WP-Nonce': eval(`(${nonceFn})`)() } })).json())[0]?.id, [def.parent, nonce.toString()])) : 0, nonce.toString()]);
     ids[def.key] = pid;
     await openEditor(p, pid);
-    console.log(def.key, pid, 'elements:', await replaceContent(p, L[def.build](m), { hide_title: 'yes', template: 'elementor_header_footer' }));
+    console.log(def.key, pid, 'elements:', await replaceContent(p, wrap(L[def.build](m)), { hide_title: 'yes', template: TPL }));
     if (def.status === 'draft') {
       // Elementor's save publishes; put template pages back to draft so they stay hidden.
       console.log('  ->', await p.evaluate(async ([id, nonceFn]) => (await (await fetch(`/wp-json/wp/v2/pages/${id}`, { method: 'POST', headers: { 'X-WP-Nonce': eval(`(${nonceFn})`)(), 'Content-Type': 'application/json' }, body: JSON.stringify({ status: 'draft' }) })).json()).status, [pid, nonce.toString()]));

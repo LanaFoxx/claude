@@ -84,3 +84,20 @@ on purpose), Elementor Pro license reactivation for this domain.
   leftovers ("[name of website.com] [and our mobile application]", Termly credit) for the client to fix.
 * SMS consent wording from the client on every form.
 * At launch: redirect the old Solidarity path `/tell-congress-stop-the-war-on-wind` to the new page.
+
+## Client staging (capable-rose-raccoon…cpanel.site, Dec 3)
+
+Fresh WordPress 7.1 with **free Elementor only** (no Pro), so the build runs in in-page mode:
+
+* `tools/setup-site.cjs` – Hello Elementor theme, Elementor from wordpress.org, `/%postname%/` permalinks,
+  title/tagline, sample content removed, search engines discouraged (staging), Elementor SVG uploads on.
+* `tools/fonts.cjs` – Founders Grotesk WOFF2 via the WordPress Font Library.
+* `tools/prep.cjs` + `tools/prep-svg.cjs` – media (same files as staging161, minus the unused mural).
+* `CHROME_IN_PAGE=1 node deploy.cjs kit home about take-action petition wind privacy contact` – every page
+  uses the Elementor Canvas template and carries the header (with the site CSS/JS) and footer itself.
+  A header/footer change means redeploying all pages (or editing each page). If Elementor Pro is added
+  later, deploy `chrome` without `CHROME_IN_PAGE` and redeploy the pages to switch back to Theme Builder.
+
+Page IDs: Home 44 (front page), About 51, Take Action 55, petition template 59 (draft),
+Stop the War on Wind 63, Privacy Policy 67, Contact 71.
+The site is HTTP only on the temporary cPanel URL; enable SSL when the domain moves.
