@@ -11,14 +11,14 @@ const MEDIA_DIR = process.env.MEDIA_DIR;
 const PAGES = [
   ['home', 'Home'], ['teaching-method', 'Teaching Method'], ['windham-golf-club', 'Windham Golf Club'],
   ['golf-school-day', 'Golf School Day'], ['womens-golf-schools', "Women's Schools"], ['parent-child-golf-school', 'Parent/Child Schools'],
-  ['golf-professionals', 'Golf Professionals'], ['sweet-shot', 'Sweet Shot'], ['contact', 'Contact'],
+  ['golf-professionals', 'Golf Professionals'], ['roland-stafford', 'Roland Stafford'], ['sweet-shot', 'Sweet Shot'], ['contact', 'Contact'],
 ];
 // [label, page slug | absolute/relative URL]
 const MENUS = {
   'Main Menu': [['Teaching Method', 'teaching-method'], ['Windham Golf Club', 'windham-golf-club'], ['Golf Professionals', 'golf-professionals'], ['Sweet Shot', 'sweet-shot'], ['Contact', 'contact']],
-  'Mobile Menu': [['Home', 'home'], ['Teaching Method', 'teaching-method'], ['Windham Golf Club', 'windham-golf-club'], ['Golf School Day', 'golf-school-day'], ["Women's Schools", 'womens-golf-schools'], ['Parent/Child', 'parent-child-golf-school'], ['Golf Professionals', 'golf-professionals'], ['Sweet Shot', 'sweet-shot'], ['Contact', 'contact']],
+  'Mobile Menu': [['Home', 'home'], ['Teaching Method', 'teaching-method'], ['Windham Golf Club', 'windham-golf-club'], ['Golf School Day', 'golf-school-day'], ["Women's Schools", 'womens-golf-schools'], ['Parent/Child', 'parent-child-golf-school'], ['Golf Professionals', 'golf-professionals'], ['Roland Stafford', 'roland-stafford'], ['Sweet Shot', 'sweet-shot'], ['Contact', 'contact']],
   'Schools Menu': [['Golf School Day', 'golf-school-day'], ["Women's Schools", 'womens-golf-schools'], ['Parent/Child Schools', 'parent-child-golf-school'], ['Location & Rates', '/windham-golf-club/#rates']],
-  'Footer Menu': [['Teaching Method', 'teaching-method'], ['Windham Golf Club', 'windham-golf-club'], ["Women's Schools", 'womens-golf-schools'], ['Contact', 'contact']],
+  'Footer Menu': [['Roland Stafford', 'roland-stafford'], ['Teaching Method', 'teaching-method'], ['Windham Golf Club', 'windham-golf-club'], ["Women's Schools", 'womens-golf-schools'], ['Contact', 'contact']],
 };
 
 (async () => {

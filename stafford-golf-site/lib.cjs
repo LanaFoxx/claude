@@ -18,7 +18,7 @@ const URL = {
   home: '/', teaching: '/teaching-method/', windham: '/windham-golf-club/', rates: '/windham-golf-club/#rates',
   specials: '/windham-golf-club/#special-pricing', lodging: '/windham-golf-club/#accommodations',
   directions: '/windham-golf-club/#directions', day: '/golf-school-day/', women: '/womens-golf-schools/',
-  parent: '/parent-child-golf-school/', pros: '/golf-professionals/', sweet: '/sweet-shot/', contact: '/contact/',
+  parent: '/parent-child-golf-school/', pros: '/golf-professionals/', roland: '/roland-stafford/', sweet: '/sweet-shot/', contact: '/contact/',
 };
 const SHADOW = { horizontal: 0, vertical: 10, blur: 30, spread: 0, color: 'rgba(12,63,48,0.1)' };
 

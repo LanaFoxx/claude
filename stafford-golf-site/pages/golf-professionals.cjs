@@ -31,6 +31,7 @@ module.exports = {
         ruled([
           eyebrow('founded 45 years ago'),
           text('Roland and Susan Stafford established the school 45 years ago with a clear focus and goal. "We knew we could create a pre-eminent school wrapped around the Roland Stafford Teaching Method. Roland had his Master\'s in Education before he became a Golf Professional. He has created a unique approach unduplicated by anyone. Golf critics and experts alike say we have achieved our goal."', { margin: box(6, 0, 0, 0) }),
+          btn('About Roland Stafford', URL.roland),
         ], { maxW: 820, settings: { _flex_align_self: 'center', align_self: 'center' } }),
       ], { align: 'center' }),
       band([split(

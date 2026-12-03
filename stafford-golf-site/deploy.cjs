@@ -23,10 +23,11 @@ const m = {
   classHarvey: md('golf-school-class-harvey'), classKeith: md('golf-school-class-keith-joe-tommy-tom'), classRon: md('golf-school-class-ron-al-pat-jim-tom'),
   playing: md('playing-lesson-on-course'), autumn: md('windham-golf-club-autumn-green'), panorama: md('windham-golf-club-panorama'),
   windhamLogo: md('windham-mountain-club-the-course-logo'), pga: md('pga-professional-logo'),
+  rolandPortrait: md('roland-stafford-portrait'), rolandSwing: md('roland-stafford-golf-swing'),
 };
 const menus = { main: String(prep.menus['Main Menu']), mobile: String(prep.menus['Mobile Menu']), schools: String(prep.menus['Schools Menu']), footer: String(prep.menus['Footer Menu']) };
 
-const SLUGS = ['home', 'teaching-method', 'windham-golf-club', 'golf-school-day', 'womens-golf-schools', 'parent-child-golf-school', 'golf-professionals', 'sweet-shot', 'contact'];
+const SLUGS = ['home', 'teaching-method', 'windham-golf-club', 'golf-school-day', 'womens-golf-schools', 'parent-child-golf-school', 'golf-professionals', 'roland-stafford', 'sweet-shot', 'contact'];
 const args = process.argv.slice(2);
 const want = (key) => args.length === 0 || args.includes(key);
 
