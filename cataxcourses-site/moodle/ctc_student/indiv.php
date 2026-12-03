@@ -192,3 +192,42 @@ if ($do === 'lesson') {
         foreach ($DB->get_records('lesson_pages', ['lessonid' => $l->id], 'id') as $pg) echo "  -- {$pg->title}\n  " . trim(preg_replace('/\s+/', ' ', html_to_text($pg->contents, 0, false))) . "\n";
     }
 }
+
+// ?do=gate&id=N (sesskey; &apply=1 to save): every section after the "Enter Your CTEC ID and PTIN" form waits for that
+// form to be submitted (added to the section's existing conditions). Without &apply only reports what would change.
+// Also lists enrolled students: form submitted, quizzes passed, certificate issued, course complete.
+if ($do === 'gate') {
+    require_sesskey();
+    $apply = optional_param('apply', 0, PARAM_INT);
+    $course = get_course($id);
+    $modinfo = get_fast_modinfo($course);
+    $form = null;
+    foreach ($modinfo->get_cms() as $cm) { if ($cm->modname === 'feedback' && stripos($cm->name, 'CTEC ID') !== false) { $form = $cm; break; } }
+    if (!$form) { echo "No CTEC ID form in course $id\n"; die; }
+    $formsec = $form->sectionnum;
+    foreach ($modinfo->get_section_info_all() as $sec) {
+        if ($sec->section <= $formsec) { continue; }
+        $tree = $sec->availability ? json_decode($sec->availability, true) : null;
+        if (!$tree || ($tree['op'] ?? '&') !== '&') { $tree = ['op' => '&', 'c' => $tree ? [$tree] : [], 'showc' => $tree ? [true] : []]; }
+        $has = false;
+        foreach ($tree['c'] as $c) { if (($c['type'] ?? '') === 'completion' && (int) ($c['cm'] ?? 0) === (int) $form->id) { $has = true; } }
+        $name = get_section_name($course, $sec);
+        if ($has) { echo "section {$sec->section} '$name': already waits for the form\n"; continue; }
+        $tree['c'][] = ['type' => 'completion', 'cm' => (int) $form->id, 'e' => 1];
+        $tree['showc'] = array_pad($tree['showc'] ?? [], count($tree['c']), true);
+        echo "section {$sec->section} '$name': " . ($apply ? 'now waits' : 'would wait') . " for the form  " . json_encode($tree) . "\n";
+        if ($apply) { $DB->set_field('course_sections', 'availability', json_encode($tree), ['id' => $sec->id]); }
+    }
+    if ($apply) { rebuild_course_cache($id, true); }
+    echo "\nSTUDENTS\n";
+    $quizzes = array_filter($modinfo->get_cms(), function ($cm) { return $cm->modname === 'quiz'; });
+    $cert = null; foreach ($modinfo->get_cms() as $cm) { if ($cm->modname === 'customcert') { $cert = $cm; } }
+    $users = $DB->get_records_sql('SELECT DISTINCT u.id, u.firstname, u.lastname FROM {user_enrolments} ue JOIN {enrol} e ON e.id = ue.enrolid JOIN {user} u ON u.id = ue.userid WHERE e.courseid = ? AND u.deleted = 0', [$id]);
+    foreach ($users as $u) {
+        $st = function ($cm) use ($u) { return (int) $GLOBALS['DB']->get_field('course_modules_completion', 'completionstate', ['coursemoduleid' => $cm->id, 'userid' => $u->id]); };
+        $qs = implode(',', array_map($st, $quizzes));
+        $issued = $cert ? $DB->record_exists('customcert_issues', ['customcertid' => $cert->instance, 'userid' => $u->id]) : false;
+        $done = $DB->get_field('course_completions', 'timecompleted', ['course' => $id, 'userid' => $u->id]);
+        echo "  user {$u->id} {$u->firstname} {$u->lastname}: form " . $st($form) . " quizzes [$qs] certificate " . ($issued ? 'issued' : 'no') . " course " . ($done ? 'complete' : 'not complete') . "\n";
+    }
+}
