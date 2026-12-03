@@ -775,6 +775,7 @@
 	}
 	/* ================= Dream Desk 1c shell (design handoff): tokens, sidebar, top bar, Home ================= */
 	var LU = {
+		lock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
 		dumbbell: '<path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/>',
 		'arrow-down': '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
 		target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
@@ -5220,7 +5221,7 @@
 				+ (q ? (/Android/i.test(navigator.userAgent)
 					? '<a class="dwdc-btn' + (addr ? '2' : '') + '" data-copyq="' + esc(q) + '" href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.google.android.gm;end">' + lu('mail', 16) + 'Open Gmail app</a><p class="dd-help">Booking code <b>' + esc(q) + '</b> is copied when you tap. Paste it in Gmail search.</p>'
 					: '<a class="dwdc-btn' + (addr ? '2' : '') + '" target="_blank" rel="noopener" href="https://mail.google.com/mail/' + (acct ? '?authuser=' + encodeURIComponent(acct) : '') + '#search/' + encodeURIComponent(q) + '">' + lu('mail', 16) + 'Open booking email</a>') : '')
-				+ '<button type="button" class="dd-trm-del" data-tritrm="' + esc(IT.id) + '">' + lu('trash-2', 15) + 'Delete from itinerary</button></div></div>';
+				+ '<button type="button" class="dd-trm-del" data-tritrm="' + esc(IT.id) + '">' + lu('trash', 15) + 'Delete from itinerary</button></div></div>';
 		}
 		if (m.type === 'trfl') {
 			var FI = ((S.travel || {}).finfo || {})[m.code] || {}, ff = m.f || {}, Gm = DWDC.gmail || {};
