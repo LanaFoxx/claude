@@ -2023,3 +2023,11 @@ body:has(.dd-calbar) .dwdc-main.dd-main{overflow:visible !important;overflow-x:c
 .dd-tr-it.click{cursor:pointer}
 .dd-tr-it.click>svg:last-child{margin-left:auto;flex:none;align-self:center;opacity:.45}
 .dd-trm-dl dd a{color:var(--accent,#4f6bff);text-decoration:underline}
+.dd-acc-e{border:1px solid var(--line,rgba(127,127,127,.25));border-radius:10px;padding:10px 12px;margin:0 0 10px}
+.dd-acc-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.dd-acc-h .dd-sp{flex:1}
+.dd-acc-f{display:flex;align-items:center;gap:8px;margin:4px 0;flex-wrap:wrap}
+.dd-acc-f small{width:84px;color:var(--text-3)}
+.dd-acc-f code{flex:1;min-width:120px;word-break:break-all}
+.dd-acc-n{margin:6px 0 0;color:var(--text-2);font-size:13px;white-space:pre-wrap}
+.dd-mind-saved{margin:8px 0 0}

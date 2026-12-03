@@ -3144,7 +3144,7 @@
 	document.addEventListener('input', function (e) { var ta = e.target; if (ta && ta.matches && ta.matches('.dd-fit-log textarea, .dd-mind-form textarea')) { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; } });
 	// Workout days on the to-do list open that day's log on the Fitness page.
 	document.addEventListener('click', function (e) { var t = e.target; if (!t.closest) { return; } var el = t.closest('[data-ptask],[data-schedtask]'); if (!el || t.closest('[data-ptoggle],[data-toggle],[data-ptog],[data-ptodotog],.dd-tl-chk,input,[data-treset],[data-pdel],[data-del-task],.dd-tacts,button,a')) { return; } var id = el.getAttribute('data-ptask') || String(el.getAttribute('data-schedtask') || '').replace(/^p:/, ''), m = /^fit(\d{4})(\d\d)(\d\d)$/.exec(id); var mm = /^mind(\d{4})(\d\d)(\d\d)$/.exec(id); if (mm) { e.preventDefault(); e.stopPropagation(); S.modal = null; location.hash = 'mindfulness/' + mm[1] + '-' + mm[2] + '-' + mm[3]; return; } if (/^trv[it][a-z0-9]+$/.test(id)) { e.preventDefault(); e.stopPropagation(); S.modal = { type: 'trvinfo', id: id }; render(); return; } if (/^fitp[a-z0-9]+$/.test(id)) { e.preventDefault(); e.stopPropagation(); S.modal = null; location.hash = 'fitness/progress'; return; } if (m) { e.preventDefault(); e.stopPropagation(); S.modal = null; location.hash = 'fitness/' + m[1] + '-' + m[2] + '-' + m[3]; } }, true);
-	document.addEventListener('submit', function (e) { var f = e.target; if (!f.matches || !f.matches('[data-mindform]')) { return; } e.preventDefault(); e.stopPropagation(); var mn = f.querySelector('[name=min]').value; if (MT.run && !mn) { mn = Math.max(1, Math.round((MT.len - MT.left) / 60)); } api('/mindfulness', 'POST', { date: f.getAttribute('data-mindform'), min: mn, note: f.querySelector('[name=note]').value }).then(function (x) { S.mind = x; S.mindAt = Date.now(); render(); api('/personal').then(function (d) { S.pers = d; render(); }).catch(function () {}); toast('Session logged 🙏'); }).catch(fail); }, true);
+	document.addEventListener('submit', function (e) { var f = e.target; if (!f.matches || !f.matches('[data-mindform]')) { return; } e.preventDefault(); e.stopPropagation(); var mn = f.querySelector('[name=min]').value; if (MT.run && !mn) { mn = Math.max(1, Math.round((MT.len - MT.left) / 60)); } api('/mindfulness', 'POST', { date: f.getAttribute('data-mindform'), min: mn, note: f.querySelector('[name=note]').value, add: 1 }).then(function (x) { S.mind = x; S.mindAt = Date.now(); render(); api('/personal').then(function (d) { S.pers = d; render(); }).catch(function () {}); toast('Session logged 🙏'); }).catch(fail); }, true);
 	document.addEventListener('submit', function (e) { var f = e.target; if (!f.matches || !f.matches('[data-fitbody]')) { return; } e.preventDefault(); e.stopPropagation(); var d = f.querySelector('[name=d]').value, wt = f.querySelector('[name=wt]').value, ws = f.querySelector('[name=ws]').value; if (!d || (wt === '' && ws === '')) { return; } fitPost({ body: d, wt: wt, ws: ws }).then(function (ok) { if (ok) { toast('Weigh-in saved'); } }); }, true);
 	document.addEventListener('change', function (e) { var ck = e.target && e.target.getAttribute && e.target.getAttribute('data-fitchk'); if (ck) { fitPost({ chk: ck, on: e.target.checked ? 1 : 0 }); } });
 	document.addEventListener('change', function (e) { var gk = e.target && e.target.getAttribute && e.target.getAttribute('data-fitgroc'); if (gk) { if (S.fit) { S.fit.state.groc[gk] = e.target.checked ? 1 : undefined; if (!e.target.checked) { delete S.fit.state.groc[gk]; } } e.target.closest('label').classList.toggle('on', e.target.checked); fitPost({ groc: gk, on: e.target.checked ? 1 : 0 }); return; } });
@@ -3730,9 +3730,10 @@
 			+ '<button type="button" class="dd-mind-reset" data-mtreset' + (started ? '' : ' hidden') + '>' + lu('rotate-ccw', 13) + 'Reset</button></div>' : '';
 		var session = '<section class="dd-card dd-mind dd-mind-s"><div class="dd-mind-top"><span>' + esc(dlong(D)) + '</span>' + (cur ? '<em class="ok">' + lu('check', 13) + 'Done' + (cur.min ? ' · ' + cur.min + ' min' : '') + '</em>' : isT ? '' : '<em>Not logged</em>') + (isT ? '' : '<a href="#mindfulness">Today ' + lu('chevron-right', 14) + '</a>') + '</div>'
 			+ timer
-			+ '<form class="dd-mind-form" data-mindform="' + D + '"><div class="dd-mind-row"><label class="dd-mind-min"><input type="number" inputmode="numeric" min="0" max="600" name="min" value="' + esc(cur && cur.min !== '' ? cur.min : '') + '" placeholder="10"><span>min</span></label>'
-			+ '<textarea name="note" rows="1" placeholder="How did it feel?">' + esc(cur ? cur.note || '' : '') + '</textarea></div>'
-			+ '<div class="dd-mind-act"><button class="dwdc-btn">' + (cur ? 'Save' : 'Log session') + '</button>' + (cur ? '<button type="button" class="dd-mind-rm" data-mindrm="' + D + '">Remove</button>' : '') + '</div></form></section>';
+			+ '<form class="dd-mind-form" data-mindform="' + D + '"><div class="dd-mind-row"><label class="dd-mind-min"><input type="number" inputmode="numeric" min="0" max="600" name="min" value="" placeholder="10"><span>min</span></label>'
+			+ '<textarea name="note" rows="1" placeholder="How did it feel?"></textarea></div>'
+			+ (cur && cur.note ? '<p class="dd-help dd-mind-saved">' + esc(cur.note).replace(/\n/g, '<br>') + '</p>' : '')
+			+ '<div class="dd-mind-act"><button class="dwdc-btn">' + (cur ? 'Log another session' : 'Log session') + '</button>' + (cur ? '<button type="button" class="dd-mind-rm" data-mindrm="' + D + '">Remove</button>' : '') + '</div></form></section>';
 		// Streaks + calendar (5 weeks, Mon–Sun)
 		var wd = new Date(T + 'T12:00:00').getDay(), mon = fitAdd(T, -((wd + 6) % 7) - 28), cal = '';
 		['M', 'T', 'W', 'T', 'F', 'S', 'S'].forEach(function (x) { cal += '<i class="h">' + x + '</i>'; });
@@ -4562,7 +4563,7 @@
 		var ids = pp.map(function (c) { return c.id; }), tasks = S.tasks.filter(function (t) { return ids.indexOf(t.contact) > -1; }).sort(function (a, b) { return a.done - b.done; });
 		var biz = k.company || (pp[0] && pp[0].name !== k.name ? pp[0].name : '');
 		var btn = function (cls, attr, label) { return '<button class="dwdc-btn2 ' + cls + '" ' + attr + '>' + label + '</button>'; };
-		var acts = btn('', 'data-emailto="' + esc(k.email || '') + '"' + (first ? ' data-emailp="' + first.id + '"' : ''), 'Email client') + reviewBtn(k.id) + (first ? btn('', 'data-act="pay" data-project="' + first.id + '"', 'Log payment')
+		var acts = btn('', 'data-emailto="' + esc(k.email || '') + '"' + (first ? ' data-emailp="' + first.id + '"' : ''), 'Email client') + ((first || pp[0]) ? btn('', 'data-access="' + (first || pp[0]).id + '"', ic('mail', 14) + 'Request hosting/domain access') : '') + reviewBtn(k.id) + (first ? btn('', 'data-act="pay" data-project="' + first.id + '"', 'Log payment')
 			+ (first.list === 'limbo' ? btn('', 'data-pset="active" data-pid="' + first.id + '"', 'Back to active') : btn('', 'data-pset="limbo" data-pid="' + first.id + '"', 'Move to limbo'))
 			+ (first.list === 'hold' ? btn('', 'data-pset="active" data-pid="' + first.id + '"', 'Resume') : btn('', 'data-pset="hold" data-pid="' + first.id + '"', 'Put on hold'))
 			+ btn('solid navy', 'data-pset="complete" data-pid="' + first.id + '"', 'Mark complete')
@@ -4669,7 +4670,7 @@
 		var xb = (S.xBusy || {})[c.id], xbtn = function (cls) { return btn('data-xport="' + c.id + '"' + (xb ? ' disabled' : '') + ' title="One zip for Claude Code: design brief, instructions, onboarding answers, meeting transcripts, emails, texts and files"', lu('download') + (xb ? 'Building the zip…' : 'AI Instructions'), cls); };
 		if (st === 'active' || st === 'hold' || st === 'limbo') {
 			main = (ow ? btn('data-paid', 'Mark paid') : '') + btn('data-plog="' + c.id + '"', lu('credit-card') + 'Log payment') + (c.ready && c.ready.items ? '' : xbtn('secondary')); // no "Ready to build" box (custom job, or no Website Onboarding): AI Instructions up here
-			menu += mi('data-leadinvite="' + c.id + '"', c.onboarded ? 'Send Website Onboarding form again' : (c.stage === 'onboarding' ? 'Resend Website Onboarding form' : 'Send Website Onboarding form')) + mi('data-leadinvite="' + c.id + '" data-form="kickoff"', 'Send Project Kickoff form') + mi('data-xport="' + c.id + '"', 'Download AI Instructions') + mi('data-golive="' + c.id + '"', c.golive_sent ? 'Email: ready to go live (sent ' + fmt(c.golive_sent) + ')' : 'Email: ready to go live') + (rvAttr ? mi(rvAttr, 'Ask for a review') : '') + mi('data-complete', 'Mark complete')
+			menu += mi('data-leadinvite="' + c.id + '"', c.onboarded ? 'Send Website Onboarding form again' : (c.stage === 'onboarding' ? 'Resend Website Onboarding form' : 'Send Website Onboarding form')) + mi('data-leadinvite="' + c.id + '" data-form="kickoff"', 'Send Project Kickoff form') + mi('data-xport="' + c.id + '"', 'Download AI Instructions') + mi('data-golive="' + c.id + '"', c.golive_sent ? 'Email: ready to go live (sent ' + fmt(c.golive_sent) + ')' : 'Email: ready to go live') + mi('data-access="' + c.id + '"', c.access_sent ? 'Email: request hosting/domain access (sent ' + fmt(c.access_sent) + ')' : 'Email: request hosting/domain access') + (rvAttr ? mi(rvAttr, 'Ask for a review') : '') + mi('data-complete', 'Mark complete')
 				+ mi(st === 'hold' ? 'data-set="active"' : 'data-set="hold"', st === 'hold' ? 'Resume project' : 'Pause (on hold)') + mi(st === 'limbo' ? 'data-set="active"' : 'data-set="limbo"', st === 'limbo' ? 'Take out of limbo' : 'Move to limbo') + mi('data-act="job" data-client="' + (c.client || 0) + '"', 'New project for this client') + mi('data-set="archive"', 'Archive');
 		} else if (st === 'complete') {
 			main = (ow ? btn('data-paid', 'Mark paid') : '') + btn('data-set="active"', 'Reopen');
@@ -4810,7 +4811,7 @@
 		var hosting = num(c.hosting) ? hostCard(c) : '';
 		return '<div class="dd-pp">' + head + strip
 			+ (S.edit ? '<div class="dd-pp-edit" id="pv3-edit">' + details + peopleCard(c) + '</div>' : '')
-			+ '<div class="dd-pp-grid"><div class="dd-pp-col">' + (st === 'leads' ? '' : projTodayBox(c)) + sumBox + (full && ['active', 'hold', 'limbo', 'leads'].indexOf(st) > -1 ? readyBox(c) : '') + (full ? '<div class="dd-mt2">' + mailBox('p' + c.id, c.email || (clientOf(c) || {}).email || '', c.id) + textsBox(c) + '</div>' + meetBox(c) + assetsBox(c) : '') + stgBox + mkBox + formBox + (S.edit ? '' : '<div class="dd-pp-mob">' + details + '</div>') + '<div class="dd-tn">' + todos + notesBox + '</div>' + '</div><div class="dd-pp-col side">' + (S.edit ? '' : '<div class="dd-pp-desk">' + details + '</div>') + zoomBox('p' + c.id, [c.id]) + (S.edit ? '' : contacts) + paysBox + hosting + '</div></div></div>';
+			+ '<div class="dd-pp-grid"><div class="dd-pp-col">' + (st === 'leads' ? '' : projTodayBox(c)) + sumBox + (full && ['active', 'hold', 'limbo', 'leads'].indexOf(st) > -1 ? readyBox(c) : '') + (full ? '<div class="dd-mt2">' + mailBox('p' + c.id, c.email || (clientOf(c) || {}).email || '', c.id) + textsBox(c) + '</div>' + meetBox(c) + assetsBox(c) : '') + stgBox + accessBox(c) + mkBox + formBox + (S.edit ? '' : '<div class="dd-pp-mob">' + details + '</div>') + '<div class="dd-tn">' + todos + notesBox + '</div>' + '</div><div class="dd-pp-col side">' + (S.edit ? '' : '<div class="dd-pp-desk">' + details + '</div>') + zoomBox('p' + c.id, [c.id]) + (S.edit ? '' : contacts) + paysBox + hosting + '</div></div></div>';
 	}
 	// Ready to build (ready.php): what's in hand, what's missing from the client, and open questions, before AI Instructions.
 	function readyBox(c) {
@@ -4876,6 +4877,20 @@
 			+ '<label><span>Where they came from</span><select class="dwdc-sel' + payClass(c.lead_source === 'Upwork' ? 'Upwork' : '') + '" data-field="lead_source">' + opt(SOURCES, c.lead_source, 'Select a source…') + '</select></label>'
 			+ '<label><span>How they pay</span><select class="dwdc-sel' + payClass(c.pay_method) + '" data-field="pay_method">' + opt(PAYS, c.pay_method, c.lead_source === 'Upwork' ? 'Through Upwork, or outside it?' : 'Select a payment method…') + '</select></label>'
 			+ '</div></section>';
+	}
+	// Website access: email the client a secure form; show what they shared (logins decrypted on demand).
+	function accessBox(c) {
+		var A = (S.acc || {})[c.id];
+		if (A === undefined) { S.acc = S.acc || {}; S.acc[c.id] = null; api('/contact/' + c.id + '/access').then(function (x) { S.acc[c.id] = x; render(); }).catch(function () {}); }
+		var E = (A && A.entries) || [], how = { user: 'Added you as a user', 'new': 'Login made for you', main: 'Their main login' }, what = { hosting: 'Web hosting', domain: 'Domain', both: 'Hosting + domain', wordpress: 'WordPress admin' };
+		var sent = c.access_sent || (A && A.sent);
+		var rows = E.map(function (e) {
+			var cp = function (v, lab) { return v ? '<div class="dd-acc-f"><small>' + lab + '</small><code>' + (lab === 'Password' ? '<span data-accpw>••••••••</span><span hidden>' + esc(v) + '</span>' : esc(v)) + '</code><button type="button" class="dd-btn ghost sm" data-copy="' + esc(v) + '">Copy</button>' + (lab === 'Password' ? '<button type="button" class="dd-btn ghost sm" data-accshow>Show</button>' : '') + '</div>' : ''; };
+			return '<div class="dd-acc-e"><div class="dd-acc-h"><b>' + esc(e.prov) + '</b> ' + ddPill(what[e.what] || '', 'neutral') + ' ' + ddPill(how[e.how] || '', e.how === 'user' ? 'success' : 'info') + '<span class="dd-sp"></span><small>' + fmt(String(e.date).slice(0, 10)) + '</small><button type="button" class="dwdc-del" data-accdel="' + c.id + ':' + e.i + '" title="Delete this login">' + ic('x', 14) + '</button></div>'
+				+ (e.url ? '<div class="dd-acc-f"><small>Login page</small><a href="' + esc(e.url) + '" target="_blank" rel="noopener">' + esc(e.url) + '</a></div>' : '') + cp(e.user, 'Username') + cp(e.pass, 'Password') + (e.notes ? '<p class="dd-acc-n">' + esc(e.notes) + '</p>' : '') + '</div>';
+		}).join('');
+		return card('k-acc', 'Website access', sent ? 'Requested ' + fmt(sent) : '', '<button type="button" class="dd-btn secondary sm" data-access="' + c.id + '">' + lu('key-round', 14) + (sent ? 'Send again' : 'Request access') + '</button>',
+			'<div class="dd-acc">' + (rows || '<p class="dd-help">Email the client a secure form to add you as a user on their hosting/domain, or share a login. What they send shows up here, encrypted.</p>') + '</div>');
 	}
 	// Markup: open the workspace, paste the client's review link, and email it to them.
 	function markupCard(c) {
@@ -6461,6 +6476,19 @@
 			el.disabled = true; el.textContent = 'Creating…';
 			api('/contact/' + rid2 + '/markup-create', 'POST', { url: su }).then(function (x) { upsert(x); S.full[x.id] = x; render(); toast('Markup link created'); })
 				.catch(function (er) { if (er.data && er.data.needs_key) { DWDC.mkReady = false; render(); } else { el.disabled = false; el.textContent = 'Create markup link'; } fail(er); });
+			return;
+		}
+		if ((el = t.closest('[data-accshow]'))) { var pw = el.parentNode.querySelector('[data-accpw]'); if (pw) { pw.hidden = !pw.hidden; pw.nextSibling.hidden = !pw.hidden; el.textContent = pw.hidden ? 'Hide' : 'Show'; } return; }
+		if ((el = t.closest('[data-accdel]'))) { var ad = el.getAttribute('data-accdel').split(':'); if (!confirm('Delete this login from Dream Desk?')) { return; } api('/contact/' + ad[0] + '/access', 'POST', { act: 'del', i: +ad[1] }).then(function () { S.acc[ad[0]] = undefined; render(); }).catch(fail); return; }
+		if ((el = t.closest('[data-access]'))) {
+			var acid = el.getAttribute('data-access'), acc = S.full[acid] || contact(acid) || {}, acem = acc.email || (clientOf(acc) || {}).email || '';
+			if (!acem) { acem = (prompt('Client’s email address:') || '').trim(); if (!acem) { return; } }
+			var acw = window.open(DWDC.api + '/contact/' + acid + '/access-email?_wpnonce=' + encodeURIComponent(DWDC.nonce), '_blank');
+			setTimeout(function () {
+				if (!confirm('Send the website access request to ' + acem + '?\n\nA preview opened in a new tab.')) { return; }
+				el.disabled = true;
+				api('/contact/' + acid + '/access-email', 'POST', { email: acem }).then(function (x) { if (acw) { try { acw.close(); } catch (e) {} } if (x && x.id) { upsert(x); S.full[x.id] = x; } if (S.acc) { S.acc[acid] = undefined; } render(); toast('Access request sent to ' + acem); }).catch(function (er) { el.disabled = false; fail(er); });
+			}, 400);
 			return;
 		}
 		if ((el = t.closest('[data-golive]'))) {

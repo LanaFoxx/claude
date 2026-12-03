@@ -127,7 +127,12 @@ add_action( 'rest_api_init', function () {
 				dwdmind_set_todo( $d, false );
 			} else {
 				$min     = '' === (string) ( $p['min'] ?? '' ) ? '' : max( 0, min( 600, (int) $p['min'] ) );
-				$L[ $d ] = array( 'min' => $min, 'note' => mb_substr( sanitize_textarea_field( (string) ( $p['note'] ?? '' ) ), 0, 4000 ), 'at' => $L[ $d ]['at'] ?? current_time( 'mysql' ) );
+				$note = sanitize_textarea_field( (string) ( $p['note'] ?? '' ) );
+				if ( ! empty( $p['add'] ) && isset( $L[ $d ] ) ) { // the form clears after saving: a second save the same day adds to it
+					$min  = '' === $min ? $L[ $d ]['min'] : ( (int) $L[ $d ]['min'] + $min );
+					$note = trim( (string) $L[ $d ]['note'] . ( '' !== $note && '' !== (string) $L[ $d ]['note'] ? "\n" : '' ) . $note );
+				}
+				$L[ $d ] = array( 'min' => $min, 'note' => mb_substr( $note, 0, 4000 ), 'at' => $L[ $d ]['at'] ?? current_time( 'mysql' ) );
 				dwdmind_set_todo( $d, true );
 			}
 			ksort( $L );
