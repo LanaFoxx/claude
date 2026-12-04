@@ -126,6 +126,7 @@ function hero(m, v) {
       image(m.jenHeadshot, { settings: { _element_width: 'auto', _flex_size: 'none', custom_css: `selector img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid ${C.rose}; display: block; }` } }),
       text(`<strong style="color:${C.ivory};font-weight:700">Jennifer Cabrera-Torres, Esq.</strong><br>Founder &amp; Managing Attorney`, { color: C.rose, size: 14, lh: 1.5, settings: { _element_width: 'auto' } }),
     ], { gap: 14, settings: { flex_wrap: 'nowrap' } }),
+    P.mdafBadge(m), // Jen: most important distinction
     text(`<p>${check('Free, confidential case review')}${check('No attorney fee unless we recover')}${check('Hablamos español')}</p>`, { color: C.ivory, size: 14, weight: 600, lh: 1.4 }),
     row([
       button('Get my free case evaluation', `#${FORM_ID}`, 'gold', { size: 13, ls: 0.1, pad: box(18, 24, 18, 24), settings: { hide_desktop: 'hidden-desktop' } }),

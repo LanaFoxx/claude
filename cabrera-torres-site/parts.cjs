@@ -22,6 +22,7 @@ function pageHero(m, ph, o = {}) {
     heading(o.split ? `${ph.title1.replace(/-/g, '&#8209;').replace(/ (\S+)$/, '&nbsp;$1')}<br>${ph.title2}` : `${ph.title1}${ph.title2 ? ' ' + ph.title2 : ''}`,
       'h1', o.sizes || [54, 46, 38], C.ivory, 'left', { lh: 1.08, maxW: o.maxW || (o.photo ? 640 : 860) }),
     ...(ph.intro ? [text(ph.intro, { color: C.ivory, size: 18, lh: 1.7, maxW: 640, settings: { _margin: box(4, 0, 0, 0) } })] : []),
+    ...(o.badge ? [mdafBadge(m, { settings: { margin: box(6, 0, 0, 0) } })] : []),
   ], { gap: 22, settings: { padding: box(120, 0, 96, 0), padding_tablet: box(96, 0, 56, 0), padding_mobile: box(80, 0, 48, 0), z_index: 1 } });
   if (!o.photo) {
     return band(C.nearBlack, [copy], { pad: [0, 0], width: 1320, settings: { border_border: 'solid', border_width: box(0, 0, 1, 0), border_color: 'rgba(196,160,141,0.18)' } });
@@ -244,4 +245,15 @@ function awardsStrip(m, o = {}) {
   ], { pad: [64, 64], width: 1240, align: 'center', settings: o.border ? { border_border: 'solid', border_width: box(1, 0, 0, 0), border_color: C.hair } : {} });
 }
 
-module.exports = { awardsStrip, svg, ICON, PILLARS, LIT, emblem, pageHero, ctaBand, plusList, resultNote, numberCard, framedPhoto, faqAccordion, fld, detail, phoneDetail, emailDetail, contactForm, blogCard, articleUrl, ART_IMG };
+// Jen (Nov 19 / Dec 1): the Million Dollar Advocates Forum badge is her most important distinction and should be
+// conspicuous, so it also sits in the hero of the home, Meet Jennifer and ad landing pages (not only the awards strip).
+function mdafBadge(m, o = {}) {
+  return L.row([
+    L.image(m.awardMdaf, { settings: { _element_width: 'auto', _flex_size: 'none', custom_css: 'selector img { display: block; width: 64px; height: 64px; }' } }),
+    L.text(`Member<br><strong style="color:${C.ivory};font-weight:700;letter-spacing:.02em">Million Dollar Advocates Forum</strong>`, {
+      color: C.rose, size: 13, lh: 1.45, weight: 600, settings: { _element_width: 'auto' },
+    }),
+  ], { gap: 14, settings: { flex_wrap: 'nowrap', ...(o.center ? { flex_justify_content_tablet: 'center', flex_justify_content_mobile: 'center' } : {}), ...(o.settings || {}) } });
+}
+
+module.exports = { mdafBadge, awardsStrip, svg, ICON, PILLARS, LIT, emblem, pageHero, ctaBand, plusList, resultNote, numberCard, framedPhoto, faqAccordion, fld, detail, phoneDetail, emailDetail, contactForm, blogCard, articleUrl, ART_IMG };
