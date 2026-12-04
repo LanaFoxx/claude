@@ -45,6 +45,7 @@ selector > .e-con-inner { position: relative; z-index: 1; }
     text('At Cabrera Torres Law Firm, we represent people who have been injured and whose lives have changed unexpectedly. We fight for your rights with resilience, compassion, and a deep commitment to helping you move forward.', {
       color: C.ivory, size: 18, lh: 1.7, maxW: 540, alignM: 'center', settings: { align_tablet: 'center', _margin: box(12, 0, 0, 0) },
     }),
+    P.mdafBadge(m, { center: true, settings: { margin: box(10, 0, 0, 0) } }), // Jen: her most important distinction, up top (clear of the floating language pill)
     row([
       button('Free Consultation  →', URL.contact, 'gold'),
       text(`Hablamos Español <span style="color:${C.rose};margin:0 10px">|</span> No fee unless we win`, {
@@ -52,7 +53,6 @@ selector > .e-con-inner { position: relative; z-index: 1; }
         settings: { _element_width: 'auto', _padding: box(0, 0, 0, 20), _border_border: 'solid', _border_width: box(0, 0, 0, 1), _border_width_mobile: box(0), _padding_mobile: box(0), _border_color: 'rgba(196,160,141,0.6)' },
       }),
     ], { gap: 28, rowGap: 20, settings: { margin: box(28, 0, 0, 0), flex_justify_content_tablet: 'center', flex_justify_content_mobile: 'center' } }),
-    P.mdafBadge(m, { center: true, settings: { margin: box(14, 0, 0, 0) } }), // Jen: her most important distinction, up top
   ], { gap: 18, align: 'flex-start', settings: { padding: box(100, 0, 100, 0), padding_tablet: box(80, 0, 40, 0), padding_mobile: box(64, 0, 32, 0), flex_align_items_tablet: 'center', flex_align_items_mobile: 'center' } }),
   container({
     content_width: 'full', flex_direction: 'column', flex_justify_content: 'flex-end', flex_align_items: 'flex-start', flex_align_items_tablet: 'center', flex_align_items_mobile: 'center',
