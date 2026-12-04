@@ -1,0 +1,533 @@
+[
+ {
+  "id": 47,
+  "date": "2020-04-17T05:22:52",
+  "date_gmt": "2020-04-17T05:22:52",
+  "guid": {
+   "rendered": "https://www.topnotch-painting.com/dev/?post_type=testimonial&#038;p=47",
+   "raw": "https://www.topnotch-painting.com/dev/?post_type=testimonial&#038;p=47"
+  },
+  "modified": "2020-04-21T04:28:26",
+  "modified_gmt": "2020-04-21T04:28:26",
+  "password": "",
+  "slug": "kellie",
+  "status": "publish",
+  "type": "testimonial",
+  "link": "https://www.topnotch-painting.com/testimonial/kellie/",
+  "title": {
+   "raw": "Kellie",
+   "rendered": "Kellie"
+  },
+  "content": {
+   "raw": "They did a fantastic job. Their pricing was more than fair and the quality of work performed was and remains excellent.",
+   "rendered": "<p>They did a fantastic job. Their pricing was more than fair and the quality of work performed was and remains excellent.</p>\n",
+   "protected": false,
+   "block_version": 0
+  },
+  "featured_media": 0,
+  "template": "",
+  "meta": {
+   "_acf_changed": false,
+   "ngg_post_thumbnail": 0
+  },
+  "permalink_template": "https://www.topnotch-painting.com/testimonial/%pagename%/",
+  "generated_slug": "kellie",
+  "class_list": [
+   "post-47",
+   "testimonial",
+   "type-testimonial",
+   "status-publish",
+   "hentry"
+  ],
+  "acf": [],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.7 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>Kellie - Topnotch Painting</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://www.topnotch-painting.com/testimonial/kellie/\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:locale\" content=\"en_US\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:type\" content=\"article\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:title\" content=\"Kellie - Topnotch Painting\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:description\" content=\"They did a fantastic job. Their pricing was more than fair and the quality of work performed was and remains excellent.\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:url\" content=\"https://www.topnotch-painting.com/testimonial/kellie/\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:site_name\" content=\"Topnotch Painting\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"article:modified_time\" content=\"2020-04-21T04:28:26+00:00\" class=\"yoast-seo-meta-tag\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" class=\"yoast-seo-meta-tag\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/testimonial\\/kellie\\/\",\"url\":\"https:\\/\\/www.topnotch-painting.com\\/testimonial\\/kellie\\/\",\"name\":\"Kellie - Topnotch Painting\",\"isPartOf\":{\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/#website\"},\"datePublished\":\"2020-04-17T05:22:52+00:00\",\"dateModified\":\"2020-04-21T04:28:26+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/testimonial\\/kellie\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/www.topnotch-painting.com\\/testimonial\\/kellie\\/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/testimonial\\/kellie\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/www.topnotch-painting.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Kellie\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/#website\",\"url\":\"https:\\/\\/www.topnotch-painting.com\\/\",\"name\":\"Topnotch Painting\",\"description\":\"\",\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/www.topnotch-painting.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+   "title": "Kellie - Topnotch Painting",
+   "robots": {
+    "index": "index",
+    "follow": "follow",
+    "max-snippet": "max-snippet:-1",
+    "max-image-preview": "max-image-preview:large",
+    "max-video-preview": "max-video-preview:-1"
+   },
+   "canonical": "https://www.topnotch-painting.com/testimonial/kellie/",
+   "og_locale": "en_US",
+   "og_type": "article",
+   "og_title": "Kellie - Topnotch Painting",
+   "og_description": "They did a fantastic job. Their pricing was more than fair and the quality of work performed was and remains excellent.",
+   "og_url": "https://www.topnotch-painting.com/testimonial/kellie/",
+   "og_site_name": "Topnotch Painting",
+   "article_modified_time": "2020-04-21T04:28:26+00:00",
+   "twitter_card": "summary_large_image",
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "@id": "https://www.topnotch-painting.com/testimonial/kellie/",
+      "url": "https://www.topnotch-painting.com/testimonial/kellie/",
+      "name": "Kellie - Topnotch Painting",
+      "isPartOf": {
+       "@id": "https://www.topnotch-painting.com/#website"
+      },
+      "datePublished": "2020-04-17T05:22:52+00:00",
+      "dateModified": "2020-04-21T04:28:26+00:00",
+      "breadcrumb": {
+       "@id": "https://www.topnotch-painting.com/testimonial/kellie/#breadcrumb"
+      },
+      "inLanguage": "en-US",
+      "potentialAction": [
+       {
+        "@type": "ReadAction",
+        "target": [
+         "https://www.topnotch-painting.com/testimonial/kellie/"
+        ]
+       }
+      ]
+     },
+     {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.topnotch-painting.com/testimonial/kellie/#breadcrumb",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.topnotch-painting.com/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Kellie"
+       }
+      ]
+     },
+     {
+      "@type": "WebSite",
+      "@id": "https://www.topnotch-painting.com/#website",
+      "url": "https://www.topnotch-painting.com/",
+      "name": "Topnotch Painting",
+      "description": "",
+      "potentialAction": [
+       {
+        "@type": "SearchAction",
+        "target": {
+         "@type": "EntryPoint",
+         "urlTemplate": "https://www.topnotch-painting.com/?s={search_term_string}"
+        },
+        "query-input": {
+         "@type": "PropertyValueSpecification",
+         "valueRequired": true,
+         "valueName": "search_term_string"
+        }
+       }
+      ],
+      "inLanguage": "en-US"
+     }
+    ]
+   }
+  },
+  "_links": {
+   "self": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/testimonial/47",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/testimonial"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/types/testimonial"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/media?parent=47"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/testimonial/47"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/testimonial/47"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 46,
+  "date": "2020-04-17T04:49:45",
+  "date_gmt": "2020-04-17T04:49:45",
+  "guid": {
+   "rendered": "https://www.topnotch-painting.com/dev/?post_type=testimonial&#038;p=46",
+   "raw": "https://www.topnotch-painting.com/dev/?post_type=testimonial&#038;p=46"
+  },
+  "modified": "2020-04-21T04:29:51",
+  "modified_gmt": "2020-04-21T04:29:51",
+  "password": "",
+  "slug": "jessica",
+  "status": "publish",
+  "type": "testimonial",
+  "link": "https://www.topnotch-painting.com/testimonial/jessica/",
+  "title": {
+   "raw": "Jessica",
+   "rendered": "Jessica"
+  },
+  "content": {
+   "raw": "It&nbsp; was both professional and punctual, two things I insist on when hiring contractors. The project was scheduled efficently it did not exceed the budget. I will use Top-Notch&nbsp; and its team again and highly recommend Top-Notch Painting.",
+   "rendered": "<p>It&nbsp; was both professional and punctual, two things I insist on when hiring contractors. The project was scheduled efficently it did not exceed the budget. I will use Top-Notch&nbsp; and its team again and highly recommend Top-Notch Painting.</p>\n",
+   "protected": false,
+   "block_version": 0
+  },
+  "featured_media": 0,
+  "template": "",
+  "meta": {
+   "_acf_changed": false,
+   "ngg_post_thumbnail": 0
+  },
+  "permalink_template": "https://www.topnotch-painting.com/testimonial/%pagename%/",
+  "generated_slug": "jessica",
+  "class_list": [
+   "post-46",
+   "testimonial",
+   "type-testimonial",
+   "status-publish",
+   "hentry"
+  ],
+  "acf": [],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.7 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>Jessica - Topnotch Painting</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://www.topnotch-painting.com/testimonial/jessica/\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:locale\" content=\"en_US\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:type\" content=\"article\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:title\" content=\"Jessica - Topnotch Painting\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:description\" content=\"It&nbsp; was both professional and punctual, two things I insist on when hiring contractors. The project was scheduled efficently it did not exceed the budget. I will use Top-Notch&nbsp; and its team again and highly recommend Top-Notch Painting.\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:url\" content=\"https://www.topnotch-painting.com/testimonial/jessica/\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:site_name\" content=\"Topnotch Painting\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"article:modified_time\" content=\"2020-04-21T04:29:51+00:00\" class=\"yoast-seo-meta-tag\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" class=\"yoast-seo-meta-tag\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/testimonial\\/jessica\\/\",\"url\":\"https:\\/\\/www.topnotch-painting.com\\/testimonial\\/jessica\\/\",\"name\":\"Jessica - Topnotch Painting\",\"isPartOf\":{\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/#website\"},\"datePublished\":\"2020-04-17T04:49:45+00:00\",\"dateModified\":\"2020-04-21T04:29:51+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/testimonial\\/jessica\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/www.topnotch-painting.com\\/testimonial\\/jessica\\/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/testimonial\\/jessica\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/www.topnotch-painting.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Jessica\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/#website\",\"url\":\"https:\\/\\/www.topnotch-painting.com\\/\",\"name\":\"Topnotch Painting\",\"description\":\"\",\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/www.topnotch-painting.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+   "title": "Jessica - Topnotch Painting",
+   "robots": {
+    "index": "index",
+    "follow": "follow",
+    "max-snippet": "max-snippet:-1",
+    "max-image-preview": "max-image-preview:large",
+    "max-video-preview": "max-video-preview:-1"
+   },
+   "canonical": "https://www.topnotch-painting.com/testimonial/jessica/",
+   "og_locale": "en_US",
+   "og_type": "article",
+   "og_title": "Jessica - Topnotch Painting",
+   "og_description": "It&nbsp; was both professional and punctual, two things I insist on when hiring contractors. The project was scheduled efficently it did not exceed the budget. I will use Top-Notch&nbsp; and its team again and highly recommend Top-Notch Painting.",
+   "og_url": "https://www.topnotch-painting.com/testimonial/jessica/",
+   "og_site_name": "Topnotch Painting",
+   "article_modified_time": "2020-04-21T04:29:51+00:00",
+   "twitter_card": "summary_large_image",
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "@id": "https://www.topnotch-painting.com/testimonial/jessica/",
+      "url": "https://www.topnotch-painting.com/testimonial/jessica/",
+      "name": "Jessica - Topnotch Painting",
+      "isPartOf": {
+       "@id": "https://www.topnotch-painting.com/#website"
+      },
+      "datePublished": "2020-04-17T04:49:45+00:00",
+      "dateModified": "2020-04-21T04:29:51+00:00",
+      "breadcrumb": {
+       "@id": "https://www.topnotch-painting.com/testimonial/jessica/#breadcrumb"
+      },
+      "inLanguage": "en-US",
+      "potentialAction": [
+       {
+        "@type": "ReadAction",
+        "target": [
+         "https://www.topnotch-painting.com/testimonial/jessica/"
+        ]
+       }
+      ]
+     },
+     {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.topnotch-painting.com/testimonial/jessica/#breadcrumb",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.topnotch-painting.com/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Jessica"
+       }
+      ]
+     },
+     {
+      "@type": "WebSite",
+      "@id": "https://www.topnotch-painting.com/#website",
+      "url": "https://www.topnotch-painting.com/",
+      "name": "Topnotch Painting",
+      "description": "",
+      "potentialAction": [
+       {
+        "@type": "SearchAction",
+        "target": {
+         "@type": "EntryPoint",
+         "urlTemplate": "https://www.topnotch-painting.com/?s={search_term_string}"
+        },
+        "query-input": {
+         "@type": "PropertyValueSpecification",
+         "valueRequired": true,
+         "valueName": "search_term_string"
+        }
+       }
+      ],
+      "inLanguage": "en-US"
+     }
+    ]
+   }
+  },
+  "_links": {
+   "self": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/testimonial/46",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/testimonial"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/types/testimonial"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/media?parent=46"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/testimonial/46"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/testimonial/46"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 45,
+  "date": "2020-04-17T04:48:48",
+  "date_gmt": "2020-04-17T04:48:48",
+  "guid": {
+   "rendered": "https://www.topnotch-painting.com/dev/?post_type=testimonial&#038;p=45",
+   "raw": "https://www.topnotch-painting.com/dev/?post_type=testimonial&#038;p=45"
+  },
+  "modified": "2020-05-11T16:08:40",
+  "modified_gmt": "2020-05-11T16:08:40",
+  "password": "",
+  "slug": "merry-thomas",
+  "status": "publish",
+  "type": "testimonial",
+  "link": "https://www.topnotch-painting.com/testimonial/merry-thomas/",
+  "title": {
+   "raw": "MERRY THOMAS",
+   "rendered": "MERRY THOMAS"
+  },
+  "content": {
+   "raw": "The Top-Notch team did an excellent job. Very professional and friendly. I recommend his company.",
+   "rendered": "<p>The Top-Notch team did an excellent job. Very professional and friendly. I recommend his company.</p>\n",
+   "protected": false,
+   "block_version": 0
+  },
+  "featured_media": 0,
+  "template": "",
+  "meta": {
+   "_acf_changed": false,
+   "ngg_post_thumbnail": 0
+  },
+  "permalink_template": "https://www.topnotch-painting.com/testimonial/%pagename%/",
+  "generated_slug": "merry-thomas",
+  "class_list": [
+   "post-45",
+   "testimonial",
+   "type-testimonial",
+   "status-publish",
+   "hentry"
+  ],
+  "acf": [],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.7 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>MERRY THOMAS - Topnotch Painting</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://www.topnotch-painting.com/testimonial/merry-thomas/\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:locale\" content=\"en_US\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:type\" content=\"article\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:title\" content=\"MERRY THOMAS - Topnotch Painting\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:description\" content=\"The Top-Notch team did an excellent job. Very professional and friendly. I recommend his company.\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:url\" content=\"https://www.topnotch-painting.com/testimonial/merry-thomas/\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:site_name\" content=\"Topnotch Painting\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"article:modified_time\" content=\"2020-05-11T16:08:40+00:00\" class=\"yoast-seo-meta-tag\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" class=\"yoast-seo-meta-tag\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/testimonial\\/merry-thomas\\/\",\"url\":\"https:\\/\\/www.topnotch-painting.com\\/testimonial\\/merry-thomas\\/\",\"name\":\"MERRY THOMAS - Topnotch Painting\",\"isPartOf\":{\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/#website\"},\"datePublished\":\"2020-04-17T04:48:48+00:00\",\"dateModified\":\"2020-05-11T16:08:40+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/testimonial\\/merry-thomas\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/www.topnotch-painting.com\\/testimonial\\/merry-thomas\\/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/testimonial\\/merry-thomas\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/www.topnotch-painting.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"MERRY THOMAS\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/#website\",\"url\":\"https:\\/\\/www.topnotch-painting.com\\/\",\"name\":\"Topnotch Painting\",\"description\":\"\",\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/www.topnotch-painting.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+   "title": "MERRY THOMAS - Topnotch Painting",
+   "robots": {
+    "index": "index",
+    "follow": "follow",
+    "max-snippet": "max-snippet:-1",
+    "max-image-preview": "max-image-preview:large",
+    "max-video-preview": "max-video-preview:-1"
+   },
+   "canonical": "https://www.topnotch-painting.com/testimonial/merry-thomas/",
+   "og_locale": "en_US",
+   "og_type": "article",
+   "og_title": "MERRY THOMAS - Topnotch Painting",
+   "og_description": "The Top-Notch team did an excellent job. Very professional and friendly. I recommend his company.",
+   "og_url": "https://www.topnotch-painting.com/testimonial/merry-thomas/",
+   "og_site_name": "Topnotch Painting",
+   "article_modified_time": "2020-05-11T16:08:40+00:00",
+   "twitter_card": "summary_large_image",
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "@id": "https://www.topnotch-painting.com/testimonial/merry-thomas/",
+      "url": "https://www.topnotch-painting.com/testimonial/merry-thomas/",
+      "name": "MERRY THOMAS - Topnotch Painting",
+      "isPartOf": {
+       "@id": "https://www.topnotch-painting.com/#website"
+      },
+      "datePublished": "2020-04-17T04:48:48+00:00",
+      "dateModified": "2020-05-11T16:08:40+00:00",
+      "breadcrumb": {
+       "@id": "https://www.topnotch-painting.com/testimonial/merry-thomas/#breadcrumb"
+      },
+      "inLanguage": "en-US",
+      "potentialAction": [
+       {
+        "@type": "ReadAction",
+        "target": [
+         "https://www.topnotch-painting.com/testimonial/merry-thomas/"
+        ]
+       }
+      ]
+     },
+     {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.topnotch-painting.com/testimonial/merry-thomas/#breadcrumb",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.topnotch-painting.com/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "MERRY THOMAS"
+       }
+      ]
+     },
+     {
+      "@type": "WebSite",
+      "@id": "https://www.topnotch-painting.com/#website",
+      "url": "https://www.topnotch-painting.com/",
+      "name": "Topnotch Painting",
+      "description": "",
+      "potentialAction": [
+       {
+        "@type": "SearchAction",
+        "target": {
+         "@type": "EntryPoint",
+         "urlTemplate": "https://www.topnotch-painting.com/?s={search_term_string}"
+        },
+        "query-input": {
+         "@type": "PropertyValueSpecification",
+         "valueRequired": true,
+         "valueName": "search_term_string"
+        }
+       }
+      ],
+      "inLanguage": "en-US"
+     }
+    ]
+   }
+  },
+  "_links": {
+   "self": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/testimonial/45",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/testimonial"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/types/testimonial"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/media?parent=45"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/testimonial/45"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/testimonial/45"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ }
+]

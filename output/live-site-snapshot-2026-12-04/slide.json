@@ -1,0 +1,629 @@
+[
+ {
+  "id": 44,
+  "date": "2020-04-15T04:43:43",
+  "date_gmt": "2020-04-15T04:43:43",
+  "guid": {
+   "rendered": "https://www.topnotch-painting.com/dev/?post_type=slide&#038;p=44",
+   "raw": "https://www.topnotch-painting.com/dev/?post_type=slide&#038;p=44"
+  },
+  "modified": "2021-04-29T09:12:26",
+  "modified_gmt": "2021-04-29T09:12:26",
+  "password": "",
+  "slug": "committed-to-best-3",
+  "status": "publish",
+  "type": "slide",
+  "link": "https://www.topnotch-painting.com/slide/committed-to-best-3/",
+  "title": {
+   "raw": "COMMITTED TO BE THE BEST",
+   "rendered": "COMMITTED TO BE THE BEST"
+  },
+  "content": {
+   "raw": "Quality &amp; Results",
+   "rendered": "<p>Quality &amp; Results</p>\n",
+   "protected": false,
+   "block_version": 0
+  },
+  "featured_media": 326,
+  "template": "",
+  "meta": {
+   "_acf_changed": false,
+   "ngg_post_thumbnail": 0
+  },
+  "permalink_template": "https://www.topnotch-painting.com/slide/%pagename%/",
+  "generated_slug": "committed-to-be-the-best",
+  "class_list": [
+   "post-44",
+   "slide",
+   "type-slide",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry"
+  ],
+  "acf": [],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.7 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>COMMITTED TO BE THE BEST - Topnotch Painting</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://www.topnotch-painting.com/slide/committed-to-best-3/\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:locale\" content=\"en_US\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:type\" content=\"article\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:title\" content=\"COMMITTED TO BE THE BEST - Topnotch Painting\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:description\" content=\"Quality &amp; Results\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:url\" content=\"https://www.topnotch-painting.com/slide/committed-to-best-3/\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:site_name\" content=\"Topnotch Painting\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"article:modified_time\" content=\"2021-04-29T09:12:26+00:00\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:image\" content=\"https://www.topnotch-painting.com/wp-content/uploads/2020/04/slider_1.jpg\" class=\"yoast-seo-meta-tag\" />\n\t<meta property=\"og:image:width\" content=\"1920\" class=\"yoast-seo-meta-tag\" />\n\t<meta property=\"og:image:height\" content=\"705\" class=\"yoast-seo-meta-tag\" />\n\t<meta property=\"og:image:type\" content=\"image/jpeg\" class=\"yoast-seo-meta-tag\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" class=\"yoast-seo-meta-tag\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/slide\\/committed-to-best-3\\/\",\"url\":\"https:\\/\\/www.topnotch-painting.com\\/slide\\/committed-to-best-3\\/\",\"name\":\"COMMITTED TO BE THE BEST - Topnotch Painting\",\"isPartOf\":{\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/slide\\/committed-to-best-3\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/slide\\/committed-to-best-3\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/www.topnotch-painting.com\\/wp-content\\/uploads\\/2020\\/04\\/slider_1.jpg\",\"datePublished\":\"2020-04-15T04:43:43+00:00\",\"dateModified\":\"2021-04-29T09:12:26+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/slide\\/committed-to-best-3\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/www.topnotch-painting.com\\/slide\\/committed-to-best-3\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/slide\\/committed-to-best-3\\/#primaryimage\",\"url\":\"https:\\/\\/www.topnotch-painting.com\\/wp-content\\/uploads\\/2020\\/04\\/slider_1.jpg\",\"contentUrl\":\"https:\\/\\/www.topnotch-painting.com\\/wp-content\\/uploads\\/2020\\/04\\/slider_1.jpg\",\"width\":1920,\"height\":705,\"caption\":\"Committed To Be The Best\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/slide\\/committed-to-best-3\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/www.topnotch-painting.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"COMMITTED TO BE THE BEST\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/#website\",\"url\":\"https:\\/\\/www.topnotch-painting.com\\/\",\"name\":\"Topnotch Painting\",\"description\":\"\",\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/www.topnotch-painting.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+   "title": "COMMITTED TO BE THE BEST - Topnotch Painting",
+   "robots": {
+    "index": "index",
+    "follow": "follow",
+    "max-snippet": "max-snippet:-1",
+    "max-image-preview": "max-image-preview:large",
+    "max-video-preview": "max-video-preview:-1"
+   },
+   "canonical": "https://www.topnotch-painting.com/slide/committed-to-best-3/",
+   "og_locale": "en_US",
+   "og_type": "article",
+   "og_title": "COMMITTED TO BE THE BEST - Topnotch Painting",
+   "og_description": "Quality &amp; Results",
+   "og_url": "https://www.topnotch-painting.com/slide/committed-to-best-3/",
+   "og_site_name": "Topnotch Painting",
+   "article_modified_time": "2021-04-29T09:12:26+00:00",
+   "og_image": [
+    {
+     "width": 1920,
+     "height": 705,
+     "url": "https://www.topnotch-painting.com/wp-content/uploads/2020/04/slider_1.jpg",
+     "type": "image/jpeg"
+    }
+   ],
+   "twitter_card": "summary_large_image",
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "@id": "https://www.topnotch-painting.com/slide/committed-to-best-3/",
+      "url": "https://www.topnotch-painting.com/slide/committed-to-best-3/",
+      "name": "COMMITTED TO BE THE BEST - Topnotch Painting",
+      "isPartOf": {
+       "@id": "https://www.topnotch-painting.com/#website"
+      },
+      "primaryImageOfPage": {
+       "@id": "https://www.topnotch-painting.com/slide/committed-to-best-3/#primaryimage"
+      },
+      "image": {
+       "@id": "https://www.topnotch-painting.com/slide/committed-to-best-3/#primaryimage"
+      },
+      "thumbnailUrl": "https://www.topnotch-painting.com/wp-content/uploads/2020/04/slider_1.jpg",
+      "datePublished": "2020-04-15T04:43:43+00:00",
+      "dateModified": "2021-04-29T09:12:26+00:00",
+      "breadcrumb": {
+       "@id": "https://www.topnotch-painting.com/slide/committed-to-best-3/#breadcrumb"
+      },
+      "inLanguage": "en-US",
+      "potentialAction": [
+       {
+        "@type": "ReadAction",
+        "target": [
+         "https://www.topnotch-painting.com/slide/committed-to-best-3/"
+        ]
+       }
+      ]
+     },
+     {
+      "@type": "ImageObject",
+      "inLanguage": "en-US",
+      "@id": "https://www.topnotch-painting.com/slide/committed-to-best-3/#primaryimage",
+      "url": "https://www.topnotch-painting.com/wp-content/uploads/2020/04/slider_1.jpg",
+      "contentUrl": "https://www.topnotch-painting.com/wp-content/uploads/2020/04/slider_1.jpg",
+      "width": 1920,
+      "height": 705,
+      "caption": "Committed To Be The Best"
+     },
+     {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.topnotch-painting.com/slide/committed-to-best-3/#breadcrumb",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.topnotch-painting.com/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "COMMITTED TO BE THE BEST"
+       }
+      ]
+     },
+     {
+      "@type": "WebSite",
+      "@id": "https://www.topnotch-painting.com/#website",
+      "url": "https://www.topnotch-painting.com/",
+      "name": "Topnotch Painting",
+      "description": "",
+      "potentialAction": [
+       {
+        "@type": "SearchAction",
+        "target": {
+         "@type": "EntryPoint",
+         "urlTemplate": "https://www.topnotch-painting.com/?s={search_term_string}"
+        },
+        "query-input": {
+         "@type": "PropertyValueSpecification",
+         "valueRequired": true,
+         "valueName": "search_term_string"
+        }
+       }
+      ],
+      "inLanguage": "en-US"
+     }
+    ]
+   }
+  },
+  "_links": {
+   "self": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/slide/44",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/slide"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/types/slide"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/media/326"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/media?parent=44"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/slide/44"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/slide/44"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 43,
+  "date": "2020-04-15T04:42:48",
+  "date_gmt": "2020-04-15T04:42:48",
+  "guid": {
+   "rendered": "https://www.topnotch-painting.com/dev/?post_type=slide&#038;p=43",
+   "raw": "https://www.topnotch-painting.com/dev/?post_type=slide&#038;p=43"
+  },
+  "modified": "2020-04-29T18:00:23",
+  "modified_gmt": "2020-04-29T18:00:23",
+  "password": "",
+  "slug": "committed-to-best-2",
+  "status": "publish",
+  "type": "slide",
+  "link": "https://www.topnotch-painting.com/slide/committed-to-best-2/",
+  "title": {
+   "raw": "TOP NOTCH",
+   "rendered": "TOP NOTCH"
+  },
+  "content": {
+   "raw": "Quality &amp; Results",
+   "rendered": "<p>Quality &amp; Results</p>\n",
+   "protected": false,
+   "block_version": 0
+  },
+  "featured_media": 327,
+  "template": "",
+  "meta": {
+   "_acf_changed": false,
+   "ngg_post_thumbnail": 0
+  },
+  "permalink_template": "https://www.topnotch-painting.com/slide/%pagename%/",
+  "generated_slug": "top-notch",
+  "class_list": [
+   "post-43",
+   "slide",
+   "type-slide",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry"
+  ],
+  "acf": [],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.7 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>TOP NOTCH - Topnotch Painting</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://www.topnotch-painting.com/slide/committed-to-best-2/\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:locale\" content=\"en_US\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:type\" content=\"article\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:title\" content=\"TOP NOTCH - Topnotch Painting\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:description\" content=\"Quality &amp; Results\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:url\" content=\"https://www.topnotch-painting.com/slide/committed-to-best-2/\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:site_name\" content=\"Topnotch Painting\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"article:modified_time\" content=\"2020-04-29T18:00:23+00:00\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:image\" content=\"https://www.topnotch-painting.com/wp-content/uploads/2020/04/slider_2.jpg\" class=\"yoast-seo-meta-tag\" />\n\t<meta property=\"og:image:width\" content=\"1920\" class=\"yoast-seo-meta-tag\" />\n\t<meta property=\"og:image:height\" content=\"705\" class=\"yoast-seo-meta-tag\" />\n\t<meta property=\"og:image:type\" content=\"image/jpeg\" class=\"yoast-seo-meta-tag\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" class=\"yoast-seo-meta-tag\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/slide\\/committed-to-best-2\\/\",\"url\":\"https:\\/\\/www.topnotch-painting.com\\/slide\\/committed-to-best-2\\/\",\"name\":\"TOP NOTCH - Topnotch Painting\",\"isPartOf\":{\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/slide\\/committed-to-best-2\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/slide\\/committed-to-best-2\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/www.topnotch-painting.com\\/wp-content\\/uploads\\/2020\\/04\\/slider_2.jpg\",\"datePublished\":\"2020-04-15T04:42:48+00:00\",\"dateModified\":\"2020-04-29T18:00:23+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/slide\\/committed-to-best-2\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/www.topnotch-painting.com\\/slide\\/committed-to-best-2\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/slide\\/committed-to-best-2\\/#primaryimage\",\"url\":\"https:\\/\\/www.topnotch-painting.com\\/wp-content\\/uploads\\/2020\\/04\\/slider_2.jpg\",\"contentUrl\":\"https:\\/\\/www.topnotch-painting.com\\/wp-content\\/uploads\\/2020\\/04\\/slider_2.jpg\",\"width\":1920,\"height\":705,\"caption\":\"House Banner Image\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/slide\\/committed-to-best-2\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/www.topnotch-painting.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"TOP NOTCH\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/#website\",\"url\":\"https:\\/\\/www.topnotch-painting.com\\/\",\"name\":\"Topnotch Painting\",\"description\":\"\",\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/www.topnotch-painting.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+   "title": "TOP NOTCH - Topnotch Painting",
+   "robots": {
+    "index": "index",
+    "follow": "follow",
+    "max-snippet": "max-snippet:-1",
+    "max-image-preview": "max-image-preview:large",
+    "max-video-preview": "max-video-preview:-1"
+   },
+   "canonical": "https://www.topnotch-painting.com/slide/committed-to-best-2/",
+   "og_locale": "en_US",
+   "og_type": "article",
+   "og_title": "TOP NOTCH - Topnotch Painting",
+   "og_description": "Quality &amp; Results",
+   "og_url": "https://www.topnotch-painting.com/slide/committed-to-best-2/",
+   "og_site_name": "Topnotch Painting",
+   "article_modified_time": "2020-04-29T18:00:23+00:00",
+   "og_image": [
+    {
+     "width": 1920,
+     "height": 705,
+     "url": "https://www.topnotch-painting.com/wp-content/uploads/2020/04/slider_2.jpg",
+     "type": "image/jpeg"
+    }
+   ],
+   "twitter_card": "summary_large_image",
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "@id": "https://www.topnotch-painting.com/slide/committed-to-best-2/",
+      "url": "https://www.topnotch-painting.com/slide/committed-to-best-2/",
+      "name": "TOP NOTCH - Topnotch Painting",
+      "isPartOf": {
+       "@id": "https://www.topnotch-painting.com/#website"
+      },
+      "primaryImageOfPage": {
+       "@id": "https://www.topnotch-painting.com/slide/committed-to-best-2/#primaryimage"
+      },
+      "image": {
+       "@id": "https://www.topnotch-painting.com/slide/committed-to-best-2/#primaryimage"
+      },
+      "thumbnailUrl": "https://www.topnotch-painting.com/wp-content/uploads/2020/04/slider_2.jpg",
+      "datePublished": "2020-04-15T04:42:48+00:00",
+      "dateModified": "2020-04-29T18:00:23+00:00",
+      "breadcrumb": {
+       "@id": "https://www.topnotch-painting.com/slide/committed-to-best-2/#breadcrumb"
+      },
+      "inLanguage": "en-US",
+      "potentialAction": [
+       {
+        "@type": "ReadAction",
+        "target": [
+         "https://www.topnotch-painting.com/slide/committed-to-best-2/"
+        ]
+       }
+      ]
+     },
+     {
+      "@type": "ImageObject",
+      "inLanguage": "en-US",
+      "@id": "https://www.topnotch-painting.com/slide/committed-to-best-2/#primaryimage",
+      "url": "https://www.topnotch-painting.com/wp-content/uploads/2020/04/slider_2.jpg",
+      "contentUrl": "https://www.topnotch-painting.com/wp-content/uploads/2020/04/slider_2.jpg",
+      "width": 1920,
+      "height": 705,
+      "caption": "House Banner Image"
+     },
+     {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.topnotch-painting.com/slide/committed-to-best-2/#breadcrumb",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.topnotch-painting.com/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "TOP NOTCH"
+       }
+      ]
+     },
+     {
+      "@type": "WebSite",
+      "@id": "https://www.topnotch-painting.com/#website",
+      "url": "https://www.topnotch-painting.com/",
+      "name": "Topnotch Painting",
+      "description": "",
+      "potentialAction": [
+       {
+        "@type": "SearchAction",
+        "target": {
+         "@type": "EntryPoint",
+         "urlTemplate": "https://www.topnotch-painting.com/?s={search_term_string}"
+        },
+        "query-input": {
+         "@type": "PropertyValueSpecification",
+         "valueRequired": true,
+         "valueName": "search_term_string"
+        }
+       }
+      ],
+      "inLanguage": "en-US"
+     }
+    ]
+   }
+  },
+  "_links": {
+   "self": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/slide/43",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/slide"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/types/slide"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/media/327"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/media?parent=43"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/slide/43"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/slide/43"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 41,
+  "date": "2020-04-15T04:41:53",
+  "date_gmt": "2020-04-15T04:41:53",
+  "guid": {
+   "rendered": "https://www.topnotch-painting.com/dev/?post_type=slide&#038;p=41",
+   "raw": "https://www.topnotch-painting.com/dev/?post_type=slide&#038;p=41"
+  },
+  "modified": "2020-04-29T18:26:23",
+  "modified_gmt": "2020-04-29T18:26:23",
+  "password": "",
+  "slug": "committed-to-best",
+  "status": "publish",
+  "type": "slide",
+  "link": "https://www.topnotch-painting.com/slide/committed-to-best/",
+  "title": {
+   "raw": "ATTENTION TO DETAIL",
+   "rendered": "ATTENTION TO DETAIL"
+  },
+  "content": {
+   "raw": "Quality &amp; Results",
+   "rendered": "<p>Quality &amp; Results</p>\n",
+   "protected": false,
+   "block_version": 0
+  },
+  "featured_media": 329,
+  "template": "",
+  "meta": {
+   "_acf_changed": false,
+   "ngg_post_thumbnail": 0
+  },
+  "permalink_template": "https://www.topnotch-painting.com/slide/%pagename%/",
+  "generated_slug": "attention-to-detail",
+  "class_list": [
+   "post-41",
+   "slide",
+   "type-slide",
+   "status-publish",
+   "has-post-thumbnail",
+   "hentry"
+  ],
+  "acf": [],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.7 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>ATTENTION TO DETAIL - Topnotch Painting</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://www.topnotch-painting.com/slide/committed-to-best/\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:locale\" content=\"en_US\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:type\" content=\"article\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:title\" content=\"ATTENTION TO DETAIL - Topnotch Painting\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:description\" content=\"Quality &amp; Results\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:url\" content=\"https://www.topnotch-painting.com/slide/committed-to-best/\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:site_name\" content=\"Topnotch Painting\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"article:modified_time\" content=\"2020-04-29T18:26:23+00:00\" class=\"yoast-seo-meta-tag\" />\n<meta property=\"og:image\" content=\"https://www.topnotch-painting.com/wp-content/uploads/2020/04/slider_3_interior.jpg\" class=\"yoast-seo-meta-tag\" />\n\t<meta property=\"og:image:width\" content=\"1719\" class=\"yoast-seo-meta-tag\" />\n\t<meta property=\"og:image:height\" content=\"705\" class=\"yoast-seo-meta-tag\" />\n\t<meta property=\"og:image:type\" content=\"image/jpeg\" class=\"yoast-seo-meta-tag\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" class=\"yoast-seo-meta-tag\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/slide\\/committed-to-best\\/\",\"url\":\"https:\\/\\/www.topnotch-painting.com\\/slide\\/committed-to-best\\/\",\"name\":\"ATTENTION TO DETAIL - Topnotch Painting\",\"isPartOf\":{\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/slide\\/committed-to-best\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/slide\\/committed-to-best\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/www.topnotch-painting.com\\/wp-content\\/uploads\\/2020\\/04\\/slider_3_interior.jpg\",\"datePublished\":\"2020-04-15T04:41:53+00:00\",\"dateModified\":\"2020-04-29T18:26:23+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/slide\\/committed-to-best\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/www.topnotch-painting.com\\/slide\\/committed-to-best\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/slide\\/committed-to-best\\/#primaryimage\",\"url\":\"https:\\/\\/www.topnotch-painting.com\\/wp-content\\/uploads\\/2020\\/04\\/slider_3_interior.jpg\",\"contentUrl\":\"https:\\/\\/www.topnotch-painting.com\\/wp-content\\/uploads\\/2020\\/04\\/slider_3_interior.jpg\",\"width\":1719,\"height\":705,\"caption\":\"Interior Slide\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/slide\\/committed-to-best\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/www.topnotch-painting.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"ATTENTION TO DETAIL\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/www.topnotch-painting.com\\/#website\",\"url\":\"https:\\/\\/www.topnotch-painting.com\\/\",\"name\":\"Topnotch Painting\",\"description\":\"\",\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/www.topnotch-painting.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+   "title": "ATTENTION TO DETAIL - Topnotch Painting",
+   "robots": {
+    "index": "index",
+    "follow": "follow",
+    "max-snippet": "max-snippet:-1",
+    "max-image-preview": "max-image-preview:large",
+    "max-video-preview": "max-video-preview:-1"
+   },
+   "canonical": "https://www.topnotch-painting.com/slide/committed-to-best/",
+   "og_locale": "en_US",
+   "og_type": "article",
+   "og_title": "ATTENTION TO DETAIL - Topnotch Painting",
+   "og_description": "Quality &amp; Results",
+   "og_url": "https://www.topnotch-painting.com/slide/committed-to-best/",
+   "og_site_name": "Topnotch Painting",
+   "article_modified_time": "2020-04-29T18:26:23+00:00",
+   "og_image": [
+    {
+     "width": 1719,
+     "height": 705,
+     "url": "https://www.topnotch-painting.com/wp-content/uploads/2020/04/slider_3_interior.jpg",
+     "type": "image/jpeg"
+    }
+   ],
+   "twitter_card": "summary_large_image",
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "@id": "https://www.topnotch-painting.com/slide/committed-to-best/",
+      "url": "https://www.topnotch-painting.com/slide/committed-to-best/",
+      "name": "ATTENTION TO DETAIL - Topnotch Painting",
+      "isPartOf": {
+       "@id": "https://www.topnotch-painting.com/#website"
+      },
+      "primaryImageOfPage": {
+       "@id": "https://www.topnotch-painting.com/slide/committed-to-best/#primaryimage"
+      },
+      "image": {
+       "@id": "https://www.topnotch-painting.com/slide/committed-to-best/#primaryimage"
+      },
+      "thumbnailUrl": "https://www.topnotch-painting.com/wp-content/uploads/2020/04/slider_3_interior.jpg",
+      "datePublished": "2020-04-15T04:41:53+00:00",
+      "dateModified": "2020-04-29T18:26:23+00:00",
+      "breadcrumb": {
+       "@id": "https://www.topnotch-painting.com/slide/committed-to-best/#breadcrumb"
+      },
+      "inLanguage": "en-US",
+      "potentialAction": [
+       {
+        "@type": "ReadAction",
+        "target": [
+         "https://www.topnotch-painting.com/slide/committed-to-best/"
+        ]
+       }
+      ]
+     },
+     {
+      "@type": "ImageObject",
+      "inLanguage": "en-US",
+      "@id": "https://www.topnotch-painting.com/slide/committed-to-best/#primaryimage",
+      "url": "https://www.topnotch-painting.com/wp-content/uploads/2020/04/slider_3_interior.jpg",
+      "contentUrl": "https://www.topnotch-painting.com/wp-content/uploads/2020/04/slider_3_interior.jpg",
+      "width": 1719,
+      "height": 705,
+      "caption": "Interior Slide"
+     },
+     {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.topnotch-painting.com/slide/committed-to-best/#breadcrumb",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.topnotch-painting.com/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "ATTENTION TO DETAIL"
+       }
+      ]
+     },
+     {
+      "@type": "WebSite",
+      "@id": "https://www.topnotch-painting.com/#website",
+      "url": "https://www.topnotch-painting.com/",
+      "name": "Topnotch Painting",
+      "description": "",
+      "potentialAction": [
+       {
+        "@type": "SearchAction",
+        "target": {
+         "@type": "EntryPoint",
+         "urlTemplate": "https://www.topnotch-painting.com/?s={search_term_string}"
+        },
+        "query-input": {
+         "@type": "PropertyValueSpecification",
+         "valueRequired": true,
+         "valueName": "search_term_string"
+        }
+       }
+      ],
+      "inLanguage": "en-US"
+     }
+    ]
+   }
+  },
+  "_links": {
+   "self": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/slide/41",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/slide"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/types/slide"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/media/329"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/media?parent=41"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/slide/41"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://www.topnotch-painting.com/wp-json/wp/v2/slide/41"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ }
+]
