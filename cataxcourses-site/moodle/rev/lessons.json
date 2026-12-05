@@ -1,0 +1,2475 @@
+[
+ {
+  "num": 1,
+  "name": "Basic Tax and Preparer Overview",
+  "full": "Understanding the Principles of Individual Taxation: Basic Tax and Preparer Overview",
+  "video": "https://youtu.be/mDBsjEOWN2g",
+  "runtime": "2:00:45",
+  "description": "This course - the first of our \"Understanding the Principles of Individual Taxation\" series - will cover the fundamental principles of individual taxation and explain the concepts behind the structure of the tax system. This course covers explanations and clarifications of terms as well as an overview of the forms contained in the 1040 Series of returns, as well as a topical overview of tax preparer obligations. This will cover terms used throughout the history of the tax law to TY2026, as well as years prior. This course is mainly focused on TY2026 law, but the terminology applied is often universal.",
+  "inVideo": [
+   {
+    "time": 1752,
+    "question": "Which Amendment is responsible for the creation of the income tax?",
+    "answers": [
+     {
+      "text": "16th",
+      "correct": true,
+      "feedback": "Correct: This Amendment allowed Congress to enact the current version of the income tax."
+     },
+     {
+      "text": "13th",
+      "correct": false,
+      "feedback": "Incorrect: This Amendment outlaws slavery."
+     },
+     {
+      "text": "21st",
+      "correct": false,
+      "feedback": "Incorrect: This Amendment is what repealed Prohibition."
+     },
+     {
+      "text": "7th",
+      "correct": false,
+      "feedback": "Incorrect: This Amendment provided right to trial by jury in certain civil cases under common law."
+     }
+    ]
+   },
+   {
+    "time": 3121,
+    "question": "A cash basis taxpayer gets a few hundred dollars for payment on some random labor a few days before Christmas but doesn't spend it until January. Does the money get reported in the year he received it or in the year after?",
+    "answers": [
+     {
+      "text": "It doesn't get reported since there's no Form W-2.",
+      "correct": false,
+      "feedback": "Incorrect: A Form W-2's presence means nothing as to whether it's legally-required to report an item of income. While this answer is a common \"practical\" outcome, it is wrong."
+     },
+     {
+      "text": "It gets reported in the year received under the doctrine of constructive receipt.",
+      "correct": true,
+      "feedback": "Correct: Despite the taxpayer not using it in the prior year, he still received and has an obligation to report its receipt under the doctrine of constructive receipt."
+     },
+     {
+      "text": "It gets reported in the following year since that's when the taxpayer spent it.",
+      "correct": false,
+      "feedback": "Incorrect: The taxpayer reports the income in the year received under the doctrine of constructive receipt. The scenario does not outline any or enough information for alternative accounting methods."
+     },
+     {
+      "text": "It only gets reported when the original payer reports it to the IRS, and only in the year in which they specify.",
+      "correct": false,
+      "feedback": "Incorrect: With few exceptions, the personal choice of income reporting by the payer does not change the reporting requirements of the receiver"
+     }
+    ]
+   },
+   {
+    "time": 4109,
+    "question": "Which taxing system does the United States use for income tax calculation?",
+    "answers": [
+     {
+      "text": "Flat Tax",
+      "correct": false,
+      "feedback": "Incorrect: The US does not use a flat tax for income tax calculation."
+     },
+     {
+      "text": "Excise Tax",
+      "correct": false,
+      "feedback": "Incorrect: The US and various subentities definitely use excise taxes, but the overall income tax calculation is not based on or called an excise tax."
+     },
+     {
+      "text": "Progressive Tax",
+      "correct": true,
+      "feedback": "Correct: The US uses a progressive tax system to calculate income tax liability."
+     },
+     {
+      "text": "Regressive Tax",
+      "correct": false,
+      "feedback": "Incorrect: Different aspects of alternate tax systems can be considered regressive in addition to their actual type, but the US income tax calculation is explicitly opposite of a regressive taxing schema."
+     }
+    ]
+   },
+   {
+    "time": 4667,
+    "question": "A taxpayer who is visited by an IRS agent about their return is likely under which type of IRS process?",
+    "answers": [
+     {
+      "text": "Notice",
+      "correct": false,
+      "feedback": "Incorrect: This is likely more significant than a notice."
+     },
+     {
+      "text": "A friendly visit",
+      "correct": false,
+      "feedback": "Incorrect: Public perception of being visited by the IRS regarding one's return is probably not considered very \"friendly,\" overall."
+     },
+     {
+      "text": "Audit",
+      "correct": true,
+      "feedback": "Correct: An audit has the likliest chance for a visit from an IRS agent."
+     },
+     {
+      "text": "Review",
+      "correct": false,
+      "feedback": "Incorrect: IRS reviews don't involve an agent, usually, and are typically done with a letter."
+     }
+    ]
+   },
+   {
+    "time": 5575,
+    "question": "Which date is an individual federal tax return usually due by, for most people?",
+    "answers": [
+     {
+      "text": "March 15th",
+      "correct": false,
+      "feedback": "Incorrect: This is the wrong date."
+     },
+     {
+      "text": "April 15th",
+      "correct": true,
+      "feedback": "Correct: This is the correct date."
+     },
+     {
+      "text": "April 30th",
+      "correct": false,
+      "feedback": "Incorrect: This is the wrong date."
+     },
+     {
+      "text": "October 15th",
+      "correct": false,
+      "feedback": "Incorrect: This is the extended due date, not the original one."
+     }
+    ]
+   },
+   {
+    "time": 6379,
+    "question": "Which of the following things is NOT subject to due diligence required of all preparers, regardless of credentials?",
+    "answers": [
+     {
+      "text": "Adoption Credit",
+      "correct": true,
+      "feedback": "Correct: This is NOT covered by due diligence rules."
+     },
+     {
+      "text": "Head of Household filing status",
+      "correct": false,
+      "feedback": "Incorrect: This is covered by due diligence rules."
+     },
+     {
+      "text": "Earned Income Tax Credit",
+      "correct": false,
+      "feedback": "Incorrect: This is covered by due diligence rules."
+     },
+     {
+      "text": "Child Tax Credit",
+      "correct": false,
+      "feedback": "Incorrect: This is covered by due diligence rules."
+     }
+    ]
+   }
+  ],
+  "exam": [
+   {
+    "n": 1,
+    "question": "Which of the following sections of U.S. law contains the Internal Revenue Code?",
+    "answers": [
+     {
+      "text": "Title 31",
+      "correct": false
+     },
+     {
+      "text": "Title 26",
+      "correct": true
+     },
+     {
+      "text": "Title 16",
+      "correct": false
+     },
+     {
+      "text": "Title 10",
+      "correct": false
+     }
+    ],
+    "explanation": "Title 26 of the U.S. Code contains the set of rules known as the Internal Revenue Code."
+   },
+   {
+    "n": 2,
+    "question": "Which of the following forms series do individual taxes get reported through?",
+    "answers": [
+     {
+      "text": "1065 Series",
+      "correct": false
+     },
+     {
+      "text": "1120 Series",
+      "correct": false
+     },
+     {
+      "text": "1040 Series",
+      "correct": true
+     },
+     {
+      "text": "706 Series",
+      "correct": false
+     }
+    ],
+    "explanation": "Individual taxes are reported through the 1040 Series of forms, most commonly through the Form 1040, Form 1040A, and Form 1040EZ."
+   },
+   {
+    "n": 3,
+    "question": "How many filing statuses are there?",
+    "answers": [
+     {
+      "text": "Three (3)",
+      "correct": false
+     },
+     {
+      "text": "Four (4)",
+      "correct": false
+     },
+     {
+      "text": "Five (5)",
+      "correct": true
+     },
+     {
+      "text": "Six (6)",
+      "correct": false
+     }
+    ],
+    "explanation": "There are five (5) filing statuses: Single, Married Filing Joint, Married Filing Separate, Head of Household, and Qualifying Surviving Spouse."
+   },
+   {
+    "n": 4,
+    "question": "Which of the following types of deductions reduces gross income to arrive at AGI?",
+    "answers": [
+     {
+      "text": "Exemptions",
+      "correct": false
+     },
+     {
+      "text": "Adjustments",
+      "correct": true
+     },
+     {
+      "text": "Standard Deduction",
+      "correct": false
+     },
+     {
+      "text": "Itemized Deductions",
+      "correct": false
+     }
+    ],
+    "explanation": "Adjustments reduce gross income to arrive at AGI, or Adjusted Gross Income."
+   },
+   {
+    "n": 5,
+    "question": "Which of the following is the most notable feature of nonrefundable credits?",
+    "answers": [
+     {
+      "text": "Nonrefundable credits only apply against the combination of income tax and AMT. Excess credits are (typically) lost.",
+      "correct": true
+     },
+     {
+      "text": "Nonrefundable credits do not have the risk of being audited.",
+      "correct": false
+     },
+     {
+      "text": "Nonrefundable credits can work against gross income to reduce it down to AGI.",
+      "correct": false
+     },
+     {
+      "text": "Nonrefundable credits must be approved through applications done in advance of filing the tax return.",
+      "correct": false
+     }
+    ],
+    "explanation": "Nonrefundable credits are mostly notable because they only count against the income tax and AMT liability, with the excess credits remaining unused. This is counter to refundable credits, which have the ability to generate a refund or increase an existing refund if they exceed the total tax liability for a return."
+   },
+   {
+    "n": 6,
+    "question": "Which is the most common form of tax payments made by individual taxpayers during the year?",
+    "answers": [
+     {
+      "text": "Liability voucher payments",
+      "correct": false
+     },
+     {
+      "text": "Estimated Tax Payments",
+      "correct": false
+     },
+     {
+      "text": "Reduction of credits while filing a return",
+      "correct": false
+     },
+     {
+      "text": "Withholding",
+      "correct": true
+     }
+    ],
+    "explanation": "Most tax payments are remitted to the government through withholding (usually from wages) throughout the year."
+   },
+   {
+    "n": 7,
+    "question": "What is the due date for most individual tax returns?",
+    "answers": [
+     {
+      "text": "March 15th",
+      "correct": false
+     },
+     {
+      "text": "December 15th",
+      "correct": false
+     },
+     {
+      "text": "April 15th",
+      "correct": true
+     },
+     {
+      "text": "October 15th",
+      "correct": false
+     }
+    ],
+    "explanation": "Individual tax returns are due the 15th day of the fourth month following the tax year, which for most people is April 15th."
+   },
+   {
+    "n": 8,
+    "question": "Which of the following is not a due date for quarterly estimated payments?",
+    "answers": [
+     {
+      "text": "March 15th",
+      "correct": true
+     },
+     {
+      "text": "April 15th",
+      "correct": false
+     },
+     {
+      "text": "September 15th",
+      "correct": false
+     },
+     {
+      "text": "January 15th",
+      "correct": false
+     }
+    ],
+    "explanation": "Quarterly estimated tax payments for most filers are on April, June, and September 15th of the tax year and January 15th of the year following. March 15th is not one of these dates."
+   },
+   {
+    "n": 9,
+    "question": "Which of the following things is a tax preparer forbidden from doing?",
+    "answers": [
+     {
+      "text": "Holding client records if allowable by state law.",
+      "correct": false
+     },
+     {
+      "text": "Signing for or depositing tax refunds from clients into their personal accounts.",
+      "correct": true
+     },
+     {
+      "text": "Giving the taxpayer a digital copy of their tax return.",
+      "correct": false
+     },
+     {
+      "text": "All of the above.",
+      "correct": false
+     }
+    ],
+    "explanation": "Taxpayers, when allowable by state law, can hold on to some records and they also can give digital copies of returns to clients. They cannot, however, sign off on, negotiate, or deposit client refunds into their own accounts."
+   },
+   {
+    "n": 10,
+    "question": "Which of the following income calculations only applies to forms relating to healthcare coverage?",
+    "answers": [
+     {
+      "text": "Household Income",
+      "correct": true
+     },
+     {
+      "text": "Earned Income",
+      "correct": false
+     },
+     {
+      "text": "Adjusted Gross Income",
+      "correct": false
+     },
+     {
+      "text": "Taxable Income",
+      "correct": false
+     }
+    ],
+    "explanation": "Household income is a metric used in relation to forms connected with the healthcare coverage aspect of taxes brought on by the PPACA. Earned income relates to a variety of credits, namely the Earned Income Tax Credit. AGI and taxable income are both core aspects of tax liability calculation unrelated to healthcare. This leaves household income as the only correct answer."
+   },
+   {
+    "n": 11,
+    "question": "A taxpayer fails to file their return by the due date and doesn't pay their balance. Which of the following penalties would they likely be on the hook for?",
+    "answers": [
+     {
+      "text": "Failure to File penalty",
+      "correct": false
+     },
+     {
+      "text": "Failure to Pay penalty",
+      "correct": false
+     },
+     {
+      "text": "Both the Failure to File and Failure to Pay penalties",
+      "correct": true
+     },
+     {
+      "text": "No penalty since they can file up to October 15th of the year",
+      "correct": false
+     }
+    ],
+    "explanation": "Taxpayers who have a balance due and who also do not file on time are liable to pay both the Failure to Pay and Failure to File penalties for that return. The scenario did not describe them having an extension, which might have help with the filing penalty, but not the payment one. They are liable for both."
+   }
+  ]
+ },
+ {
+  "num": 2,
+  "name": "Income Explained, Part 01",
+  "full": "Understanding the Principles of Individual Taxation: Income Explained, Part 01",
+  "video": "https://youtu.be/WykFu0H4u8Q",
+  "runtime": "1:51:28",
+  "description": "This course - one in our \"Understanding the Principles of Individual Taxation\" series - will cover the explanation and taxability of income in individual tax returns as they apply to TY2026 as the first part of a two-part subseries. Special emphasis will be placed on taxable and nontaxable income categories as well as explanations of differing tax requirements with all types of income.",
+  "inVideo": [
+   {
+    "time": 1428,
+    "question": "How does the average individual taxpayer establish their tax year?",
+    "answers": [
+     {
+      "text": "By filing their first tax return",
+      "correct": true,
+      "feedback": "Correct: The filing the first return establishes the tax year, which is basically just a calendar year for almost all individual filers."
+     },
+     {
+      "text": "Form 1128",
+      "correct": false,
+      "feedback": "Incorrect: This can be used to adopt or change a tax year, but is not the principal way in which an individual typically establishes their first tax year."
+     },
+     {
+      "text": "They automatically are calendar year without an alternative.",
+      "correct": false,
+      "feedback": "Incorrect: Almost all are calendar year filers and there are alternatives, though rare."
+     },
+     {
+      "text": "Taxpayers are calendar year if they file within the start of the year and the due date for most filers, fiscal years otherwise.",
+      "correct": false,
+      "feedback": "Incorrect: The filing of the first return establishes the year, and the period of the year in which it is filed does not inherently carry an alternative time-frame."
+     }
+    ]
+   },
+   {
+    "time": 2567,
+    "question": "Which of the following is true?",
+    "answers": [
+     {
+      "text": "Under the cash receipts method, the income is recognized upon earning the right to the income.",
+      "correct": false,
+      "feedback": "Incorrect: This describes the accrual method. Cash receipts is as the name suggest: when the income is received."
+     },
+     {
+      "text": "Taxpayers can not choose when their filing year ends.",
+      "correct": false,
+      "feedback": "Incorrect: While most operate on the calendar year, taxpayers can elect to adopt a fiscal year of 12 months ending on different dates than 12/31."
+     },
+     {
+      "text": "Recovery of Capital Doctrine states that income cannot be taxed to the extent it is a recovery of basis.",
+      "correct": true,
+      "feedback": "Correct: This doctrine limits the amount a person can be taxed on a transation by subtracting the adjusted basis from the income received to arrive at net gain."
+     },
+     {
+      "text": "The taxpayer, and the taxpayer alone, can decide which accounting method to use for tax reporting purposes.",
+      "correct": false,
+      "feedback": "Incorrect: The IRS holds boad powers under Section 446(b) to determine if a method reflects income clearly, and change the method."
+     }
+    ]
+   },
+   {
+    "time": 3774,
+    "question": "Which of the following taxpayers would NOT have Form 1040, line 1 income from the listed descriptions?",
+    "answers": [
+     {
+      "text": "Maggie, a household employee who made $2,500 as a babysitter.",
+      "correct": false,
+      "feedback": "Incorrect: This person has household employee income which would go on Form 1040, line 1."
+     },
+     {
+      "text": "Chaim, a self-employed painter.",
+      "correct": true,
+      "feedback": "Correct: This person's self-employment income would not go on Form 1040, line 1."
+     },
+     {
+      "text": "Damir, who received a Form W-2 from a hardware store.",
+      "correct": false,
+      "feedback": "Incorrect: Wages are the base form of line 1 income."
+     },
+     {
+      "text": "Etta, a waitress who has a Form W-2 and unreported tips",
+      "correct": false,
+      "feedback": "Incorrect: Wages are the base form of line 1 income and unreported tips go there, too."
+     }
+    ]
+   },
+   {
+    "time": 5353,
+    "question": "Which of the following is NOT considered ordinary income?",
+    "answers": [
+     {
+      "text": "Interest income",
+      "correct": false,
+      "feedback": "Incorrect: Interest is ordinary income."
+     },
+     {
+      "text": "Dividend income",
+      "correct": false,
+      "feedback": "Incorrect: Dividends are ordinary income."
+     },
+     {
+      "text": "Short term capital gains",
+      "correct": false,
+      "feedback": "Incorrect: STCGs are ordinary income."
+     },
+     {
+      "text": "Long term capital gains",
+      "correct": true,
+      "feedback": "Correct: LTCGs are not considered ordinary income and are taxed at different rates."
+     }
+    ]
+   },
+   {
+    "time": 6222,
+    "question": "Pension payments are considered early distributions until what age, generally?",
+    "answers": [
+     {
+      "text": "55",
+      "correct": false,
+      "feedback": "Incorrect: While a distribution at this age would be an early distribution, it is not the max limit."
+     },
+     {
+      "text": "59 and 1/2",
+      "correct": true,
+      "feedback": "Correct: Anyone who receives a distribution from a pension plan before this age will be subject to a 10% penalty, unless they meet a stated exception."
+     },
+     {
+      "text": "61 and 1/2",
+      "correct": false,
+      "feedback": "Incorrect: This age is not subject to an early distribution penalty."
+     },
+     {
+      "text": "65",
+      "correct": false,
+      "feedback": "Incorrect: This age is not subject to an early distribution penalty."
+     }
+    ]
+   },
+   {
+    "time": 6655,
+    "question": "Which of the following circumstances would have taxable alimony for the recipient in TY2026?",
+    "answers": [
+     {
+      "text": "Janine, who was divorced in 2017 and receives alimony payments from her former spouse.",
+      "correct": true,
+      "feedback": "Correct: They are under the \"grandfathered\" rules for alimony inclusion."
+     },
+     {
+      "text": "Jack, who was divorced in 2022 and receives child support from his ex.",
+      "correct": false,
+      "feedback": "Incorrect: They would not have taxable alimony income. Child is not alimony."
+     },
+     {
+      "text": "Sherelle, who was divorced in 2024 and receives alimony from her former husband.",
+      "correct": false,
+      "feedback": "Incorrect: They would not have taxable alimony income."
+     },
+     {
+      "text": "Linda, who was divorced in 2018 but got a modification to conform to the TCJA on her alimony agreement in 2020.",
+      "correct": false,
+      "feedback": "Incorrect: They would not have taxable alimony income."
+     }
+    ]
+   }
+  ],
+  "exam": [
+   {
+    "n": 1,
+    "question": "Common law employees - known to most as just 'employees' - have their wages reported on what form?",
+    "answers": [
+     {
+      "text": "Form 1099-MISC",
+      "correct": false
+     },
+     {
+      "text": "Form W-2",
+      "correct": true
+     },
+     {
+      "text": "Form 1099-INT",
+      "correct": false
+     },
+     {
+      "text": "Form 1099-G",
+      "correct": false
+     }
+    ],
+    "explanation": "Common law employees have their wages reported through the usage of Form W-2."
+   },
+   {
+    "n": 2,
+    "question": "Which of the following best describes the top level income tax treatment of interest income?",
+    "answers": [
+     {
+      "text": "Active self-employment income",
+      "correct": false
+     },
+     {
+      "text": "Passive ordinary income",
+      "correct": true
+     },
+     {
+      "text": "Passive household income",
+      "correct": false
+     },
+     {
+      "text": "Active partnership income",
+      "correct": false
+     }
+    ],
+    "explanation": "Interest income is a passive income source that is taxed as ordinary income. It's not active, which discards two of the answers. And while it is also passive and factored into household income, the term \"household income\" is only a metric used in calculating figures on the PPACA/Obamacare forms and does not describe the top level income tax treatment of interest income, leaving only one answer."
+   },
+   {
+    "n": 3,
+    "question": "Interest income is typically reported through what form?",
+    "answers": [
+     {
+      "text": "1099-DIV",
+      "correct": false
+     },
+     {
+      "text": "Form W-2G",
+      "correct": false
+     },
+     {
+      "text": "Form 1098",
+      "correct": false
+     },
+     {
+      "text": "Form 1099-INT",
+      "correct": true
+     }
+    ],
+    "explanation": "Interest income is reported to a taxpayer through a Form 1099-INT."
+   },
+   {
+    "n": 4,
+    "question": "Non-dividend distributions are only included in income in what scenario?",
+    "answers": [
+     {
+      "text": "When the return of capital exceeds the initial investment (i.e., when the money paid into the financial account is paid back to the investor past his contribution).",
+      "correct": true
+     },
+     {
+      "text": "Never.",
+      "correct": false
+     },
+     {
+      "text": "Only if tax-exempt income is made non-exempt.",
+      "correct": false
+     },
+     {
+      "text": "When a taxpayer works in securities trades.",
+      "correct": false
+     }
+    ],
+    "explanation": "A non-dividend distribution is a return of capital or return of basis, and is not considered taxable until the entire investment (i.e., basis) is recouped."
+   },
+   {
+    "n": 5,
+    "question": "If you purchase a car for personal use, and then sell it later for a profit, what type of income did you receive?",
+    "answers": [
+     {
+      "text": "Capital gain income",
+      "correct": true
+     },
+     {
+      "text": "Wage income",
+      "correct": false
+     },
+     {
+      "text": "Self-employment income",
+      "correct": false
+     },
+     {
+      "text": "Dividend income",
+      "correct": false
+     }
+    ],
+    "explanation": "The gains from buying and selling assets are capital gains."
+   },
+   {
+    "n": 6,
+    "question": "How are short term capital gains taxed?",
+    "answers": [
+     {
+      "text": "At the long-term capital gains rates, but one bracket than if the property were long-term.",
+      "correct": false
+     },
+     {
+      "text": "At ordinary income tax rates.",
+      "correct": true
+     },
+     {
+      "text": "Only taxed if in the 35% or higher bracket, at 15% rates.",
+      "correct": false
+     },
+     {
+      "text": "Non-taxed, since the asset was not held long enough to qualify for reportability.",
+      "correct": false
+     }
+    ],
+    "explanation": "Short-term capital gains are taxed at ordinary income tax rates and added to gross income."
+   },
+   {
+    "n": 7,
+    "question": "What is the usual penalty for withdrawing most types of pension income (and the client is without an exception like hardship or medical expenses) prior to reaching age 59 1/2 during the tax year?",
+    "answers": [
+     {
+      "text": "30% penalty.",
+      "correct": false
+     },
+     {
+      "text": "50% penalty.",
+      "correct": false
+     },
+     {
+      "text": "Greater of 10% penalty or $175.",
+      "correct": false
+     },
+     {
+      "text": "10% penalty.",
+      "correct": true
+     }
+    ],
+    "explanation": "Early distribution penalties for most pensions are 10% as a default."
+   },
+   {
+    "n": 8,
+    "question": "Illegal income should be reported.",
+    "answers": [
+     {
+      "text": "True - The income and expenses are treated like any other form of income.",
+      "correct": false
+     },
+     {
+      "text": "False - Illegal income is \"off the books\" and never has to be reported.",
+      "correct": false
+     },
+     {
+      "text": "True - The income is reportable, but most of the expenses connected to the income are non-deductible.",
+      "correct": true
+     },
+     {
+      "text": "False - The income is technically taxable, but you should try and hide it.",
+      "correct": false
+     }
+    ],
+    "explanation": "Technically, all income should be reported. This includes illegal income. (e.g., Al Capone) Any expenses in connection to this income, however, are not capable of being deducted."
+   },
+   {
+    "n": 9,
+    "question": "Taxpayers who run their business(es) on the doctrine of constructive receipt and record income and expense items when received and paid are known generally to have what type of accounting method?",
+    "answers": [
+     {
+      "text": "Accrual Accounting",
+      "correct": false
+     },
+     {
+      "text": "Hybrid Method Accounting",
+      "correct": false
+     },
+     {
+      "text": "Sum of Year Digits Accounting",
+      "correct": false
+     },
+     {
+      "text": "Cash Method Accounting",
+      "correct": true
+     }
+    ],
+    "explanation": "By far the most common form of accounting, the Cash Method of accounting is based on the doctrine of constuctive receipt and records income when received, and expenses when paid, generally."
+   },
+   {
+    "n": 10,
+    "question": "Which of the following forms of interest income would likely be nontaxable on the federal return?",
+    "answers": [
+     {
+      "text": "$1,500 in municipal bond interest",
+      "correct": true
+     },
+     {
+      "text": "$400 in an original issue discount",
+      "correct": false
+     },
+     {
+      "text": "$500 in savings account interest",
+      "correct": false
+     },
+     {
+      "text": "$2,000 in Treasury Bond interest",
+      "correct": false
+     }
+    ],
+    "explanation": "Municipal bonds are generally considered tax-free on the federal return."
+   },
+   {
+    "n": 11,
+    "question": "Which of the following is not true regarding the taxation of items through an interest in a mutual fund or other regulated investment company?",
+    "answers": [
+     {
+      "text": "Short-term capital gains are taxed as ordinary dividends to the holders",
+      "correct": false
+     },
+     {
+      "text": "Qualified dividends are taxed as long-term capital gains",
+      "correct": false
+     },
+     {
+      "text": "Required distributions taxed as ordinary income",
+      "correct": false
+     },
+     {
+      "text": "Returns of capital are taxable long-term capital gains",
+      "correct": true
+     }
+    ],
+    "explanation": "Returns of capital are not taxable events regardless of the vessel for distribution."
+   },
+   {
+    "n": 12,
+    "question": "Which of the following types of activity/scenarios are considered taxable income?",
+    "answers": [
+     {
+      "text": "Returns of basis less than the actual interest in asset/investment.",
+      "correct": false
+     },
+     {
+      "text": "Child support payments received.",
+      "correct": false
+     },
+     {
+      "text": "Income from illegal activity.",
+      "correct": true
+     },
+     {
+      "text": "Security deposits received for a rental unit that are returned, in full, at the end of a lease.",
+      "correct": false
+     }
+    ],
+    "explanation": "Return of basis less than and up to the investment and child support payments received are not taxable. Security deposits are also not taxable so long as they're returned in full."
+   },
+   {
+    "n": 13,
+    "question": "A taxpayer pulls out $25,000 from their retirement account early in two batches and is able to use $10,000 of that amount as a rollover. What is the amount of the early withdrawal penalty that they will have to pay on their return for this withdrawal?",
+    "answers": [
+     {
+      "text": "$1,000",
+      "correct": false
+     },
+     {
+      "text": "$2,500",
+      "correct": false
+     },
+     {
+      "text": "$0",
+      "correct": false
+     },
+     {
+      "text": "$1,500",
+      "correct": true
+     }
+    ],
+    "explanation": "The $10,000 in the rollover is not treated as an early distribution, but the remaining $15,000 is, leaving a 10% penalty to yield a total of $1,500 in additional tax that must be paid with the return."
+   }
+  ]
+ },
+ {
+  "num": 3,
+  "name": "Income Explained, Part 02",
+  "full": "Understanding the Principles of Individual Taxation: Income Explained, Part 02",
+  "video": "https://youtu.be/C7rF4V1fYQ4",
+  "runtime": "1:54:03",
+  "description": "This course - one in our \"Understanding the Principles of Individual Taxation\" series - will cover the explanation and taxability of income in individual tax returns as they apply to TY2026 as the second part of a two-part subseries. Special emphasis will be placed on taxable and nontaxable income categories as well as explanations of differing tax requirements with all types of income.",
+  "inVideo": [
+   {
+    "time": 1568,
+    "question": "Which of the following types of income would NOT generate a (likely) need for paying self-employment tax?",
+    "answers": [
+     {
+      "text": "Statutory employee income",
+      "correct": true,
+      "feedback": "Correct: Statutory employees do use the Schedule C for calculating their taxable income, but they pay their FICA taxes through their employer's withholding."
+     },
+     {
+      "text": "Independent contractor income",
+      "correct": false,
+      "feedback": "Incorrect: This generates a likely need for SE tax."
+     },
+     {
+      "text": "Operating a sole-member LLC as a disregarded entity",
+      "correct": false,
+      "feedback": "Incorrect: This generates a likely need for SE tax."
+     },
+     {
+      "text": "Receiving net partnership income from a 1065 partnership",
+      "correct": false,
+      "feedback": "Incorrect: This generates a likely need for SE tax."
+     }
+    ]
+   },
+   {
+    "time": 2375,
+    "question": "How much can taxpayers who materially participate in rental activity deduct in losses without being subject to passive activity limits, assuming they are not over the AGI threshold?",
+    "answers": [
+     {
+      "text": "$0",
+      "correct": false,
+      "feedback": "Incorrect: The tax code does allow for a special allowance."
+     },
+     {
+      "text": "$15,000",
+      "correct": false,
+      "feedback": "Incorrect: The special allowance is higher than this amount."
+     },
+     {
+      "text": "$30,000",
+      "correct": false,
+      "feedback": "Incorrect: The special allowance is lower than this."
+     },
+     {
+      "text": "$25,000",
+      "correct": true,
+      "feedback": "Correct: Taxpayers who materially participate in rental activity may deduction up to $25,000 in loss before being subject to the passive activity limits."
+     }
+    ]
+   },
+   {
+    "time": 3819,
+    "question": "Which form is used to exclude a bankruptcy from a tax return?",
+    "answers": [
+     {
+      "text": "Form 1040",
+      "correct": false,
+      "feedback": "Incorrect: This IS the tax return for most."
+     },
+     {
+      "text": "Form 982",
+      "correct": true,
+      "feedback": "Correct: This form is used to report and exclude certain taxable attributes from the return."
+     },
+     {
+      "text": "Insolvency worksheet",
+      "correct": false,
+      "feedback": "Incorrect: This is used in conjunction to a specific kind of exclusion, not in isolation and not for all kinds of excludible attributes."
+     },
+     {
+      "text": "Schedule C",
+      "correct": false,
+      "feedback": "Incorrect: This is used to report business income from self-employed activity, not to exclude things from the return."
+     }
+    ]
+   },
+   {
+    "time": 4482,
+    "question": "What is the repayment threshold that allows a person to deduct repayments of previously taxed amounts under Section 1341?",
+    "answers": [
+     {
+      "text": "$3,000",
+      "correct": true,
+      "feedback": "Correct: This allows for an individual to take a 1341 deduction on an itemized return."
+     },
+     {
+      "text": "$0 - Any amount",
+      "correct": false,
+      "feedback": "Incorrect: Amounts under $3,000 cannot be taken, but those over can."
+     },
+     {
+      "text": "$5,000",
+      "correct": false,
+      "feedback": "Incorrect: This threshold is too high."
+     },
+     {
+      "text": "$1,500",
+      "correct": false,
+      "feedback": "Incorrect: This threshold is too low."
+     }
+    ]
+   },
+   {
+    "time": 4996,
+    "question": "Which type of transaction would not be considered income?",
+    "answers": [
+     {
+      "text": "Someone who makes scarves as a hobby selling a scarf one time for $600",
+      "correct": false,
+      "feedback": "Incorrect: Hobby income is still includable."
+     },
+     {
+      "text": "A babysitter being paid $100 for a night.",
+      "correct": false,
+      "feedback": "Incorrect: This is considered business income."
+     },
+     {
+      "text": "A nephew receiving $10,000 from his uncle as a gift.",
+      "correct": true,
+      "feedback": "Correct: Gifts are not subject to income tax."
+     },
+     {
+      "text": "A bank paying $200 in interest.",
+      "correct": false,
+      "feedback": "Incorrect: Interest income is included."
+     }
+    ]
+   },
+   {
+    "time": 6405,
+    "question": "Which of the following types of income is considered taxable?",
+    "answers": [
+     {
+      "text": "Child support",
+      "correct": false,
+      "feedback": "Incorrect: These payments are nontaxable."
+     },
+     {
+      "text": "Yard sale income",
+      "correct": true,
+      "feedback": "Correct: This type of income is taxable."
+     },
+     {
+      "text": "Gifts",
+      "correct": false,
+      "feedback": "Incorrect: These payments are nontaxable."
+     },
+     {
+      "text": "Welfare assistance payments",
+      "correct": false,
+      "feedback": "Incorrect: These payments are nontaxable."
+     }
+    ]
+   }
+  ],
+  "exam": [
+   {
+    "n": 1,
+    "question": "Which of the following forms is used in connection with reporting business income to calculate the self-employment tax on the economic activity?",
+    "answers": [
+     {
+      "text": "Schedule SE",
+      "correct": true
+     },
+     {
+      "text": "Schedule EIC",
+      "correct": false
+     },
+     {
+      "text": "Schedule D",
+      "correct": false
+     },
+     {
+      "text": "Schedule C-EZ",
+      "correct": false
+     }
+    ],
+    "explanation": "The Schedule SE is used to calculate self-employment tax."
+   },
+   {
+    "n": 2,
+    "question": "Which of the following types of income is reported on a Schedule E?",
+    "answers": [
+     {
+      "text": "Gambling winnings",
+      "correct": false
+     },
+     {
+      "text": "Nontaxable municipal bond interest",
+      "correct": false
+     },
+     {
+      "text": "Pass-through activity income from S Corps, Partnerships, Estates, and Trusts",
+      "correct": true
+     },
+     {
+      "text": "Unreported tip income",
+      "correct": false
+     }
+    ],
+    "explanation": "The Schedule E is used to report income from the K-1s generated by S Corps, Partnerships, Estates and Trusts. It also is used for rental and royalty income, but this is not one of the options. Gambling winnings are reported on \"Other Income\" or as business income for professional gamblers. Nontaxable interest from municipal bonds is a direct entry on the tax return. Unreported tip income is taxed as wages, salaries, and tips."
+   },
+   {
+    "n": 3,
+    "question": "Which of the following is considered \"Other income\" when reporting it on a tax return?",
+    "answers": [
+     {
+      "text": "Jury duty payments",
+      "correct": true
+     },
+     {
+      "text": "Household employee wages under the Form W-2 reporting threshold",
+      "correct": false
+     },
+     {
+      "text": "Qualified dividends",
+      "correct": false
+     },
+     {
+      "text": "Railroad Retirement Boards Social Security Equivalent Benefit (SSEB) payments",
+      "correct": false
+     }
+    ],
+    "explanation": "Household employee wages are taxed as wages, salaries, and tips. Qualified dividends are reported on the return directly or through Schedule B, but not taxed. SSEB payments from the RRB are reported like Social Security income. That leaves jury duty payments, which are reported as \"Other income\" on the Form 1040."
+   },
+   {
+    "n": 4,
+    "question": "Most income outside of wages, interest, dividends, pensions, and social security will follow which \"channel\" to end up on the Form 1040?",
+    "answers": [
+     {
+      "text": "Direct line entry on a blank line",
+      "correct": false
+     },
+     {
+      "text": "These other income types are nontaxable",
+      "correct": false
+     },
+     {
+      "text": "These other income types are recategorized as wages, interest, dividends, pensions, or social security according to a new conversion matrix in the IRC",
+      "correct": false
+     },
+     {
+      "text": "Added on the appropriate line of Schedule 1 and then to Line 8 of the Form 1040",
+      "correct": true
+     }
+    ],
+    "explanation": "Schedule 1: Additional Income and Adjustments to Income will collect all \"other\" types of income like business income, rents, etc. and collect these (with adjustments) to condense to Line 8 of the Form 1040 for TY2026."
+   },
+   {
+    "n": 5,
+    "question": "Which of the following is not taxable as wage income?",
+    "answers": [
+     {
+      "text": "Salary",
+      "correct": false
+     },
+     {
+      "text": "Tips",
+      "correct": false
+     },
+     {
+      "text": "Self-employment pass-through partnership income",
+      "correct": true
+     },
+     {
+      "text": "Taxable scholarship income",
+      "correct": false
+     }
+    ],
+    "explanation": "Self-employment pass-through income is taxed similar to self-employment income, but is not considered reportable wage income on the Form 1040, instead carrying through the Schedule E."
+   },
+   {
+    "n": 6,
+    "question": "When is child support considered income?",
+    "answers": [
+     {
+      "text": "Always. Report on Form 1040.",
+      "correct": false
+     },
+     {
+      "text": "Occasionally, when in connection with a court order.",
+      "correct": false
+     },
+     {
+      "text": "Never.",
+      "correct": true
+     },
+     {
+      "text": "Only deductions for child support can be taken.",
+      "correct": false
+     }
+    ],
+    "explanation": "Child support is never included in income. (It is also never taken as a deduction.)"
+   },
+   {
+    "n": 7,
+    "question": "Farming income is reported on what schedule through the filing of a return?",
+    "answers": [
+     {
+      "text": "Schedule F",
+      "correct": true
+     },
+     {
+      "text": "Schedule E",
+      "correct": false
+     },
+     {
+      "text": "Schedule C",
+      "correct": false
+     },
+     {
+      "text": "Schedule D",
+      "correct": false
+     }
+    ],
+    "explanation": "Farming income is reported through the filing of a Schedule F."
+   },
+   {
+    "n": 8,
+    "question": "A taxpayer itemized and deducted an amount in a previous year and were refunded in the year following. Is this a form of income, and if so, what kind?",
+    "answers": [
+     {
+      "text": "Yes, it's recovery income and it's considered \"Other Income\" on the return;",
+      "correct": true
+     },
+     {
+      "text": "No, it's basically a lucky break.",
+      "correct": false
+     },
+     {
+      "text": "Yes, it's considered business income and added on a Schedule C.",
+      "correct": false
+     },
+     {
+      "text": "No, it's not income but the prior return needs to be amended.",
+      "correct": false
+     }
+    ],
+    "explanation": "Income from a refund of a previously deducted amount is considered \"Other Income\" and is a form of recovery."
+   },
+   {
+    "n": 9,
+    "question": "In order to take a deduction under the claim of right doctrine under IRC Section 1341, the deduction must be in excess of what amount for a TY2026 return?",
+    "answers": [
+     {
+      "text": "$3,000",
+      "correct": true
+     },
+     {
+      "text": "$5,000",
+      "correct": false
+     },
+     {
+      "text": "$7,000",
+      "correct": false
+     },
+     {
+      "text": "$10,000",
+      "correct": false
+     }
+    ],
+    "explanation": "Recovery income under the rules for claims of right must exceed $3,000 in order to be taken on the return."
+   },
+   {
+    "n": 10,
+    "question": "Jeremy is an employee earning $10,450 in wages during the year, and $5,650 in unemployment. Also, he runs an illegal business making an additional $26,750 during the year, of which he spends $10,500 in expenses. What is his (legally correct) taxable income?",
+    "answers": [
+     {
+      "text": "$16,100",
+      "correct": false
+     },
+     {
+      "text": "$42,850",
+      "correct": true
+     },
+     {
+      "text": "$32,350",
+      "correct": false
+     },
+     {
+      "text": "$26,700",
+      "correct": false
+     }
+    ],
+    "explanation": "All of the income is considered taxable in this case, and the expenses are nondeductible against his illegal income. Outside of some potential workaround with recovery of capital (which is not discussed as a possibility in the question) his gross is unmodified by his expenses."
+   },
+   {
+    "n": 11,
+    "question": "A taxpayer receives unemployment income for the year from their home state. What form should they be expecting to show that they received this income?",
+    "answers": [
+     {
+      "text": "Form W-2G",
+      "correct": false
+     },
+     {
+      "text": "Form 1099-NEC",
+      "correct": false
+     },
+     {
+      "text": "Form 1099-MISC",
+      "correct": false
+     },
+     {
+      "text": "Form 1099-G",
+      "correct": true
+     }
+    ],
+    "explanation": "Unemployment income is reported to taxpayers on Form 1099-G."
+   },
+   {
+    "n": 12,
+    "question": "Income and deductions resulting from a trade or business run by a self-employed taxpayer are reported to the IRS on which of the following schedules?",
+    "answers": [
+     {
+      "text": "Schedule D",
+      "correct": false
+     },
+     {
+      "text": "Schedule C",
+      "correct": true
+     },
+     {
+      "text": "Schedule SE",
+      "correct": false
+     },
+     {
+      "text": "Schedule A",
+      "correct": false
+     }
+    ],
+    "explanation": "The Schedule C is used to report most forms of self-employment income."
+   }
+  ]
+ },
+ {
+  "num": 4,
+  "name": "Filing Statuses and Requirements",
+  "full": "Understanding the Principles of Individual Taxation: Filing Statuses and Requirements",
+  "video": "https://youtu.be/zz1yYkK4mFg",
+  "runtime": "1:53:56",
+  "description": "This course - one in our \"Understanding the Principles of Individual Taxation\" series - will cover the various rules and exceptions to the rules in regards to the filing requirements and filing statuses for Form 1040 series returns. In addition to covering the basics of who needs to file and how they need to file; extra care will be given to the \"exceptions to the rule\" and what income/tax requirements may trigger a need to file versus when a return is not required. This topic will cover TY2026 tax law, but can be almost universally applied to any tax year currently under normal statutory limits.",
+  "inVideo": [
+   {
+    "time": 1227,
+    "question": "Which of the following filing statuses is considered the \"worst\" for individual taxpayers, speaking of the relative impact of tax rates and eligibility for credits, phaseout ranges, and other tax circumstances?",
+    "answers": [
+     {
+      "text": "Single",
+      "correct": false,
+      "feedback": "Incorrect: While single filers may share the same tax brackets as the worst filing status, single filers still are eligible to receive a myriad of deductions, credits and other tax benefits."
+     },
+     {
+      "text": "Married Filing Jointly",
+      "correct": false,
+      "feedback": "Incorrect: Married filing jointly is often considered the most preferrable status due to it's favorable brackets and phase-out ranges for credits and deductions."
+     },
+     {
+      "text": "Married Filing Separately",
+      "correct": true,
+      "feedback": "Correct: Married filing seperately not only subjects the taxpayer to the highest income tax brackets, but also disqualifies the taxpayer from several credits and deductions."
+     },
+     {
+      "text": "Head of Household",
+      "correct": false,
+      "feedback": "Incorrect: Head of Househould is very much a preferable status as the taxpyaer receives a middle ground of tax benefits, and preferable EITC treatment."
+     }
+    ]
+   },
+   {
+    "time": 2134,
+    "question": "Which of the following do not fully relieve Married Filing Jointly taxpayers of joint liability?",
+    "answers": [
+     {
+      "text": "Injured Spouse Relief",
+      "correct": true,
+      "feedback": "Correct: Injured Spouse Relief only provides relief from liabilities in which one of the spouse was not legally liable."
+     },
+     {
+      "text": "Innocent Spouse Relief",
+      "correct": false,
+      "feedback": "Incorrect: Innocent spouse relief relieves the spouse applying from joint liability."
+     },
+     {
+      "text": "Separation of liability",
+      "correct": false,
+      "feedback": "Incorrect: Separation of liability fully removes the liability for the portion of the income accounted to the other spouse."
+     },
+     {
+      "text": "Equitable Relief",
+      "correct": false,
+      "feedback": "Incorrect: Equitable relief provides full liability relief in situations where it would be inequitable to hold the applying spouse liable."
+     }
+    ]
+   },
+   {
+    "time": 2885,
+    "question": "Which of the following ways of terminating an election for a nonresident alien to be treated as a resident alien can only be performed by the IRS?",
+    "answers": [
+     {
+      "text": "Revocation.",
+      "correct": false,
+      "feedback": "Incorrect: Either spouse can decide to revoke the election by submitting a statement with the return."
+     },
+     {
+      "text": "Death",
+      "correct": false,
+      "feedback": "Incorrect: Death occurs naturally, not via the IRS."
+     },
+     {
+      "text": "Legal Separation",
+      "correct": false,
+      "feedback": "Incorrect: If the spuses legally separate, the election is automatically revoked."
+     },
+     {
+      "text": "Inadequate Records",
+      "correct": true,
+      "feedback": "Correct: The IRS alone has the power to determine if the taxpayers records are sufficient enough to support an election and may revoke it if they so determine."
+     }
+    ]
+   },
+   {
+    "time": 3632,
+    "question": "Which is true about Married Filing Separate Filers",
+    "answers": [
+     {
+      "text": "They receive no standard deduction and must itemize.",
+      "correct": false,
+      "feedback": "Incorrect: Both spouses are entitled to the standard deduction unless one of the spouses itemize."
+     },
+     {
+      "text": "They qualify for the EITC, albeit at the reduced levels for single filers.",
+      "correct": false,
+      "feedback": "Incorrect: MFS filers are strictly prohibited from claiming EITC on their returns."
+     },
+     {
+      "text": "Married Filing Separately filers lose the ability to claim any portion of the special allowance for active participation in rental activity if they lived with their spouse any portion of the year.",
+      "correct": true,
+      "feedback": "Correct: If Separate filers lived with the spouses at all, they are barred from claiming the special allowance, however, if they lived separately, they may claim half."
+     },
+     {
+      "text": "They lose their entire exemption for the AMT",
+      "correct": false,
+      "feedback": "Incorrect: The exemption is set at half the amount for Married Filing Jointly."
+     }
+    ]
+   },
+   {
+    "time": 4575,
+    "question": "Which of the following are included in the costs of keeping up a home?",
+    "answers": [
+     {
+      "text": "Clothing",
+      "correct": false,
+      "feedback": "Incorrect: Clothing is considered a personal expense."
+     },
+     {
+      "text": "Food Purchases",
+      "correct": true,
+      "feedback": "Correct: Food purchases is an expense that is included in the calculus for keeping up a home as it effects the entire household."
+     },
+     {
+      "text": "Life Insurance Payments",
+      "correct": false,
+      "feedback": "Incorrect: Life insurance is considered a personal expense, not a household one."
+     },
+     {
+      "text": "Medical Treatment",
+      "correct": false,
+      "feedback": "Incorrect: Medical treatment costs are not considered household expenses for HoH purposes."
+     }
+    ]
+   },
+   {
+    "time": 5835,
+    "question": "Qualifying Surviving Spouses have what standard deduction in TY2026?",
+    "answers": [
+     {
+      "text": "$16,100",
+      "correct": false,
+      "feedback": "Incorrect: This is the standard deduction for single filers."
+     },
+     {
+      "text": "$24,150",
+      "correct": false,
+      "feedback": "Incorrect: This is the standard deduction for Head of Household filers."
+     },
+     {
+      "text": "No standard, must itemize",
+      "correct": false,
+      "feedback": "Incorrect: This rule is only for MFS filers whose other spouse itemizes"
+     },
+     {
+      "text": "$32,200",
+      "correct": true,
+      "feedback": "Correct: Qualifying Surviving Spouse status grants many of the same benefits as Married Filing Jointly, including the standard deduction of $32,200"
+     }
+    ]
+   }
+  ],
+  "exam": [
+   {
+    "n": 1,
+    "question": "An unmarried individual filing with dependents who pays for 40% of the upkeep of a shared home should choose which filing status?",
+    "answers": [
+     {
+      "text": "Married Filing Separate",
+      "correct": false
+     },
+     {
+      "text": "Head of Household",
+      "correct": false
+     },
+     {
+      "text": "Single",
+      "correct": true
+     },
+     {
+      "text": "Qualifying Widow(er)/Surviving Spouse",
+      "correct": false
+     }
+    ],
+    "explanation": "The Head of Household filing status requires paying for more than fifty percent of the cost of maintaining a home, in addition to the presence of a Qualifying Person."
+   },
+   {
+    "n": 2,
+    "question": "Taxpayers who are married should file jointly. However, it's obvious sometimes that they can get a greater benefit not filing jointly. Which statement about this scenario is accurate?",
+    "answers": [
+     {
+      "text": "Taxpayers who are married, especially if they have children, should try and file as separate Heads of Household to maximize their refunds.",
+      "correct": false
+     },
+     {
+      "text": "Taxpayers can choose between filing jointly and filing separately if they are married, whichever is best for them. However, they must not file as Single or Head of Household unless they qualify for the status and are \"considered unmarried.\"",
+      "correct": true
+     },
+     {
+      "text": "Married taxpayers can file as Head of Household and claim one of the spouses as a dependent and potentially get some credits for them.",
+      "correct": false
+     },
+     {
+      "text": "Taxpayers who are married should actually always file jointly, since filing separarely requires an active legal separation or divorce proceeding.",
+      "correct": false
+     }
+    ],
+    "explanation": "Two of the choices are patently wrong and against IRS regulations, and the option involving filing jointly \"always\" is not correct as the choice usually remains with the taxpayers themselves."
+   },
+   {
+    "n": 3,
+    "question": "If a taxpayer is married and their spouse has no income, which is the correct filing status to choose on the return?",
+    "answers": [
+     {
+      "text": "Head of Household while claiming the spouse as a dependent",
+      "correct": false
+     },
+     {
+      "text": "Single, the spouse not filing a return at all",
+      "correct": false
+     },
+     {
+      "text": "Married Filing Separate with the spouse claimed as a dependent",
+      "correct": false
+     },
+     {
+      "text": "Married Filing Jointly",
+      "correct": true
+     }
+    ],
+    "explanation": "The marital status is the deciding factor among the choices, although either spouse can refuse to consent and therefore file separately. (However, this was not one of the choices, leaving the joint option as the only acceptable choice.) Spouses are also not dependents."
+   },
+   {
+    "n": 4,
+    "question": "Generally speaking, which of the following best describes the differences between Married Filing Jointly and Married Filing Separately?",
+    "answers": [
+     {
+      "text": "Not much difference; Married Filing Separately is basically the same as filing Single but identifies the taxpayer as married for data tracking purposes.",
+      "correct": false
+     },
+     {
+      "text": "Separate filers have worse tax rates and automatic disqualification from the majority of credits, and most other benefits are only at half the rate of joint filers.",
+      "correct": true
+     },
+     {
+      "text": "Married Filing Separately functions like a Single filing status but allows the \"married rate\" for dependency-based credits like CTC or EIC.",
+      "correct": false
+     },
+     {
+      "text": "Separate filing allows a \"provisional\" designation for most things which can be used to help avoid things like tax offsets, and allows the taxpayers to amend the return if they find out that they are \"in the clear\" for having their refund reduced.",
+      "correct": false
+     }
+    ],
+    "explanation": "Separate filers lose most tax benefits and are taxed at higher rates."
+   },
+   {
+    "n": 5,
+    "question": "Two men come in to file their return, stating that they are married. Which of the following filing statuses best describes how they can file?",
+    "answers": [
+     {
+      "text": "Married Filing Jointly (MFJ) or Married Filing Separately (MFS)",
+      "correct": true
+     },
+     {
+      "text": "Two separate Single (S) returns",
+      "correct": false
+     },
+     {
+      "text": "Head of Household (HOH) return with the spouse claimed as a dependent. Spouse does NOT file own Single (S) return.",
+      "correct": false
+     },
+     {
+      "text": "Head of Household (HOH) return with the spouse claimed as a dependent. Spouse files own Single (S) return.",
+      "correct": false
+     }
+    ],
+    "explanation": "Same-sex marriages are legal nationwide and therefore they would be able to choose one of the married filing statuses."
+   },
+   {
+    "n": 6,
+    "question": "At what age does a taxpayer no longer have to file a return?",
+    "answers": [
+     {
+      "text": "65",
+      "correct": false
+     },
+     {
+      "text": "78",
+      "correct": false
+     },
+     {
+      "text": "No age limit.",
+      "correct": true
+     },
+     {
+      "text": "72",
+      "correct": false
+     }
+    ],
+    "explanation": "There is no age limit for filing or age requirement."
+   },
+   {
+    "n": 7,
+    "question": "If a  taxpayer and spouse are divorced mid-year, which of the following is true?",
+    "answers": [
+     {
+      "text": "The taxpayers have to file jointly, no matter the circumstance",
+      "correct": false
+     },
+     {
+      "text": "The taxpayers can file jointly or separately only",
+      "correct": false
+     },
+     {
+      "text": "The taxpayers will probably have to file jointly or separately, but there exists a few exceptions to allow them to file as Single/Head of Household",
+      "correct": false
+     },
+     {
+      "text": "The taxpayers have to file separately, no matter the circumstance",
+      "correct": true
+     }
+    ],
+    "explanation": "The marital status on the last day of the year determines the filing status. These individuals are not legally married and will not file MFJ or MFS in any circumstance."
+   },
+   {
+    "n": 8,
+    "question": "James is 42 years old and has been separated from his wife since February 1st of the tax year. Together, they have two minor children, one living with each parent. The divorce was finalized in April of the tax year and the children have been living, one with each parent, since the separation. Which of the following filing statuses gives James the best possible tax rate?",
+    "answers": [
+     {
+      "text": "Married Filing Joint",
+      "correct": false
+     },
+     {
+      "text": "Single",
+      "correct": false
+     },
+     {
+      "text": "Head of Household",
+      "correct": true
+     },
+     {
+      "text": "Married Filing Separately",
+      "correct": false
+     }
+    ],
+    "explanation": "James cannot choose any of the married statuses and must pick from Single or Head of Household. Since he has a dependent, it's  likely the HOH filing status gives him the best tax rate. There are circumstances where he would be ineligible for HOH status, so make sure to ask the necessary information per due diligence requirements."
+   },
+   {
+    "n": 9,
+    "question": "For TY2026, what is the standard deduction for a taxpayer under age 65, not blind, with head of household filing status?",
+    "answers": [
+     {
+      "text": "$16,100",
+      "correct": false
+     },
+     {
+      "text": "$24,150",
+      "correct": true
+     },
+     {
+      "text": "$18,150",
+      "correct": false
+     },
+     {
+      "text": "$32,200",
+      "correct": false
+     }
+    ],
+    "explanation": "HOH standard deduction is $24,150 for TY2026. Note: Joe's file lists $23,625 as the answer, which is the TY2025 figure and is not one of the choices. $24,150 is the TY2026 amount."
+   },
+   {
+    "n": 10,
+    "question": "Which of the following things is the largest determinator of filing status?",
+    "answers": [
+     {
+      "text": "Marital situation of the taxpayer(s)",
+      "correct": true
+     },
+     {
+      "text": "Presence of dependents",
+      "correct": false
+     },
+     {
+      "text": "Income",
+      "correct": false
+     },
+     {
+      "text": "Citizenship",
+      "correct": false
+     }
+    ],
+    "explanation": "Marital situation is the biggest determinator of filing status, as it gatekeeps three of the five outright, and the remaining two have conditional rules surrounding marriage built in for exceptions."
+   },
+   {
+    "n": 11,
+    "question": "Which of the following filing statuses has a due diligence requirement per Form 8867?",
+    "answers": [
+     {
+      "text": "Head of Household",
+      "correct": true
+     },
+     {
+      "text": "Married Filing Jointly",
+      "correct": false
+     },
+     {
+      "text": "Married Filing Separately",
+      "correct": false
+     },
+     {
+      "text": "All of these",
+      "correct": false
+     }
+    ],
+    "explanation": "Head of Household is subject to due diligence rules and the Form 8867 must be completed and attached for every return prepared by a tax practitioner who uses this filing status for one of their clients."
+   }
+  ]
+ },
+ {
+  "num": 5,
+  "name": "Dependents",
+  "full": "Understanding the Principles of Individual Taxation: Dependents",
+  "video": "https://youtu.be/CLeGYyn_sHo",
+  "runtime": "2:05:52",
+  "description": "This course - one of our \"Understanding the Principles of Individual Taxation\" series - will cover claiming dependents and will highlight the numerous effects of dependents on the return, from intersectionality with filing status to the numerous credits available. This course covers TY2026 law, with some discussion on prior year tax treatment. While this is not an ethics-centered webinar, we will also cover due diligence requirements needed for all tax preparers due to their importance in connection to the various dependent credits.",
+  "inVideo": [
+   {
+    "time": 1076,
+    "question": "Which of the following types of dependent can not be considered a qualifying relative?",
+    "answers": [
+     {
+      "text": "Parent of the taxpayer",
+      "correct": true,
+      "feedback": "Correct: A parent cannot be considered a qualifying relative because they do not pass the relationship test."
+     },
+     {
+      "text": "Taxpayer's grandchild",
+      "correct": false,
+      "feedback": "Incorrect: This relationship type passes the test for qualifying relative treatment."
+     },
+     {
+      "text": "Taxpayer's niece",
+      "correct": false,
+      "feedback": "Incorrect: This relationship type passes the test for qualifying relative treatment."
+     },
+     {
+      "text": "Taxpayer's step-brother",
+      "correct": false,
+      "feedback": "Incorrect: This relationship type passes the test for qualifying relative treatment."
+     }
+    ]
+   },
+   {
+    "time": 2426,
+    "question": "A taxpayer wishes to file a return and claim their education credit. Traditionally they were under their parents' return and now wish to file on their own. In which of these scenarios do their parents fail the support test, allowing the taxpayer to succeed at their goal?",
+    "answers": [
+     {
+      "text": "The taxpayer lives away from home on campus for five (5) months out of the year. They have a small job worth less than 25% of their own support.",
+      "correct": false,
+      "feedback": "Incorrect: The parents pass the support test in this example, which prevents the taxpayer from claiming their own right to their exemption and therefore their own education credit."
+     },
+     {
+      "text": "The taxpayer rents an apartment for more than half of the year and maintains this with a small job. However, the parents pay for the schooling. This schooling constitutes the bulk of the financial cost for the taxpayer during the year.",
+      "correct": false,
+      "feedback": "Incorrect: The parents pass the support test in this example, which prevents the taxpayer from claiming their own right to their exemption and therefore their own education credit."
+     },
+     {
+      "text": "The taxpayer lives apart from their parents and separately maintains a home. They lived with their parents for only five (5) months out of the year. School is paid out-of-pocket by the taxpayer through a combination of student loans and wages.",
+      "correct": true,
+      "feedback": "Correct: In this particular scenario, it's fairly apparent that the taxpayer pays more than half of their own support and that the parents would therefore fail the support test should they attempt to claim the taxpayer."
+     },
+     {
+      "text": "The taxpayer spends an indeterminate amount of time between campus and with her parents, but maintains an address with them. She makes roughly the same amount as her parents, but her schooling is paid for by student loans taken out by her parents. In addition, food and medical care are provided by the government through the parents that covers the taxpayer.",
+      "correct": false,
+      "feedback": "Incorrect: The parents pass the support test in this example, which prevents the taxpayer from claiming their own right to their exemption and therefore their own education credit. The parents can generally consider outside governmental support funds spent on the welfare of their dependents as having been spent by themselves, which would allow the taxpayer to pass the support test for the parents to consider them as their own dependent."
+     }
+    ]
+   },
+   {
+    "time": 3200,
+    "question": "Which of the following is not capable of being considered a qualifying relative for tax purposes? Assume all other tests not specifically mentioned in the answers are met.",
+    "answers": [
+     {
+      "text": "Brother who lived with the taxpayer for seven (7) months of the year.",
+      "correct": false,
+      "feedback": "Incorrect: Assuming all of the other tests are met the taxpayer can claim this/these dependent(s) as Qualifying Relative(s) during the year."
+     },
+     {
+      "text": "Unemployed boyfriend entirely supported by the taxpayer girlfriend for ten (10) months out of the year.",
+      "correct": true,
+      "feedback": "Correct: In order for a non-relative to qualify as a Qualifying Relative under the Relationship test, they need to live with the taxpayer for the entire year."
+     },
+     {
+      "text": "An aging parent placed into a nursing home, living apart from the taxpayer for the entire year.",
+      "correct": false,
+      "feedback": "Incorrect: Assuming all of the other tests are met the taxpayer can claim this/these dependent(s) as Qualifying Relative(s) during the year."
+     },
+     {
+      "text": "Children of a half sister living with both their own mother and the taxpayer during the year. The mother only receives nontaxable government assistance equal to less than 50% of her own annual support needs.",
+      "correct": false,
+      "feedback": "Incorrect: Assuming all of the other tests are met the taxpayer can claim this/these dependent(s) as Qualifying Relative(s) during the year."
+     }
+    ]
+   },
+   {
+    "time": 4337,
+    "question": "Under the IRS's tie-breaker rules for determining who can claim a dependent, which of the following is NOT considered a primary criterion to determine the person who gets to claim the dependent?",
+    "answers": [
+     {
+      "text": "Duration of time that the dependent spent with a potential claimant",
+      "correct": false,
+      "feedback": "Incorrect: The time spent is the first primary factor in determining who is the custodial parent."
+     },
+     {
+      "text": "Relationship of the dependent to the taxpayer",
+      "correct": false,
+      "feedback": "Incorrect: The relationship is paramount because parents always score \"higher\" than non-parents in the tie-breaker rules."
+     },
+     {
+      "text": "AGI of the potential claimant",
+      "correct": false,
+      "feedback": "Incorrect: In the absence of a clear time standard, AGI significantly factors into the tie-breaker ruleset."
+     },
+     {
+      "text": "Citizenship status of the claimant",
+      "correct": true,
+      "feedback": "Correct: Citizenship status is very important for claiming benefits on a tax return in general, but the tie-breaker ruleset specifically deals with those who have already passed the \"hurdles\" to be considered an eligible claimant and therefore don't specifically mention citizenship as part of their composition."
+     }
+    ]
+   },
+   {
+    "time": 5814,
+    "question": "An unmarried taxpayer with three (3) dependent children will have what deduction value to reduce AGI down to taxable income for TY2026? (Assume the taxpayer can choose to file as a head of household.)",
+    "answers": [
+     {
+      "text": "$37,300 for four (4) exemptions at $5,300 apiece and a $16,100 standard deduction.",
+      "correct": false,
+      "feedback": "Incorrect: The value of exemptions is currently at $0, which leaves only the standard deduction for a head of household filer at a value of $24,150."
+     },
+     {
+      "text": "$24,150 for the standard deduction.",
+      "correct": true,
+      "feedback": "Correct: The value of exemptions is currently at $0, which leaves only the standard deduction for a head of household filer at a value of $24,150 (adjusted for inflation)."
+     },
+     {
+      "text": "$16,100 for the standard deduction.",
+      "correct": false,
+      "feedback": "Incorrect: The value of exemptions is currently at $0, which leaves only the standard deduction for a head of household filer at a value of $24,150. This listed value is $16,100, which is the amount for a single filer."
+     },
+     {
+      "text": "$32,200 for four (4) exemptions.",
+      "correct": false,
+      "feedback": "Incorrect: The value of exemptions is currently at $0, which leaves only the standard deduction for a head of household filer at a value of $24,150. This listed value is just the standard deduction value for a married filer."
+     }
+    ]
+   },
+   {
+    "time": 6962,
+    "question": "What is the theoretical maximum in Child Tax Credit that a taxpayer with three (3) children - aged 4,15, and 18 - could have on his or her tax return for TY2026?",
+    "answers": [
+     {
+      "text": "$4,400 in Child Tax Credit.",
+      "correct": true,
+      "feedback": "Correct: One of the children is too old to qualify for the Child Tax Credit. They do probably qualify for the Credit for Other Dependents, but that isn't factored into this question. At a max value of $2,200 per qualifying dependent; $4,400 is a appropriate choice."
+     },
+     {
+      "text": "$6,600 in Child Tax Credit.",
+      "correct": false,
+      "feedback": "Incorrect: The $2,200 per qualifying child maximum is not reached in this scenario because one of the children is over the age threshold."
+     },
+     {
+      "text": "$3,400 in Child Tax Credit.",
+      "correct": false,
+      "feedback": "Incorrect: This would be correct if the question referenced the refundable credit, the Additional Child Tax Credit. However, even then it's still lesser - at a $1,700 per qualifying child value - than the theoretical maximum of $2,200 per qualifying child from the nonrefundable predecessor."
+     },
+     {
+      "text": "$5,100 in Child Tax Credit.",
+      "correct": false,
+      "feedback": "Incorrect: This total is for the refundable value of $1,700 per qualfying child in Additional Child Tax Credit, not Child Tax Credit (refundable versus nonrefundable). Even then, one of the three children does not qualify due to their age."
+     }
+    ]
+   }
+  ],
+  "exam": [
+   {
+    "n": 1,
+    "question": "Which relationship categories do not qualify for EITC?",
+    "answers": [
+     {
+      "text": "Son, daughter, stepchild, eligible foster child, adopted child or a descendant (for example, your grandchild) of any of them.",
+      "correct": false
+     },
+     {
+      "text": "Brother, sister, half brother, half sister, stepbrother, stepsister, or a descendant of any of them (for example, your niece or nephew).",
+      "correct": false
+     },
+     {
+      "text": "Cousin, parents, grandparents.",
+      "correct": true
+     },
+     {
+      "text": "Adopted Children & Foster Children",
+      "correct": false
+     }
+    ],
+    "explanation": "As a general rule of thumb, relationship is traced laterally from the taxpayer for EITC purposes. (\"At your generation or lower\") Therefore, the taxpayer's parents, their aunt/uncles, and their cousins are not considered as qualified dependents for EITC purposes."
+   },
+   {
+    "n": 2,
+    "question": "Which residency rule does apply for qualifying for EITC?",
+    "answers": [
+     {
+      "text": "Your child must have lived with you in the United States for more than half of the year.",
+      "correct": true
+     },
+     {
+      "text": "Your child must have lived in Puerto Rico for more than half the year.",
+      "correct": false
+     },
+     {
+      "text": "Your child must have lived with your family for more than half the year.",
+      "correct": false
+     },
+     {
+      "text": "Someone else's child that has lived with you for more than half the year.",
+      "correct": false
+     }
+    ],
+    "explanation": "Qualifying children, for the purposes of EITC, must reside with the taxpayer for over half the year, minus temporary absences like medical visits, school, etc."
+   },
+   {
+    "n": 3,
+    "question": "Which of the following fines does not apply under due diligence and conduct when filing EITC claims as a preparer?",
+    "answers": [
+     {
+      "text": "$1,000 Minimum fine for EACH return filed claiming an unreasonable position",
+      "correct": false
+     },
+     {
+      "text": "$5,000 Minimum fine for EACH return filed with willful or reckless conduct",
+      "correct": false
+     },
+     {
+      "text": "Felony Jail Time",
+      "correct": false
+     },
+     {
+      "text": "All apply and additional penalties can occur",
+      "correct": true
+     }
+    ],
+    "explanation": "Penalties for fraudulent returns can incur multiple financial and penal consequences concurrently."
+   },
+   {
+    "n": 4,
+    "question": "Taxpayer indicates that she earned $10,000 from her Schedule C business, but that she has no expenses or other records on hand. This amount also manages to make the EIC credit maximized on her return.  You should?",
+    "answers": [
+     {
+      "text": "Go ahead and file her return",
+      "correct": false
+     },
+     {
+      "text": "Call the police",
+      "correct": false
+     },
+     {
+      "text": "Inquire more about her business, and determine if information is correct",
+      "correct": true
+     },
+     {
+      "text": "Tell the taxpayer they are committing fraud",
+      "correct": false
+     }
+    ],
+    "explanation": "Tax Preparers, especially in regards to filing claims for EITC, must make reasonable inquiries in order to validate such claims."
+   },
+   {
+    "n": 5,
+    "question": "Assuming that a taxpayer files a claim for EITC, and is deliberately fraudulent in doing so, what can the IRS do as punishment?",
+    "answers": [
+     {
+      "text": "Ban the taxpayer from filing EIC claims for ten years.",
+      "correct": true
+     },
+     {
+      "text": "Ban the taxpayer from filing EIC claims forever.",
+      "correct": false
+     },
+     {
+      "text": "Ban the taxpayer from filing EIC claims for two years.",
+      "correct": false
+     },
+     {
+      "text": "Ban the taxpayer from filing for the current tax year, but not longer.",
+      "correct": false
+     }
+    ],
+    "explanation": "The IRS can penalize a taxpayer by banning them from making claims for EIC for a ten year period from the date of the final determination that the taxpayer has made a deliberately fraudulent claim for the credit."
+   },
+   {
+    "n": 6,
+    "question": "Which of the following dependents is allowed to be claimed for EITC purposes?",
+    "answers": [
+     {
+      "text": "Joel; A twenty-six (26) year old college student wholly supported by his parents.",
+      "correct": false
+     },
+     {
+      "text": "Jeremy; A thirteen (13) year old cousin living with the taxpayer all year.",
+      "correct": false
+     },
+     {
+      "text": "Adriana; A twenty (20) year old niece, considered a full-time student, who spent $14,150 on her own during the year, but was partially supported by the taxpayer, who provided $7,500 of support to her during the year.",
+      "correct": false
+     },
+     {
+      "text": "Jolene; The taxpayer's thirty-seven (37) year old sister, who is permanently and totally disabled, and lived with the taxpayer all year.",
+      "correct": true
+     }
+    ],
+    "explanation": "Joel, even though his a biological child of the taxpayers, is older than 24, despite his parents still supporting him. While they can claim his as a dependent, he is not a Qualifying Child for the purposes of EITC. Jeremy is a cousin, and therefore cannot be claimed on Schedule EIC. Adriana meets every requirement except for the support test, having provided over half her own support. The final dependent, Jolene, being permanently and totally disabled, is capable of being claimed despite her advanced age because of the disability."
+   },
+   {
+    "n": 7,
+    "question": "All of the following tests are required to determine whether someone is a dependent except:",
+    "answers": [
+     {
+      "text": "Joint Return Test",
+      "correct": false
+     },
+     {
+      "text": "Disability Test",
+      "correct": true
+     },
+     {
+      "text": "Dependent Taxpayer Test",
+      "correct": false
+     },
+     {
+      "text": "Citizen or Resident Test",
+      "correct": false
+     }
+    ],
+    "explanation": "While the presence of a disability is useful within the scope of determining whether a dependent is a Qualifying Child or Relative, it is not a stand-alone test for determining dependency."
+   },
+   {
+    "n": 8,
+    "question": "Diego is attempting to file his oldest son Juan on his return, who is twenty-three (23) years old. Which answer best describes a scenario wherein Diego can claim an exemption?",
+    "answers": [
+     {
+      "text": "Juan must be a full-time student, who lived with Diego over half the year, and who did not pay over half of his own support, to be considered a Qualifying Child.",
+      "correct": false
+     },
+     {
+      "text": "Juan, assuming he made less than $4,150, didn't go to school, and lived with Diego for five months, but otherwise had over half his support paid by Diego, could be claimed as a Qualifying Relative.",
+      "correct": false
+     },
+     {
+      "text": "Juan must be permanently and totally disabled, live over half the year with Diego, and have over half his support covered by Diego to be considered a Qualifying Child.",
+      "correct": false
+     },
+     {
+      "text": "All of the above",
+      "correct": true
+     }
+    ],
+    "explanation": "The first and third scenarios work for Juan to be considered a Qualifying Child, because over half the year and over half the support was provided by his father. Also, the age restriction is irrelevant because Juan is either under 24 and a full-time student, or permanently and totally disabled, which removes age restrictions. The second scenario is also correct, because all tests are met, and, since he is Diego's son, he doesn't face the restriction of having to live with his father for the whole year minus temporary absences."
+   },
+   {
+    "n": 9,
+    "question": "Which of the following best describes the Child Tax Credit?",
+    "answers": [
+     {
+      "text": "A sum of money given to taxpayers per dependent claimed.",
+      "correct": false
+     },
+     {
+      "text": "A nonrefundable credit for claiming certain qualifying dependents that can potentially become refundable with the excess treated as Additional Child Tax Credit.",
+      "correct": true
+     },
+     {
+      "text": "A lessened tax rate for claiming a dependent.",
+      "correct": false
+     },
+     {
+      "text": "A reduction in taxable income for claiming a dependent.",
+      "correct": false
+     }
+    ],
+    "explanation": "The Child Tax Credit is, first and foremost, a credit for qualifying dependents that reduces tax liability. There is a possibility for the unused portion of the credit to be refunded as Additional Child Tax Credit. It is not a blanket sum of money for any dependent (Answer A), a lessened tax rate (Answer C), or a blanket reduction in taxable income (Answer D). While A and D could potentially be partially true, both the application of taxable liability deduction and refundability are subject to restrictions. Therefore, Answer B is the only correct choice."
+   },
+   {
+    "n": 10,
+    "question": "Taxpayers who file claims for EIC recklessly, but not deliberately fraudulent, can have their ability to claim EIC banned for:",
+    "answers": [
+     {
+      "text": "Ten years",
+      "correct": false
+     },
+     {
+      "text": "Forever",
+      "correct": false
+     },
+     {
+      "text": "Two years",
+      "correct": true
+     },
+     {
+      "text": "None of the above",
+      "correct": false
+     }
+    ],
+    "explanation": "Taxpayers who have been determined to have filed claims for EIC recklessly, or with intentional disregard to the rules, have the ability to file EIC claims banned for two years from the date the IRS made the final determination."
+   },
+   {
+    "n": 11,
+    "question": "Assuming that they are a U.S. Citizen or Resident Alien, a spouse can be claimed as a dependent under which of the following circumstances?",
+    "answers": [
+     {
+      "text": "Never. A spouse's tax treatment is already reflected on a joint return.",
+      "correct": true
+     },
+     {
+      "text": "As long as the spouse meets the rules for Qualifying Relative, they can be claimed.",
+      "correct": false
+     },
+     {
+      "text": "Spouses can always be claimed as a dependent without regards to qualification.",
+      "correct": false
+     },
+     {
+      "text": "None of the above",
+      "correct": false
+     }
+    ],
+    "explanation": "With a notable exception for taxpayers filing Head of Household to claim a Nonresident Alien spouse as a dependent, taxpayers cannot file their spouse as a dependent, because they are already reflected on joint returns with the increased standard deduction, credit and tax benefit treatment, and other tax treatments not previously described."
+   },
+   {
+    "n": 12,
+    "question": "Which of the following is a qualifying requirement for everyone attempting to claim EITC?",
+    "answers": [
+     {
+      "text": "Must have a valid Social Security Number that is eligible for work purposes.",
+      "correct": true
+     },
+     {
+      "text": "The qualifying dependent must make less than the exemption amount in taxable income during the year.",
+      "correct": false
+     },
+     {
+      "text": "The dependents have to be at least Qualifying Relatives.",
+      "correct": false
+     },
+     {
+      "text": "The taxpayer cannot have *any* investment income.",
+      "correct": false
+     }
+    ],
+    "explanation": "The EITC requires that the qualifying dependent be a Qualifying Child, so the \"Qualifying Relative\" question is out. Qualifying children do not have a gross income test, the their taxable income by itself is also irrelevant. And, finally, the presence of investment only excludes the taxpayer from claiming EITC if it is past certain amounts, not just in general. That leaves the presence of a work-eligible, valid SSN."
+   },
+   {
+    "n": 13,
+    "question": "What conditions must be satisfied for a dependent to be considered a \"full-time student?\"",
+    "answers": [
+     {
+      "text": "Dependent must attend school for over half the year.",
+      "correct": false
+     },
+     {
+      "text": "Dependent must attend a public university for over half the year.",
+      "correct": false
+     },
+     {
+      "text": "Dependent must attend a school for any part of five separate months of the year, assuming the school has a regular staff, a student body, and course of study.",
+      "correct": true
+     },
+     {
+      "text": "Dependent only needs to be enrolled in a school for at least one month during the year.",
+      "correct": false
+     }
+    ],
+    "explanation": "Dependents need to be enrolled in a school with a regular staff, student body, and course of study (with special exceptions allowed for farm training programs) for any five separate calendar months during the year. There is no requirement that it is a public university, over that it must be over half of the year or only a minimum of one month in a year."
+   },
+   {
+    "n": 14,
+    "question": "Which of the following counts as a \"temporary absence\" for the purposes of the Residency Test?",
+    "answers": [
+     {
+      "text": "Spending nights regularly (close to over half) at a different home from the taxpayer.",
+      "correct": false
+     },
+     {
+      "text": "Absences due to illness or hospitalization.",
+      "correct": true
+     },
+     {
+      "text": "Absences from a dependent spending time overseas for recreation purposes while the taxpayer themselves is out of the country for months at a time.",
+      "correct": false
+     },
+     {
+      "text": "None of the above",
+      "correct": false
+     }
+    ],
+    "explanation": "Temporary absences do not count against the Residency Test in the case of illness, military service, vacation, or other similar situations. However, dependents spending a large portion or a majority of their time elsewhere are not considered temporarily absent, excluding Answer A. Additionally, it is also required that the taxpayer keeps up their home during the duration of the temporary absence, excluding Answer C because the taxpayer is not present to maintain upkeep during the dependent's absence."
+   },
+   {
+    "n": 15,
+    "question": "Assume that there are three dependents eligible for the Child Tax Credit on a return filed in TY2025. What is the maximum amount of credit that can be claimed on the return? (Ignore income amount and / or type - This is a question about potential maximums in ideal circumstances)",
+    "answers": [
+     {
+      "text": "$3,000 nonrefundable, maximum $3,000 refundable",
+      "correct": false
+     },
+     {
+      "text": "$6,600 nonrefundable, maximum $6,600 refundable",
+      "correct": false
+     },
+     {
+      "text": "$5,100 nonrefundable, maximum $6,600 refundable",
+      "correct": false
+     },
+     {
+      "text": "$6,600 nonrefundable, maximum $5,100 refundable",
+      "correct": true
+     }
+    ],
+    "explanation": "Taxpayers can receve - in this scenario - a maximum nonfundable value of $2,200 and refundable max of $1,700 per qualifying dependent child, for a $6,600 / $5,100 value set for TY2025."
+   },
+   {
+    "n": 16,
+    "question": "A taxpayer with two (2) minor children comes in to file their return. They state that they are married, but have been separated from their spouse for almost two years and did not have any contact with them during this time as their divorce is finalized. What filing status should the taxpayer use?",
+    "answers": [
+     {
+      "text": "Married Filing Separately (MFS)",
+      "correct": false
+     },
+     {
+      "text": "Head of Household (HOH), no other conditions apply.",
+      "correct": false
+     },
+     {
+      "text": "Single (S)",
+      "correct": false
+     },
+     {
+      "text": "Head of Household (HOH), if the taxpayer is \"considered unmarried\".",
+      "correct": true
+     }
+    ],
+    "explanation": "Taxpayers who are \"considered unmarried\" and who otherwise fit the contitions of the Head of Household status can choose to do so instead of choosing one of the Married statuses."
+   },
+   {
+    "n": 17,
+    "question": "Johnny wishes to claim his infant son on his return as his dependent. Johnny works some of the year in various part-time roles earning about $6,000 a year. He lives with his parents, who make enough and pay enough to essentially cover more than half of the cost of the upkeep and living expenses for Johnny and his son. Johnny just wants the EITC refund check. He is a high-school dropout and seventeen (17) years old. Why would he fail in being able to claim his son as a dependent? (Choose the most appropriate answer from the selections available, not other reasons outside of this list)",
+    "answers": [
+     {
+      "text": "He's too young to claim a dependent.",
+      "correct": false
+     },
+     {
+      "text": "He doesn't make enough money to even get EITC.",
+      "correct": false
+     },
+     {
+      "text": "He fails the test to not be considered a dependent of another taxpayer.",
+      "correct": true
+     },
+     {
+      "text": "He wouldn't fail; he just has to beat his parents to filing a return first.",
+      "correct": false
+     }
+    ],
+    "explanation": "Of the options available, the best choice is his failure to pass the test to not be considered the dependent of another taxpayer. He lives more than half of the year with his parents, is of the right relationship category, pays for less than half of his own support, they maintain the home, and he's in the appropriate age range to be considered their qualifying child for dependent purposes. Johnny is his parents' dependent and therefore cannot claim his son as a dependent. The \"makes enough money\" answer is pretty close, but the contingency for EITC makes that answer wrong, since EITC is available at that level of income (although not for Johnny)."
+   },
+   {
+    "n": 18,
+    "question": "Which of the following is not a country of residence eligible for dependency claims?",
+    "answers": [
+     {
+      "text": "United States",
+      "correct": false
+     },
+     {
+      "text": "Mexico",
+      "correct": false
+     },
+     {
+      "text": "Canada",
+      "correct": false
+     },
+     {
+      "text": "United Kingdom",
+      "correct": true
+     }
+    ],
+    "explanation": "Dependents must either be a resident of the US, Canada and Mexico in order to be qualified."
+   },
+   {
+    "n": 19,
+    "question": "Which of the following is not true about multiple support agreements?",
+    "answers": [
+     {
+      "text": "Multiple support agreements allow multiple people to take turns claiming a dependent.",
+      "correct": false
+     },
+     {
+      "text": "A dependent must be a qualifying child .",
+      "correct": true
+     },
+     {
+      "text": "The 50% threshold can be met by pooling the support of multiple providers.",
+      "correct": false
+     },
+     {
+      "text": "A Form 2120 must be attached to all returns claiming the dependent.",
+      "correct": false
+     }
+    ],
+    "explanation": "Any dependents subject to a multiple support agreement must not be qualifying children, but rather qualifying relatives."
+   },
+   {
+    "n": 20,
+    "question": "Which of the following is given the top priority under the tie-breaker rules for qualifying children?",
+    "answers": [
+     {
+      "text": "AGI of Parents",
+      "correct": false
+     },
+     {
+      "text": "Time child spent living with the taxpayer",
+      "correct": false
+     },
+     {
+      "text": "Who is the parent of the child",
+      "correct": true
+     },
+     {
+      "text": "Who loves the child the most",
+      "correct": false
+     }
+    ],
+    "explanation": "The parent, in general, will be the one who wins against non-parents in the tie-breaker rules for qualifying children."
+   },
+   {
+    "n": 21,
+    "question": "A taxpayer has a live-in girlfriend who does not earn any income and is entirely supported inside the home of the taxpayer, where her or she pays for all of the bills during the year. The two taxpayers are not married and do not have children. Is this live-in girlfriend considered a dependent and a qualifying person for the Head of Household filing status?",
+    "answers": [
+     {
+      "text": "Yes, they are a Qualifying Relative and qualify the taxpayer for the Head of Household filing status.",
+      "correct": false
+     },
+     {
+      "text": "No, they do not qualify as a dependent and do not qualify the taxpayer for the Head of Household filing status.",
+      "correct": false
+     },
+     {
+      "text": "Yes, they qualify as a Qualifying Relative dependent, but do not qualify the taxpayer for the Head of Household filing status, meaning that the taxpayer will file as Single with a dependent.",
+      "correct": true
+     },
+     {
+      "text": "No, the taxpayer is not considered a dependent, but they do qualify the taxpayer for the Head of Household filing status.",
+      "correct": false
+     }
+    ],
+    "explanation": "The girlfriend is most definitely a Qualifying Relative dependent, but does not pass the relationship tests for being a Qualifying Person for the Head of Household filing status and therefore leads the taxpayer to have to file as Single with dependents instead of the Head of Household filing status."
+   },
+   {
+    "n": 22,
+    "question": "Jennifer has divorced her husband, Nick, for the third time. In the custody arrangement, it states that Nick is to have primary custody throughout the year, but that Jennifer may claim the exemption of the children on alternating years, assuming that she keeps up with child support, while Nick can claim the Earned Income Credit. They have a signed Form 8332 showing that this alternation is going to apply to the TY2025 year. Which of the benefits can Jennifer claim on her tax return for the dependents? (Nick is insistent on keeping his right to the Earned Income Credit and has the kids for most of the year, earns more income, and provides most of their support.)",
+    "answers": [
+     {
+      "text": "She can claim the children as dependents, allowing her the right to claim all of the traditional benefits, even over her ex's protests.",
+      "correct": false
+     },
+     {
+      "text": "She cannot claim the right to the dependents because her ex-spouse has primary custody.",
+      "correct": false
+     },
+     {
+      "text": "She can \"claim\" the exemptions but they have no use since the value of the personal exemption is $0 for TY2023.",
+      "correct": false
+     },
+     {
+      "text": "She can claim the children as dependents, but does not have the ability to claim the EITC per the terms of the Form 8332.",
+      "correct": true
+     }
+    ],
+    "explanation": "The terms of the Form 8332 allow the right to claim the dependents to alternate between former spouses under the rule for divorced or separated spouses. However, the right to claim the Earned Income Tax Credit is not predicated on this condition under the same rule, allowing the benefit to split across two tax returns in the only way that it is allowed in the IRC."
+   },
+   {
+    "n": 23,
+    "question": "What is the maximum amount of qualified expenses that a taxpayer with one qualifying child can claim for the basis of the Form 2441 credit for dependent care for TY2025?",
+    "answers": [
+     {
+      "text": "$6,000",
+      "correct": false
+     },
+     {
+      "text": "$5,000",
+      "correct": false
+     },
+     {
+      "text": "$3,000",
+      "correct": true
+     },
+     {
+      "text": "There is no limit to the expenses",
+      "correct": false
+     }
+    ],
+    "explanation": "The maximum amount of expenses upon which the Form 2441 credit can be based is $3,000 for one child, or $6,000 for two or more children."
+   },
+   {
+    "n": 24,
+    "question": "The taxpayer takes his two (2) children to a daycare facility and pays the facility $1,250 apiece during the year for the sporadic care. The taxpayer also pays his own mother $500 during the year to watch both of them at various times. His mother lives in a separate house and cannot be claimed as a dependent. What is the amount of accumulated expense that the taxpayer can use for the Child and Dependent Care Credit for TY2025?",
+    "answers": [
+     {
+      "text": "$2,250",
+      "correct": false
+     },
+     {
+      "text": "$2,500",
+      "correct": false
+     },
+     {
+      "text": "$1,250",
+      "correct": false
+     },
+     {
+      "text": "$3,000",
+      "correct": true
+     }
+    ],
+    "explanation": "The amount of expense that can be claimed for the Dependent Care Credit is the aggregate of any qualified expense no matter how many children, so long as the amount for one child by itself is not greater than $3,000 and the amount for children of a total value greater than one is not more than $6,000. Furthermore, payments to a non-qualified provider are simply excluded, it does not offset the amount of qualifed expenses. The mother in this case can qualify as a provider since she is not the taxpayer's spouse, the mother of the children, or one of the taxpayer's dependents. It should be assumed that the taxpayer's mother was also older than the age of nineteen (19)."
+   }
+  ]
+ }
+]

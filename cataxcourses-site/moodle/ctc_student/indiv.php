@@ -258,3 +258,199 @@ if ($do === 'ungate') {
     }
     rebuild_course_cache($id, true);
 }
+
+// ?do=hvpinfo&cm=690&quiz=691 : read-only — the interactive video's library + JSON, available H5P library versions,
+// the quiz's settings and review options, and the mod_hvp / mod_quiz versions.
+if ($do === 'hvpinfo') {
+    $cmid = optional_param('cm', 690, PARAM_INT);
+    $qcm = optional_param('quiz', 691, PARAM_INT);
+    $cm = get_coursemodule_from_id('hvp', $cmid, 0, false, MUST_EXIST);
+    $h = $DB->get_record('hvp', ['id' => $cm->instance]);
+    $lib = $DB->get_record('hvp_libraries', ['id' => $h->main_library_id]);
+    echo "mod_hvp version " . get_config('mod_hvp', 'version') . " | quiz " . get_config('mod_quiz', 'version') . "\n";
+    echo "HVP {$h->id} '{$h->name}' library {$lib->machine_name} {$lib->major_version}.{$lib->minor_version}.{$lib->patch_version}\n";
+    foreach (['disable', 'embed_type', 'content_type', 'filtered'] as $f) { if (property_exists($h, $f)) { echo "  $f: " . substr((string) $h->$f, 0, 80) . "\n"; } }
+    echo "JSON (" . strlen($h->json_content) . " bytes):\n" . substr($h->json_content, 0, 6000) . "\n";
+    echo "\nLIBRARIES\n";
+    foreach ($DB->get_records_select('hvp_libraries', "machine_name IN ('H5P.InteractiveVideo','H5P.MultiChoice','H5P.Video','H5P.SingleChoiceSet','H5PEditor.InteractiveVideo')", null, 'machine_name, major_version, minor_version') as $l) {
+        echo "  {$l->id} {$l->machine_name} {$l->major_version}.{$l->minor_version}.{$l->patch_version} runnable {$l->runnable}\n";
+    }
+    $qc = get_coursemodule_from_id('quiz', $qcm, 0, false, MUST_EXIST);
+    $q = $DB->get_record('quiz', ['id' => $qc->instance]);
+    echo "\nQUIZ {$q->id} '{$q->name}' preferredbehaviour {$q->preferredbehaviour} attempts {$q->attempts} grademethod {$q->grademethod} shuffleanswers {$q->shuffleanswers} questionsperpage {$q->questionsperpage} navmethod {$q->navmethod}\n";
+    foreach (['reviewattempt', 'reviewcorrectness', 'reviewmarks', 'reviewspecificfeedback', 'reviewgeneralfeedback', 'reviewrightanswer', 'reviewoverallfeedback'] as $f) echo "  $f {$q->$f}\n";
+    foreach ($DB->get_records_sql('SELECT s.slot, q.id, q.qtype, q.name, q.category FROM {quiz_slots} s JOIN {question} q ON q.id = s.questionid WHERE s.quizid = ? ORDER BY s.slot', [$q->id]) as $r) { echo "  slot {$r->slot} q{$r->id} {$r->qtype} cat {$r->category} {$r->name}\n"; if ($r->slot >= 2) { break; } }
+}
+
+// ?do=buildrev (POST, sesskey; files lessons = JSON from moodle/rev/parse.py, template = an Interactive Video's
+// jsonContent): "CTEC 20 Hour Continuing Education | 2026 Updated (CTEC Reviewer)" = a copy of the 2026 20 Hour
+// course (id 38) whose Federal Tax Law section is replaced by the five 2026 lessons (Federal Direct CY2026): interactive
+// video (YouTube, 6 required multiple-choice stops, no skipping forward, no solutions) + a 10-question quiz drawn from
+// the lesson's pool (70% to pass, unlimited attempts, review shows marks only). Lessons unlock in order; every section
+// after the CTEC ID / PTIN form waits for it; course completion = form + all quizzes + the five videos. Not linked to
+// the store and not reported to CTEC. The live course is not touched.
+if ($do === 'buildrev') {
+    require_sesskey();
+    require_once($CFG->dirroot . '/course/lib.php');
+    require_once($CFG->dirroot . '/backup/util/includes/backup_includes.php');
+    require_once($CFG->dirroot . '/backup/util/includes/restore_includes.php');
+    require_once($CFG->libdir . '/completionlib.php');
+    require_once($CFG->libdir . '/questionlib.php');
+    require_once($CFG->dirroot . '/mod/quiz/locallib.php');
+    require_once($CFG->dirroot . '/question/engine/bank.php');
+    core_php_time_limit::raise(3600);
+    raise_memory_limit(MEMORY_HUGE);
+    $SRC = 38;
+    $NAME = 'CTEC 20 Hour Continuing Education | 2026 Updated (CTEC Reviewer)';
+    if ($DB->record_exists('course', ['shortname' => $NAME])) { echo "A course named '$NAME' already exists; nothing done.\n"; die; }
+    $lessons = json_decode(file_get_contents($_FILES['lessons']['tmp_name']), true);
+    $tpl = json_decode(file_get_contents($_FILES['template']['tmp_name']), true);
+    if (count($lessons) !== 5 || empty($tpl['interactiveVideo'])) { echo "Bad input.\n"; die; }
+
+    // 1. Copy the whole 20 Hour course.
+    $src = get_course($SRC);
+    $course = create_course((object) ['fullname' => $NAME, 'shortname' => $NAME, 'category' => $src->category, 'format' => 'topics',
+        'enablecompletion' => 1, 'visible' => 1, 'summary' => '', 'summaryformat' => FORMAT_HTML, 'startdate' => time(), 'showgrades' => 1]);
+    $bc = new backup_controller(backup::TYPE_1COURSE, $SRC, backup::FORMAT_MOODLE, backup::INTERACTIVE_YES, backup::MODE_IMPORT, $USER->id);
+    $bc->finish_ui(); $bc->execute_plan(); $backupid = $bc->get_backupid(); $bc->destroy();
+    $rc = new restore_controller($backupid, $course->id, backup::INTERACTIVE_NO, backup::MODE_IMPORT, $USER->id, backup::TARGET_EXISTING_DELETING);
+    $rc->execute_precheck(); $rc->execute_plan(); $rc->destroy();
+    if (!$DB->record_exists('enrol', ['courseid' => $course->id, 'enrol' => 'manual'])) { enrol_get_plugin('manual')->add_default_instance($course); }
+    rebuild_course_cache($course->id, true);
+    echo "1. course {$course->id} copied from course $SRC\n";
+
+    // 2. The federal section's activities, in page order.
+    $modinfo = get_fast_modinfo($course->id);
+    $fedsec = null;
+    foreach ($modinfo->get_section_info_all() as $s) { if (stripos((string) $s->name, 'Federal Tax Law - 10') !== false) { $fedsec = $s; } }
+    if (!$fedsec) { echo "Federal section not found; stopping.\n"; die; }
+    $videos = []; $quizzes = [];
+    foreach ($modinfo->sections[$fedsec->section] as $cmid) { $cm = $modinfo->get_cm($cmid); if ($cm->modname === 'hvp') { $videos[] = $cm; } else if ($cm->modname === 'quiz') { $quizzes[] = $cm; } }
+    if (count($videos) !== 6 || count($quizzes) !== 6) { echo "Expected 6 videos + 6 quizzes, found " . count($videos) . '+' . count($quizzes) . "; stopping.\n"; die; }
+    course_delete_module($videos[5]->id); course_delete_module($quizzes[5]->id);
+    echo "2. old chapter 6 (Recordkeeping) removed from the copy\n";
+
+    $uuid = function () { return sprintf('%04x%04x-%04x-4%03x-%04x-%012x', mt_rand(0, 0xffff), mt_rand(0, 0xffff), mt_rand(0, 0xffff), mt_rand(0, 0xfff), mt_rand(0x8000, 0xbfff), mt_rand(0, 0xffffffffffff)); };
+    $p = function ($t) { return '<p>' . htmlspecialchars($t, ENT_QUOTES, 'UTF-8') . "</p>\n"; };
+    $dv = function ($t) { return '<div>' . htmlspecialchars($t, ENT_QUOTES, 'UTF-8') . "</div>\n"; };
+    $mcTpl = null;
+    foreach ($tpl['interactiveVideo']['assets']['interactions'] as $it) { if (($it['libraryTitle'] ?? '') === 'Multiple Choice') { $mcTpl = $it; break; } }
+    $ctx = context_course::instance($course->id);
+    $top = question_get_top_category($ctx->id, true);
+    $fedcms = [];
+    foreach ($lessons as $i => $L) {
+        $n = $L['num'];
+        // 3a. Interactive video.
+        $v = $videos[$i];
+        $json = $tpl;
+        $json['interactiveVideo']['video']['files'] = [['path' => $L['video'], 'mime' => 'video/YouTube', 'copyright' => ['license' => 'U']]];
+        $json['interactiveVideo']['video']['startScreenOptions']['title'] = $L['name'];
+        $ints = [];
+        foreach ($L['inVideo'] as $q) {
+            $it = $mcTpl;
+            $it['duration'] = ['from' => $q['time'], 'to' => $q['time'] + 10];
+            $it['pause'] = true;
+            $it['displayType'] = 'poster';
+            $it['adaptivity'] = ['correct' => ['allowOptOut' => false, 'message' => ''], 'wrong' => ['allowOptOut' => false, 'message' => 'Please review the answer feedback and try again.'], 'requireCompletion' => true];
+            $it['action']['subContentId'] = $uuid();
+            $it['action']['params']['question'] = $p($q['question']);
+            $it['action']['params']['answers'] = array_map(function ($a) use ($dv) {
+                return ['correct' => (bool) $a['correct'], 'text' => $dv($a['text']), 'tipsAndFeedback' => ['tip' => '', 'chosenFeedback' => $dv($a['feedback']), 'notChosenFeedback' => '']];
+            }, $q['answers']);
+            $it['action']['params']['behaviour']['enableSolutionsButton'] = false;
+            $it['action']['params']['behaviour']['enableRetry'] = true;
+            $it['action']['params']['behaviour']['randomAnswers'] = true;
+            $it['action']['params']['behaviour']['passPercentage'] = 100;
+            $it['action']['metadata'] = ['contentType' => 'Multiple Choice', 'license' => 'U', 'title' => 'Review question'];
+            $ints[] = $it;
+        }
+        $json['interactiveVideo']['assets']['interactions'] = $ints;
+        $json['override']['preventSkipping'] = true;
+        $json['override']['showSolutionButton'] = 'off';
+        $vname = "$n. {$L['name']} - Click Here To Watch Course Webinar";
+        $DB->update_record('hvp', (object) ['id' => $v->instance, 'name' => $vname, 'intro' => $p($L['description']), 'introformat' => FORMAT_HTML,
+            'json_content' => json_encode($json, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), 'filtered' => '', 'timemodified' => time()]);
+        $DB->update_record('course_modules', (object) ['id' => $v->id, 'showdescription' => 1, 'completion' => COMPLETION_TRACKING_AUTOMATIC, 'completiongradeitemnumber' => 0, 'completionview' => 0]);
+        $DB->set_field('grade_items', 'itemname', $vname, ['itemtype' => 'mod', 'itemmodule' => 'hvp', 'iteminstance' => $v->instance, 'courseid' => $course->id]);
+
+        // 3b. Question category + exam pool.
+        $catid = $DB->insert_record('question_categories', (object) ['name' => "Federal Tax Law 2026 - Lesson $n: {$L['name']}", 'contextid' => $ctx->id,
+            'info' => '', 'infoformat' => FORMAT_HTML, 'stamp' => make_unique_id_code(), 'parent' => $top->id, 'sortorder' => 999]);
+        $qtype = question_bank::get_qtype('multichoice');
+        foreach ($L['exam'] as $k => $q) {
+            $ed = function ($t) { return ['text' => $t, 'format' => FORMAT_HTML]; };
+            $form = (object) ['category' => "$catid,{$ctx->id}", 'name' => "L$n Q" . ($k + 1) . ': ' . core_text::substr($q['question'], 0, 80),
+                'questiontext' => $ed($p($q['question'])), 'generalfeedback' => $ed($p($q['explanation'])), 'defaultmark' => 1, 'penalty' => 0.3333333,
+                'single' => 1, 'shuffleanswers' => 1, 'answernumbering' => 'abc', 'noanswers' => count($q['answers']), 'shownumcorrect' => 0,
+                'answer' => [], 'fraction' => [], 'feedback' => [],
+                'correctfeedback' => $ed(''), 'partiallycorrectfeedback' => $ed(''), 'incorrectfeedback' => $ed('')];
+            foreach ($q['answers'] as $a) { $form->answer[] = $ed($p($a['text'])); $form->fraction[] = $a['correct'] ? 1.0 : 0.0; $form->feedback[] = $ed(''); }
+            $qobj = (object) ['category' => $catid, 'qtype' => 'multichoice', 'createdby' => $USER->id];
+            $qtype->save_question($qobj, $form);
+        }
+
+        // 3c. Quiz: 10 random questions from the pool, 70% to pass, unlimited attempts, review = marks only.
+        $qc = $quizzes[$i];
+        $quiz = $DB->get_record('quiz', ['id' => $qc->instance], '*', MUST_EXIST);
+        $DB->delete_records('quiz_slot_tags', ['slotid' => 0]);
+        foreach ($DB->get_records('quiz_slots', ['quizid' => $quiz->id]) as $slot) { $DB->delete_records('quiz_slot_tags', ['slotid' => $slot->id]); }
+        $DB->delete_records('quiz_slots', ['quizid' => $quiz->id]);
+        $qname = "$n. {$L['name']} - Quiz";
+        $DB->update_record('quiz', (object) ['id' => $quiz->id, 'name' => $qname, 'grade' => 10, 'attempts' => 0, 'preferredbehaviour' => 'deferredfeedback',
+            'shuffleanswers' => 1, 'reviewcorrectness' => 0, 'reviewspecificfeedback' => 0, 'reviewgeneralfeedback' => 0, 'reviewrightanswer' => 0, 'timemodified' => time()]);
+        $quiz = $DB->get_record('quiz', ['id' => $quiz->id]);
+        $quiz->cmid = $qc->id;
+        quiz_add_random_questions($quiz, 0, $catid, 10, false);
+        quiz_update_sumgrades($quiz);
+        $DB->set_field('grade_items', 'itemname', $qname, ['itemtype' => 'mod', 'itemmodule' => 'quiz', 'iteminstance' => $quiz->id, 'courseid' => $course->id]);
+        $DB->set_field('grade_items', 'grademax', 10, ['itemtype' => 'mod', 'itemmodule' => 'quiz', 'iteminstance' => $quiz->id, 'courseid' => $course->id]);
+        $DB->set_field('grade_items', 'gradepass', 7, ['itemtype' => 'mod', 'itemmodule' => 'quiz', 'iteminstance' => $quiz->id, 'courseid' => $course->id]);
+        $DB->update_record('course_modules', (object) ['id' => $qc->id, 'completion' => COMPLETION_TRACKING_AUTOMATIC, 'completiongradeitemnumber' => 0]);
+        $DB->set_field('quiz', 'completionpass', 1, ['id' => $quiz->id]);
+        $fedcms[] = [$v, $qc];
+        echo "3. lesson $n: video + " . count($L['inVideo']) . " stops, quiz with 10 of " . count($L['exam']) . " pool questions\n";
+    }
+
+    // 4. Unlock order: video N after quiz N-1 passed; quiz N after video N complete.
+    foreach ($fedcms as $i => [$v, $qc]) {
+        if ($i > 0) { $DB->set_field('course_modules', 'availability', json_encode(['op' => '&', 'c' => [['type' => 'completion', 'cm' => (int) $fedcms[$i - 1][1]->id, 'e' => COMPLETION_COMPLETE_PASS]], 'showc' => [true]]), ['id' => $v->id]); }
+        $DB->set_field('course_modules', 'availability', json_encode(['op' => '&', 'c' => [['type' => 'completion', 'cm' => (int) $v->id, 'e' => COMPLETION_COMPLETE]], 'showc' => [true]]), ['id' => $qc->id]);
+    }
+    rebuild_course_cache($course->id, true);
+    echo "4. lessons unlock in order\n";
+
+    // 5. Sections after the CTEC ID form wait for it; certificate section = form + every quiz passed.
+    $modinfo = get_fast_modinfo($course->id);
+    $form = null; $cert = null; $allq = []; $allv = [];
+    foreach ($modinfo->get_cms() as $cm) {
+        if ($cm->modname === 'feedback' && stripos($cm->name, 'CTEC ID') !== false) { $form = $cm; }
+        if ($cm->modname === 'customcert') { $cert = $cm; }
+        if ($cm->modname === 'quiz') { $allq[] = $cm; }
+    }
+    foreach ($fedcms as [$v, $qc]) { $allv[] = $v; }
+    foreach ($modinfo->get_section_info_all() as $s) {
+        if ($s->section <= $form->sectionnum) { continue; }
+        if ($cert && (int) $s->section === (int) $cert->sectionnum) {
+            $c = array_map(function ($q) { return ['type' => 'completion', 'cm' => (int) $q->id, 'e' => COMPLETION_COMPLETE_PASS]; }, $allq);
+            $c[] = ['type' => 'completion', 'cm' => (int) $form->id, 'e' => COMPLETION_COMPLETE];
+            $tree = ['op' => '&', 'c' => $c, 'showc' => array_fill(0, count($c), true)];
+        } else {
+            $tree = $s->availability ? json_decode($s->availability, true) : ['op' => '&', 'c' => [], 'showc' => []];
+            $has = false; foreach ($tree['c'] as $c) { if ((int) ($c['cm'] ?? 0) === (int) $form->id) { $has = true; } }
+            if (!$has) { $tree['c'][] = ['type' => 'completion', 'cm' => (int) $form->id, 'e' => COMPLETION_COMPLETE]; $tree['showc'] = array_pad($tree['showc'] ?? [], count($tree['c']), true); }
+        }
+        $DB->set_field('course_sections', 'availability', json_encode($tree), ['id' => $s->id]);
+    }
+    echo "5. sections wait for the CTEC ID form; certificate after all " . count($allq) . " quizzes\n";
+
+    // 6. Course completion: form + every quiz + the five new videos.
+    $DB->delete_records('course_completion_criteria', ['course' => $course->id]);
+    $DB->delete_records('course_completion_aggr_methd', ['course' => $course->id]);
+    foreach (array_merge([[$form, 'feedback']], array_map(function ($q) { return [$q, 'quiz']; }, $allq), array_map(function ($v) { return [$v, 'hvp']; }, $allv)) as [$cm, $mod]) {
+        $DB->insert_record('course_completion_criteria', (object) ['course' => $course->id, 'criteriatype' => COMPLETION_CRITERIA_TYPE_ACTIVITY, 'module' => $mod, 'moduleinstance' => $cm->id]);
+    }
+    foreach ([null, COMPLETION_CRITERIA_TYPE_ACTIVITY] as $t) { $DB->insert_record('course_completion_aggr_methd', (object) ['course' => $course->id, 'criteriatype' => $t, 'method' => COMPLETION_AGGREGATION_ALL, 'value' => null]); }
+    rebuild_course_cache($course->id, true);
+    echo "6. completion = CTEC ID form + " . count($allq) . " quizzes + " . count($allv) . " videos\n";
+    echo "DONE course {$course->id}: " . (new moodle_url('/course/view.php', ['id' => $course->id]))->out(false) . "\n";
+}
