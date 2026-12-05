@@ -34,7 +34,7 @@ module.exports = {
       grid([
         framed(m.classHarvey, '4/3', { caption: 'Golf Professional Harvey Bostic with Les, Harold, Barry and Nate.' }),
         framed(m.classRon, '4/3', { caption: 'Ron, Al, Pat, Jim and Tom.' }),
-        framed(m.classKeith, '4/3', { caption: 'Keith, Joe, Tommy and Tom.' }),
+        framed(m.classAnn, '4/3', { pos: 'center 62%', caption: 'Ann, Barbara, Diane and Jennie.' }),
       ], { min: 280, gap: 28, colsT: 'repeat(3, minmax(0, 1fr))', colsM: '1fr', settings: L.rgap('grid_gaps', 28, 20, 16) }),
     ]),
     band([

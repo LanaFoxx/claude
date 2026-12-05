@@ -25,7 +25,7 @@ const m = {
   windhamLogo: md('windham-mountain-club-the-course-logo'), pga: md('pga-professional-logo'),
   rolandPortrait: md('roland-stafford-portrait'), rolandSwing: md('roland-stafford-golf-swing'),
   parentClass: md('parent-child-golf-class'), parentFamily: md('parent-child-golf-family'), susanProfile: md('susan-stafford-profile'),
-  proRon: md('golf-pro-ron-milenko'), proColin: md('golf-pro-colin-fraser'), proHarvey: md('golf-pro-harvey-bostic'), panoramaWide: md('windham-golf-club-panorama-wide'),
+  proRon: md('golf-pro-ron-milenko'), proColin: md('golf-pro-colin-fraser'), proHarvey: md('golf-pro-harvey-bostic'), panoramaWide: md('windham-golf-club-panorama-wide'), classAnn: md('golf-school-class-ann-barbara-diane-jennie'),
 };
 const menus = { main: String(prep.menus['Main Menu']), mobile: String(prep.menus['Mobile Menu']), schools: String(prep.menus['Schools Menu']), footer: String(prep.menus['Footer Menu']) };
 

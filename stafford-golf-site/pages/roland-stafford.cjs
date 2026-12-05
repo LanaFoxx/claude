@@ -19,7 +19,7 @@ const PGA = [
 module.exports = {
   slug: 'roland-stafford', title: 'Roland Stafford',
   build: (m) => [
-    pageHero(null, 'founder of the Roland Stafford Golf School', 'Roland <strong style="font-weight:700">Stafford</strong>', 'A multi-talented individual'),
+    pageHero(null, 'founder of the Roland Stafford Golf School', '<strong style="font-weight:700">Roland Stafford</strong>', 'A multi-talented individual'),
     band([split(
       ruled([
         eyebrow('PGA Tour and Senior PGA Tour'),
