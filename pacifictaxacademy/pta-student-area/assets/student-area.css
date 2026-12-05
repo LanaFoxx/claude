@@ -94,14 +94,17 @@ body.pta-sa-body {
 
 .pta-sa-logo {
     display: block;
-    padding: 18px 24px;
+    padding: 14px 16px;
     border-bottom: 1px solid var(--pta-line);
 }
 
 .pta-sa-logo img {
     display: block;
-    height: 50px;
+    height: 80px;
     width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
 }
 
 .pta-sa-wordmark {
@@ -355,8 +358,10 @@ body.pta-sa-body {
 
 .pta-sa-content {
     width: 100%;
-    max-width: 1160px;
+    max-width: 1320px;
     padding: 36px;
+    container-type: inline-size;
+    container-name: ptasa;
     flex: 1 0 auto;
 }
 
@@ -1038,11 +1043,6 @@ body.woocommerce-account:not(.pta-sa-body) .woocommerce-form-login .button {
 
 /* Tablet and phone: the menu becomes a scrolling row of tabs, as in the design */
 @media (max-width: 1100px) {
-    .pta-sa-req {
-        grid-template-columns: 30px minmax(160px, 1fr) 100px 140px 140px 96px;
-        padding: 16px 20px;
-        gap: 12px;
-    }
 }
 
 @media (max-width: 900px) {
@@ -1066,7 +1066,7 @@ body.woocommerce-account:not(.pta-sa-body) .woocommerce-form-login .button {
     }
 
     .pta-sa-logo img {
-        height: 38px;
+        height: 56px;
     }
 
     .pta-sa-nav {
@@ -1128,15 +1128,6 @@ body.woocommerce-account:not(.pta-sa-body) .woocommerce-form-login .button {
         font-size: 12px;
     }
 
-    .pta-sa-req {
-        grid-template-columns: 30px 1fr auto;
-        padding: 16px;
-    }
-
-    .pta-sa-req-report,
-    .pta-sa-req-action {
-        display: none;
-    }
 
     .pta-sa-grid-3,
     .pta-sa-grid-2 {
@@ -1162,13 +1153,156 @@ body.woocommerce-account:not(.pta-sa-body) .woocommerce-form-login .button {
     }
 }
 
-
-/* Fix: WooCommerce's default 68% float on the content column pushed the dashboard right and off-screen. */
-.pta-sa .woocommerce-MyAccount-content,
-.woocommerce-account .pta-sa .woocommerce-MyAccount-content {
-    float: none;
-    width: auto;
-    max-width: 100%;
+/* 20-hour package: one heading and one progress bar over its four courses */
+.pta-sa-hero > div:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
 }
-.pta-sa .woocommerce-MyAccount-navigation { float: none; width: auto; }
-.pta-sa-content { min-width: 0; }
+
+.pta-sa-hero-progress,
+.pta-sa-group-progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.pta-sa-hero-progress {
+    margin-top: 14px;
+    max-width: 520px;
+}
+
+.pta-sa-hero-progress .pta-sa-bar,
+.pta-sa-group-progress .pta-sa-bar {
+    flex: 1 1 auto;
+    height: 10px;
+}
+
+.pta-sa-group-title p {
+    margin-top: 4px;
+}
+
+.pta-sa-group-progress {
+    flex: 0 1 300px;
+    min-width: 220px;
+}
+
+@media (max-width: 782px) {
+    .pta-sa-course-reports {
+        flex: 0 0 auto;
+    }
+
+    .pta-sa-group-progress {
+        flex: 1 1 100%;
+    }
+}
+
+/* Requirement rows follow the width of the content column, not the browser window */
+.pta-sa-req-reports {
+    display: contents;
+}
+
+.pta-sa-req-name strong,
+.pta-sa-step-name {
+    text-wrap: balance;
+}
+
+@media (max-width: 1280px) and (min-width: 901px) {
+    .pta-sa {
+        background: linear-gradient(to right, #fff 235px, var(--pta-line) 235px, var(--pta-line) 236px, transparent 236px);
+    }
+
+    .pta-sa-side {
+        width: 236px;
+        flex-basis: 236px;
+    }
+
+    .pta-sa-content {
+        padding: 28px 24px;
+    }
+}
+
+@container ptasa (max-width: 940px) {
+    .pta-sa-h1 {
+        font-size: 28px;
+    }
+
+    .pta-sa-step-name {
+        font-size: 15px;
+    }
+}
+
+@container ptasa (min-width: 561px) and (max-width: 940px) {
+    .pta-sa-req {
+        grid-template-columns: 30px minmax(0, 1fr) auto auto;
+        gap: 4px 20px;
+        padding: 16px 24px;
+    }
+
+    .pta-sa-req-box {
+        grid-row: 1 / span 2;
+        align-self: start;
+        margin-top: 2px;
+    }
+
+    .pta-sa-req-name {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .pta-sa-req-hours {
+        grid-column: 3;
+        grid-row: 1 / span 2;
+        white-space: nowrap;
+    }
+
+    .pta-sa-req-action {
+        grid-column: 4;
+        grid-row: 1 / span 2;
+    }
+
+    .pta-sa-req-action .pta-sa-btn {
+        min-width: 112px;
+    }
+
+    .pta-sa-req-reports {
+        grid-column: 2;
+        grid-row: 2;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 20px;
+    }
+
+    .pta-sa-req-report {
+        font-size: 14px;
+    }
+}
+
+@container ptasa (max-width: 560px) {
+    .pta-sa-req {
+        grid-template-columns: 30px minmax(0, 1fr) auto;
+        padding: 16px;
+    }
+
+    .pta-sa-req-reports,
+    .pta-sa-req-action {
+        display: none;
+    }
+}
+
+@container ptasa (min-width: 561px) and (max-width: 940px) {
+    .pta-sa-grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pta-sa-grid-3 > :last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+}
+
+/* WooCommerce floats its account content at 68% width; the student area uses the full column */
+body.pta-sa-body .pta-sa-content .woocommerce-MyAccount-content {
+    float: none;
+    width: 100%;
+}

@@ -22,9 +22,9 @@ class PTA_SA_Commerce {
         woocommerce_wp_text_input([
             'id' => self::META,
             'label' => 'Moodle courses',
-            'description' => 'Moodle course short names this product enrolls the buyer in, separated by commas. Example for the 20-Hour Renewal: FTL-2027, UPD-2027, ETH-2027, CA-2027',
+            'description' => 'Moodle course short names this product enrolls the buyer in, separated by commas. Example for the 20-Hour Renewal: FTL-2026, UPD-2026, ETH-2026, CA-2026',
             'desc_tip' => false,
-            'placeholder' => 'FTL-2027, UPD-2027, ETH-2027, CA-2027',
+            'placeholder' => 'FTL-2026, UPD-2026, ETH-2026, CA-2026',
         ]);
     }
 

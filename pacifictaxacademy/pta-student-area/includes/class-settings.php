@@ -100,7 +100,7 @@ class PTA_SA_Settings {
                 <?php submit_button(); ?>
             </form>
             <h2>Course codes</h2>
-            <p>Moodle course short names use a code and the CE year, for example <code>FTL-2027</code>. Put the short names a product enrolls in on the product's General tab (field "Moodle courses").</p>
+            <p>Moodle course short names use a code and the CE year, for example <code>FTL-2026</code>. Put the short names a product enrolls in on the product's General tab (field "Moodle courses").</p>
             <ul>
                 <?php foreach (PTA_SA_Catalog::all() as $code => $item) : ?>
                     <li><code><?php echo esc_html($code); ?></code> — <?php echo esc_html($item['label'] . ' (' . $item['hours'] . ' hours)'); ?></li>

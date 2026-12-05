@@ -20,7 +20,7 @@ class PTA_SA_Catalog {
         ];
     }
 
-    /** Course code and CE year from a Moodle short name such as "FTL-2027". */
+    /** Course code and CE year from a Moodle short name such as "FTL-2026". */
     public static function parse(string $shortname): array {
         if (preg_match('/^([A-Z0-9]+)[-_ ]?(\d{4})?$/i', trim($shortname), $m)) {
             $code = strtoupper($m[1]);

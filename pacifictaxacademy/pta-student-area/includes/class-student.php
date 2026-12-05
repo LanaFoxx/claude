@@ -87,9 +87,9 @@ class PTA_SA_Student {
     public static function reports(WP_User $user): array {
         if (self::is_preview()) {
             return [
-                'FTL-2027' => ['ctec' => '2026-11-12', 'irs' => '2026-11-12'],
-                'UPD-2027' => ['ctec' => '2026-11-15', 'irs' => '2026-11-15'],
-                'ETH-2027' => ['ctec' => '2026-11-18', 'irs' => '2026-11-18'],
+                'FTL-2026' => ['ctec' => '2026-11-12', 'irs' => '2026-11-12'],
+                'UPD-2026' => ['ctec' => '2026-11-15', 'irs' => '2026-11-15'],
+                'ETH-2026' => ['ctec' => '2026-11-18', 'irs' => '2026-11-18'],
             ];
         }
         $reports = get_user_meta($user->ID, 'pta_reports', true);
@@ -140,12 +140,18 @@ class PTA_SA_Student {
             $met = 0;
             $hours = 0;
             $next = null;
+            $weighted = 0;
+            $totalhours = 0;
             foreach ($catalog as $code => $item) {
                 if ($item['group'] !== 'renewal') {
                     continue;
                 }
                 $course = $owned[$code] ?? null;
                 $status = $course ? $course['status'] : 'missing';
+                $totalhours += $item['hours'];
+                if ($course) {
+                    $weighted += $item['hours'] * ($status === 'done' ? 100 : min(100, (int) ($course['percent'] ?? 0)));
+                }
                 if ($status === 'done') {
                     $met++;
                     $hours += $item['hours'];
@@ -166,6 +172,8 @@ class PTA_SA_Student {
                 'met' => $met,
                 'hours' => $hours,
                 'complete' => $met === count($rows),
+                'bundle' => count($owned) === count($rows),
+                'percent' => $totalhours ? (int) round($weighted / $totalhours) : 0,
                 'next' => $next,
                 'started' => (bool) array_filter($rows, static fn($r) => in_array($r['status'], ['done', 'progress'], true)),
             ];
@@ -201,14 +209,14 @@ class PTA_SA_Student {
             ];
         };
         return [
-            $make(11, 'FTL-2027', 'Federal Tax Law (2027)', true, 100, strtotime('-12 days')),
-            $make(12, 'UPD-2027', 'Federal Tax Law Update (2027)', true, 100, strtotime('-9 days')),
-            $make(13, 'ETH-2027', 'Ethics (2027)', true, 100, strtotime('-6 days')),
-            $make(14, 'CA-2027', 'California Tax Law (2027)', false, 40, strtotime('-1 day')),
-            $make(7, 'FTL-2026', 'Federal Tax Law (2026)', true, 100, strtotime('-14 months')),
-            $make(8, 'UPD-2026', 'Federal Tax Law Update (2026)', true, 100, strtotime('-14 months')),
-            $make(9, 'ETH-2026', 'Ethics (2026)', true, 100, strtotime('-14 months')),
-            $make(10, 'CA-2026', 'California Tax Law (2026)', true, 100, strtotime('-14 months')),
+            $make(11, 'FTL-2026', 'Federal Tax Law', true, 100, strtotime('-12 days')),
+            $make(12, 'UPD-2026', 'Federal Tax Law Update', true, 100, strtotime('-9 days')),
+            $make(13, 'ETH-2026', 'Ethics', true, 100, strtotime('-6 days')),
+            $make(14, 'CA-2026', 'California Tax Law', false, 40, strtotime('-1 day')),
+            $make(7, 'FTL-2025', 'Federal Tax Law (2025)', true, 100, strtotime('-14 months')),
+            $make(8, 'UPD-2025', 'Federal Tax Law Update (2025)', true, 100, strtotime('-14 months')),
+            $make(9, 'ETH-2025', 'Ethics (2025)', true, 100, strtotime('-14 months')),
+            $make(10, 'CA-2025', 'California Tax Law (2025)', true, 100, strtotime('-14 months')),
         ];
     }
 }

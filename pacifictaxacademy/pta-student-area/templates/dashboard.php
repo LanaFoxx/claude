@@ -55,13 +55,14 @@ if (!$pta_model['has_courses']) : ?>
 
     <?php if ($pta_renewal) :
         $pta_next = $pta_renewal['next'];
-        $pta_is_current = $pta_renewal['year'] >= PTA_SA_Catalog::current_year();
+        $pta_is_current = $pta_renewal['year'] >= PTA_SA_Catalog::current_year() - 1;
         ?>
         <section class="pta-sa-hero">
             <div>
-                <h1 class="pta-sa-h1">Your <?php echo esc_html($pta_renewal['year']); ?> CTEC renewal</h1>
+                <h1 class="pta-sa-h1"><?php echo $pta_renewal['bundle'] ? '20-Hour CTEC Continuing Education' : 'Your ' . esc_html($pta_renewal['year']) . ' CTEC courses'; ?></h1>
                 <p class="pta-sa-sub">
-                    <?php echo esc_html($pta_renewal['met'] . ' of ' . count($pta_renewal['rows']) . ' requirements met'); ?>
+                    <?php echo esc_html($pta_renewal['year'] . ' edition'); ?>
+                    &middot; <?php echo esc_html($pta_renewal['met'] . ' of ' . count($pta_renewal['rows']) . ' sections passed'); ?>
                     &middot; <?php echo esc_html($pta_renewal['hours'] . ' of ' . $pta_total_hours . ' hours'); ?>
                     <?php if ($pta_renewal['complete']) : ?>
                         &middot; complete
@@ -69,6 +70,10 @@ if (!$pta_model['has_courses']) : ?>
                         &middot; due October 31
                     <?php endif; ?>
                 </p>
+                <div class="pta-sa-hero-progress">
+                    <div class="pta-sa-bar" role="progressbar" aria-label="Overall progress" aria-valuenow="<?php echo esc_attr($pta_renewal['percent']); ?>" aria-valuemin="0" aria-valuemax="100"><span style="width: <?php echo esc_attr($pta_renewal['percent']); ?>%"></span></div>
+                    <span class="pta-sa-muted"><?php echo esc_html($pta_renewal['percent']); ?>% complete</span>
+                </div>
             </div>
             <?php if ($pta_next && $pta_next['course']) : ?>
                 <a class="pta-sa-btn pta-sa-btn-primary" href="<?php echo esc_url(PTA_SA_Student::go_url($pta_next['course'], (string) ($pta_next['course']['nexturl'] ?? ''))); ?>">
@@ -77,7 +82,7 @@ if (!$pta_model['has_courses']) : ?>
             <?php endif; ?>
         </section>
 
-        <section class="pta-sa-card pta-sa-steps" aria-label="Renewal progress">
+        <section class="pta-sa-card pta-sa-steps" aria-label="Section progress">
             <ol>
                 <?php foreach ($pta_renewal['rows'] as $pta_row) :
                     $pta_step = $pta_row['status'] === 'done' ? 'is-done' : ($pta_row['current'] ? 'is-current' : 'is-upcoming');
@@ -112,6 +117,7 @@ if (!$pta_model['has_courses']) : ?>
                             <span>CTEC requires <?php echo esc_html($pta_row['hours']); ?> hours<?php echo $pta_row['status'] !== 'done' ? ' · ' . esc_html($pta_status_text[$pta_row['status']]) : ''; ?></span>
                         </span>
                         <span class="pta-sa-req-hours"><strong><?php echo esc_html($pta_done ? $pta_row['hours'] : 0); ?></strong> / <?php echo esc_html($pta_row['hours']); ?> hrs</span>
+                        <span class="pta-sa-req-reports">
                         <span class="pta-sa-req-report">
                             <?php if (!empty($pta_report['ctec'])) : ?>
                                 <?php echo pta_sa_check_icon(14); // phpcs:ignore ?> CTEC <?php echo esc_html(pta_sa_date($pta_report['ctec'])); ?>
@@ -127,6 +133,7 @@ if (!$pta_model['has_courses']) : ?>
                             <?php else : ?>
                                 <span class="pta-sa-muted">IRS <?php echo $pta_done ? 'reporting soon' : '—'; ?></span>
                             <?php endif; ?>
+                        </span>
                         </span>
                         <span class="pta-sa-req-action">
                             <?php if ($pta_row['status'] === 'missing') : ?>

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Pacific Tax Academy Student Area
  * Description: The student dashboard in My Account (its own menu and layout), course progress from Moodle, one-click course login, enrollment on purchase, CTEC ID and PTIN fields.
- * Version: 1.0.0
+ * Version: 1.0.6
  * Author: Pacific Tax Academy
  * Requires Plugins: woocommerce
  * Requires PHP: 8.1
@@ -11,7 +11,7 @@
 
 defined('ABSPATH') || exit;
 
-define('PTA_SA_VERSION', '1.0.0');
+define('PTA_SA_VERSION', '1.0.6');
 define('PTA_SA_DIR', plugin_dir_path(__FILE__));
 define('PTA_SA_URL', plugin_dir_url(__FILE__));
 
@@ -21,6 +21,7 @@ require_once PTA_SA_DIR . 'includes/class-catalog.php';
 require_once PTA_SA_DIR . 'includes/class-student.php';
 require_once PTA_SA_DIR . 'includes/class-account.php';
 require_once PTA_SA_DIR . 'includes/class-commerce.php';
+require_once PTA_SA_DIR . 'includes/class-refunds.php';
 
 add_action('plugins_loaded', static function () {
     if (!class_exists('WooCommerce')) {
@@ -29,6 +30,7 @@ add_action('plugins_loaded', static function () {
     PTA_SA_Settings::init();
     PTA_SA_Account::init();
     PTA_SA_Commerce::init();
+    PTA_SA_Refunds::init();
 });
 
 register_activation_hook(__FILE__, static function () {
