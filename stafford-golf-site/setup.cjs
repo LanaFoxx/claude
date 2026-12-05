@@ -18,7 +18,7 @@ const MENUS = {
   'Main Menu': [['Teaching Method', 'teaching-method'], ['Windham Golf Club', 'windham-golf-club'], ['Golf Professionals', 'golf-professionals'], ['Sweet Shot', 'sweet-shot'], ['Contact', 'contact']],
   'Mobile Menu': [['Home', 'home'], ['Teaching Method', 'teaching-method'], ['Windham Golf Club', 'windham-golf-club'], ['Golf School Day', 'golf-school-day'], ["Women's Schools", 'womens-golf-schools'], ['Parent/Child', 'parent-child-golf-school'], ['Golf Professionals', 'golf-professionals'], ['Roland Stafford', 'roland-stafford'], ['Sweet Shot', 'sweet-shot'], ['Contact', 'contact']],
   'Schools Menu': [['Golf School Day', 'golf-school-day'], ["Women's Schools", 'womens-golf-schools'], ['Parent/Child Schools', 'parent-child-golf-school'], ['Location & Rates', '/windham-golf-club/#rates']],
-  'Footer Menu': [['Roland Stafford', 'roland-stafford'], ['Teaching Method', 'teaching-method'], ['Windham Golf Club', 'windham-golf-club'], ["Women's Schools", 'womens-golf-schools'], ['Contact', 'contact']],
+  'Footer Menu': [['Teaching Method', 'teaching-method'], ['Roland Stafford', 'roland-stafford'], ['Golf Professionals', 'golf-professionals'], ['Windham Golf Club', 'windham-golf-club'], ['Golf School Day', 'golf-school-day'], ["Women's Schools", 'womens-golf-schools'], ['Parent/Child', 'parent-child-golf-school'], ['Sweet Shot', 'sweet-shot'], ['Contact', 'contact']],
 };
 
 (async () => {

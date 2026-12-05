@@ -8,7 +8,7 @@ const path = require('path');
 const C = {
   green: '#0c3f30', greenDark: '#082c21', hill: '#1d6a50', red: '#b3261e', redHover: '#8f1d17',
   redOnDark: '#e2574c', pink: '#f0b4ae', body: '#33423b', grey: '#f3f4f1', border: '#e3e6e2',
-  borderStrong: '#c9d1cc', white: '#ffffff',
+  borderStrong: '#c9d1cc', white: '#ffffff', slate: '#4a6274', slateLine: 'rgba(255,255,255,0.3)',
 };
 const SANS = 'Lato', SERIF = 'Cormorant Garamond';
 const PHONE = '800-447-8894', TEL = 'tel:8004478894', EMAIL = 'golfpro@staffordgolf.com';
@@ -253,17 +253,17 @@ const titledCard = (title, children, o = {}) => card([
 ], { settings: o.settings || {} });
 const redBanner = (t) => heading(t, 'p', 21, { color: C.white, align: 'center', ls: 0, lh: 1.3, settings: { _background_background: 'classic', _background_color: C.red, _padding: box(20, 20, 20, 20) } });
 
-// Solid red quote band (Gary Player style)
+// Blue-gray quote band (Gary Player style). Was red; Susan asked for blue-gray, smaller, italic (Markup #7).
 function quoteBand(quote, name, o = {}) {
   return container({
     content_width: 'boxed', boxed_width: px(1052), flex_direction: 'row', flex_wrap: 'wrap', flex_gap: gap(28, 0),
-    padding: box(0, 24, 0, 24), background_background: 'classic', background_color: C.red,
+    padding: box(0, 24, 0, 24), background_background: 'classic', background_color: C.slate,
     custom_css: 'selector { padding-top: clamp(48px, 7vw, 88px); padding-bottom: clamp(48px, 7vw, 88px); }',
   }, [
-    heading('“', 'p', 'clamp(130px, 20vw, 260px)', { family: SERIF, weight: 500, style: 'italic', color: C.white, ls: 0, lh: 0.78,
-      settings: { _element_width: 'auto', custom_css: 'selector { height: clamp(64px, 10vw, 150px); flex: none; }', _attributes: 'aria-hidden|true' } }),
+    heading('“', 'p', 'clamp(110px, 16vw, 210px)', { family: SERIF, weight: 500, style: 'italic', color: C.white, ls: 0, lh: 0.78,
+      settings: { _element_width: 'auto', custom_css: 'selector { height: clamp(54px, 8vw, 120px); flex: none; }', _attributes: 'aria-hidden|true' } }),
     stack([
-      text(quote, { color: C.white, size: o.size || 'clamp(21px, 2.5vw, 28px)', lh: 1.55, pSpace: 0 }),
+      text(quote, { color: C.white, size: o.size || 'clamp(19px, 2.1vw, 24px)', lh: 1.6, pSpace: 0, style: 'italic' }),
       heading(name, 'p', 16, { color: C.white, ls: 0, lh: 1.5, settings: { _margin: box(28, 0, 0, 0), _padding: box(20, 0, 0, 0), _border_border: 'solid', _border_width: box(1, 0, 0, 0), _border_color: 'rgba(255,255,255,0.45)' } }),
     ], { settings: { custom_css: 'selector { flex: 1 1 420px; min-width: 0; }' } }),
   ], false);
@@ -452,7 +452,7 @@ const kitSettings = (m) => ({
     { _id: 'sggreendk', title: 'Green dark (footer)', color: C.greenDark }, { _id: 'sghill', title: 'Green hill', color: C.hill },
     { _id: 'sgredhov', title: 'Red hover', color: C.redHover }, { _id: 'sgpink', title: 'Pink hover', color: C.pink },
     { _id: 'sggrey', title: 'Grey section', color: C.grey }, { _id: 'sgborder', title: 'Border', color: C.border },
-    { _id: 'sgbordst', title: 'Border strong', color: C.borderStrong }, { _id: 'sgwhite', title: 'White', color: C.white },
+    { _id: 'sgbordst', title: 'Border strong', color: C.borderStrong }, { _id: 'sgslate', title: 'Blue-gray (quote band, facts strip)', color: C.slate }, { _id: 'sgwhite', title: 'White', color: C.white },
   ],
   system_typography: [
     { _id: 'primary', title: 'Headings', typography_typography: 'custom', typography_font_family: SANS, typography_font_weight: '700' },

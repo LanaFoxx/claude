@@ -29,9 +29,9 @@ function teaching(m) {
     eyebrow('rhythm and tempo', { align: 'center' }),
     H2('The Teaching Method', { align: 'center' }),
     rule(),
-    text('It is hard not to love the teaching method. Its brilliance is its simplicity, which in turn breeds confidence in players and allows them their best game on the golf course.', { align: 'center', maxW: 560, settings: { _flex_align_self: 'center' } }),
+    text('It is hard not to love the teaching method. Its brilliance is its simplicity, which in turn breeds confidence in players and allows them their best game on the golf course. During school all phases of the long and short game are included in your instruction.', { align: 'center', maxW: 600, settings: { _flex_align_self: 'center' } }),
     btn('The Teaching Method', URL.teaching, { align: 'center' }),
-    grid([m.teach1, m.teach2, m.teach3].map((x) => framed(x, '1', { size: 'full' })), { min: 230, gap: 28, settings: { ...L.rgap('grid_gaps', 28, 20, 14), margin: box(48, 0, 0, 0), margin_mobile: box(28, 0, 0, 0), width: px(100, '%') } }),
+    grid([m.teach1, m.teach2, m.teach3].map((x) => framed(x, '1', { size: 'full' })), { cols: 'repeat(3, minmax(0, 1fr))', colsT: 'repeat(3, minmax(0, 1fr))', colsM: 'repeat(3, minmax(0, 1fr))', gap: 24, settings: { ...L.rgap('grid_gaps', 24, 18, 10), margin: box(40, 0, 0, 0), margin_mobile: box(28, 0, 0, 0), width: px(660), width_tablet: px(600), width_mobile: px(100, '%') } }),
   ], { bg: C.grey, topo: 'fade', align: 'center', pad: ['clamp(56px, 7vw, 96px)', 'clamp(56px, 7vw, 96px)'] });
 }
 
@@ -49,7 +49,7 @@ function facts() {
         { align: 'center', ls: 0, lh: 1.35, settings: { _element_width: 'initial', _element_custom_width: px(680), _element_custom_width_mobile: px(100, '%'), _flex_align_self: 'center', custom_css: 'selector .elementor-heading-title { text-wrap: pretty; }' } }),
     ], { pad: ['clamp(40px, 5vw, 56px)', 'clamp(28px, 4vw, 40px)'], align: 'center' }),
     container({
-      content_width: 'boxed', boxed_width: px(1200), padding: box(0), background_background: 'classic', background_color: C.red,
+      content_width: 'boxed', boxed_width: px(1200), padding: box(0), background_background: 'classic', background_color: C.slate,
     }, [grid([
       fact('Since 1981', 'Windham, New York', true), fact('1, 2 or 3 days', 'School hours 9am to 3pm'),
       fact('5 hours', 'of instruction daily'), fact('4-5 students', 'to each Golf Professional'),
@@ -112,13 +112,13 @@ const WOMEN_WEEKEND = [['June', '5-6'], ['June', '19-20'], ['July', '10-11'], ['
 const PARENT_WEEKENDS = [['June', '12-13'], ['July', '24-25'], ['Aug', '7-8']];
 
 function packages(m) {
-  const offer = (big, body, last) => container({
+  const offer = (big, body, last, size = 34) => container({
     container_type: 'grid', content_width: 'full', padding: box(18, 0, 18, 0),
     grid_columns_grid: cs('96px minmax(0, 1fr)'), grid_columns_grid_tablet: cs('96px minmax(0, 1fr)'), grid_columns_grid_mobile: cs('76px minmax(0, 1fr)'),
     grid_rows_grid: cs('auto'), grid_gaps: gap(20), grid_align_items: 'center',
     ...(last ? {} : { border_border: 'solid', border_width: box(0, 0, 1, 0), border_color: C.border }),
   }, [
-    heading(big, 'p', 34, { color: C.red, ls: 0, lh: 1, sizeM: 28 }),
+    heading(big, 'p', size, { color: C.red, ls: 0, lh: 1.1, sizeM: Math.min(size, 28) }),
     text(body, { lh: 1.6, pSpace: 0 }),
   ]);
   return band([
@@ -157,9 +157,10 @@ function packages(m) {
         rule('left', { margin: box(20, 0, 8, 0) }),
         stack([
           offer('Free', 'Bring your own foursome and the fourth comes FREE. Savings starting at $698'),
-          offer('3%', 'Pay by cash or check and save 3% off entire package.', true),
+          offer('3%', 'Pay by cash or check and save 3% off entire package.'),
+          offer('Sweet Shot', `<strong style="color:${C.green}">"Sweet Shot"</strong> Frequent golfer reward program for returning students.`, true, 22),
         ], { settings: { width: px(100, '%') } }),
-        btn('Rates', URL.specials),
+        row([btn('Rates', URL.specials, { margin: box(0) }), btn('Frequent Golfer Discounts', URL.sweet, { margin: box(0) })], { settings: { margin: box(16, 0, 0, 0) } }),
       ]),
     ]),
   ], { bg: C.grey, topo: true });
@@ -167,7 +168,7 @@ function packages(m) {
 
 const QUOTES = [
   ['"Just wanted to let you know what a great time my son Eric and I had at the golf school last week. After 31 years of playing the game I learned more from Colin in 2 days than ever before."', 'John and Eric Rostern', 'Holtsville, New York'],
-  ['"I am delighted to say I managed to hit over 100 yards with my driver a few times…I actually over shot a green once and last Saturday made par for the very first time. We learned so much from you and look forward to coming back."', 'Carol Epstein', 'Ancramdale, New York'],
+  ['"I am delighted to say I managed to hit over 100 yards with my driver a few times… I actually over shot a green once and last Saturday made par for the very first time. We learned so much from you and look forward to coming back."', 'Carol Epstein', 'Ancramdale, New York'],
 ];
 
 function testimonials() {
@@ -177,13 +178,12 @@ function testimonials() {
       testimonialCarousel(QUOTES),
     ], { pad: ['clamp(40px, 5vw, 64px)', 'clamp(32px, 4vw, 48px)'] }),
     container({
-      content_width: 'boxed', boxed_width: px(1152), flex_direction: 'row', flex_wrap: 'wrap', flex_justify_content: 'space-between',
+      content_width: 'boxed', boxed_width: px(1152), flex_direction: 'row', flex_wrap: 'wrap', flex_justify_content: 'center',
       flex_align_items: 'center', flex_gap: gap(24, 14), padding: box(18, 24, 18, 24),
       background_background: 'classic', background_color: C.white, border_border: 'solid', border_width: box(1, 0, 0, 0), border_color: C.border,
     }, [
-      text(`<strong style="color:${C.green}">"Sweet Shot"</strong> Returning students receive a golf discount.`, { pSpace: 0, settings: { _element_width: 'auto' } }),
+      text(`<strong style="color:${C.green}">Been to our golf school?</strong> Tell other golfers about it.`, { pSpace: 0, settings: { _element_width: 'auto' } }),
       row([
-        button('Frequent Golfer Discounts', URL.sweet, 'red', { settings: { text_padding: box(12, 22, 12, 22) } }),
         button('Leave us a Google review', REVIEW, 'outline', { settings: { text_padding: box(12, 22, 12, 22) } }),
       ], { gap: 12, settings: { width: cs('auto'), width_mobile: cs('auto') } }),
     ], false),
