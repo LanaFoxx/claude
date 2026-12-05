@@ -43,7 +43,7 @@ $maps = 'https://maps.google.com/?q=' . rawurlencode( $o['address'] );
 					<?php foreach ( dr_nav_items() as $n ) : ?>
 						<a href="<?php echo esc_url( $n[2] ); ?>"<?php echo $active === $n[0] ? ' class="is-active" aria-current="page"' : ''; ?>><?php echo esc_html( $n[1] ); ?></a>
 					<?php endforeach; ?>
-					<a class="dr-btn dr-btn-primary dr-btn-sm" href="<?php echo esc_url( home_url( '/schedule/' ) ); ?>">Check available dates</a>
+					<a class="dr-btn dr-btn-primary dr-btn-sm" href="<?php echo esc_url( home_url( '/schedule/' ) ); ?>">Check Availability</a>
 				</nav>
 			</div>
 		</div>
@@ -60,7 +60,7 @@ $maps = 'https://maps.google.com/?q=' . rawurlencode( $o['address'] );
 			<span class="dr-menu-title">Denninger Resolutions</span>
 			<button type="button" class="dr-iconbtn" aria-label="Close menu" data-dr-menu-close><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#24394A" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
 		</div>
-		<a class="dr-btn dr-btn-primary dr-btn-block" href="<?php echo esc_url( home_url( '/schedule/' ) ); ?>">Check available dates</a>
+		<a class="dr-btn dr-btn-primary dr-btn-block" href="<?php echo esc_url( home_url( '/schedule/' ) ); ?>">Check Availability and Reserve</a>
 		<?php foreach ( dr_nav_items() as $n ) : ?>
 			<a class="dr-menu-link" href="<?php echo esc_url( $n[2] ); ?>" data-dr-menu-link><?php echo esc_html( $n[1] ); ?></a>
 		<?php endforeach; ?>
@@ -82,7 +82,7 @@ if ( is_404() ) :
 			<h1 class="dr-h1">That page is not here.</h1>
 			<p class="dr-lead">The link may be old, or the address may have a typo. These are the pages counsel use most.</p>
 			<div style="display:flex;flex-wrap:wrap;gap:12px">
-				<a class="dr-btn dr-btn-primary" href="<?php echo esc_url( home_url( '/schedule/' ) ); ?>">Check available dates</a>
+				<a class="dr-btn dr-btn-primary" href="<?php echo esc_url( home_url( '/schedule/' ) ); ?>">Check Availability and Reserve</a>
 				<a class="dr-btn dr-btn-secondary" href="<?php echo esc_url( home_url( '/' ) ); ?>">Go to the home page</a>
 			</div>
 		</div>
@@ -129,7 +129,7 @@ endif;
 	</div>
 </footer>
 <nav class="dr-bottombar" aria-label="Quick actions">
-	<a class="dr-btn dr-btn-primary" href="<?php echo esc_url( home_url( '/schedule/' ) ); ?>">Check dates</a>
+	<a class="dr-btn dr-btn-primary" href="<?php echo esc_url( home_url( '/schedule/' ) ); ?>">Check Availability</a>
 	<a class="dr-btn dr-btn-secondary" href="<?php echo esc_attr( dr_tel( $o['phone'] ) ); ?>"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#24394A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><?php echo $ico['phone']; // phpcs:ignore ?></svg>Call</a>
 </nav>
 <?php wp_footer(); ?>
