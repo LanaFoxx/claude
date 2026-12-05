@@ -46,7 +46,7 @@ PAGES = [
     dict(slug="thank-you", title="Thank you", noindex=True, seo="Thank you | Denninger Resolutions",
          body=simple("Inquiry received", "Thank you. Your message is in.",
                      ["I reply within one business day. If your matter is time-sensitive, call or email " + EMAIL + "."],
-                     [("primary", "/schedule/", "Check available dates"), ("secondary", "/", "Back to the home page")])),
+                     [("primary", "/schedule/", "Check Availability and Reserve"), ("secondary", "/", "Back to the home page")])),
     dict(slug="booking-confirmed", title="Booking request received", noindex=True, seo="Booking request received | Denninger Resolutions",
          body=simple("Booking request received", "Your date request is in.",
                      ["I confirm within one business day after a conflicts check. Everyone you listed receives the confirmation.",
