@@ -1,7 +1,7 @@
 // Parent/Child Golf Schools
 const L = require('../lib.cjs');
 const H = require('./home.cjs');
-const { C, URL, TEL, px, box, band, stack, row, ruled, eyebrow, heading, H2, text, button, btn, pageHero, titledCard, dateGroup, redBanner, split, offer, note, quoteBand } = L;
+const { C, URL, TEL, px, box, band, stack, row, grid, framed, ruled, eyebrow, heading, H2, text, button, btn, pageHero, titledCard, dateGroup, redBanner, split, offer, note, quoteBand } = L;
 
 module.exports = {
   slug: 'parent-child-golf-school', title: 'Parent/Child Schools',
@@ -28,6 +28,13 @@ module.exports = {
       ], { settings: { custom_css: 'selector { scroll-margin-top: 96px; }', _element_id: 'specials' } }),
       { a: '1 1 420px', b: '1 1 380px', align: 'flex-start' },
     )]),
+    band([
+      ...L.sectionHead('class pictures', 'Our Parent/Child Classes'),
+      grid([
+        framed(m.parentClass, '1', { caption: 'A Parent/Child class on the practice green at Windham Golf Club.' }),
+        framed(m.parentFamily, '1', { pos: 'center 40%', caption: 'Harvey, Alissa, Ross, Ehan and Dylan.' }),
+      ], { min: 300, gap: 28, colsM: '1fr', settings: { ...L.rgap('grid_gaps', 28, 20, 16), width: px(860), width_tablet: px(100, '%'), _flex_align_self: 'center' } }),
+    ], { bg: C.grey, topo: true, align: 'center' }),
     quoteBand('"Just wanted to let you know what a great time my son Eric and I had at the golf school last week. After 31 years of playing the game I learned more from Colin in 2 days than ever before."', 'John and Eric Rostern, Holtsville, New York'),
     band([split(
       ruled([

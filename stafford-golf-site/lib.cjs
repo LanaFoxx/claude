@@ -272,7 +272,7 @@ function quoteBand(quote, name, o = {}) {
 // One testimonial as a block (inner pages): quote + name · place
 const testimonial = (q, name, place, o = {}) => stack([
   text(q, { size: o.size || 'clamp(17px, 1.8vw, 19px)', lh: 1.65, pSpace: 0, align: o.align || 'left' }),
-  text(`<strong style="color:${C.green}">${name}</strong> · ${place}`, { margin: box(12, 0, 0, 0), pSpace: 0, align: o.align || 'left' }),
+  ...(name ? [text(`<strong style="color:${C.green}">${name}</strong>${place ? ' · ' + place : ''}`, { margin: box(12, 0, 0, 0), pSpace: 0, align: o.align || 'left' })] : []),
 ], { settings: o.settings || {} });
 
 // Testimonials carousel: one at a time, round arrows either side, no autoplay.

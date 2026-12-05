@@ -10,7 +10,7 @@ const RATES = [
   ['2 day midweek', 'arrival Monday', '$748', '$673'],
   ['3 day midweek', 'arrival Monday', '$1170', '$1053'],
 ];
-const INCLUDES = ['5 hours of instruction daily', '4-5 students to each Golf Professional', 'Greens fees during and after class', 'On-course instruction', 'Club storage and cleaning', 'Video analysis', 'Rules and etiquette clinic', 'Equipment fitting', '10% member discount in Pro Shop'];
+const INCLUDES = ['5 hours of instruction daily', '4-5 students to each Golf Professional', 'Greens fees during and after class', 'On-course instruction', 'Club storage and cleaning', 'Video analysis', 'Rules and etiquette clinic', 'Equipment fitting'];
 const TAKE_HOME = ['A monogrammed Imperial cap', 'Logoed Bag Tag', 'Tee, ball markers, divot repair kit', 'Review sheet', 'A new or improved golf swing'];
 
 function ratesTable() {
@@ -33,7 +33,7 @@ function ratesTable() {
   ]);
 }
 
-const property = (name, body) => card([H3(name, { size: 21, margin: box(0, 0, 10, 0) }), text(body)], { pad: box(28, 28, 28, 28), settings: { padding_mobile: box(24, 22, 24, 22), custom_css: 'selector { border-top: 3px solid #b3261e; }' } });
+const property = (name, body, extra = []) => card([H3(name, { size: 21, margin: box(0, 0, 10, 0) }), text(body), ...extra], { pad: box(28, 28, 28, 28), settings: { padding_mobile: box(24, 22, 24, 22), custom_css: 'selector { border-top: 3px solid #b3261e; }' } });
 
 module.exports = {
   slug: 'windham-golf-club', title: 'Windham Golf Club',
@@ -54,7 +54,7 @@ module.exports = {
     band([split(
       stack([
         framed(m.autumn, '16/9', { size: 'full', caption: 'Autumn on the course at Windham Golf Club.' }),
-        image(m.panorama, { size: 'full', settings: { _margin: box(20, 0, 0, 0) }, css: 'selector img { width: 100%; display: block; }' }),
+        image(m.panoramaWide, { size: 'full', settings: { _margin: box(20, 0, 0, 0) }, css: 'selector img { width: 100%; display: block; }' }),
       ]),
       ruled([
         eyebrow('your home base'),
@@ -99,7 +99,7 @@ module.exports = {
       ...sectionHead('where to stay', 'Outstanding Properties and Restaurants'),
       text('Listed prices above are for the Golf School only. However, we do suggest a choice of outstanding properties for accommodations, overlooking and conveniently located to The Windham Golf Club. In addition, you can try Airbnb for rental condominiums or houses locally.', { align: 'center', maxW: 760, settings: { _flex_align_self: 'center', _margin: box(0, 0, 40, 0) } }),
       grid([
-        property('The Outpost', 'The Outpost is a premier mountain resort less than one mile from the Windham Golf Club. Open year round, the Outpost allows us to begin our golfing season earlier than ever. The fully outfitted condominiums give you the comforts of a home away from home. The Outpost rooms offer a refreshed take on Alpine hospitality with thoughtfully designed accommodations. Included in their amenities is a swimming pool, fitness center and game room.'),
+        property('The Outpost', 'The Outpost is a premier mountain resort less than one mile from the Windham Golf Club. Open year round, the Outpost allows us to begin our golfing season earlier than ever. The fully outfitted condominiums give you the comforts of a home away from home. The Outpost rooms offer a refreshed take on Alpine hospitality with thoughtfully designed accommodations. Included in their amenities is a swimming pool, fitness center and game room.', [btn('Visit The Outpost', 'https://www.windhammountainclub.com/stay/', { margin: box(16, 0, 0, 0) })]),
         property('Wylder Windham', 'Windham, located in the Great Northern Catskills, is a place that families and friends have quietly escaped to for generations in pursuit of natural beauty and outdoor adventures. That\'s exactly what you will find at Wylder Windham, with seven different lodging experiences. This family-friendly, all-season resort is filled with endless opportunities for relaxation and fun. Their restaurant Babblers is open for breakfast, lunch or dinner and delicious snacks in between.'),
         property('Hotel Vienna', 'An Alpine Styled Chalet with the ambiance of a bed and breakfast. This property is located within walking distance of the Country Club, the Alpine shops and restaurant. Rooms are spacious with mountain views from their private balconies and many with Jacuzzis. The breakfast room is always open for beverages and a continental breakfast awaits you in the morning. The heated indoor pool and Jacuzzi with an expansive outdoor deck is a perfect way to relax after a day of golf.'),
         property('Albergo Allegria', 'Treat yourself to a stay at the Albergo Allegria, an 1892 Victorian Mansion with a AAA 4 Diamond "Exceptional" Award rating. The property is adjacent to the Country Club and within walking distance of the Alpine shops and restaurant. The attention to detail in every one of its 21 rooms is evident from the smaller cozy rooms to the carriage house suites. All have beautifully kept modern amenities and for those who want to indulge, suites have whirlpool tubs for two, gas fireplaces and plush bath robes. A gourmet breakfast is available at an additional price.'),
@@ -112,7 +112,7 @@ module.exports = {
         eyebrow('need directions?'),
         H2('Getting to Windham', { small: true }),
         H3('Directions from NYC', { size: 18, margin: box(0, 0, 6, 0) }),
-        text('Take the NYS Thruway (RT 87) North to Exit 21 - Catskill NY, about 2 hours depending on traffic. Turn left after toll gate and travel approximately 500 yards, turn right on Route 23. Travel 30 miles west, up the mountain, into Windham. Before you reach the town of Windham turn left onto Rt. 296. Travel 1/4 mile, turn right onto South St. to Windham Country Club, 36 South St.'),
+        text('Take the NYS Thruway (RT 87) North to Exit 21 - Catskill NY, about 2 1/2 hours depending on traffic. Turn left after toll gate and travel approximately 500 yards, turn right on Route 23. Travel 30 miles west, up the mountain, into Windham. Before you reach the town of Windham turn left onto Rt. 296. Travel 1/4 mile, turn right onto South St. to Windham Country Club, 36 South St.'),
         H3('Directions from Albany', { size: 18, margin: box(20, 0, 6, 0) }),
         text('Take the NYS Thruway (RT 87) South to Exit 21 - Catskill NY, about 45 minutes. Then follow the directions same as above from toll gate.'),
         H3('Leave the driving for the tee', { size: 18, margin: box(20, 0, 6, 0) }),

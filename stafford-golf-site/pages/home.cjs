@@ -101,7 +101,7 @@ function schools(m) {
     grid([
       tile(m.pitching, '1, 2 and 3-Day Schools', 'Improve your swing, learn new shots and apply them on the golf course.', 'The School Day', URL.day),
       tile(m.women, "Women's Schools", 'The Roland Stafford Teaching Method is particularly successful with women.', "Women's Schools", URL.women, 'center 35%'),
-      tile(m.firstTee, 'Parent/Child Schools', 'Have fun, spend quality time and play golf with your children at the Windham Golf Club.', 'Parent/Child', URL.parent),
+      tile(m.parentClass, 'Parent/Child Schools', 'Have fun, spend quality time and play golf with your children at the Windham Golf Club.', 'Parent/Child', URL.parent),
     ], { min: 260, gap: 28, colsT: 'repeat(3, minmax(0, 1fr))', colsM: '1fr', settings: L.rgap('grid_gaps', 28, 20, 14) }),
   ], { align: 'center' });
 }
