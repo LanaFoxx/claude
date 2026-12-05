@@ -44,6 +44,9 @@ class PTA_SA_Student {
         $courses = is_array($response['courses'] ?? null) ? $response['courses'] : [];
         set_transient($key, $courses, self::CACHE_SECONDS);
         update_user_meta($user->ID, 'pta_courses_last', $courses);
+        if (class_exists('PTA_SA_Certificates')) {
+            PTA_SA_Certificates::maybe_issue($user, $courses); // Fresh answer from Moodle: check for a newly earned certificate.
+        }
         return ['courses' => $courses, 'ok' => true];
     }
 
@@ -100,14 +103,11 @@ class PTA_SA_Student {
     public static function certificates(WP_User $user): array {
         if (self::is_preview()) {
             return [
-                ['title' => '2026 CTEC renewal', 'year' => 2026, 'date' => '2026-09-14', 'ctec_course' => '', 'url' => '#preview'],
-                ['title' => '2025 CTEC renewal', 'year' => 2025, 'date' => '2025-10-02', 'ctec_course' => '', 'url' => '#preview'],
+                ['title' => '2026 CTEC renewal', 'year' => 2026, 'date' => '2026-09-14', 'ctec_course' => '', 'url' => PTA_SA_Certificates::download_url('sample-2026')],
+                ['title' => '2025 CTEC renewal', 'year' => 2025, 'date' => '2025-10-02', 'ctec_course' => '', 'url' => PTA_SA_Certificates::download_url('sample-2025')],
             ];
         }
-        $certs = get_user_meta($user->ID, 'pta_certificates', true);
-        $certs = is_array($certs) ? $certs : [];
-        usort($certs, static fn($a, $b) => strcmp((string) ($b['date'] ?? ''), (string) ($a['date'] ?? '')));
-        return $certs;
+        return PTA_SA_Certificates::for_display($user->ID); // Revoked records are kept but not shown.
     }
 
     /**

@@ -1306,3 +1306,8 @@ body.pta-sa-body .pta-sa-content .woocommerce-MyAccount-content {
     float: none;
     width: 100%;
 }
+
+/* Certificates: waiting messages */
+.pta-sa-notice { border-left: 4px solid #FB5A35; margin-bottom: 16px; }
+.pta-sa-notice p { margin: 0 0 10px; }
+.pta-sa-notice p:last-child { margin-bottom: 0; }
