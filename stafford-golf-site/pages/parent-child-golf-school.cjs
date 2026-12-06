@@ -6,7 +6,7 @@ const { C, URL, TEL, px, box, band, stack, row, grid, framed, ruled, eyebrow, he
 module.exports = {
   slug: 'parent-child-golf-school', title: 'Parent/Child Schools',
   build: (m) => [
-    pageHero(m.firstTee, 'parent and child, ages 10 to 18', 'Parent/Child <strong style="font-weight:700">Golf Schools</strong>', 'Have fun, spend quality time and play golf with your children.',
+    pageHero(m.sandTrap, 'parent and child, ages 10 to 18', 'Parent/Child <strong style="font-weight:700">Golf Schools</strong>', 'Have fun, spend quality time and play golf with your children.',
       { buttons: [button('Call to Book', TEL, 'red', { big: true }), button('2027 Dates', '#specials', 'white', { big: true })] }),
     band([split(
       ruled([

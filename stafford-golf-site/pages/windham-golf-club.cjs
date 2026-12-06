@@ -39,8 +39,8 @@ module.exports = {
   slug: 'windham-golf-club', title: 'Windham Golf Club',
   RATES, INCLUDES, TAKE_HOME,
   build: (m) => [
-    pageHero(m.sunset, 'Windham, New York · "Town in the Sky"', 'Windham <strong style="font-weight:700">Golf Club</strong>', 'Our home in the Northern Catskill Mountains.',
-      { buttons: [button('Call to Book', TEL, 'red', { big: true }), button('Golf School Rates', '#rates', 'white', { big: true })] }),
+    pageHero(m.sunsetBright, 'Windham, New York · "Town in the Sky"', 'Windham <strong style="font-weight:700">Golf Club</strong>', 'Our home in the Northern Catskill Mountains.',
+      { light: true, pos: 'center 72%', buttons: [button('Call to Book', TEL, 'red', { big: true }), button('Golf School Rates', '#rates', 'white', { big: true })] }),
     band([split(
       ruled([
         eyebrow('entering our 45th year'),
@@ -54,7 +54,7 @@ module.exports = {
     band([split(
       stack([
         framed(m.autumn, '16/9', { size: 'full', caption: 'Autumn on the course at Windham Golf Club.' }),
-        image(m.panoramaWide, { size: 'full', settings: { _margin: box(20, 0, 0, 0) }, css: 'selector img { width: 100%; display: block; }' }),
+        framed(m.ninthHole, '16/9', { size: 'full', settings: { _margin: box(24, 0, 0, 0) }, caption: 'The scenic 9th hole.' }),
       ]),
       ruled([
         eyebrow('your home base'),
@@ -97,13 +97,13 @@ module.exports = {
     ])], { bg: C.grey, topo: true, anchor: 'special-pricing' }),
     band([
       ...sectionHead('where to stay', 'Outstanding Properties and Restaurants'),
-      text('Listed prices above are for the Golf School only. However, we do suggest a choice of outstanding properties for accommodations, overlooking and conveniently located to The Windham Golf Club. In addition, you can try Airbnb for rental condominiums or houses locally.', { align: 'center', maxW: 760, settings: { _flex_align_self: 'center', _margin: box(0, 0, 40, 0) } }),
+      text('Listed prices above are for the Golf School only. However, we do suggest a choice of outstanding properties for accommodations, overlooking and conveniently located to The Windham Golf Club. In addition, you can try <a href="https://www.airbnb.com/windham-ny/stays" target="_blank" rel="noopener">Airbnb</a> for rental condominiums or houses locally.', { align: 'center', maxW: 760, settings: { _flex_align_self: 'center', _margin: box(0, 0, 40, 0) } }),
       grid([
         property('The Outpost', 'The Outpost is a premier mountain resort less than one mile from the Windham Golf Club. Open year round, the Outpost allows us to begin our golfing season earlier than ever. The fully outfitted condominiums give you the comforts of a home away from home. The Outpost rooms offer a refreshed take on Alpine hospitality with thoughtfully designed accommodations. Included in their amenities is a swimming pool, fitness center and game room.', 'https://www.windhammountainclub.com/stay/'),
         property('Wylder Windham', 'Windham, located in the Great Northern Catskills, is a place that families and friends have quietly escaped to for generations in pursuit of natural beauty and outdoor adventures. That\'s exactly what you will find at Wylder Windham, with seven different lodging experiences. This family-friendly, all-season resort is filled with endless opportunities for relaxation and fun. Their restaurant Babblers is open for breakfast, lunch or dinner and delicious snacks in between.', 'https://wylderhotels.com/windham/'),
         property('Hotel Vienna', 'An Alpine Styled Chalet with the ambiance of a bed and breakfast. This property is located within walking distance of the Country Club, the Alpine shops and restaurant. Rooms are spacious with mountain views from their private balconies and many with Jacuzzis. The breakfast room is always open for beverages and a continental breakfast awaits you in the morning. The heated indoor pool and Jacuzzi with an expansive outdoor deck is a perfect way to relax after a day of golf.', 'https://thehotelvienna.com/'),
         property('Albergo Allegria', 'Treat yourself to a stay at the Albergo Allegria, an 1892 Victorian Mansion with a AAA 4 Diamond "Exceptional" Award rating. The property is adjacent to the Country Club and within walking distance of the Alpine shops and restaurant. The attention to detail in every one of its 21 rooms is evident from the smaller cozy rooms to the carriage house suites. All have beautifully kept modern amenities and for those who want to indulge, suites have whirlpool tubs for two, gas fireplaces and plush bath robes. A gourmet breakfast is available at an additional price.', 'https://albergousa.com/'),
-        property('Eastwind Hotel', 'Rooms and cabins are available at the Eastwind Hotel. Decked out in a stylish blend of Scandinavian design, vintage pieces, and modern finishes, the guest rooms invite travelers to settle in then venture out to explore local restaurants, shops and natural abundance.'),
+        property('Eastwind Hotel', 'Rooms and cabins are available at the Eastwind Hotel. Decked out in a stylish blend of Scandinavian design, vintage pieces, and modern finishes, the guest rooms invite travelers to settle in then venture out to explore local restaurants, shops and natural abundance.', 'https://www.eastwindhotels.com/windham'),
         property('Restaurants', 'There are excellent restaurants in Windham to meet your dining and entertainment needs. Authentic French, Swiss, Irish, Italian, Mexican and American cuisines offer mouthwatering selections. The Club House is conveniently located at the Windham Golf Club and a great choice for lunch. Recommended restaurants for dining are Mill Rock, Prominence, Chicken Run, Tap House and Grill, Brandy Wine, Matilda. Please check with restaurants for hours and reservations.'),
       ], { min: 320, gap: 28, settings: L.rgap('grid_gaps', 28, 20, 16) }),
     ], { bg: C.grey, topo: true, anchor: 'accommodations' }),
@@ -121,7 +121,7 @@ module.exports = {
       ]),
       stack([
         widget('google_maps', { address: ADDRESS, zoom: { unit: 'px', size: 14, sizes: [] }, height: px(420), height_mobile: px(320), prevent_scroll: 'yes', custom_css: 'selector iframe { box-shadow: 0 10px 30px rgba(12,63,48,.1); }' }),
-        image(m.windhamLogo, { size: 'medium', settings: { _margin: box(28, 0, 0, 0) }, css: 'selector img { width: 150px; }' }),
+        framed(m.courseSign, '1', { size: 'full', settings: { _margin: box(32, 0, 0, 0) }, caption: 'The Course at Windham Mountain Club.' }),
       ]),
       { a: '1 1 380px', b: '1 1 420px', align: 'flex-start' },
     )], { anchor: 'directions' }),

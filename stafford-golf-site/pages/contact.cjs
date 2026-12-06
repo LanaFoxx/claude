@@ -12,7 +12,7 @@ function form() {
       f('message', 'textarea', 'Message', true, '100', { rows: 5 }),
     ],
     show_labels: 'true', mark_required: 'true', input_size: 'md', button_text: 'Send message', button_size: 'md', button_width: '100',
-    submit_actions: ['email'], email_subject: 'New message from the Stafford Golf website', email_from_name: 'Roland Stafford Golf School website',
+    submit_actions: ['email'], email_to: 'golfpro@staffordgolf.com', email_subject: 'New message from the Stafford Golf website', email_from_name: 'Roland Stafford Golf School website',
     success_message: 'Thank you. We will get back to you soon. To book right away, call 800-447-8894.',
     column_gap: px(16), row_gap: px(18), label_spacing: px(6),
     label_color: C.green, ...typo('label_typography', SANS, 14, 700, { lh: 1.4 }),

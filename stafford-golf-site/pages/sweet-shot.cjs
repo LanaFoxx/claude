@@ -38,6 +38,9 @@ module.exports = {
       ], { min: 280, gap: 28, colsT: 'repeat(3, minmax(0, 1fr))', colsM: '1fr', settings: L.rgap('grid_gaps', 28, 20, 16) }),
     ]),
     band([
+      L.ruled([L.testimonial('"I have attended Golf School twice over the last 5 years, most recently this past June! I learned so much and thoroughly enjoyed the 3 days of lessons. Sue is the ultimate professional and I look forward to golf school again next summer!!"', 'Diane Kletz', '', { size: 'clamp(18px, 2vw, 21px)' })], { maxW: 760, settings: { _flex_align_self: 'center' } }),
+    ], { align: 'center', pad: ['0px', 'clamp(56px, 7vw, 96px)'] }),
+    band([
       eyebrow('been to the school?', { align: 'center' }),
       H2('Tell other golfers about it', { align: 'center' }),
       text('Your review helps other golfers find the Roland Stafford Golf School.', { align: 'center', margin: box(12, 0, 0, 0) }),

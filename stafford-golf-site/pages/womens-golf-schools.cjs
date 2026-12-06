@@ -56,7 +56,7 @@ module.exports = {
         ruled([
           eyebrow('where to stay'),
           H2('Accommodations', { small: true }),
-          text('Four of the best accommodations in Windham have been selected as a suggestion. These resorts are located either on, adjacent to or around the corner from the golf course and Country Club. Airbnb is another source for looking for accommodations.'),
+          text('Four of the best accommodations in Windham have been selected as a suggestion. These resorts are located either on, adjacent to or around the corner from the golf course and Country Club. <a href="https://www.airbnb.com/windham-ny/stays" target="_blank" rel="noopener">Airbnb</a> is another source for looking for accommodations.'),
           list(['The Outpost', 'Eastwind', 'Hotel Vienna', 'Wylder Windham', 'Albergo Allegria'], { icon: 'fas fa-circle', settings: { icon_size: px(6), _margin: box(16, 0, 0, 0) } }),
           btn('Lodging details', URL.lodging),
         ]),
@@ -73,7 +73,7 @@ module.exports = {
       ...sectionHead('class pictures', "Our Women's Classes"),
       grid([
         framed(m.women, '1', { pos: 'center 30%', caption: "Nancy, Barbara, Sue, Cindy and Jennie." }),
-        framed(m.women2, '1', { caption: 'Joyce, Jenny, Ellis, Abby and Arlene.' }),
+        framed(m.womenBeth, '1', { caption: 'Beth, Karin, Patricia and Sue.' }),
       ], { min: 300, gap: 28, settings: L.rgap('grid_gaps', 28, 20, 16) }),
     ]),
     band([

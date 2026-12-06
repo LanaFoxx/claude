@@ -220,7 +220,7 @@ function pageHero(media, eb, titleHtml, lede, o = {}) {
     min_height: cs(o.minH || 'clamp(320px, 30vw, 440px)'), padding: box(56, 24, 56, 24),
     background_background: 'classic', background_color: C.green,
     ...(media ? { background_image: media, background_position: o.pos || 'center center', background_size: 'cover', background_repeat: 'no-repeat' } : {}),
-    css_classes: media ? 'sg-hero' : 'sg-hero sg-hero-plain',
+    css_classes: media ? (o.light ? 'sg-hero sg-hero-light' : 'sg-hero') : 'sg-hero sg-hero-plain',
   }, [stack([
     eyebrow(eb, { color: C.white, size: 16, mb: 14 }),
     H1(titleHtml),
@@ -428,6 +428,7 @@ function kitCss() {
 .e-con.sg-hero::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; display: block !important; opacity: 1 !important;
   background: linear-gradient(180deg, rgba(6,22,16,.82) 0%, rgba(6,22,16,.38) 38%, rgba(6,22,16,.38) 60%, rgba(6,22,16,.86) 100%), linear-gradient(90deg, rgba(6,22,16,.45) 0%, rgba(6,22,16,0) 65%); }
 .e-con.sg-hero > .e-con-inner { position: relative; z-index: 2; }
+.e-con.sg-hero-light::before { background: linear-gradient(180deg, rgba(6,22,16,.6) 0%, rgba(6,22,16,.18) 40%, rgba(6,22,16,.12) 65%, rgba(6,22,16,.45) 100%), linear-gradient(90deg, rgba(6,22,16,.5) 0%, rgba(6,22,16,0) 60%) !important; }
 .e-con.sg-hero > .elementor-background-slideshow { z-index: 0; }
 .e-con.sg-hero-plain { background-image: repeating-linear-gradient(115deg, rgba(255,255,255,.022) 0 70px, rgba(0,0,0,.028) 70px 140px); }
 .e-con.sg-hero-plain::before { display: none !important; }
