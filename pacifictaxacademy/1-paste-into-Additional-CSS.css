@@ -346,3 +346,8 @@ body.pta-menu-open{overflow:hidden}
 /* Home hero shapes: stay close to the logo navy and orange */
 .elementor-19 .elementor-element-f570d7e > div{background:linear-gradient(90deg,rgb(4,36,63),rgb(19,72,112)) !important}
 .elementor-19 .elementor-element-e278dc4 > div{background:linear-gradient(90deg,rgb(251,90,53),rgb(255,128,84)) !important}
+
+/* Empty cart: two equal course buttons */
+.pta-empty-cart-buttons{gap:12px !important;margin-top:8px}
+.pta-empty-cart-buttons .wp-block-button__link{min-height:48px;display:flex;align-items:center;justify-content:center;padding:0 24px;border-radius:8px;background:#C93C1A;color:#fff;font-weight:700;text-decoration:none}
+@media (max-width:640px){.pta-empty-cart-buttons{flex-direction:column;align-items:stretch !important;padding:0 16px}.pta-empty-cart-buttons .wp-block-button{width:100%}}
