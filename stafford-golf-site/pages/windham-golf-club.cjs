@@ -90,7 +90,7 @@ module.exports = {
       container({ content_width: 'full', flex_direction: 'column', flex_justify_content: 'center', flex_align_items: 'flex-start', padding: box(0), custom_css: 'selector { padding: clamp(28px, 4vw, 52px); }' }, [
         eyebrow('special pricing incentives', { size: 18 }),
         H3('Foursome, One Free', { size: 'clamp(24px, 2.6vw, 30px)', lh: 1.25, margin: box(4, 0, 16, 0) }),
-        text('Save hundreds when you bring your own foursome, because the fourth is FREE. This has been a very popular incentive to improve your game with friends and family. Based on our golf rates you can save from $424 to $1170 for your package. Example, a foursome would save $748 for a two day school saving each person $187. Repeat students will receive attendance recognition in our "Sweet Shot" program, which will count towards another visit.'),
+        text('Save hundreds when you bring your own foursome, because the fourth is FREE. This has been a very popular incentive to improve your game with friends and family. Based on our golf rates, a foursome saves $748 for a 2-day school, saving each person $187. Repeat students will receive attendance recognition in our "Sweet Shot" program, which will count towards another visit.'),
         stack([offer('3%', 'Pay by cash or check and save 3% off entire package.'), offer('Sweet Shot', `<strong style="color:${C.green}">"Sweet Shot"</strong> Frequent golfer reward program for returning students.`, true, { size: 22, sizeM: 20 })], { settings: { width: px(100, '%') } }),
         row([button('Call to Book', TEL, 'red'), btn('Sweet Shot Discounts', URL.sweet, { margin: box(0) })], { settings: { margin: box(8, 0, 0, 0) } }),
       ]),

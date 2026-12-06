@@ -18,7 +18,7 @@ const MENUS = {
   'Main Menu': [['Teaching Method', 'teaching-method'], ['Windham Golf Club', 'windham-golf-club'], ['Golf Professionals', 'golf-professionals'], ['Sweet Shot', 'sweet-shot'], ['Contact', 'contact']],
   'Mobile Menu': [['Home', 'home'], ['Teaching Method', 'teaching-method'], ['Windham Golf Club', 'windham-golf-club'], ['Golf School Day', 'golf-school-day'], ["Women's Schools", 'womens-golf-schools'], ['Parent/Child', 'parent-child-golf-school'], ['Golf Professionals', 'golf-professionals'], ['Roland Stafford', 'roland-stafford'], ['Sweet Shot', 'sweet-shot'], ['Contact', 'contact']],
   'Schools Menu': [['Golf School Day', 'golf-school-day'], ["Women's Schools", 'womens-golf-schools'], ['Parent/Child Schools', 'parent-child-golf-school'], ['Location & Rates', '/windham-golf-club/#rates']],
-  'Footer Menu': [['Teaching Method', 'teaching-method'], ['Roland Stafford', 'roland-stafford'], ['Golf Professionals', 'golf-professionals'], ['Windham Golf Club', 'windham-golf-club'], ['Golf School Day', 'golf-school-day'], ["Women's Schools", 'womens-golf-schools'], ['Parent/Child', 'parent-child-golf-school'], ['Sweet Shot', 'sweet-shot'], ['Contact', 'contact']],
+  'Footer Menu': [['Teaching Method', 'teaching-method'], ['Roland Stafford', 'roland-stafford'], ['Golf Professionals', 'golf-professionals'], ['Windham Golf Club', 'windham-golf-club'], ['Golf School Day', 'golf-school-day'], ["Women's Schools", 'womens-golf-schools'], ['Parent/Child', 'parent-child-golf-school'], ['Sweet Shot', 'sweet-shot'], ['Contact', 'contact'], ['Facebook', 'https://www.facebook.com/profile.php?id=61574755847427']],
 };
 
 (async () => {
@@ -91,7 +91,7 @@ const MENUS = {
     for (const [label, target] of items) {
       const body = prep.pages[target]
         ? { title: label, menus: menu.id, type: 'post_type', object: 'page', object_id: prep.pages[target], status: 'publish', menu_order: order++ }
-        : { title: label, menus: menu.id, type: 'custom', url: target, status: 'publish', menu_order: order++ };
+        : { title: label, menus: menu.id, type: 'custom', url: target, status: 'publish', menu_order: order++, ...(/^https?:/.test(target) ? { target: '_blank' } : {}) };
       const r = await api('POST', '/wp-json/wp/v2/menu-items', body);
       if (!r.id) throw new Error(`menu item ${label}: ${JSON.stringify(r).slice(0, 200)}`);
     }

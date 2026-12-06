@@ -156,7 +156,7 @@ function packages(m) {
         H3('Special Pricing Incentives', { size: 'clamp(24px, 2.6vw, 30px)', lh: 1.25, margin: box(4, 0, 0, 0) }),
         rule('left', { margin: box(20, 0, 8, 0) }),
         stack([
-          offer('Free', 'Bring your own foursome and the fourth comes FREE. Savings starting at $698'),
+          offer('Free', `<strong style="color:${C.green}">Foursome Savings</strong> Bring your own foursome and the fourth comes FREE. Savings of $748 for a 2-day school.`),
           offer('3%', 'Pay by cash or check and save 3% off entire package.'),
           offer('Sweet Shot', `<strong style="color:${C.green}">"Sweet Shot"</strong> Frequent golfer reward program for returning students.`, true, 22),
         ], { settings: { width: px(100, '%') } }),
