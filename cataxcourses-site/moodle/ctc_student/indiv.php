@@ -527,3 +527,19 @@ if ($do === 'reviewer') {
     echo "enrolled as student; enrolled courses: " . implode(' | ', array_map(function ($c) { return "{$c->id} {$c->fullname}"; }, $courses)) . "\n";
     echo "login check: " . (authenticate_user_login($username, $password) ? 'password works' : 'PASSWORD FAILED') . "\n";
 }
+
+// ?do=reviewerunlock&id=N&username=U (sesskey): mark the "Enter Your CTEC ID and PTIN" form complete for the reviewer
+// only (completion override), so the reviewer course opens without a CTEC ID. Reviewer course only.
+if ($do === 'reviewerunlock') {
+    require_sesskey();
+    require_once($CFG->libdir . '/completionlib.php');
+    $course = get_course($id);
+    if (stripos($course->fullname, 'CTEC Reviewer') === false) { echo "Only for the CTEC Reviewer course.\n"; die; }
+    $u = $DB->get_record('user', ['username' => required_param('username', PARAM_USERNAME), 'deleted' => 0], '*', MUST_EXIST);
+    $form = null;
+    foreach (get_fast_modinfo($course)->get_cms() as $cm) { if ($cm->modname === 'feedback' && stripos($cm->name, 'CTEC ID') !== false) { $form = $cm; } }
+    $c = new completion_info($course);
+    $c->update_state($form, COMPLETION_COMPLETE, $u->id, true);
+    $st = $c->get_data($form, false, $u->id);
+    echo "user {$u->username}: CTEC ID form completion state {$st->completionstate} (overridden by " . ($st->overrideby ?? '?') . ")\n";
+}
