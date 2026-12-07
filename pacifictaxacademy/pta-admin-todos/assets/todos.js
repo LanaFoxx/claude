@@ -108,7 +108,15 @@
     bar.appendChild(seg);
     var nb = el('button', 'pta-td-btn'); nb.type = 'button'; nb.innerHTML = icon('plus') + '<span>New project</span>';
     nb.onclick = function () { adding = true; render(); var i = root.querySelector('.pta-td-newproj input'); if (i) i.focus(); };
-    bar.appendChild(nb);
+    if (!C.inApp && C.appUrl) {
+      var right = el('div', 'pta-td-top-right');
+      var ga = el('a', 'pta-td-btn pta-td-getapp'); ga.href = C.appUrl; ga.target = '_blank'; ga.rel = 'noopener';
+      ga.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span>Get the app</span>';
+      ga.title = 'Open the To-dos app (install it on your phone)';
+      right.appendChild(ga); right.appendChild(nb); bar.appendChild(right);
+    } else {
+      bar.appendChild(nb);
+    }
     return bar;
   }
 
@@ -289,6 +297,13 @@
     api('POST', '/projects/' + p.id, changes).then(function () { if (msg) toast(msg); })
       .catch(function (e) { Object.keys(before).forEach(function (k) { p[k] = before[k]; }); render(); toast(e.message); });
   }
+
+  // Pick up changes the other person made when the app/tab comes back into view.
+  var lastLoad = Date.now();
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'visible' || editing || adding || Date.now() - lastLoad < 15000) return;
+    api('GET', '/data').then(function (d) { lastLoad = Date.now(); state = d; render(); }).catch(function () {});
+  });
 
   api('GET', '/data').then(function (d) { state = d; render(); })
     .catch(function (err) { root.innerHTML = ''; root.appendChild(el('p', 'pta-td-error', 'Could not load to-dos: ' + err.message)); });
