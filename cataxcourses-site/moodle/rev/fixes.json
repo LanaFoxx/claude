@@ -1,0 +1,146 @@
+[
+ {
+  "lesson": 1,
+  "n": 2,
+  "question": "Which of the following forms series do individual taxes get reported through?",
+  "explanation": "Individual taxes are reported through the 1040 Series of forms, most commonly Form 1040 (or Form 1040-SR for taxpayers age 65 or older).",
+  "answers": [
+   "1065 Series",
+   "1120 Series",
+   "1040 Series",
+   "706 Series"
+  ],
+  "correct": [
+   false,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "lesson": 3,
+  "n": 10,
+  "question": "Jeremy is an employee earning $10,450 in wages during the year, and $5,650 in unemployment. Also, he runs an illegal business making an additional $26,750 during the year, of which he spends $10,500 in expenses. What is his (legally correct) gross income?",
+  "explanation": "All of the income is considered taxable in this case, and the expenses are nondeductible against his illegal income. Outside of some potential workaround with recovery of capital (which is not discussed as a possibility in the question) his gross is unmodified by his expenses.",
+  "answers": [
+   "$16,100",
+   "$42,850",
+   "$32,350",
+   "$26,700"
+  ],
+  "correct": [
+   false,
+   true,
+   false,
+   false
+  ]
+ },
+ {
+  "lesson": 4,
+  "n": 7,
+  "question": "If a  taxpayer and spouse are divorced mid-year, which of the following is true?",
+  "explanation": "The marital status on the last day of the year determines the filing status. These individuals are not legally married and will not file MFJ or MFS in any circumstance.",
+  "answers": [
+   "The taxpayers have to file jointly, no matter the circumstance",
+   "The taxpayers can file jointly or separately only",
+   "The taxpayers will probably have to file jointly or separately, but there exists a few exceptions to allow them to file as Single/Head of Household",
+   "Neither can use a married filing status; each files their own return as Single or, if they qualify, Head of Household"
+  ],
+  "correct": [
+   false,
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "lesson": 5,
+  "n": 8,
+  "question": "Diego is attempting to file his oldest son Juan on his return, who is twenty-three (23) years old. Which answer best describes a scenario wherein Diego can claim an exemption?",
+  "explanation": "The first and third scenarios work for Juan to be considered a Qualifying Child, because over half the year and over half the support was provided by his father. Also, the age restriction is irrelevant because Juan is either under 24 and a full-time student, or permanently and totally disabled, which removes age restrictions. The second scenario is also correct, because all tests are met, and, since he is Diego's son, he doesn't face the restriction of having to live with his father for the whole year minus temporary absences.",
+  "answers": [
+   "Juan must be a full-time student, who lived with Diego over half the year, and who did not pay over half of his own support, to be considered a Qualifying Child.",
+   "Juan, assuming he made less than $5,300, didn't go to school, and lived with Diego for five months, but otherwise had over half his support paid by Diego, could be claimed as a Qualifying Relative.",
+   "Juan must be permanently and totally disabled, live over half the year with Diego, and have over half his support covered by Diego to be considered a Qualifying Child.",
+   "All of the above"
+  ],
+  "correct": [
+   false,
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "lesson": 5,
+  "n": 15,
+  "question": "Assume that there are three dependents eligible for the Child Tax Credit on a return filed in TY2026. What is the maximum amount of credit that can be claimed on the return? (Ignore income amount and / or type - This is a question about potential maximums in ideal circumstances)",
+  "explanation": "Taxpayers can receve - in this scenario - a maximum nonfundable value of $2,200 and refundable max of $1,700 per qualifying dependent child, for a $6,600 / $5,100 value set for TY2026.",
+  "answers": [
+   "$3,000 nonrefundable, maximum $3,000 refundable",
+   "$6,600 nonrefundable, maximum $6,600 refundable",
+   "$5,100 nonrefundable, maximum $6,600 refundable",
+   "$6,600 nonrefundable, maximum $5,100 refundable"
+  ],
+  "correct": [
+   false,
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "lesson": 5,
+  "n": 22,
+  "question": "Jennifer has divorced her husband, Nick, for the third time. In the custody arrangement, it states that Nick is to have primary custody throughout the year, but that Jennifer may claim the exemption of the children on alternating years, assuming that she keeps up with child support, while Nick can claim the Earned Income Credit. They have a signed Form 8332 showing that this alternation is going to apply to the TY2026 year. Which of the benefits can Jennifer claim on her tax return for the dependents? (Nick is insistent on keeping his right to the Earned Income Credit and has the kids for most of the year, earns more income, and provides most of their support.)",
+  "explanation": "The terms of the Form 8332 allow the right to claim the dependents to alternate between former spouses under the rule for divorced or separated spouses. However, the right to claim the Earned Income Tax Credit is not predicated on this condition under the same rule, allowing the benefit to split across two tax returns in the only way that it is allowed in the IRC.",
+  "answers": [
+   "She can claim the children as dependents, allowing her the right to claim all of the traditional benefits, even over her ex's protests.",
+   "She cannot claim the right to the dependents because her ex-spouse has primary custody.",
+   "She can \"claim\" the exemptions but they have no use since the value of the personal exemption is $0 for TY2026.",
+   "She can claim the children as dependents, but does not have the ability to claim the EITC per the terms of the Form 8332."
+  ],
+  "correct": [
+   false,
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "lesson": 5,
+  "n": 23,
+  "question": "What is the maximum amount of qualified expenses that a taxpayer with one qualifying child can claim for the basis of the Form 2441 credit for dependent care for TY2026?",
+  "explanation": "The maximum amount of expenses upon which the Form 2441 credit can be based is $3,000 for one child, or $6,000 for two or more children.",
+  "answers": [
+   "$6,000",
+   "$5,000",
+   "$3,000",
+   "There is no limit to the expenses"
+  ],
+  "correct": [
+   false,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "lesson": 5,
+  "n": 24,
+  "question": "The taxpayer takes his two (2) children to a daycare facility and pays the facility $1,250 apiece during the year for the sporadic care. The taxpayer also pays his own mother $500 during the year to watch both of them at various times. His mother lives in a separate house and cannot be claimed as a dependent. What is the amount of accumulated expense that the taxpayer can use for the Child and Dependent Care Credit for TY2026?",
+  "explanation": "The amount of expense that can be claimed for the Dependent Care Credit is the aggregate of any qualified expense no matter how many children, so long as the amount for one child by itself is not greater than $3,000 and the amount for children of a total value greater than one is not more than $6,000. Furthermore, payments to a non-qualified provider are simply excluded, it does not offset the amount of qualifed expenses. The mother in this case can qualify as a provider since she is not the taxpayer's spouse, the mother of the children, or one of the taxpayer's dependents. It should be assumed that the taxpayer's mother was also older than the age of nineteen (19).",
+  "answers": [
+   "$2,250",
+   "$2,500",
+   "$1,250",
+   "$3,000"
+  ],
+  "correct": [
+   false,
+   false,
+   false,
+   true
+  ]
+ }
+]

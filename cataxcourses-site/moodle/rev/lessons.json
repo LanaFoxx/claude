@@ -209,7 +209,7 @@
       "correct": false
      }
     ],
-    "explanation": "Individual taxes are reported through the 1040 Series of forms, most commonly through the Form 1040, Form 1040A, and Form 1040EZ."
+    "explanation": "Individual taxes are reported through the 1040 Series of forms, most commonly Form 1040 (or Form 1040-SR for taxpayers age 65 or older)."
    },
    {
     "n": 3,
@@ -1262,7 +1262,7 @@
    },
    {
     "n": 10,
-    "question": "Jeremy is an employee earning $10,450 in wages during the year, and $5,650 in unemployment. Also, he runs an illegal business making an additional $26,750 during the year, of which he spends $10,500 in expenses. What is his (legally correct) taxable income?",
+    "question": "Jeremy is an employee earning $10,450 in wages during the year, and $5,650 in unemployment. Also, he runs an illegal business making an additional $26,750 during the year, of which he spends $10,500 in expenses. What is his (legally correct) gross income?",
     "answers": [
      {
       "text": "$16,100",
@@ -1652,7 +1652,7 @@
       "correct": false
      },
      {
-      "text": "The taxpayers have to file separately, no matter the circumstance",
+      "text": "Neither can use a married filing status; each files their own return as Single or, if they qualify, Head of Household",
       "correct": true
      }
     ],
@@ -2088,7 +2088,7 @@
       "correct": false
      },
      {
-      "text": "Juan, assuming he made less than $4,150, didn't go to school, and lived with Diego for five months, but otherwise had over half his support paid by Diego, could be claimed as a Qualifying Relative.",
+      "text": "Juan, assuming he made less than $5,300, didn't go to school, and lived with Diego for five months, but otherwise had over half his support paid by Diego, could be claimed as a Qualifying Relative.",
       "correct": false
      },
      {
@@ -2242,7 +2242,7 @@
    },
    {
     "n": 15,
-    "question": "Assume that there are three dependents eligible for the Child Tax Credit on a return filed in TY2025. What is the maximum amount of credit that can be claimed on the return? (Ignore income amount and / or type - This is a question about potential maximums in ideal circumstances)",
+    "question": "Assume that there are three dependents eligible for the Child Tax Credit on a return filed in TY2026. What is the maximum amount of credit that can be claimed on the return? (Ignore income amount and / or type - This is a question about potential maximums in ideal circumstances)",
     "answers": [
      {
       "text": "$3,000 nonrefundable, maximum $3,000 refundable",
@@ -2261,7 +2261,7 @@
       "correct": true
      }
     ],
-    "explanation": "Taxpayers can receve - in this scenario - a maximum nonfundable value of $2,200 and refundable max of $1,700 per qualifying dependent child, for a $6,600 / $5,100 value set for TY2025."
+    "explanation": "Taxpayers can receve - in this scenario - a maximum nonfundable value of $2,200 and refundable max of $1,700 per qualifying dependent child, for a $6,600 / $5,100 value set for TY2026."
    },
    {
     "n": 16,
@@ -2403,7 +2403,7 @@
    },
    {
     "n": 22,
-    "question": "Jennifer has divorced her husband, Nick, for the third time. In the custody arrangement, it states that Nick is to have primary custody throughout the year, but that Jennifer may claim the exemption of the children on alternating years, assuming that she keeps up with child support, while Nick can claim the Earned Income Credit. They have a signed Form 8332 showing that this alternation is going to apply to the TY2025 year. Which of the benefits can Jennifer claim on her tax return for the dependents? (Nick is insistent on keeping his right to the Earned Income Credit and has the kids for most of the year, earns more income, and provides most of their support.)",
+    "question": "Jennifer has divorced her husband, Nick, for the third time. In the custody arrangement, it states that Nick is to have primary custody throughout the year, but that Jennifer may claim the exemption of the children on alternating years, assuming that she keeps up with child support, while Nick can claim the Earned Income Credit. They have a signed Form 8332 showing that this alternation is going to apply to the TY2026 year. Which of the benefits can Jennifer claim on her tax return for the dependents? (Nick is insistent on keeping his right to the Earned Income Credit and has the kids for most of the year, earns more income, and provides most of their support.)",
     "answers": [
      {
       "text": "She can claim the children as dependents, allowing her the right to claim all of the traditional benefits, even over her ex's protests.",
@@ -2414,7 +2414,7 @@
       "correct": false
      },
      {
-      "text": "She can \"claim\" the exemptions but they have no use since the value of the personal exemption is $0 for TY2023.",
+      "text": "She can \"claim\" the exemptions but they have no use since the value of the personal exemption is $0 for TY2026.",
       "correct": false
      },
      {
@@ -2426,7 +2426,7 @@
    },
    {
     "n": 23,
-    "question": "What is the maximum amount of qualified expenses that a taxpayer with one qualifying child can claim for the basis of the Form 2441 credit for dependent care for TY2025?",
+    "question": "What is the maximum amount of qualified expenses that a taxpayer with one qualifying child can claim for the basis of the Form 2441 credit for dependent care for TY2026?",
     "answers": [
      {
       "text": "$6,000",
@@ -2449,7 +2449,7 @@
    },
    {
     "n": 24,
-    "question": "The taxpayer takes his two (2) children to a daycare facility and pays the facility $1,250 apiece during the year for the sporadic care. The taxpayer also pays his own mother $500 during the year to watch both of them at various times. His mother lives in a separate house and cannot be claimed as a dependent. What is the amount of accumulated expense that the taxpayer can use for the Child and Dependent Care Credit for TY2025?",
+    "question": "The taxpayer takes his two (2) children to a daycare facility and pays the facility $1,250 apiece during the year for the sporadic care. The taxpayer also pays his own mother $500 during the year to watch both of them at various times. His mother lives in a separate house and cannot be claimed as a dependent. What is the amount of accumulated expense that the taxpayer can use for the Child and Dependent Care Credit for TY2026?",
     "answers": [
      {
       "text": "$2,250",

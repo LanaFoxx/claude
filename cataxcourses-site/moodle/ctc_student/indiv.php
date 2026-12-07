@@ -454,3 +454,76 @@ if ($do === 'buildrev') {
     echo "6. completion = CTEC ID form + " . count($allq) . " quizzes + " . count($allv) . " videos\n";
     echo "DONE course {$course->id}: " . (new moodle_url('/course/view.php', ['id' => $course->id]))->out(false) . "\n";
 }
+
+// ?do=rmpdf&id=N (sesskey): remove the course PDF and its section from course N (reviewer course only).
+if ($do === 'rmpdf') {
+    require_sesskey();
+    require_once($CFG->dirroot . '/course/lib.php');
+    $course = get_course($id);
+    if (stripos($course->fullname, 'CTEC Reviewer') === false) { echo "Only for the CTEC Reviewer course.\n"; die; }
+    $modinfo = get_fast_modinfo($course);
+    foreach ($modinfo->get_cms() as $cm) {
+        if ($cm->modname === 'resource') {
+            $secnum = $cm->sectionnum; $secname = get_section_name($course, $cm->get_section_info());
+            course_delete_module($cm->id);
+            echo "removed '{$cm->name}'\n";
+            $sec = $DB->get_record('course_sections', ['course' => $id, 'section' => $secnum]);
+            if ($sec && trim((string) $sec->sequence) === '' && stripos($secname, 'PDF') !== false) { course_delete_section(get_course($id), $secnum, true); echo "removed empty section '$secname'\n"; }
+        }
+    }
+    rebuild_course_cache($id, true);
+}
+
+// ?do=fixq&id=N (POST, sesskey; file fixes = JSON from moodle/rev/fixes.py): update the reviewer course's exam questions.
+if ($do === 'fixq') {
+    require_sesskey();
+    require_once($CFG->libdir . '/questionlib.php');
+    $ctx = context_course::instance($id);
+    $fixes = json_decode(file_get_contents($_FILES['fixes']['tmp_name']), true);
+    $p = function ($t) { return '<p>' . htmlspecialchars($t, ENT_QUOTES, 'UTF-8') . "</p>\n"; };
+    foreach ($fixes as $f) {
+        $cat = $DB->get_record_select('question_categories', 'contextid = ? AND ' . $DB->sql_like('name', '?'), [$ctx->id, 'Federal Tax Law 2026 - Lesson ' . $f['lesson'] . ':%']);
+        $q = $cat ? $DB->get_record_select('question', 'category = ? AND ' . $DB->sql_like('name', '?'), [$cat->id, 'L' . $f['lesson'] . ' Q' . $f['n'] . ':%']) : null;
+        if (!$q) { echo "NOT FOUND L{$f['lesson']} Q{$f['n']}\n"; continue; }
+        $DB->update_record('question', (object) ['id' => $q->id, 'questiontext' => $p($f['question']), 'generalfeedback' => $p($f['explanation']),
+            'name' => 'L' . $f['lesson'] . ' Q' . $f['n'] . ': ' . core_text::substr($f['question'], 0, 80), 'timemodified' => time()]);
+        $answers = array_values($DB->get_records('question_answers', ['question' => $q->id], 'id'));
+        foreach ($answers as $i => $a) {
+            if (!isset($f['answers'][$i])) { continue; }
+            $DB->update_record('question_answers', (object) ['id' => $a->id, 'answer' => $p($f['answers'][$i]), 'fraction' => $f['correct'][$i] ? 1.0 : 0.0]);
+        }
+        if (method_exists('question_bank', 'notify_question_edited')) { question_bank::notify_question_edited($q->id); }
+        echo "updated L{$f['lesson']} Q{$f['n']} (question {$q->id}, " . count($answers) . " answers)\n";
+    }
+}
+
+// ?do=reviewer&id=N (POST username, password, firstname, lastname, email; sesskey): create (or update the password of)
+// the CTEC reviewer's account and enrol it as a student in course N only.
+if ($do === 'reviewer') {
+    require_sesskey();
+    require_once($CFG->dirroot . '/user/lib.php');
+    require_once($CFG->dirroot . '/enrol/manual/lib.php');
+    $course = get_course($id);
+    if (stripos($course->fullname, 'CTEC Reviewer') === false) { echo "Only for the CTEC Reviewer course.\n"; die; }
+    $username = core_text::strtolower(required_param('username', PARAM_USERNAME));
+    $password = required_param('password', PARAM_RAW);
+    $u = $DB->get_record('user', ['username' => $username, 'mnethostid' => $CFG->mnet_localhost_id, 'deleted' => 0]);
+    if ($u) {
+        update_internal_user_password($u, $password);
+        echo "account '$username' already existed (user {$u->id}); password set\n";
+    } else {
+        $new = (object) ['username' => $username, 'password' => $password, 'firstname' => required_param('firstname', PARAM_TEXT),
+            'lastname' => required_param('lastname', PARAM_TEXT), 'email' => required_param('email', PARAM_EMAIL), 'auth' => 'manual',
+            'confirmed' => 1, 'mnethostid' => $CFG->mnet_localhost_id, 'lang' => $CFG->lang, 'timezone' => '99'];
+        $uid = user_create_user($new, true, false);
+        $u = $DB->get_record('user', ['id' => $uid]);
+        echo "account '$username' created (user {$u->id})\n";
+    }
+    set_user_preference('auth_forcepasswordchange', 0, $u);
+    $inst = $DB->get_record('enrol', ['courseid' => $id, 'enrol' => 'manual'], '*', MUST_EXIST);
+    $role = $DB->get_field('role', 'id', ['shortname' => 'student']);
+    enrol_get_plugin('manual')->enrol_user($inst, $u->id, $role, time(), 0);
+    $courses = enrol_get_users_courses($u->id, true, 'id, fullname');
+    echo "enrolled as student; enrolled courses: " . implode(' | ', array_map(function ($c) { return "{$c->id} {$c->fullname}"; }, $courses)) . "\n";
+    echo "login check: " . (authenticate_user_login($username, $password) ? 'password works' : 'PASSWORD FAILED') . "\n";
+}
