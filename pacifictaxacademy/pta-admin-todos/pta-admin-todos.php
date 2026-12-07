@@ -2,7 +2,7 @@
 /**
  * Plugin Name: PTA To-dos
  * Description: Project checklists for site admins, split into Michael and Melissa. Shown at the top of the Dashboard, under the "To-dos" menu, and as an installable phone app at /todo-app/.
- * Version: 1.1.1
+ * Version: 1.2.0
  * Author: Pacific Tax Academy
  * Requires PHP: 7.4
  */
@@ -11,7 +11,7 @@ defined('ABSPATH') || exit;
 
 final class PTA_Admin_Todos {
 
-    const VERSION = '1.1.1';
+    const VERSION = '1.2.0';
     const APP_PATH = '/todo-app';
     const OPTION = 'pta_admin_todos';
     const CAP = 'manage_options';
@@ -33,6 +33,11 @@ final class PTA_Admin_Todos {
         add_action('init', [__CLASS__, 'app_routes'], 20);
         add_filter('auth_cookie_expiration', [__CLASS__, 'app_cookie_life'], 20, 3);
         add_action('login_footer', [__CLASS__, 'login_remember']);
+        // The Dashboard shows only the to-do list.
+        add_action('wp_dashboard_setup', [__CLASS__, 'clear_dashboard'], PHP_INT_MAX);
+        add_action('admin_head-index.php', [__CLASS__, 'dashboard_css']);
+        add_filter('screen_options_show_screen', [__CLASS__, 'no_dashboard_screen_options'], 10, 2);
+        remove_action('welcome_panel', 'wp_welcome_panel');
     }
 
     /* ---------------- storage ---------------- */
@@ -54,15 +59,16 @@ final class PTA_Admin_Todos {
             'Bring the Articles of Organization filed with the California Secretary of State',
             'Bring the LLC Operating Agreement',
             'Bring the Statement of Information (Form LLC-12)',
-            'Bring the San Diego Business Tax Certificate, if issued',
             'Bring proof of the business address (630 1st Ave #100)',
             'Bring the opening deposit',
             'Decide who will sign on the account',
             'Ask about monthly fees, minimum balance and online banking',
             'Set up online banking and order the debit card',
-            'Connect the new account to Stripe for payouts',
         ]);
-        $add_project('melissa', 'CTEC provider application', [
+        $add_project('melissa', 'General', [
+            'Mail the CTEC provider application (once Michael has it put together)',
+        ]);
+        $add_project('michael', 'CTEC provider application', [
             'Read CTEC policy CP02 (Curriculum Provider Application)',
             'Confirm the physical business address for the application',
             'Confirm the student phone and email (respond within 2 business days)',
@@ -74,13 +80,13 @@ final class PTA_Admin_Todos {
             'Prepare the sample certificate with all required fields and the 50-minute-hour statement',
             'Prepare the CP36 notice for 60-hour completers',
             'Set up 4-year record keeping (grades, start and completion dates)',
-            'Submit the application and pay the provider fee',
+            'Give the finished application and provider fee to Melissa to mail',
             'Enter the CTEC course number in Settings → PTA Student Area → Certificates once approved',
             'Apply separately to become an IRS-approved CE provider',
         ]);
-        foreach (array_keys(self::people()) as $owner) {
-            $add_project($owner, 'General', []);
-        }
+        $add_project('michael', 'General', [
+            'Connect the new bank account to Stripe for payouts',
+        ]);
         return $data;
     }
 
@@ -326,6 +332,20 @@ final class PTA_Admin_Todos {
         echo '<div class="pta-todos-wrap pta-todos-on-dashboard">';
         self::app();
         echo '</div>';
+    }
+
+    public static function clear_dashboard(): void {
+        global $wp_meta_boxes;
+        $wp_meta_boxes['dashboard'] = [];
+    }
+
+    public static function dashboard_css(): void {
+        // Fallback for widgets that are added after wp_dashboard_setup.
+        echo '<style>#dashboard-widgets-wrap,#welcome-panel,.index-php #screen-meta-links,.index-php #screen-meta,.index-php #wpbody-content > .wrap > h1{display:none!important}</style>';
+    }
+
+    public static function no_dashboard_screen_options($show, $screen) {
+        return ($screen && $screen->id === 'dashboard') ? false : $show;
     }
 
     public static function page(): void {
