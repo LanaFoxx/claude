@@ -54,13 +54,13 @@ function glec_mega_config() {
 		[
 			'id' => 'steps', 'label' => 'How to get licensed', 'url' => $h . 'how-to-get-licensed/',
 			'cards' => [
-				[ 'title' => 'Check which license fits', 'meta' => 'Restricted or Non-Restricted', 'num' => '01', 'icon' => 'clip', 'url' => $h . 'how-to-get-licensed/' ],
-				[ 'title' => 'Take the Design Classes', 'meta' => 'Then apply to the Board in GOALS', 'num' => '02', 'icon' => 'play', 'url' => $h . 'how-to-get-licensed/' ],
-				[ 'title' => 'Prep for the exam and pass', 'meta' => 'Tab your books, schedule PSI', 'num' => '03', 'icon' => 'award', 'url' => $h . 'how-to-get-licensed/' ],
+				[ 'title' => 'Check which license fits', 'meta' => 'Restricted or Non-Restricted', 'badge' => '01', 'img' => 'thumb-workshop', 'url' => $h . 'how-to-get-licensed/?step=1' ],
+				[ 'title' => 'Take the Design Classes', 'meta' => 'Then apply to the Board in GOALS', 'badge' => '02', 'img' => 'thumb-study', 'url' => $h . 'how-to-get-licensed/?step=3' ],
+				[ 'title' => 'Prep for the exam and pass', 'meta' => 'Tab your books, schedule PSI', 'badge' => '03', 'img' => 'thumb-exam', 'url' => $h . 'how-to-get-licensed/?step=8' ],
 			],
 			'links' => [
 				[ 'label' => 'See the step-by-step process', 'url' => $h . 'how-to-get-licensed/' ],
-				[ 'label' => 'Board application and meeting dates', 'url' => $h . 'board-application/' ],
+				[ 'label' => 'Board Application Process', 'url' => $h . 'board-application/' ],
 				[ 'label' => 'Ask us a question', 'url' => $h . 'contact/' ],
 			],
 		],
@@ -69,7 +69,7 @@ function glec_mega_config() {
 			'cards' => [
 				[ 'title' => 'Garrison Michael', 'meta' => 'Owner and instructor since 2006', 'img' => 'thumb-garrison', 'url' => $h . 'about/' ],
 				[ 'title' => 'Student stories', 'meta' => '82% exam pass rate', 'img' => 'thumb-classroom', 'url' => $h . 'testimonials/' ],
-				[ 'title' => 'Years in business', 'meta' => 'Founded 2006 · 5,400+ student members', 'num' => '20', 'icon' => 'award', 'navy' => true, 'url' => $h . 'about/' ],
+				[ 'title' => '20 years in business', 'meta' => 'Founded 2006 · 5,400+ student members', 'badge' => '20 years', 'img' => 'thumb-mentor', 'url' => $h . 'about/' ],
 			],
 			'links' => [
 				[ 'label' => 'About GLEC', 'url' => $h . 'about/' ],
@@ -77,7 +77,12 @@ function glec_mega_config() {
 				[ 'label' => 'Contact', 'url' => $h . 'contact/' ],
 			],
 		],
-		[ 'id' => 'contact', 'label' => 'Contact', 'url' => $h . 'contact/' ],
+		[ 'id' => 'contact', 'label' => 'Contact', 'url' => $h . 'contact/', 'claire' => true,
+			'links' => [
+				[ 'label' => 'Message us', 'url' => $h . 'contact/#message' ],
+				[ 'label' => 'Contact page', 'url' => $h . 'contact/' ],
+			],
+		],
 	];
 	return apply_filters( 'glec_mega_config', $cfg );
 }
@@ -92,6 +97,7 @@ function glec_mega_icon( $name, $size = 24 ) {
 		'right' => '<path d="m9 18 6-6-6-6"/>',
 		'left'  => '<path d="m15 18-6-6 6-6"/>',
 		'down'  => '<path d="m6 9 6 6 6-6"/>',
+		'phone' => '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
 	];
 	return sprintf( '<svg width="%1$d" height="%1$d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%2$s</svg>', $size, $p[ $name ] ?? '' );
 }
@@ -103,7 +109,8 @@ function glec_mega_card( $c, $variant = 'card' ) {
 		$media = '<span class="gm-card__media gm-card__media--num' . ( ! empty( $c['navy'] ) ? ' gm-card__media--navy' : '' ) . '"><b>' . esc_html( $c['num'] ) . '</b>' . glec_mega_icon( $c['icon'] ?? 'arrow', 30 ) . '</span>';
 	} else {
 		$src   = glec_media_url( $c['img'] ?? '' );
-		$media = '<span class="gm-card__media">' . ( $src ? '<img src="' . esc_url( $src ) . '" alt="" loading="lazy" decoding="async" width="720" height="450">' : '' ) . '</span>';
+		$badge = ! empty( $c['badge'] ) ? '<span class="gm-card__badge">' . esc_html( $c['badge'] ) . '</span>' : '';
+		$media = '<span class="gm-card__media">' . ( $src ? '<img src="' . esc_url( $src ) . '" alt="" loading="lazy" decoding="async" width="720" height="450">' : '' ) . $badge . '</span>';
 	}
 	return '<li><a class="gm-card gm-card--' . esc_attr( $variant ) . '" href="' . esc_url( $c['url'] ) . '">' . $media
 		. '<span class="gm-card__body"><span class="gm-card__title">' . esc_html( $c['title'] ) . '</span>'
@@ -120,12 +127,34 @@ function glec_mega_links( $links ) {
 	return $out;
 }
 
+/* Claire contact card (Contact hover panel, MarkUp #81). */
+function glec_claire_card() {
+	$phone = get_option( 'glec_phone', '(470) 264-5134' );
+	$tel   = 'tel:+1' . preg_replace( '/\D/', '', $phone );
+	$img   = glec_media_url( 'claire' );
+	$logo  = get_stylesheet_directory_uri() . '/assets/img/prempt-logo.png';
+	return '<div class="gm-claire">'
+		. ( $img ? '<img class="gm-claire__img" src="' . esc_url( $img ) . '" alt="" width="160" height="160" loading="lazy">' : '' )
+		. '<div class="gm-claire__body"><p class="gm-claire__t">Questions? Call Claire</p><p class="gm-claire__role">GLEC Office Assistant · available 24/7</p>'
+		. '<a class="gm-claire__phone" href="' . esc_attr( $tel ) . '">' . glec_mega_icon( 'phone', 22 ) . esc_html( $phone ) . '</a>'
+		. '<a class="gm-claire__mail" href="mailto:Info@GeorgiaLicenseExam.com">Info@GeorgiaLicenseExam.com</a>'
+		. '<a class="g-poweredby gm-claire__pp" href="https://prempt.ai" target="_blank" rel="noopener"><span>Powered by</span><img src="' . esc_url( $logo ) . '" alt="Prempt" width="104" height="24"><span class="screen-reader-text"> (opens in a new tab)</span></a>'
+		. '</div></div>';
+}
+
 /* Desktop: [glec_mega_nav] */
 add_shortcode( 'glec_mega_nav', function () {
 	$cfg   = glec_mega_config();
 	$bar   = '';
 	$panes = '';
 	foreach ( $cfg as $item ) {
+		if ( ! empty( $item['claire'] ) ) {
+			$id     = 'gm-' . sanitize_key( $item['id'] );
+			$bar   .= '<li><a class="gm__top gm__trigger" href="' . esc_url( $item['url'] ) . '" aria-expanded="false" aria-controls="' . esc_attr( $id ) . '" data-gm="' . esc_attr( $id ) . '">' . esc_html( $item['label'] ) . '</a></li>';
+			$panes .= '<section class="gm__pane gm__pane--claire" id="' . esc_attr( $id ) . '" aria-label="' . esc_attr( $item['label'] ) . '" hidden>' . glec_claire_card()
+				. '<div class="gm__side"><ul class="gm__links">' . glec_mega_links( $item['links'] ?? [] ) . '</ul></div></section>';
+			continue;
+		}
 		if ( empty( $item['cards'] ) ) {
 			$bar .= '<li><a class="gm__top" href="' . esc_url( $item['url'] ) . '">' . esc_html( $item['label'] ) . '</a></li>';
 			continue;

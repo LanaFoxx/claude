@@ -123,3 +123,21 @@ body .woocommerce-message .button:hover{background:var(--g-mist)!important;color
 .glec-agree p{font-size:16px!important;color:var(--g-ink)!important;margin:0 0 8px!important}
 .glec-agree ul{margin:0;padding-left:20px;display:flex;flex-wrap:wrap;gap:6px 32px}
 .glec-agree a{color:var(--g-blue);font-weight:600;font-size:16px}
+/* MarkUp #86: Prempt offer on order confirmation */
+.glec-prempt{margin:32px 0 40px;padding:28px 32px;border-radius:16px;background:#FBF7F2;border:1px solid #EADBC8}
+.glec-prempt__head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.glec-prempt__head img{height:30px;width:auto;display:block}
+.glec-prempt__deal{font:700 14px/1 Inter,sans-serif;color:#7A4A22;background:#F3E3D1;border-radius:999px;padding:8px 14px}
+.glec-prempt h2{font:600 26px/1.25 "Inter Tight",sans-serif!important;color:var(--g-navy)!important;margin:0 0 14px!important;max-width:640px}
+.glec-prempt__list{list-style:none;margin:0 0 16px!important;padding:0!important;display:grid;gap:10px}
+.glec-prempt__list li{display:flex;align-items:flex-start;gap:10px;font-size:17px;color:var(--g-ink);margin:0}
+.glec-prempt__list svg{flex:none;color:#1F7A4D;margin-top:2px}
+.glec-prempt__offer{font-size:17px!important;color:var(--g-ink)!important;margin:0 0 20px!important}
+.glec-prempt__code{font-family:ui-monospace,Menlo,monospace;background:#fff;border:1px dashed #B98454;border-radius:6px;padding:2px 8px}
+.glec-prempt__btns{display:flex;gap:12px;flex-wrap:wrap}
+.glec-prempt__btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:10px;background:var(--g-navy);color:#fff!important;font:600 17px/1 Inter,sans-serif;text-decoration:none!important;border:1.5px solid var(--g-navy)}
+.glec-prempt__btn:hover{background:#13395A}
+.glec-prempt__btn--sec{background:#fff;color:var(--g-navy)!important}
+.glec-prempt__btn--sec:hover{background:var(--g-mist)}
+.glec-prempt__btn:focus-visible{outline:2px solid var(--g-blue);outline-offset:3px}
+@media (max-width:600px){.glec-prempt{padding:22px 20px}.glec-prempt h2{font-size:22px!important}.glec-prempt__btn{width:100%}}

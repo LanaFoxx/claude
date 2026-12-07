@@ -71,3 +71,19 @@
 .gm-card__media--navy svg{color:#fff!important}
 .gm-card:hover .gm-card__media--navy{background-color:#0E3352!important}
 .gm-card--row .gm-card__media--navy b{color:var(--g-hi)}
+/* MarkUp #76/#77: step and years badges on images */
+.gm-card__badge{position:absolute;left:12px;top:12px;background:var(--g-navy);color:#fff;font:700 15px/1 "Inter Tight",sans-serif;padding:7px 10px;border-radius:8px;letter-spacing:-.01em}
+.gm-card--row .gm-card__badge{left:6px;top:6px;font-size:12px;padding:4px 6px;border-radius:6px}
+/* MarkUp #81: Claire contact card */
+.gm__pane--claire{grid-template-columns:minmax(0,1fr) 300px}
+.gm-claire{display:flex;align-items:center;gap:28px;max-width:640px;padding:24px 28px;border:1px solid var(--g-line);border-radius:16px;background:#fff;box-shadow:0 12px 32px rgba(11,42,66,.08)}
+.gm-claire__img{width:140px;height:140px;border-radius:50%;object-fit:cover;flex:none}
+.gm-claire__body{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.gm-claire__t{margin:0;font:600 24px/1.2 "Inter Tight",sans-serif;color:var(--g-navy)}
+.gm-claire__role{margin:0 0 8px;font-size:15px;color:var(--g-slate)}
+.gm-claire__phone{display:inline-flex;align-items:center;gap:10px;font:700 26px/1.2 "Inter Tight",sans-serif;color:var(--g-orange-h,#C2410C);text-decoration:none}
+.gm-claire__phone:hover{text-decoration:underline;text-underline-offset:4px}
+.gm-claire__mail{font-size:16px;color:var(--g-blue);font-weight:600;text-decoration:none;margin-top:2px}
+.gm-claire__mail:hover{text-decoration:underline}
+.gm-claire__pp{margin-top:10px;padding-top:10px;min-height:32px}
+.gm-claire .gm-claire__img{border-radius:50%!important;width:140px!important;height:140px!important;object-fit:cover}

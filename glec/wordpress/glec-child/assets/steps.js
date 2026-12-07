@@ -33,7 +33,7 @@
       '<aside class="gw__rail" aria-label="Steps"><p class="gw__railtitle">Your path to a license</p><ol class="gw__list"></ol>' +
         '<button type="button" class="gw__reset">Start over</button></aside>' +
       '<div class="gw__main">' +
-        '<div class="gw__progress"><span class="gw__count" aria-live="polite"></span>' +
+        '<div class="gw__progress"><span class="gw__count" aria-live="polite"></span><span id="gw-live" class="screen-reader-text" aria-live="polite"></span>' +
           '<div class="gw__bar" role="progressbar" aria-label="Progress through the steps" aria-valuemin="0" aria-valuemax="' + N + '"><span></span></div></div>' +
         '<div class="gw__card" tabindex="-1"></div>' +
       '</div>' +
@@ -75,23 +75,34 @@
         '<button type="button" class="gw__choice' + (st === 'need' ? ' is-on' : '') + '" aria-pressed="' + (st === 'need') + '" data-ans="need"><b>' + (s.needlabel || 'I do not have this') + '</b><span>Show me what to do</span></button></div>';
       if (st === 'need') { h += needPanel(s, false); if (s.need2) h += need2Panel(s.need2); }
     }
-    if (k > 0) h += '<button type="button" class="gw__back" data-act="prev">' + ICON.back + 'Back to step ' + k + '</button>';
+    /* MarkUp #74: Back and Skip on one row. Skip on step 1 lights up only after a choice. */
+    var foot = k > 0 ? '<button type="button" class="gw__back" data-act="prev">' + ICON.back + 'Back to step ' + k + '</button>' : '<span></span>';
+    if (!isSkipped(s)) {
+      var skipOn = s.type !== 'choose' || !!state.license || st === 'need';
+      foot += '<button type="button" class="gw__skip" data-act="next"' + (skipOn ? '' : ' disabled aria-disabled="true" title="Choose a license above first"') + '>Skip. Continue to ' + (k + 1 < N ? 'step ' + (k + 2) : 'my summary') + ICON.arrow + '</button>';
+    }
+    h += '<div class="gw__foot">' + foot + '</div>';
     card.innerHTML = h;
     renderRail();
     if (focus) { var t = card.querySelector('.gw__title'); t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: false }); }
   }
+  function cartBtn(n) {
+    if (!n.pid) return '';
+    var inCart = state.cart && state.cart[n.pid];
+    return inCart ? '<a class="gw__btn gw__btn--primary gw__added" href="/cart/">Added. View cart' + ICON.arrow + '</a>'
+                  : '<a class="gw__btn gw__btn--primary gw__atc" href="/cart/?add-to-cart=' + n.pid + '" data-pid="' + n.pid + '">Add to cart</a>';
+  }
   function need2Panel(n) {
     return '<div class="gw__need gw__need--second" role="region" aria-label="' + n.title + '"><div class="gw__titlerow"><p class="gw__needt">' + n.title + '</p><span class="gw__code">' + n.code + '</span></div><p>' + n.text + '</p>' +
-      (n.price ? '<p class="gw__price">' + n.price + '</p>' : '') + '<div class="gw__links">' + link(n.url, n.cta, false, 'gw__btn gw__btn--primary') + '</div></div>';
+      (n.price ? '<p class="gw__price">' + n.price + '</p>' : '') + '<div class="gw__links">' + cartBtn(n) + link(n.url, n.cta, false, 'gw__btn ' + (n.pid ? 'gw__btn--sec' : 'gw__btn--primary')) + '</div></div>';
   }
   function needPanel(s, isChoose) {
     var n = s.need;
     return '<div class="gw__need" role="region" aria-label="What to do"><p class="gw__needt">Here is what to do</p><p>' + n.text + '</p>' +
       (n.price ? '<p class="gw__price">' + n.price + '</p>' : '') +
       (n.compare ? '<div class="gw__cmpwrap"><table class="gw__cmp"><caption class="screen-reader-text">Restricted versus Non-Restricted License</caption><thead><tr><th scope="col"><span class="screen-reader-text">Requirement</span></th><th scope="col">Restricted (Class 1)</th><th scope="col">Non-Restricted (Class 2)</th></tr></thead><tbody>' + n.compare.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th><td data-label="Restricted (Class 1)">' + r[1] + '</td><td data-label="Non-Restricted (Class 2)">' + r[2] + '</td></tr>'; }).join('') + '</tbody></table></div>' : '') +
-      '<div class="gw__links">' + link(n.url, n.cta, n.ext, 'gw__btn gw__btn--primary' + (n.url === '#chart' ? ' gw__tochart' : '')) + (n.cta2 ? link(n.url2, n.cta2, n.ext2, 'gw__btn gw__btn--sec') : '') + '</div>' +
-      (isChoose ? '<p class="gw__hint">When you have decided, choose your license above to continue.</p>'
-                : '<button type="button" class="gw__btn gw__btn--ghost" data-act="next">Skip. Continue to ' + (state.i + 1 < N ? 'step ' + (state.i + 2) : 'my summary') + ICON.arrow + '</button>') + '</div>';
+      '<div class="gw__links">' + cartBtn(n) + link(n.url, n.cta, n.ext, 'gw__btn ' + (n.pid ? 'gw__btn--sec' : 'gw__btn--primary') + (n.url === '#chart' ? ' gw__tochart' : '')) + (n.cta2 ? link(n.url2, n.cta2, n.ext2, 'gw__btn gw__btn--sec') : '') + '</div>' +
+      (isChoose ? '<p class="gw__hint">When you have decided, choose your license above to continue.</p>' : '') + '</div>';
   }
   function renderSummary(focus) {
     count.textContent = 'All ' + N + ' steps';
@@ -118,6 +129,18 @@
     if (!b || !root.contains(b)) return;
     if (b.classList.contains('gw__tochart')) { var c = document.getElementById('chart'); if (c) { e.preventDefault(); c.scrollIntoView({ behavior: 'smooth' }); var t = c.querySelector('h2,.gc'); if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); } } return; }
     if (b.dataset.go) { go(+b.dataset.go); return; }
+    if (b.classList.contains('gw__atc') && window.fetch) {
+      e.preventDefault(); var pid = b.dataset.pid; b.textContent = 'Adding…'; b.setAttribute('aria-busy', 'true');
+      var fd = new FormData(); fd.append('product_id', pid); fd.append('quantity', '1');
+      fetch('/?wc-ajax=add_to_cart', { method: 'POST', body: fd, credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (j) {
+        if (!j || j.error) { location.href = b.href; return; }
+        state.cart = state.cart || {}; state.cart[pid] = 1; save(); renderStep(false);
+        var a = card.querySelector('.gw__added'); if (a) a.focus();
+        if (window.jQuery) { window.jQuery(document.body).trigger('added_to_cart', [j.fragments, j.cart_hash]); }
+        var live = document.getElementById('gw-live'); if (live) live.textContent = 'Added to cart.';
+      }).catch(function () { location.href = b.href; });
+      return;
+    }
     if (b.dataset.license) {
       var s = steps[state.i];
       if (b.dataset.license === 'unsure') { state.ans[s.id] = 'need'; state.license = null; save(); renderStep(false); var p = card.querySelector('.gw__need'); if (p) p.scrollIntoView({ block: 'nearest' }); return; }

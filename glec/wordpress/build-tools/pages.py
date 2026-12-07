@@ -13,7 +13,7 @@ CLS = {
     'C':    dict(code='HLG-DD-C-OL', name='Commercial Design Class', url=U('/license-classes/commercial-design/'), pid=539),
     'OL':   dict(code='CA-OL', name='Exam Prep Review Class', url=U('/license-classes/exam-prep-review/'), pid=540),
     'TABS': dict(code='CA-TABs', name='Permanent Reference TABs', url=U('/license-classes/reference-tabs/'), pid=541),
-    'SOS':  dict(code='SOS-APP', name='Application Overview videos', url=U('/license-classes/application-overview/'), pid=542),
+    'SOS':  dict(code='SOS-APP', name='Application Overview Videos', url=U('/license-classes/application-overview/'), pid=542),
 }
 I['book'] = '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>'
 I['cal'] = '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'
@@ -26,8 +26,8 @@ def hero(eyebrow, h1, lead, crumbs=None, extra=None):
     if crumbs:
         kids.append(HTML('<nav class="g-crumbs" aria-label="Breadcrumb"><ol>%s</ol></nav>' % ''.join(
             ('<li><a href="%s">%s</a></li>' % (u, t)) if u else ('<li aria-current="page">%s</li>' % t) for t, u in crumbs)))
-    kids += [H(eyebrow, 'div', 'eyebrow', 'line', 'g-eyebrow g-eyebrow-light'),
-             H(h1, 'h1', None, 'white', 'g-ph1', size=56, size_m=36)]
+    if eyebrow: kids.append(H(eyebrow, 'div', 'eyebrow', 'line', 'g-eyebrow g-eyebrow-light'))
+    kids += [H(h1, 'h1', None, 'white', 'g-ph1', size=56, size_m=36)]
     if lead: kids.append(TX('<p>%s</p>' % lead, 'lead', 'line', 'g-plead'))
     if extra: kids += extra
     return C([C(kids, 'g-phero__in', gap=16, gap_m=12)], 'g-phero g-tex-navy g-on-navy', boxed=True, bg='navy',
@@ -64,8 +64,11 @@ def class_page(k, lead, facts_rows, body, price_note, includes, links, nextstep)
     page.append(section([C([C(body, 'g-main', gap=40, gap_m=32), C([buybox(k, price_note, includes, links)], 'g-aside')],
                            'g-twocol', gap=64, gap_t=40, gap_m=32)]))
     t, u, txt = nextstep
-    page.append(section([C([H('Next step', 'div', 'eyebrow', 'blue', 'g-eyebrow'), H(t, 'h2', 'h2', 'navy', size=32, size_m=26),
-                            TX('<p>%s</p>' % txt, 'body', 'slate'), BTN('Continue', u, 'g-btn')], 'g-next', gap=14)], bg='mist', pad=(72, 64, 80, 64)))
+    if t:
+        kids = [H('Next step', 'div', 'eyebrow', 'blue', 'g-eyebrow'), H(t, 'h2', 'h2', 'navy', size=32, size_m=26), TX('<p>%s</p>' % txt, 'body', 'slate'), BTN('Continue', u, 'g-btn')]
+    else:
+        kids = [H(txt, 'h2', 'h2', 'navy', size=28, size_m=24), BTN('Continue', u, 'g-btn')]
+    page.append(section([C(kids, 'g-next', gap=14)], bg='mist', pad=(72, 64, 80, 64)))
     return page
 
 ACCESS = 'Available on demand, 24/7, as many times as you like: up to one year after the date you buy the class, or until you pass your exam, whichever comes first. Access can be extended if needed for a fair fee, based on how long it has been since you bought it.'
@@ -76,19 +79,18 @@ pages = {}
 pages['residential-design'] = ('Residential Design Class', class_page('R',
     'Also known as the Residential Heat Loss/Gain &amp; Duct Design Class. Required for every Conditioned Air license.',
     [('award', 'Required for', 'Restricted (Class 1) and Non-Restricted (Class 2)'), ('clock', 'About 16 hours', 'of video, plus time to highlight and calculate'), ('cal', 'Up to 1 year', 'of access, or until you pass')],
-    [C([h2('Why you should buy this class'), prose('<p>A Board rule from 2005 requires you to submit this Residential Design Class Certificate of Completion with your Conditioned Air license application. The License Board will not process your application without it.</p><p>The certificate is required to apply for the Restricted (Class 1) license or the Non-Restricted (Class 2) license.</p>')], gap=16),
-     C([h2('What it covers'), prose('<p>The Certificate of Completion requires 16 hours of class time, covering the ACCA design manuals J and D.</p>' + ul(['<b>ACCA Manual J:</b> residential heat loss/gain load calculation', '<b>ACCA Manual D:</b> residential duct design calculation']) + '<p>This class is very important for passing the exam. When people fail, it is almost always in the design category, mostly Manual D (duct design).</p>')], gap=16),
+    [C([h2('Why you should buy this class'), prose('<p>A Board rule from 2005 requires you to submit this Residential Design Class Certificate of Completion with your Conditioned Air license application. The License Board will not process your application without it.</p><p>The Certificate of Completion is required to apply for the Restricted (Class 1) license or the Non-Restricted (Class 2) license.</p>')], gap=16),
+     C([h2('What it covers'), prose('<p>The Certificate of Completion requires 16 hours of class time, covering the ACCA design manuals J and D.</p>' + ul(['<b>ACCA Manual J:</b> Residential Design Heat Loss / Gain calculations', '<b>ACCA Manual D:</b> Residential Duct Design calculations']) + '<p>This class is very important for passing the exam. When people fail, it is almost always in the design category, mostly Manual D (duct design).</p>')], gap=16),
      C([h2('How the class works'), prose(ul([
-         'I do not give the answers, I give you the solutions. The videos show every step I take to solve the equations.',
-         'A GLEC Residential Design Study Guide is included, with exam-type questions from each design book and full solutions, so you can follow how each equation is solved.',
+         'The Videos show dynamically all the Steps I take to solve the equations. I do not give the answers, I give you the solutions.',
+         'GLEC will ship to you the Residential Design Study Guide, which is a 3-ring binder, with exam type questions using the Manual J and D Reference Books, with answer sheets showing you how to calculate and solve the equations.',
          'Class length is about 16 hours of video. Add 4 to 6 hours online to highlight the books, and about 8 to 12 more hours for the calculations.',
          'Print your Certificate of Completion online after watching all the videos. Print 3 copies and save one as a PDF for your application.',
          'This class has been online since April 2018. We have sold 1,740 online classes through October 2026, with an exam pass rate of about 82%.']))], gap=16),
      C([h2('Before you apply'), prose(ul([
-         'EPA-608 technician certification, Type 2 or higher, is required in your application package. <a href="%s">See technician certifications</a>.' % U('/technician-certifications/'),
-         'You are responsible for buying the required Reference Books for the classes you purchase. <a href="%s" target="_blank" rel="noopener">Order the Reference Books</a>.' % BOOKS,
+         'EPA-608 technician certification, Type 2 or higher, is required in your application package. There is a rumor that Non-Restricted students will be required to attain the Universal type Certificate. <a href="%s">See technician certifications</a>.' % U('/technician-certifications/'),
+         'You are responsible for buying the required Reference Books for the classes you purchase. GLEC does NOT provide any Reference Books whatsoever. We strongly suggest buying them from The General Book store. <a href="%s" target="_blank" rel="noopener">Order the Reference Books</a>.' % BOOKS,
          'This Certificate of Completion can also be used for NATE CEHs. Submit a copy to NATE at your renewal.']))], gap=16),
-     HTML('<details class="g-more"><summary>See More <span aria-hidden="true">+</span></summary><div class="g-more__body"><p>This class is also known as &ldquo;The Residential Heat Loss/Gain &amp; Duct Design Class&rdquo;.</p><p>Board Rule from the year 2005 requires you to submit this Residential Design Class Certificate of Completion with your &ldquo;CA&rdquo; Conditioned Air License Application. The License Board will NOT process your Application without it!</p><p>This Certificate of Completion is required to APPLY for the Restricted (Class 1) License or the Non-Restricted (Class 2) License applicants.</p><p>Certificate of Completion requires 16 hours of class time, covering ACCA Design Manuals J and D.</p><ul><li>ACCA Manual J = Residential Heat Loss/Gain Load Calculation</li><li>ACCA Manual D = Residential Duct Design Calculation</li></ul><p>EPA-608 Technician Certification of Type 2 or Higher is Required to be in your Application submittal package. If you need to get this, go to <a href="/technician-certifications/">Technician Certifications</a>.</p><p>A GLEC Residential Design Study Guide is included with Exam type questions from each design book, with solutions (not just the answers) so you can follow in solving the equation or solution.</p><p>You are responsible for Purchasing all the required Reference Books for the classes you purchased. Go to Quick Links to find the Reference Book list, and to also Purchase Order the Books.</p><p>This Residential Design class is very important in passing the Exam to get your License. When people fail, it is almost always in the &ldquo;Design&rdquo; category, mostly Manual D (Duct Design).</p><p>Note: this Certificate of Completion can be used for NATE CEH&rsquo;s. You would have to submit a copy of your Certificate of Completion to NATE at your Renewal.</p><p>Class length is about 16 hours of Videos, add 4&ndash;6 hours Online to Highlight the Books. Add about 8&ndash;12 more hours for doing the calculations.</p><p>You would Print your Certificate of Completion Online, after watching all the videos. Print 3 copies and one as a PDF for your Application.</p><h3>More Class Details</h3><ol><li>Available On-Demand 24/7 As many times, through your Exam, up to one year after your date of purchase of the class, or until you pass your Exam, whichever comes first. Can be extended if needed, for a fair fee, based on length of time from purchase date.</li><li>I do not give the answers, I give you the SOLUTIONS. The Videos show every little step I take to solve the equations.</li><li>This class has been Online since April 2018.</li><li>We have sold 1740 Online classes through October 2026.</li><li>Exam passing rate has been more successful, about 82%.</li></ol></div></details>'),
      callout('Access', '<p>%s</p>' % ACCESS)],
     'Restricted and Non-Restricted',
     ['Residential Design Study Guide', 'SOS-APP application videos, free', 'Certificate of Completion'],
@@ -105,24 +107,23 @@ pages['commercial-design'] = ('Commercial Design Class', class_page('C',
          'You are responsible for buying the required Reference Books for the classes you purchase. <a href="%s" target="_blank" rel="noopener">Order the Reference Books</a>.' % BOOKS,
          'Print your Certificate of Completion online after watching all the videos. Print 3 copies and save one as a PDF for your application.',
          'This class can be used for your NATE CEHs. Submit a copy of your certificate to NATE at your renewal.']))], gap=16),
-     HTML('<details class="g-more"><summary>See More <span aria-hidden="true">+</span></summary><div class="g-more__body"><p>This class is also known as &ldquo;The Commercial Heat Loss/Gain &amp; Duct Design Class&rdquo;.</p><p>Board Rule from the year 2005 requires you to submit this Commercial Design Class Certificate of Completion with your &ldquo;CA&rdquo; Conditioned Air License Application. The License Board will NOT process your Application without it!</p><p>This Certificate of Completion is required to APPLY for the Non-Restricted (Class 2) License applicants only.</p><p>Certificate of Completion requires 8 hours of class time, covering the Carrier System Design Manuals 1, 2, 3. These Books are to cover the Commercial Heat Loss/Gain &amp; Duct Design calculations.</p><p>You are responsible for Purchasing all the required Reference Books for the classes you purchased. Go to Quick Links to find the Reference Book list, and to also Purchase Order the Books.</p><p>You would Print your Certificate of Completion Online, after watching all the videos. Print 3 copies and one as a PDF for your Application.</p><p>NATE: This class could be used for your NATE CEH&rsquo;s. You would have to submit a copy of your Certificate to NATE at your Renewal.</p><p>Available On-Demand 24/7 As many times, through your Exam, up to one year after your date of purchase of the class, or until you pass your Exam, whichever comes first. Can be extended if needed, for a fair fee, based on length of time from purchase date.</p></div></details>'),
      callout('Access', '<p>%s</p>' % ACCESS)],
     'Non-Restricted only',
     ['Carrier System Design Manuals 1, 2 and 3', 'SOS-APP application videos, free', 'Certificate of Completion'],
     [('Order the Reference Books', BOOKS), ('See the step-by-step process', U('/how-to-get-licensed/'))],
-    ('Application Overview videos', CLS['SOS']['url'], 'With your Design Classes done, the next step is the Board application. The SOS-APP videos walk you through it, and they are free with the Design Classes.')))
+    ('Application Overview Videos', CLS['SOS']['url'], 'With your Design Classes done, the next step is the Board application. The SOS-APP videos walk you through it, and they are free with the Design Classes.')))
 
 # ---------- Reference TABs ----------
 pages['reference-tabs'] = ('Permanent Reference TABs', class_page('TABS',
     'Pre-printed Permanent TABs for the Conditioned Air Reference Books. Usually bought together with the Exam Prep Review Class.',
     [('book', 'Every Reference Book', 'including Manuals D &amp; J and the Carrier books'), ('truck', 'Shipped', 'to the address on your order'), ('file', 'Placement charts', 'for each Reference Book')],
-    [C([h2('Why Permanent TABs'), prose('<p>Permanent TABs are required. A permanent tab would tear the paper page if you tried to remove it. Repositionable tabs are not acceptable.</p><p>The permanent tab set covers all the Reference Books, including the design manuals D and J and the Carrier books. They are not sold separately; only when the Board changes Reference Books do we provide them separately. You can tab the design books later, once you have all the books.</p>')], gap=16),
-     C([h2('What you get'), prose(ul(['About 14 tab sheets', 'About 317 pre-printed tabs', 'About 33 blank tabs you can write on if you need to',
-         'About 14 Excel spreadsheets listing the tabs for each Reference Book, showing the tab name, book edition or version, book page number, code number for code books, and for some a longer description']))], gap=16)],
+    [C([h2('Why Permanent TABs'), prose('<p>Permanent TABs are required. A Permanent TAB would tear the paper page if you tried to remove it. Repositionable TABs are not acceptable.</p><p>The permanent tab set covers all the Reference Books, including the design manuals D and J and the Carrier books. They are not sold separately; only when the Board changes Reference Books do we provide them separately. You can tab the design books later, once you have all the books.</p>')], gap=16),
+     C([h2('What you get'), prose(ul(['About 14 TAB sheets', 'About 317 pre-printed TABs', 'About 33 blank TABs you can write on if you need to',
+         'About 14 Excel spreadsheets listing the TABs for each Reference Book, showing the TAB name, book edition or version, book page number, code number for code books, and for some a longer description']))], gap=16)],
     'Restricted and Non-Restricted',
-    ['Tabs for every Reference Book', 'Placement charts', 'Shipped to you'],
+    ['TABs for every Reference Book', 'Placement charts', 'Shipped to you'],
     [('Exam Prep Review Class', CLS['OL']['url'])],
-    ('Exam Prep Review Class', CLS['OL']['url'], 'The tabs go hand in hand with the Exam Prep Review Class, which shows you how to tab and highlight every book.')))
+    ('Exam Prep Review Class', CLS['OL']['url'], 'The TABs go hand in hand with the Exam Prep Review Class, which shows you how to tab and highlight every book.')))
 
 # ---------- Exam Prep Review ----------
 pages['exam-prep-review'] = ('Exam Prep Review Class', class_page('OL',
@@ -132,7 +133,7 @@ pages['exam-prep-review'] = ('Exam Prep Review Class', class_page('OL',
      C([h2('Who it is for'), prose('<p>You should already have taken the Residential Design Class, which is a good portion of the exam. If you did not, because you went to a vocational tech school (where the class is not taught as exam prep) and submitted your diploma or transcripts, consider taking the <a href="%s">Residential Design Class</a> as well.</p>' % CLS['R']['url'] +
          ul(['This class covers both Restricted and Non-Restricted applicants.', 'It is required if you fail the exam twice, and highly recommended before that:']) +
          ul(['To save personal study time by knowing what to study, and how to tab and highlight your books.', 'To be better prepared and confident, reducing the fear of taking the exam.', 'To save the expense and time of re-applying and studying again to re-take the exam.'], 'g-list g-list--sub'))], gap=16),
-     C([h2('GLEC Exam Prep Study Guide'), prose('<p>When you buy this class, we ship you the complete Exam Prep Study Guide by UPS. It has 10 tabs and about 150 pages, with exam-type questions from each non-design book and full solutions, not just the answers.</p>' + ul([
+     C([h2('GLEC Exam Prep Study Guide'), prose('<p>When you buy this class, we ship you the complete Exam Prep Study Guide by UPS. It has 10 TABs and about 150 pages, with exam-type questions from each non-design book and full solutions, not just the answers.</p>' + ul([
          'Sample practice test questions and working examples for gas pipe and flue vent sizing, conduit and wire sizing, psychrometrics, and accounting principles', 'Study skills, test-taking skills and question tracking', 'The significance and importance of each Reference Book']))], gap=16),
      C([h2('The three parts of the class'),
         HTML('<div class="g-parts">'
@@ -144,23 +145,24 @@ pages['exam-prep-review'] = ('Exam Prep Review Class', class_page('OL',
     'Restricted and Non-Restricted',
     ['Printed Exam Prep Study Guide, shipped', 'Highlighting and tabbing videos', 'Working examples and online quizzes'],
     [('Permanent Reference TABs', CLS['TABS']['url']), ('Order the Reference Books', BOOKS)],
-    ('Board application and meeting dates', U('/board-application/'), 'Once you pass, check GOALS online to find your license number, and print your license from the Secretary of State website.')))
+    ('Board Application Process', U('/board-application/'), 'Once you pass, check GOALS online to find your license number, and print your license from the Secretary of State website.')))
 
 # ---------- SOS-APP ----------
-pages['application-overview'] = ('Application Overview videos', class_page('SOS',
+pages['application-overview'] = ('Application Overview Videos', class_page('SOS',
     'An online video walkthrough of the whole Conditioned Air license application, from documents to approval.',
     [('award', 'Free', 'with the Residential and Commercial Design Classes'), ('file', 'Two checklists', 'for submitting and for approval'), ('clock', 'On demand', 'watch online, at your own pace')],
     [C([h2('Why it helps'), prose('<p>The Secretary of State Professional Licensing Board requires you to submit an application for the Conditioned Air Contractor license, and to get approval from the Board, before you can sit for the Conditioned Air license exam.</p><p>This online video presentation will save you a lot of time and effort working out the details of the whole application process. Below are some of the things we have learned over the years about what to do and, perhaps more importantly, what not to do.</p>')], gap=16),
      C([h2('What it covers'), HTML(checks([
-         'The exam schedule, deadline dates and how to pay for the exam', 'All the application documents, and what is required and what is not', 'Other documents you need that are not in the application',
+         'The Application process is now all Online on the Board&rsquo;s Website. The Program for the Application is called GOALS. You can ask Claire to email you the GOALS 4-page document that gives you all the details.', 'All the application documents, and what is required and what is not', 'Other documents you need that are not in the application',
          'Each section in detail, including key words to use and some not to use', 'Which personal IDs you need and how to present them', 'Contact information for forms, books, background checks and other sources',
-         'Checklist, part 1 (application submittal): 21 items to check off', 'Checklist, part 2 (approval process): 15 items to check off', 'The sequence of the whole application process',
-         'How to check on your application status', 'Sample approval letters', 'When to pay and schedule the exam, and the preferred location']))], gap=16),
-     callout('Included free', '<p>This class is included free with the <a href="%s">Residential Design</a> and <a href="%s">Commercial Design</a> classes.</p>' % (CLS['R']['url'], CLS['C']['url']), 'ok')],
+         'Checklist, part 1 (application submittal): 21 items to check off. The Checklist is in TAB 1 of the Design Study Guide.', 'Checklist, part 2 (approval process): 15 items to check off. The Checklist is located in TAB 2 of the Design Study Guide.',
+         'The Licensing Board will email you a document stating your Approval or Denial notice. If denied, they usually state what your deficiencies are. You have 1 year from the date on the document to Pass the Exam, or you will have to apply again.',
+         'The Board notifies the nationwide exam testing company PSI-EXAMS. They take about 7 to 10 days to send you an email showing you how to go to their Website and create an account, and they will reply with the 5 closest Testing locations according to your Zip Code. You select the location and the Exam date. You can reschedule the Exam only one time.']))], gap=16),
+     callout('Included free', '<p>This class is included free with the <a href="%s">Residential Design</a> and <a href="%s">Commercial Design</a> classes.</p><p>The videos for this SOS-APP class are AFTER the technical videos from the Design books, so scroll down until you see, in bold letters, <b>&ldquo;SOS-APP&rdquo;</b>.</p>' % (CLS['R']['url'], CLS['C']['url']), 'ok')],
     'Free with the Design Classes',
     ['Full application walkthrough', 'Two checklists', 'Sample approval letters'],
-    [('Board application and meeting dates', U('/board-application/'))],
-    ('Board application and meeting dates', U('/board-application/'), 'See how the Board currently processes applications, and when it meets.')))
+    [('Board Application Process', U('/board-application/'))],
+    ('', U('/board-application/'), 'Continue for more details on the Application GOALS program.')))
 
 # ---------- License classes overview ----------
 def lc_card(k, blurb, req):
@@ -170,14 +172,14 @@ def lc_card(k, blurb, req):
               C([PRICE(c['pid'], 'g-price'), ATC(c['pid'], 'g-atc-sec')], direction='row', justify='space-between', align='center', gap=16)],
              'g-card', gap=12, pad=(28, 28, 28, 28), pad_m=(22, 20, 22, 20))
 pages['license-classes'] = ('License classes', [
-    hero('Conditioned Air (HVAC) contractor licensing', 'License classes', 'All design and exam prep classes are online only. Prices are subject to change.', crumbs=[('Home', U('/')), ('License classes', None)]),
+    hero('Conditioned Air (HVAC) contractor licensing', 'License classes', 'All Design and Exam Prep Review Classes are online only. Prices are subject to change.', crumbs=[('Home', U('/')), ('License classes', None)]),
     section([C([
-        lc_card('R', 'Required for Restricted and Non-Restricted licensing. ACCA Manuals J &amp; D, about 16 hours online.', 'Required in both licenses'),
+        lc_card('R', 'Required for Restricted and Non-Restricted licensing. ACCA Manuals J &amp; D, about 16 hours online. We ship you a Design Study Guide to go along with this class.', 'Required in both licenses'),
         lc_card('C', 'Required for Non-Restricted. Carrier System Design Manuals 1, 2 and 3, about 8 hours online.', 'Non-Restricted only'),
-        lc_card('OL', 'The Conditioned Air license Exam Prep Review Class. Ships a printed Study Guide.', 'After Board approval'),
+        lc_card('OL', 'The Conditioned Air license Exam Prep Review Class. We ship you an Exam Prep Review Study Guide to go along with this class.', 'After Board approval'),
         lc_card('TABS', 'Laser-printed Permanent TABs with placement charts, for all the Reference Books, Restricted and Non-Restricted.', 'Shipped'),
-        lc_card('SOS', 'The Conditioned Air license application overview, as online videos.', 'Free with Design Classes')], 'g-g3 g-lcgrid', gap=24, gap_m=16),
-        callout('All design and exam prep classes', '<p>%s</p>' % ACCESS)]),
+        lc_card('SOS', 'The Conditioned Air license application overview, as online videos. You must watch the 14 videos, totalling about 1.5 hours, if you want to get Approved in a timely manner.', 'Free with Design Classes')], 'g-g3 g-lcgrid', gap=24, gap_m=16),
+        callout('All Design and Exam Prep Review Classes:', '<p>%s</p>' % ACCESS)]),
     section([C([C([h2('Which license is right for you?'), TX('<p>Restricted (Class 1) covers units up to 5 tons cooling. Non-Restricted (Class 2) covers all unit sizes. Compare the experience, reference and document requirements side by side.</p>', 'body', 'slate')], gap=14),
                 C([BTN('See the step-by-step process', U('/how-to-get-licensed/'), 'g-btn'), BTN('Compare the requirements', U('/how-to-get-licensed/#chart'), 'g-btn-sec')], 'g-auto', gap=12)],
                'g-band', direction='row', justify='space-between', align='center', gap=40, dir_t='column')], bg='mist', pad=(72, 64, 80, 64)),
@@ -209,7 +211,7 @@ pages['ceu-classes'] = ('CEU classes', [
             'The CEU classes GLEC offers are approved by the Conditioned Air Licensing Board.', 'Older CEU videos are about 10 to 15 minutes long; recent ones are about 3 to 8 minutes.', 'There are no formal quizzes to take and pass.',
             'You are monitored online for the required four (4) hours, to make sure you watch every minute of each video.', 'Do not fast-forward or skip any part of a video, or you will have to watch it again until you have watched every second.',
             'You must complete the whole class to print your Certificate of Completion.', 'Print your certificate as soon as you finish all the class videos. We suggest printing 2 or 3 copies.',
-            'Also save the certificate as a PDF on your computer or a memory device: you will need to upload it with your application to the Board.']))], gap=16)],
+            'Also save the Certificate of Completion as a PDF on your computer or a memory device: you will need to upload it with your Renewal registration to the Board.']))], gap=16)],
         'g-g2 g-ceuintro', gap=64, gap_m=32),
         callout('Access', '<p>Online CEU classes are available 24/7, as many times as you like, through your completion. You have 4 months to complete each class.</p>')]),
     section([C([h2('Choose a CEU class'), TX('<p>Every class is online only, with 4 months to complete it.</p>', 'body', 'slate')], gap=8),
@@ -304,8 +306,8 @@ pages['technician-certifications'] = ('Technician certifications', [
 ])
 
 # ---------- Board application ----------
-pages['board-application'] = ('Board application and meeting dates', [
-    hero('Board application', 'Board application process and meeting dates', 'How the Conditioned Air Board currently processes applications, and when it meets.', crumbs=[('Home', U('/')), ('Board application and meeting dates', None)]),
+pages['board-application'] = ('Board Application Process', [
+    hero('', 'Board Application Process', ''),
     section([C([C([h2('Continuous testing, year-round'), prose('<p>On 10-17-2022 the Georgia Construction Industry Licensing Board (CILB) and PSI-Exams announced that continuous testing is available, which greatly reduces the time for exam-approved applicants to get an exam appointment.</p>' + ul([
             'The Board sends PSI a list of applicants approved to sit for an exam, and PSI imports it into its system.', 'PSI then emails each candidate a confirmation and instructions for scheduling an exam appointment.',
             'Allow 7 to 10 business days from notice of the Board&rsquo;s approval to receive the email from PSI.', 'Questions: call <a href="tel:+14044249966">404-424-9966</a> or email <a href="mailto:Trades4@sos.ga.gov">Trades4@sos.ga.gov</a> (Georgia Secretary of State, CILB / PLB).']))], gap=16),
@@ -314,7 +316,7 @@ pages['board-application'] = ('Board application and meeting dates', [
             'Staff then tell the Board members which applications are ready for approval. The Board does not always wait for a Board meeting.', 'For questionable applications, the Board may wait for the next meeting to decide on approval or denial together.',
             'Some applications need more detailed review. The Board may email you describing your deficiencies, or on rarer occasions ask for a Zoom meeting or for you to appear at the next Board meeting.']))], gap=16)],
         'g-twocol g-twocol--even', gap=64, gap_m=32)]),
-    section([C([C([h2('Board meeting dates for 2026'), TX('<p>All Board meeting dates are on a Wednesday. Dates are subject to change.</p>', 'body', 'slate')], gap=10),
+    section([C([C([h2('Board meeting dates for 2026'), TX('<p>All Board meeting dates are on a Wednesday. Dates are subject to change. Board Meeting Dates are usually published in December or January. The Board may also add additional Meeting Dates.</p>', 'body', 'slate')], gap=10),
         HTML('<ul class="g-dates">%s</ul>' % ''.join('<li><b>%s</b><span>%s</span></li>' % d for d in [('Feb 4', 'February'), ('Apr 29', 'April'), ('Jul 22', 'July'), ('Sep 21', 'September'), ('Oct 21', 'October')]))],
         'g-band', direction='row', justify='space-between', align='center', gap=40, dir_t='column')], bg='mist', pad=(72, 64, 80, 64)),
 ])

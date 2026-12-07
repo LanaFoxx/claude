@@ -736,3 +736,20 @@ a.g-crow__val:hover{color:var(--g-navy)}
 .elementor .g-more__body a{color:var(--g-blue);font-weight:600}
 .elementor .g-ceu.g-ceu--open{display:block!important}
 .elementor .g-ceu.g-ceu--open{background:#fff!important;border:1px solid var(--g-line)!important;border-radius:12px!important;box-shadow:0 4px 14px rgba(11,42,66,.05)!important;overflow:hidden}.elementor .g-ceulist{gap:16px!important}
+/* MarkUp #87: General Book store box, same style as the step-by-step button */
+.elementor .g-booksbtn{display:inline-flex;align-items:center;gap:14px;min-height:60px;padding:10px 26px;border:2px solid var(--g-blue);border-radius:10px;background:#fff;color:var(--g-blue);text-decoration:none;font:500 16px/1.3 Inter,sans-serif;transition:background-color .2s}
+.elementor .g-booksbtn b{font-weight:700;font-size:19px}
+.elementor .g-booksbtn:hover{background:var(--g-mist);color:var(--g-blue)}
+.elementor .g-booksbtn:focus-visible{outline:2px solid var(--g-blue);outline-offset:3px}
+.elementor .g-booksbtn svg{flex:none}
+.elementor .g-head .elementor-widget-html:has(.g-booksbtn){flex:none!important;width:auto!important}
+@media (max-width:600px){.elementor .g-booksbtn{width:100%;justify-content:space-between}.elementor .g-head .elementor-widget-html:has(.g-booksbtn){width:100%!important}}
+/* MarkUp #79/#82: Powered by Prempt logo */
+.elementor .g-poweredby img{height:22px;width:auto;display:block}
+.elementor .g-poweredby:hover img{opacity:.85}
+.elementor .g-poweredby--chip{border-top:1px solid var(--g-line);margin-top:8px;padding-top:8px;min-height:32px;font-size:13px;width:auto}
+.elementor .g-poweredby--chip img{height:18px}
+.elementor .g-namechip .g-poweredby span{font-size:13px}
+/* MarkUp #85: space between testimonial boxes */
+.elementor .g-masonry{column-gap:28px}.elementor .g-masonry .g-tcard{margin:0 0 28px!important;border:1px solid var(--g-line)}
+@media (max-width:600px){.elementor .g-masonry .g-tcard{margin:0 0 20px!important}}

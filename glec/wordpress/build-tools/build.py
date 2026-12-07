@@ -68,7 +68,10 @@ def IMG(key, cls='g-img', link=None):
     s={"image":{"url":M[key]["url"],"id":M[key]["id"],"size":"","alt":"","source":"library"},"image_size":"full","align":"left"}
     if link: s["link_to"]="custom"; s["link"]={"url":link,"is_external":"","nofollow":""}
     return W("image", s, cls)
-def SC(code, cls=''): return W("shortcode", {"shortcode":code}, cls)
+def SC(code, cls='', nocache=False):
+    st={"shortcode":code}
+    if nocache: st["_element_cache"]="no"  # per-user output (login state, cart count): never serve from Elementor's element cache
+    return W("shortcode", st, cls)
 def ATC(pid, cls):
     return W("wc-add-to-cart", {"product_id":str(pid),"text":"Add to cart","show_quantity":"","align":"left","selected_icon":{"value":"","library":""},"icon":""}, 'g-atc '+cls)
 def PRICE(pid, cls):
@@ -99,6 +102,9 @@ def LINK(text, url, icon='arrow', cls='g-link', ext=False):
     return HTML('<a href="%s"%s>%s%s %s</a>' % (url, t, text, lbl, ic(I[icon],20)), cls)
 
 PHONE = '<a href="tel:+14702645134">(470) 264-5134</a>'
+PREMPT_LOGO = SITE + '/wp-content/themes/glec-child/assets/img/prempt-logo.png'
+def POWERED(cls='g-poweredby'):
+    return '<a class="%s" href="https://prempt.ai" target="_blank" rel="noopener"><span>Powered by</span><img src="%s" alt="Prempt" width="104" height="24" loading="lazy"><span class="screen-reader-text"> (opens in a new tab)</span></a>' % (cls, PREMPT_LOGO)
 START = SITE + '/how-to-get-licensed/'
 SECT = (104,64,104,64); SECT_T=(80,40,80,40); SECT_M=(64,20,64,20)
 
@@ -168,13 +174,13 @@ feature = C([
 feature["elements"][1]["settings"].update({"typography_font_family":"Inter Tight","typography_font_weight":"600","typography_line_height":{"unit":"em","size":1.15},"typography_letter_spacing":{"unit":"em","size":-0.02}})
 feature["elements"][2]["settings"].update({"typography_typography":"custom","typography_font_size":px(17)})
 home.append(C([
-    head_row('Prices up front','Conditioned Air license classes', LINK('Order the books','https://sebookstore.com/glec.html','ext',ext=True),
-             intro='All online. Unlimited 24/7 access for up to a year or until you pass. You buy the Reference Books separately.'),
+    head_row('Prices up front','Conditioned Air license classes', HTML('<a class="g-booksbtn" href="https://sebookstore.com/glec.html" target="_blank" rel="noopener"><span>You buy the Reference Books from<br><b>The General Book store</b></span>%s<span class="screen-reader-text"> (opens in a new tab)</span></a>' % ic(I['ext'],22)),
+             intro='All Online. Unlimited 24/7 access for up to one year from your purchase date or until you pass the exam (whichever comes first).'),
     C([feature,
        pcard('HLG-DD-C-OL','Non-Restricted only','Commercial Design Class','Carrier System Design Manuals 1, 2 and 3. About 8 hours online.',P['C']),
        pcard('CA-OL','After Board approval','Exam Prep Review Class','Every Reference Book except Manuals J &amp; D, plus quizzes. Ships a printed Study Guide.',P['OL']),
        pcard('CA-TABs','Shipped','Permanent Reference TABs','Permanent TABs for every Reference Book, Restricted and Non-Restricted, with placement charts. Best bought with CA-OL.',P['TABS']),
-       pcard('SOS-APP','Free with Design Classes','Application Overview videos','How to complete the Board application in GOALS, with checklists.',P['SOS'],free=True)],
+       pcard('SOS-APP','Free with Design Classes','Application Overview Videos','How to complete the Board application in GOALS, with checklists.',P['SOS'],free=True)],
       'g-classgrid', gap=24, gap_m=16),
 ], '', boxed=True, pad=SECT, pad_t=SECT_T, pad_m=SECT_M, el_id='classes', html_tag='section'))
 
@@ -185,21 +191,21 @@ def wcard(icon, h3, body):
 for w in []: pass
 why_left = C([
     C([H('Why GLEC','div','eyebrow','blue','g-eyebrow'), H('The leading HVAC license exam prep company in Georgia','h2','h2','navy')], gap=14),
-    C([wcard('listc','Solutions, not answers','Every example shows the chart lookup, the equation and the calculator keys.'),
+    C([wcard('listc','Solutions, not answers','You will see every Step by Step in our calculation examples, showing you what word or number in a Chart or Table, and see me using a Calculator for the answer.'),
        wcard('target','Focused on Georgia only','One exam, one Board, one application. We know exactly what is on the test.'),
-       wcard('clock','24/7 for up to a year','Watch from home or the job, as many times as you need, until you pass.'),
+       wcard('clock','24/7 for up to a year','Unlimited 24/7 access for up to one year from your purchase date or until you pass the exam (whichever comes first).'),
        wcard('pkg','Tabs, guide, application','Permanent TABs, a printed Study Guide and application help, ready before exam day.')], 'g-g2', gap=20, gap_m=12),
 ], gap=36, gap_m=28)
 for c in why_left["elements"][1]["elements"]:
     h=c["elements"][1]["elements"][0]["settings"]; h.update({"typography_font_family":"Inter Tight","typography_font_weight":"600","typography_line_height":{"unit":"em","size":1.3}})
 why_media = C([HTML('<div class="g-back"></div>','g-media-deco g-under'), IMG('practice-exam.webp'),
-               HTML('<div class="g-chip"><b class="g-tab">1,740+</b><span>online Residential<br>Design Classes sold</span></div>','g-media-deco')], 'g-why-media')
+               HTML('<div class="g-chip"><b class="g-tab">1,740+</b><span>Online Residential<br>Design Classes sold</span></div>','g-media-deco')], 'g-why-media')
 home.append(C([C([why_left, why_media], 'g-why', gap=80, gap_t=48, gap_m=40)], '', boxed=True, pad=(40,64,104,64), pad_t=(24,40,80,40), pad_m=(24,20,64,20), html_tag='section'))
 
 # Stats
 def stat(num, lbl):
     return C([H(num,'span',None,None,'g-num'), TX('<p>%s</p>' % lbl, None, None)], 'g-stat', gap=8, pad=(0,0,0,28))
-slides = [('82%','exam pass rate','On the Georgia Conditioned Air exam.'),('5,400+','student members','From Georgia, SC, AL, TN and nationwide companies.'),('1,740+','online Residential Design Classes sold','Residential and Commercial Design, online since 2018.'),('20','years in business','Founded 2006. 20th anniversary October 2026.')]
+slides = [('82%','exam pass rate','On the Georgia Conditioned Air exam.'),('5,400+','student members','From Georgia, SC, AL, TN and nationwide companies.'),('1,740+','Online Residential Design Classes sold','Residential and Commercial Design, online since 2018.'),('20','years in business','Founded 2006. 20th anniversary October 2026.')]
 slider = ('<div class="g-sl" role="region" aria-roledescription="carousel" aria-label="GLEC by the numbers">'
   '<button type="button" class="g-sl__btn g-sl__btn--prev" aria-label="Previous stat">%s</button>'
   '<div class="g-sl__track">%s</div>'
@@ -207,7 +213,7 @@ slider = ('<div class="g-sl" role="region" aria-roledescription="carousel" aria-
   '<div class="g-sl__dots">%s</div><div class="g-sl__live screen-reader-text" aria-live="polite"></div></div>') % (
   ic(I['left'],22), ''.join('<div class="g-sl__slide" role="group" aria-roledescription="slide" aria-label="%d of 4"><b>%s</b><span>%s</span><small>%s</small></div>' % (i+1,a,b,c) for i,(a,b,c) in enumerate(slides)),
   ic(I['right'],22), ''.join('<button type="button" aria-label="Show stat %d"></button>' % (i+1) for i in range(4)))
-home.append(C([C([stat('82%','exam pass rate'), stat('5,400+','student members'), stat('1,740+','online Residential Design Classes sold'), stat('20','years in business, since 2006')], 'g-g4', gap=40, gap_t=32),
+home.append(C([C([stat('82%','exam pass rate'), stat('5,400+','student members'), stat('1,740+','Online Residential Design Classes sold'), stat('20','years in business, since 2006')], 'g-g4', gap=40, gap_t=32),
                HTML(slider,'g-slider')], 'g-stats g-tex-navy g-on-navy', boxed=True, bg='navy', pad=(72,64,72,64), pad_t=(64,40,64,40), pad_m=(48,20,40,20), html_tag='section'))
 
 # Instructor
@@ -251,9 +257,9 @@ support_copy = C([
     H('Course support','div','eyebrow','blue','g-eyebrow'),
     H('Questions? Claire is here to help.','h2','h2','navy'),
     TX('<p>Stuck on a lesson, your Board application, or which license fits? Reach Claire, our course support agent, any time. No waiting for office hours.</p>','lead','slate'),
-    C([BTN('Call (470) 264-5134', 'tel:+14702645134', 'g-btn g-btn-ico-phone'), BTN('Email Claire', 'mailto:Info@GeorgiaLicenseExam.com', 'g-btn-sec')], 'g-support-btns', direction='row', gap=12, dir_m='column', gap_m=10, wrap=True),
+    C([BTN('Call (470) 264-5134', 'tel:+14702645134', 'g-btn g-btn-ico-phone'), BTN('Message us', SITE+'/contact/#message', 'g-btn-sec')], 'g-support-btns', direction='row', gap=12, dir_m='column', gap_m=10, wrap=True),
     HTML('<p class="g-support-more">Just getting started? <a href="%s">Follow the step-by-step guide %s</a></p>' % (START, ic(I['arrow'],18))),
-    HTML('<a class="g-poweredby" href="https://prempt.ai" target="_blank" rel="noopener">Powered by <b>Prempt</b><span class="screen-reader-text"> (opens in a new tab)</span></a>'),
+    HTML(POWERED()),
 ], 'g-support-copy', gap=18, gap_m=16)
 home.append(C([C([support_photo, support_copy], 'g-cta g-support', gap=56, gap_t=40, gap_m=28, pad=(48,64,48,48), pad_t=(40,40,40,40), pad_m=(20,20,28,20))],
     'g-tex-mist', boxed=True, pad=SECT, pad_t=SECT_T, pad_m=SECT_M, el_id='support', html_tag='section'))
@@ -262,8 +268,8 @@ home.append(C([C([support_photo, support_copy], 'g-cta g-support', gap=56, gap_t
 header = [C([
     IMG('glec-logo-dark.png','g-logo', link=SITE+'/'),
     SC('[glec_mega_nav]','g-nav'),
-    C([H('<a href="%s/my-account/">Log in</a>' % SITE,'div',None,None,'g-loginlink g-hdr-login'), SC('[glec_cart]','g-cartwrap'),
-       BTN('Start here', START, 'g-btn g-hdr-btn'), SC('[glec_mobile_menu]','g-burger')], 'g-hdr-right g-auto', direction='row', align='center', gap=24, gap_m=4, extra={"width":{"unit":"%","size":""},"_flex_size":"none"}),
+    C([SC('[glec_login]','g-loginlink g-hdr-login', nocache=True), SC('[glec_cart]','g-cartwrap', nocache=True),
+       BTN('Start here', START, 'g-btn g-hdr-btn'), SC('[glec_mobile_menu]','g-burger', nocache=True)], 'g-hdr-right g-auto', direction='row', align='center', gap=24, gap_m=4, extra={"width":{"unit":"%","size":""},"_flex_size":"none"}),
 ], 'g-header', direction='row', align='center', justify='space-between', gap=32, gap_m=8, boxed=True, bg='white', pad=(0,64,0,64), pad_t=(0,40,0,40), pad_m=(0,20,0,12), extra={"min_height":px(76),"min_height_mobile":px(64)}, html_tag='div')]
 # nav menu needs the menu slug; set at runtime
 # ---------------- FOOTER ----------------
@@ -276,7 +282,7 @@ fnav = '<nav aria-label="Footer"><ul class="g-fnav">' + ''.join('<li>%s</li>' % 
     ('License classes',SITE+'/license-classes/'),('CEU classes',SITE+'/ceu-classes/'),('How to get licensed',SITE+'/how-to-get-licensed/'),
     ('Board dates',SITE+'/board-application/'),('About',SITE+'/about/'),('Testimonials',SITE+'/testimonials/'),('Contact',SITE+'/contact/')]) + '</ul></nav>'
 fcontact = '<div class="g-fcontact"><a href="mailto:Info@GeorgiaLicenseExam.com">%sInfo@GeorgiaLicenseExam.com</a><span>%s%s</span></div>' % (ic(I['mail'],18), ic(I['phone'],18), PHONE)
-flegal = '<ul class="g-flegal">' + ''.join('<li>%s</li>' % x for x in [L('Policies',SITE+'/policies/'), L('Hold Harmless policy',SITE+'/policies/#hold-harmless')]) + '</ul>'
+flegal = '<ul class="g-flegal">' + ''.join('<li>%s</li>' % x for x in [L('Policies',SITE+'/policies/'), L('Hold Harmless policy',SITE+'/policies/#hold-harmless'), L('Course site (LMS) preview',SITE+'/lms-preview/')]) + '</ul>'
 footer = [C([
     C([IMG('glec-logo-white.png','g-logo', link=SITE+'/'), HTML(fnav,'g-fnav-w'), HTML(fcontact,'g-fcontact-w')],
       'g-frow', direction='row', justify='space-between', align='center', gap=40, gap_t=24, gap_m=24, dir_t='column', wrap=False),
@@ -300,7 +306,7 @@ contact_left = C([
       'g-crows', gap=0, extra={"margin":dims(12,0,0,0)}),
 ], 'g-contact-copy', gap=20, gap_m=16)
 contact_photo = C([IMG('claire.webp','g-img'),
-    HTML('<div class="g-namechip"><b>Claire</b><span>GLEC Office Assistant</span></div>','g-media-deco')], 'g-claire')
+    HTML('<div class="g-namechip"><b>Claire</b><span>GLEC Office Assistant</span>%s</div>' % POWERED('g-poweredby g-poweredby--chip'),'g-media-deco')], 'g-claire')
 contact = [C([C([contact_left, contact_photo], 'g-contact-top', gap=80, gap_t=48, gap_m=40)], '', boxed=True, pad=(96,64,104,64), pad_t=(72,40,80,40), pad_m=(48,20,64,20), html_tag='section')]
 form_fields = [
   {"_id":"name","field_type":"text","field_label":"Your full legal name","placeholder":"","required":"true","width":"50","width_mobile":"100"},
@@ -317,9 +323,9 @@ form = W('form', {"form_name":"Contact","form_fields":form_fields,"show_labels":
    "error_message":"Something went wrong. Please email Info@GeorgiaLicenseExam.com instead.",
    "required_field_message":"This field is required.","invalid_message":"Please check this field."}, 'g-form')
 contact.append(C([C([
-    C([H('Send us a message','h2','h2','navy', size=36, size_m=28), TX('<p>Fill in the form and we will reply by email. Please include your class name if your question is about a class you are taking.</p>','body','slate')], 'g-form-intro', gap=12),
+    C([H('Message us','h2','h2','navy', size=36, size_m=28), TX('<p>Fill in the form and we will reply by email. Please include your class name if your question is about a class you are taking.</p>','body','slate')], 'g-form-intro', gap=12),
     form], 'g-formcard', gap=48, gap_t=32, gap_m=24, pad=(48,48,48,48), pad_t=(40,36,40,36), pad_m=(28,20,28,20))],
-  '', boxed=True, bg='mist', pad=(96,64,104,64), pad_t=(72,40,80,40), pad_m=(56,20,64,20), html_tag='section'))
+  '', boxed=True, bg='mist', pad=(96,64,104,64), pad_t=(72,40,80,40), pad_m=(56,20,64,20), html_tag='section', el_id='message'))
 
 out = {"home":home,"header":header,"footer":footer,"contact":contact}
 json.dump(out, open(os.path.join(BASE,'build/elementor.json'),'w'))

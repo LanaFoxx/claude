@@ -1,6 +1,6 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-define( 'GLEC_CHILD_VER', '1.7.3' );
+define( 'GLEC_CHILD_VER', '1.8.1' );
 
 /* Fonts are self-hosted: tell Elementor that Inter / Inter Tight are local so it never loads Google Fonts. */
 add_filter( 'elementor/fonts/additional_fonts', function ( $fonts ) {
@@ -55,12 +55,17 @@ add_shortcode( 'glec_cart', function () {
 	return '<a class="glec-cart" href="' . esc_url( $url ) . '" aria-label="Cart"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span class="glec-cart-count" data-count="' . (int) $n . '">' . (int) $n . '</span></a>';
 } );
 
-/* [glec_login] shortcode: "Log in" or "My courses" depending on state. */
+/* [glec_login] header link: "Log in / Register" for visitors (MarkUp #83), "My courses" for students. */
+add_shortcode( 'glec_login', function () {
+	$url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : wp_login_url();
+	return is_user_logged_in() ? '<a href="' . esc_url( $url ) . '">My courses</a>' : '<a href="' . esc_url( $url ) . '">Log in / Register</a>';
+} );
+/* [glec_account_links] mobile menu links. */
 add_shortcode( 'glec_account_links', function () {
 	if ( is_user_logged_in() ) {
 		return '<a class="glec-mm-small" href="' . esc_url( wc_get_page_permalink( 'myaccount' ) ) . '">My courses</a><a class="glec-mm-small" href="' . esc_url( wp_logout_url( home_url( '/' ) ) ) . '">Log out</a>';
 	}
-	return '<a class="glec-mm-small" href="' . esc_url( wc_get_page_permalink( 'myaccount' ) ) . '">Log in</a>';
+	return '<a class="glec-mm-small" href="' . esc_url( wc_get_page_permalink( 'myaccount' ) ) . '">Log in / Register</a>';
 } );
 
 require_once get_stylesheet_directory() . '/inc/mega-nav.php';

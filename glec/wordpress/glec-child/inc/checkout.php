@@ -64,3 +64,22 @@ add_filter( 'the_content', function ( $c ) {
 	if ( ! function_exists( 'is_checkout' ) || ! is_checkout() || is_wc_endpoint_url( 'order-received' ) || ! in_the_loop() ) { return $c; }
 	return glec_billing_warning_html() . glec_agreement_html() . $c . glec_cancellation_html();
 }, 5 );
+
+/* MarkUp #86: Prempt offer on the order confirmation page. */
+function glec_prempt_offer_html() {
+	$logo  = get_stylesheet_directory_uri() . '/assets/img/prempt-logo.png';
+	$check = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+	$ext   = '<span class="screen-reader-text"> (opens in a new tab)</span>';
+	return '<section class="glec-prempt" aria-labelledby="glec-prempt-t">'
+		. '<div class="glec-prempt__head"><img src="' . esc_url( $logo ) . '" alt="Prempt" width="130" height="30"><span class="glec-prempt__deal">GLEC customers: 3 months free</span></div>'
+		. '<h2 id="glec-prempt-t">Revolutionary AI assistant for tradesmen that answers incoming calls</h2>'
+		. '<ul class="glec-prempt__list">'
+		. '<li>' . $check . 'Never miss a customer call</li>'
+		. '<li>' . $check . 'Improve customer service and professionalism</li>'
+		. '<li>' . $check . 'Feels like hiring a real receptionist, except one that works 24/7</li></ul>'
+		. '<p class="glec-prempt__offer">Get <b>3 months free</b> instead of paying $99/month. Use the code <b class="glec-prempt__code">GLEC</b> at checkout.</p>'
+		. '<div class="glec-prempt__btns"><a class="glec-prempt__btn" href="https://prempt.ai" target="_blank" rel="noopener">Get Prempt' . $ext . '</a>'
+		. '<a class="glec-prempt__btn glec-prempt__btn--sec" href="https://play.google.com/store/apps/details?id=ai.prempt.app" target="_blank" rel="noopener">Get it on Google Play' . $ext . '</a></div>'
+		. '</section>';
+}
+add_action( 'woocommerce_thankyou', function () { echo glec_prempt_offer_html(); }, 5 ); // phpcs:ignore
