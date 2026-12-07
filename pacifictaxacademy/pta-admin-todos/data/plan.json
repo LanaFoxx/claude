@@ -1,0 +1,113 @@
+{
+ "michael": [
+  ["1. Finish the website", [
+   "Replace all bracketed placeholder text on the sales pages (access period, exam retake policy, the 2027 filing-season wording)",
+   "Finish the Terms, Privacy and Course Policies pages",
+   "Hide the \"Approval\" block on the 20-hour and 60-hour pages until the numbers exist",
+   "Confirm or rewrite the yellow \"verify\" notes in the ten guide articles",
+   "Add product images and style the shop, product, cart and checkout pages",
+   "Put the San Diego address everywhere an address appears",
+   "Delete the sample page and unused drafts, fix the privacy page address, and remove the User Switching plugin"
+  ]],
+  ["2. Finish the course site", [
+   "Set passwords for the ctec-reviewer and irs-reviewer accounts, with \"force password change\" off",
+   "Type each password into the yellow box on its login sheet",
+   "Log in once as each reviewer and confirm the courses open and a video plays"
+  ]],
+  ["3. Get the certificate updated", [
+   "Send Certificate-and-Study-Guide-Update-Instructions.md to the PDF maker",
+   "Changes: remove the PTIN, list the three IRS programs with numbers, hours and dates, add \"Self-study\", add the Circular 230 statement",
+   "Send me the new certificate so I can update both application packages",
+   "Have the website certificate rebuilt to match, with no PTIN"
+  ]],
+  ["4. Get the study guides corrected", [
+   "Remove the approval line from the cover template",
+   "Rewrite \"nobody in our office\" on page 86 of the Federal guide",
+   "Replace the certificate picture on page 8 of the Ethics guide",
+   "Send me the new guides to load into the courses"
+  ]],
+  ["5. Legal and business decisions", [
+   "Have a lawyer review the Terms, Privacy and Course Policies pages",
+   "Decide how completions get reported to CTEC and the IRS",
+   "Confirm the access period and exam retake policy used in the copy"
+  ]],
+  ["6. After Melissa opens the bank account", [
+   "Run the Stripe call with her and connect Stripe to the website",
+   "Put Stripe in test mode and run a test purchase: confirm enrollment, a single-course purchase, a refund, and certificate issue",
+   "Delete the test customer, order and student afterwards"
+  ]],
+  ["7. After Melissa pays Federal Direct", [
+   "Send me the purchase agreement, their CTEC approval letter and the instructor bio",
+   "I add them to both applications and write the developer qualification statement"
+  ]],
+  ["8. Submit the IRS application (after 3 and 7)", [
+   "Create the provider account with Melissa at ceprovider.us, choosing 2027",
+   "Enter the organization details and three programs from the worksheet",
+   "Upload the files, including the reviewer login sheet",
+   "Have Melissa review and pay"
+  ]],
+  ["9. Submit the CTEC application (after the IRS letter arrives)", [
+   "Send me the IRS approval letter and three program numbers",
+   "I add them to the packet and certificate settings, tick the IRS box, and build the final zip",
+   "Get Melissa's two signatures and the $625 check mailed",
+   "Email the packet to CTEC at aharden@ctec.org"
+  ]],
+  ["10. Launch (after CTEC approves)", [
+   "Enter the CTEC and IRS numbers in the website's certificate settings",
+   "Un-hide the \"Approval\" block and add the numbers to the sales pages",
+   "Turn off the coming-soon page"
+  ]],
+  ["11. Later dates", [
+   ["File the Statement of Information by February 26, 2027, if Inc Authority hasn't", "2027-02-26"],
+   "Renew with the IRS between October and December 2027 for 2028",
+   "Build the 60-hour course and apply to CTEC for it once the 20-hour is approved"
+  ]]
+ ],
+ "melissa": [
+  ["1. Open the business bank account", [
+   "Sign and date the last page of the Operating Agreement (the version that says \"Sole Member and Manager\")",
+   "Call the branch and ask two things: what they need for a single-owner LLC, and whether a virtual office can be the mailing address with her home address as the physical one",
+   "Print the Articles of Organization and the IRS EIN letter",
+   "Bring her driver's license, a second ID, and a utility bill showing her home address",
+   "Bring the virtual address agreement and a recent invoice from the provider",
+   "Open a business checking account for Pacific Tax Academy, LLC with a debit card, online banking and a few checks",
+   "Tell Michael when it's open"
+  ]],
+  ["2. Mail the IRS address form (Form 8822-B)", [
+   "Sign and date the printed form",
+   "Mail it to the IRS address in Michael's December 5 email. No payment goes with it",
+   "Tell Michael the date it was mailed"
+  ]],
+  ["3. Get USPS Form 1583 notarized", [
+   "Get the form from the virtual address provider's account or sign-up email",
+   "Sign it in front of a notary with two IDs: one photo ID, and one showing her home address. Ask the provider if they offer online notarization",
+   "Return the form to the provider"
+  ]],
+  ["4. Ask Inc Authority about the Statement of Information", [
+   "Call 877-462-6366 (Monday to Friday, 8am to 5pm Pacific) and ask if they filed the Statement of Information for us",
+   "If they did, ask for a copy of the filed statement",
+   "If they didn't, tell Michael, who files it online before February 26, 2027"
+  ]],
+  ["5. Pay Federal Direct for the course (once the bank account is open)", [
+   "Pay Joe from the business account, per his \"Course Content Purchase\" email",
+   "Sign the purchase agreement if it needs her signature",
+   "Forward to Michael: the signed agreement, Federal Direct's CTEC approval letter, and the instructor's name and short bio"
+  ]],
+  ["6. Set up Stripe (once the bank account is open)", [
+   "Join a short call with Michael",
+   "Enter her own identity details and the business bank account"
+  ]],
+  ["7. IRS application (after task 5, once Michael has the files ready)", [
+   "Confirm which email address the provider account goes under, and verify it when the IRS system emails her",
+   "Review the finished application once Michael has entered everything",
+   "Pay the fee (about $700) with the business debit card",
+   "Forward the approval letter and program numbers to Michael when they arrive"
+  ]],
+  ["8. CTEC application (after the IRS approval letter arrives)", [
+   "Sign and date the application form",
+   "Sign and date the Provider Compliance Form",
+   "Write a $625 check from the business account to \"California Tax Education Council\"",
+   "Mail the check to CTEC, P.O. Box 2890, Sacramento, CA 95812-2890"
+  ]]
+ ]
+}

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: PTA To-dos
  * Description: Project checklists for site admins, split into Michael and Melissa. Shown at the top of the Dashboard, under the "To-dos" menu, and as an installable phone app at /todo-app/.
- * Version: 1.2.0
+ * Version: 1.2.1
  * Author: Pacific Tax Academy
  * Requires PHP: 7.4
  */
@@ -11,7 +11,7 @@ defined('ABSPATH') || exit;
 
 final class PTA_Admin_Todos {
 
-    const VERSION = '1.2.0';
+    const VERSION = '1.2.1';
     const APP_PATH = '/todo-app';
     const OPTION = 'pta_admin_todos';
     const CAP = 'manage_options';
@@ -42,52 +42,36 @@ final class PTA_Admin_Todos {
 
     /* ---------------- storage ---------------- */
 
-    /** Starter projects, created once on first load. */
+    /** Starter projects (data/plan.json), created once on first load. */
     private static function seed(): array {
-        $now = gmdate('c');
         $data = ['projects' => [], 'tasks' => []];
-        $add_project = static function (string $owner, string $title, array $items) use (&$data, $now) {
-            $pid = strtolower(wp_generate_password(12, false, false));
-            $data['projects'][] = ['id' => $pid, 'owner' => $owner, 'title' => $title, 'created_at' => $now, 'order' => count($data['projects'])];
-            foreach ($items as $i => $text) {
-                $data['tasks'][] = ['id' => strtolower(wp_generate_password(12, false, false)), 'project' => $pid, 'text' => $text, 'due' => '', 'done' => false, 'done_at' => '', 'created_at' => gmdate('c', time() + $i), 'created_by' => 0];
+        $plan = json_decode((string) file_get_contents(__DIR__ . '/data/plan.json'), true);
+        $n = 0;
+        foreach ((array) $plan as $owner => $projects) {
+            foreach ((array) $projects as $proj) {
+                $pid = self::new_id();
+                $data['projects'][] = ['id' => $pid, 'owner' => self::clean_owner($owner), 'title' => (string) $proj[0], 'created_at' => self::stamp(), 'order' => count($data['projects'])];
+                foreach ((array) $proj[1] as $item) {
+                    [$text, $due] = is_array($item) ? [$item[0], $item[1] ?? ''] : [$item, ''];
+                    $data['tasks'][] = ['id' => self::new_id(), 'project' => $pid, 'text' => (string) $text, 'due' => self::clean_date($due), 'done' => false, 'done_at' => '', 'created_at' => self::stamp($n++), 'created_by' => 0];
+                }
             }
-        };
-        $add_project('melissa', 'Opening the bank account', [
-            'Bring a government photo ID (driver license or passport) for each signer',
-            'Bring the EIN confirmation letter from the IRS (CP 575 or 147C)',
-            'Bring the Articles of Organization filed with the California Secretary of State',
-            'Bring the LLC Operating Agreement',
-            'Bring the Statement of Information (Form LLC-12)',
-            'Bring proof of the business address (630 1st Ave #100)',
-            'Bring the opening deposit',
-            'Decide who will sign on the account',
-            'Ask about monthly fees, minimum balance and online banking',
-            'Set up online banking and order the debit card',
-        ]);
-        $add_project('melissa', 'General', [
-            'Mail the CTEC provider application (once Michael has it put together)',
-        ]);
-        $add_project('michael', 'CTEC provider application', [
-            'Read CTEC policy CP02 (Curriculum Provider Application)',
-            'Confirm the physical business address for the application',
-            'Confirm the student phone and email (respond within 2 business days)',
-            'Attach the Refund Policy to the application',
-            'Write the grievance policy, pointing to CTEC\'s provider complaint form',
-            'Prepare each course outline: objectives, prerequisites, level, delivery method, hours by category',
-            'Check exams: at least 5 questions per credit hour, 70% to pass',
-            'Add the voluntary course evaluation (with "hours it took to complete")',
-            'Prepare the sample certificate with all required fields and the 50-minute-hour statement',
-            'Prepare the CP36 notice for 60-hour completers',
-            'Set up 4-year record keeping (grades, start and completion dates)',
-            'Give the finished application and provider fee to Melissa to mail',
-            'Enter the CTEC course number in Settings → PTA Student Area → Certificates once approved',
-            'Apply separately to become an IRS-approved CE provider',
-        ]);
-        $add_project('michael', 'General', [
-            'Connect the new bank account to Stripe for payouts',
-        ]);
+        }
         return $data;
+    }
+
+    /** ISO time with microseconds, so items made in the same second keep their order. */
+    private static function stamp(int $offset_us = 0): string {
+        $t = microtime(true) + $offset_us / 1e6;
+        return gmdate('Y-m-d\\TH:i:s', (int) $t) . sprintf('.%06d', ($t - floor($t)) * 1e6) . '+00:00';
+    }
+
+    private static function next_order(array $d): int {
+        $max = -1;
+        foreach ($d['projects'] as $p) {
+            $max = max($max, (int) ($p['order'] ?? 0));
+        }
+        return $max + 1;
     }
 
     private static function data(): array {
@@ -166,7 +150,7 @@ final class PTA_Admin_Todos {
             return new WP_Error('pta_todo_empty', 'Give the project a name.', ['status' => 400]);
         }
         $d = self::data();
-        $p = ['id' => self::new_id(), 'owner' => self::clean_owner($req->get_param('owner')), 'title' => $title, 'created_at' => gmdate('c'), 'order' => count($d['projects'])];
+        $p = ['id' => self::new_id(), 'owner' => self::clean_owner($req->get_param('owner')), 'title' => $title, 'created_at' => self::stamp(), 'order' => self::next_order($d)];
         $d['projects'][] = $p;
         self::save($d);
         return new WP_REST_Response(self::public_project($p), 201);
@@ -229,7 +213,7 @@ final class PTA_Admin_Todos {
         if (!self::project_exists($d, $project)) {
             return new WP_Error('pta_todo_missing', 'That project no longer exists.', ['status' => 404]);
         }
-        $t = ['id' => self::new_id(), 'project' => $project, 'text' => $text, 'due' => self::clean_date($req->get_param('due')), 'done' => false, 'done_at' => '', 'created_at' => gmdate('c'), 'created_by' => get_current_user_id()];
+        $t = ['id' => self::new_id(), 'project' => $project, 'text' => $text, 'due' => self::clean_date($req->get_param('due')), 'done' => false, 'done_at' => '', 'created_at' => self::stamp(), 'created_by' => get_current_user_id()];
         $d['tasks'][] = $t;
         self::save($d);
         return new WP_REST_Response(self::public_task($t), 201);
@@ -260,7 +244,7 @@ final class PTA_Admin_Todos {
             if ($req->has_param('done')) {
                 $done = rest_sanitize_boolean($req->get_param('done'));
                 $t['done'] = $done;
-                $t['done_at'] = $done ? gmdate('c') : '';
+                $t['done_at'] = $done ? self::stamp() : '';
             }
             $out = self::public_task($t);
             unset($t);
