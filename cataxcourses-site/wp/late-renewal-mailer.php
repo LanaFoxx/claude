@@ -313,3 +313,21 @@ add_action( 'admin_init', function () {
 	if ( 'save' !== ( $c['status'] ?? '' ) || false === strpos( $c['settings']['title'] ?? '', '(test draft)' ) ) wp_send_json( array( 'error' => 'not a test draft' ) );
 	wp_send_json( ctc_lr_mc( 'DELETE', 'campaigns/' . $id ) );
 } );
+
+// Unsubscribe one person from the Mailchimp audience (site admins): /wp-admin/?ctc_lr=unsub&email=…&_wpnonce=…
+// (nonce from ?ctc_lr=unsubnonce). Marks the contact "unsubscribed" so no campaign reaches them; the contact and its
+// history stay in Mailchimp.
+add_action( 'admin_init', function () {
+	$a = $_GET['ctc_lr'] ?? '';
+	if ( ! in_array( $a, array( 'unsub', 'unsubnonce' ), true ) || ! current_user_can( 'manage_options' ) ) return;
+	if ( 'unsubnonce' === $a ) wp_send_json( array( 'nonce' => wp_create_nonce( 'ctc_lr_unsub' ) ) );
+	check_admin_referer( 'ctc_lr_unsub' );
+	$email = sanitize_email( wp_unslash( $_GET['email'] ?? '' ) );
+	$c = ctc_lr_mc_conn();
+	if ( ! $email || ! $c ) wp_send_json( array( 'error' => 'missing email or Mailchimp connection' ) );
+	$hash   = md5( strtolower( $email ) );
+	$before = ctc_lr_mc( 'GET', 'lists/' . $c['list'] . '/members/' . $hash . '?fields=email_address,status' );
+	if ( ! empty( $before['error'] ) ) wp_send_json( array( 'email' => $email, 'found' => false, 'detail' => $before['error'] ) );
+	$after = ctc_lr_mc( 'PATCH', 'lists/' . $c['list'] . '/members/' . $hash, array( 'status' => 'unsubscribed' ) );
+	wp_send_json( array( 'email' => $email, 'before' => $before['status'] ?? '', 'after' => $after['status'] ?? '', 'error' => $after['error'] ?? null ) );
+} );
