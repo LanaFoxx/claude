@@ -83,6 +83,21 @@ function dwdmind_sync_todo() {
 	if ( ! $have ) {
 		$todos[] = dwdpe_clean( 'todos', array( 'id' => $id, 'text' => 'Meditate', 'note' => 'Log it on the Mindfulness page: minutes and a note.', 'due' => $today, 'done' => false, 'tag' => 'health', 'source' => 'Mindfulness', 'dirty' => false ) );
 	}
+	// Sundays: a "Weekly meditation review" to-do, unless this week's review is already written.
+	$wk  = dwdmind_week( $today );
+	$rid = 'mindrv' . str_replace( '-', '', $wk );
+	$rv  = dwdmind_reviews();
+	if ( '7' === wp_date( 'N' ) && empty( $rv[ $wk ] ) ) {
+		$hasr = false;
+		foreach ( $todos as $t ) {
+			if ( ( $t['id'] ?? '' ) === $rid ) {
+				$hasr = true;
+			}
+		}
+		if ( ! $hasr ) {
+			$todos[] = dwdpe_clean( 'todos', array( 'id' => $rid, 'text' => 'Weekly meditation review', 'note' => 'What did I actually practice? What did I avoid? Am I more present, less caught in mental replay, more willing to connect?', 'due' => $today, 'done' => false, 'tag' => 'health', 'source' => 'Mindfulness', 'dirty' => false ) );
+		}
+	}
 	$all['todos'] = array_values( $todos );
 	update_option( 'dwdpe_data', $all, false );
 }
@@ -92,10 +107,26 @@ add_action( 'init', function () {
 	}
 }, 41 );
 
+/** Monday (Y-m-d) of the week a day falls in. Reviews are kept per week, Monday to Sunday. */
+function dwdmind_week( $d ) {
+	$t = strtotime( $d . ' 12:00:00' );
+	return gmdate( 'Y-m-d', $t - ( ( (int) gmdate( 'N', $t ) - 1 ) * DAY_IN_SECONDS ) );
+}
+
+/** Weekly reviews: monday => { practiced, avoided, presence, at }. */
+function dwdmind_reviews() {
+	$R = get_option( 'dwdmind_reviews', array() );
+	$R = is_array( $R ) ? $R : array();
+	krsort( $R );
+	return $R;
+}
+
 /** Tick or untick the day's to-do to match the log. */
 function dwdmind_set_todo( $d, $on ) {
+	dwdmind_set_todo_id( 'mind' . str_replace( '-', '', $d ), $on );
+}
+function dwdmind_set_todo_id( $id, $on ) {
 	$all = get_option( 'dwdpe_data', array() );
-	$id  = 'mind' . str_replace( '-', '', $d );
 	foreach ( (array) ( $all['todos'] ?? array() ) as $i => $t ) {
 		if ( ( $t['id'] ?? '' ) === $id ) {
 			$all['todos'][ $i ]['done']    = (bool) $on;
@@ -109,8 +140,35 @@ add_action( 'rest_api_init', function () {
 	$can  = function () { return current_user_can( 'manage_options' ); };
 	$resp = function () {
 		dwdmind_sync_todo();
-		return array( 'log' => (object) dwdmind_log(), 'quotes' => dwdmind_quotes(), 'today' => wp_date( 'Y-m-d' ) );
+		return array( 'log' => (object) dwdmind_log(), 'quotes' => dwdmind_quotes(), 'today' => wp_date( 'Y-m-d' ), 'week' => dwdmind_week( wp_date( 'Y-m-d' ) ), 'reviews' => (object) dwdmind_reviews() );
 	};
+	// The weekly review: { week (any day in it), practiced, avoided, presence }, or { week, remove: 1 }.
+	register_rest_route( 'dwd/v1', '/crm/mindfulness/review', array( 'methods' => 'POST', 'permission_callback' => $can, 'callback' => function ( $r ) use ( $resp ) {
+		$p = (array) $r->get_json_params();
+		$d = (string) ( $p['week'] ?? wp_date( 'Y-m-d' ) );
+		if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $d ) || $d > wp_date( 'Y-m-d' ) ) {
+			return new WP_Error( 'dwdmind_week', 'Pick this week or an earlier one.', array( 'status' => 400 ) );
+		}
+		$wk = dwdmind_week( $d );
+		$R  = get_option( 'dwdmind_reviews', array() );
+		$R  = is_array( $R ) ? $R : array();
+		if ( ! empty( $p['remove'] ) ) {
+			unset( $R[ $wk ] );
+		} else {
+			$x = array();
+			foreach ( array( 'practiced', 'avoided', 'presence' ) as $k ) {
+				$x[ $k ] = mb_substr( sanitize_textarea_field( (string) ( $p[ $k ] ?? '' ) ), 0, 4000 );
+			}
+			if ( '' === $x['practiced'] . $x['avoided'] . $x['presence'] ) {
+				return new WP_Error( 'dwdmind_empty', 'Answer at least one question.', array( 'status' => 400 ) );
+			}
+			$x['at']   = current_time( 'mysql' );
+			$R[ $wk ] = $x;
+			dwdmind_set_todo_id( 'mindrv' . str_replace( '-', '', $wk ), true );
+		}
+		update_option( 'dwdmind_reviews', $R, false );
+		return $resp();
+	} ) );
 	register_rest_route( 'dwd/v1', '/crm/mindfulness', array(
 		array( 'methods' => 'GET', 'permission_callback' => $can, 'callback' => $resp ),
 		// Save a day's session (minutes and/or a note), or remove it with { date, remove: 1 }.

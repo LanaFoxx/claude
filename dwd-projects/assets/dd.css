@@ -2034,3 +2034,14 @@ body:has(.dd-calbar) .dwdc-main.dd-main{overflow:visible !important;overflow-x:c
 .dd-trm-del{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:10px;padding:10px;border:0;background:none;color:#e5484d;font:inherit;font-weight:600;cursor:pointer}
 .k-acc .dd-acc{padding:0 16px 14px}
 .k-acc .dd-acc .dd-help{margin:0}
+/* Mindfulness · weekly review */
+.dd .dd-mind-rv{margin-top:16px}
+.dd .dd-mind-rv>.dd-help{margin:0 0 12px}
+.dd .dd-mind-rvf label{display:block;margin:0 0 12px}
+.dd .dd-mind-rvf label b,.dd .dd-mind-rq b{display:block;font:600 14px/1.4 Inter,sans-serif;color:var(--text);margin:0 0 6px}
+.dd .dd-mind-rvf textarea{width:100%;box-sizing:border-box;min-height:64px;border:1px solid var(--border-strong,var(--border));border-radius:10px;background:transparent;color:var(--text);font:400 15px/1.5 Inter,sans-serif;padding:11px 14px;resize:none;overflow:hidden}
+.dd .dd-mind-rq{margin:0 0 12px}
+.dd .dd-mind-rq p{margin:0;color:var(--text-2,var(--text));font:400 15px/1.55 Inter,sans-serif}
+.dd .dd-mind-rv .dd-mind-act .dwdc-btn2{height:40px;padding:0 18px;border-radius:12px}
+.dd .dd-mind-rvp{border-top:1px solid var(--border);padding:10px 0 0;margin:12px 0 0}
+.dd .dd-mind-rvp summary{cursor:pointer;font:600 14px Inter,sans-serif;color:var(--text-2,var(--text));margin:0 0 10px}
