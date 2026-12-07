@@ -83,7 +83,7 @@
     root.appendChild(topbar());
     var grid = el('div', 'pta-td-grid');
     var list = projectsOf(person);
-    list.forEach(function (p) { grid.appendChild(card(p)); });
+    list.forEach(function (p, i) { grid.appendChild(card(p, i)); });
     grid.appendChild(newProjectCard());
     root.appendChild(grid);
     if (editing) {
@@ -120,7 +120,7 @@
     return bar;
   }
 
-  function card(p) {
+  function card(p, i) {
     var all = tasksOf(p.id);
     var open = all.filter(function (t) { return !t.done; }).sort(function (a, b) {
       if (a.due && b.due && a.due !== b.due) return a.due < b.due ? -1 : 1;
@@ -130,7 +130,7 @@
     var done = all.filter(function (t) { return t.done; }).sort(function (a, b) { return a.done_at < b.done_at ? 1 : -1; });
     var pct = all.length ? Math.round(done.length / all.length * 100) : 0;
 
-    var c = el('section', 'pta-td-card' + (all.length && !open.length ? ' is-complete' : ''));
+    var c = el('section', 'pta-td-card pta-td-tint-' + ((i || 0) % 6) + (all.length && !open.length ? ' is-complete' : ''));
     var head = el('header', 'pta-td-card-head');
     if (editing === 'project:' + p.id) {
       var ti = el('input', 'pta-td-edit pta-td-edit-title'); ti.value = p.title; ti.maxLength = 120; ti.setAttribute('data-edit', 'project:' + p.id);

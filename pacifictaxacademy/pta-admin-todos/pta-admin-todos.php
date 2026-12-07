@@ -2,7 +2,7 @@
 /**
  * Plugin Name: PTA To-dos
  * Description: Project checklists for site admins, split into Michael and Melissa. Shown at the top of the Dashboard, under the "To-dos" menu, and as an installable phone app at /todo-app/.
- * Version: 1.2.1
+ * Version: 1.2.2
  * Author: Pacific Tax Academy
  * Requires PHP: 7.4
  */
@@ -11,7 +11,7 @@ defined('ABSPATH') || exit;
 
 final class PTA_Admin_Todos {
 
-    const VERSION = '1.2.1';
+    const VERSION = '1.2.2';
     const APP_PATH = '/todo-app';
     const OPTION = 'pta_admin_todos';
     const CAP = 'manage_options';
