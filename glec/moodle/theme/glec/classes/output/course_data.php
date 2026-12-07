@@ -127,7 +127,7 @@ class course_data {
             }
         }
         if (!$opensectionid && $sections) { $opensectionid = end($sections)['id']; }
-        foreach ($sections as &$s) { $s['open'] = $s['id'] === $opensectionid; }
+        foreach ($sections as &$s) { $s['open'] = true; } // Garrison (MarkUp #130): all sections open by default
         unset($s);
 
         $percent = $tracked ? (int) round($done / $tracked * 100) : 0;
