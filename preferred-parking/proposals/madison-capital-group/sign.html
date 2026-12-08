@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ParkMyWay Sign – Madison Capital Group</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --red: #B91A1B; --black: #0d0d0d; --ink: #1a1a1a; --muted: #5b5b5b; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1200px; height: 1600px; background: #fff; font-family: Poppins, sans-serif; color: var(--ink); }
+  .sign { width: 1200px; height: 1600px; display: flex; flex-direction: column; }
+  .top { background: var(--black); padding: 56px 80px 52px; display: flex; align-items: center; justify-content: space-between; }
+  .top img { height: 118px; }
+  .property { text-align: right; color: #fff; }
+  .property .label { font-size: 22px; letter-spacing: 4px; text-transform: uppercase; color: #bdbdbd; }
+  .property .name { font-family: 'Bebas Neue', sans-serif; font-size: 58px; line-height: 1; margin-top: 6px; }
+  .stripe { height: 18px; background: var(--red); }
+  .main { flex: 1; padding: 64px 80px 40px; display: flex; flex-direction: column; align-items: center; }
+  h1 { font-family: 'Bebas Neue', sans-serif; font-size: 168px; line-height: .9; letter-spacing: 2px; text-align: center; }
+  h1 span { color: var(--red); }
+  .sub { font-size: 30px; color: var(--muted); margin-top: 14px; text-align: center; }
+  .qr-wrap { margin-top: 44px; position: relative; padding: 26px; border: 10px solid var(--black); border-radius: 36px; background: #fff; }
+  .qr-wrap img { display: block; width: 470px; height: 470px; }
+  .pin { position: absolute; left: 50%; top: 50%; width: 104px; height: 104px; margin: -52px 0 0 -52px; border-radius: 50%;
+         background: var(--red); border: 9px solid #fff; display: flex; align-items: center; justify-content: center;
+         font-family: 'Bebas Neue', sans-serif; font-size: 70px; color: #fff; line-height: 1; padding-top: 6px; }
+  .link { margin-top: 34px; font-size: 40px; font-weight: 600; letter-spacing: .5px; }
+  .link b { color: var(--red); }
+  .steps { margin-top: 48px; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .step { background: #f3f3f3; border-radius: 20px; padding: 26px 24px; display: flex; gap: 18px; align-items: flex-start; }
+  .n { font-family: 'Bebas Neue', sans-serif; font-size: 72px; line-height: .8; color: var(--red); }
+  .step p { font-size: 23px; line-height: 1.35; font-weight: 500; }
+  .foot { background: var(--red); color: #fff; padding: 30px 80px; display: flex; justify-content: space-between; align-items: center; font-size: 26px; }
+  .foot strong { font-family: 'Bebas Neue', sans-serif; font-size: 44px; letter-spacing: 1px; font-weight: 400; }
+</style>
+</head>
+<body>
+<div class="sign">
+  <div class="top">
+    <img src="pps-logo-white.png" alt="Preferred Parking Service">
+    <div class="property">
+      <div class="label">Parking for</div>
+      <div class="name">Madison Capital Group</div>
+    </div>
+  </div>
+  <div class="stripe"></div>
+  <div class="main">
+    <h1>Scan <span>to Park</span></h1>
+    <p class="sub">No app or credit card needed to start your session.</p>
+    <div class="qr-wrap">
+      <img src="parkmyway-madisoncapital-qr.svg" alt="QR code: parkmyway.com/madisoncapital">
+      <div class="pin">P</div>
+    </div>
+    <div class="link">or visit <b>parkmyway.com/madisoncapital</b></div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><p>Scan the code with your phone camera.</p></div>
+      <div class="step"><div class="n">2</div><p>Enter your license plate and phone number.</p></div>
+      <div class="step"><div class="n">3</div><p>Get a text confirming your session has started.</p></div>
+    </div>
+  </div>
+  <div class="foot">
+    <strong>ParkMyWay</strong>
+    <span>Managed by Preferred Parking Service · (800) 313-7275</span>
+  </div>
+</div>
+</body>
+</html>
