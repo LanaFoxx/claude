@@ -11,9 +11,10 @@
   .sign { width: 1200px; height: 1600px; display: flex; flex-direction: column; }
   .top { background: var(--black); padding: 56px 80px 52px; display: flex; align-items: center; justify-content: space-between; }
   .top img { height: 118px; }
-  .property { text-align: right; color: #fff; }
-  .property .label { font-size: 22px; letter-spacing: 4px; text-transform: uppercase; color: #bdbdbd; }
-  .property .name { font-family: 'Bebas Neue', sans-serif; font-size: 58px; line-height: 1; margin-top: 6px; }
+  .property { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+  .property .label { font-size: 20px; letter-spacing: 4px; text-transform: uppercase; color: #bdbdbd; }
+  .property .client { background: #fff; border-radius: 14px; padding: 14px 22px; }
+  .property .client img { display: block; height: 96px; width: auto; }
   .stripe { height: 18px; background: var(--red); }
   .main { flex: 1; padding: 64px 80px 40px; display: flex; flex-direction: column; align-items: center; }
   h1 { font-family: 'Bebas Neue', sans-serif; font-size: 168px; line-height: .9; letter-spacing: 2px; text-align: center; }
@@ -40,7 +41,7 @@
     <img src="pps-logo-white.png" alt="Preferred Parking Service">
     <div class="property">
       <div class="label">Parking for</div>
-      <div class="name">Madison Capital Group</div>
+      <div class="client"><img src="madison-logo-color.webp" alt="Madison Capital Group"></div>
     </div>
   </div>
   <div class="stripe"></div>
