@@ -151,7 +151,7 @@ html:has(.pta-app-body){background:#F3F6F9}
 .pta-td-file.is-pending .pta-td-file-badge{background:#cbd5e1;animation:pta-td-pulse 1s ease-in-out infinite}
 @keyframes pta-td-pulse{50%{opacity:.45}}
 .pta-td-file-info{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
-.pta-td-file-name{font-size:13.5px;font-weight:600;line-height:1.3;color:var(--td-ink)!important;text-decoration:none;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.pta-td-file-name{font-size:13.5px;font-weight:600;line-height:1.3;color:var(--td-ink)!important;text-decoration:none;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}
 a.pta-td-file-name:hover{text-decoration:underline}
 .pta-td-file-meta{font-size:12px;color:var(--td-muted)}
 .pta-td-file-acts{display:flex;gap:2px;flex:none}
@@ -182,3 +182,18 @@ a.pta-td-file-name:hover{text-decoration:underline}
 .pta-td-install-x{flex:none;align-self:flex-start;border:0;background:transparent;color:#9fb1c3;font-size:22px;line-height:1;padding:0 2px;cursor:pointer}
 .pta-app-install.is-attention{animation:pta-td-attn 1.2s ease-in-out 4}
 @keyframes pta-td-attn{50%{box-shadow:0 0 0 6px rgba(251,90,53,.35)}}
+
+/* Timing tag */
+.pta-td-when{display:inline-flex;align-items:center;gap:6px;margin:6px 0 0;padding:3px 9px 3px 7px;border-radius:99px;font-size:12px;font-weight:650;line-height:1.3}
+.pta-td-when svg{width:13px;height:13px;flex:none}
+.pta-td-when.is-now{background:#dcf5e9;color:#0b7a55}
+.pta-td-when.is-wait{background:rgba(15,23,42,.06);color:#5b6777}
+.pta-td-when-dot{width:7px;height:7px;border-radius:50%;background:#12A37A}
+/* Links inside items */
+.pta-td-link{color:#0b5cad!important;text-decoration:underline;text-underline-offset:2px}
+/* Tip */
+.pta-td-tip{display:flex;gap:10px;align-items:flex-start;margin:0 0 16px;padding:12px 12px 12px 14px;background:#fff;border:1px solid #e2e8f0;border-left:4px solid #FB5A35;border-radius:12px;font-size:14px;line-height:1.5;color:#334155}
+.pta-td-tip>div{flex:1}
+.pta-td-tip-x{flex:none;border:0;background:transparent;color:#94a3b8;font-size:20px;line-height:1;cursor:pointer;padding:0 2px}
+.pta-td-file-badge.kind-all{background:#04243F}
+.pta-td-file.is-all{border-color:#04243F33;background:#fff}

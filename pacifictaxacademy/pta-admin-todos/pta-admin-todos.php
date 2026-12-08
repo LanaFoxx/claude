@@ -2,7 +2,7 @@
 /**
  * Plugin Name: PTA To-dos
  * Description: Project checklists for site admins, split into Michael and Melissa. Shown at the top of the Dashboard, under the "To-dos" menu, and as an installable phone app at /todo-app/.
- * Version: 1.4.1
+ * Version: 1.5.1
  * Author: Pacific Tax Academy
  * Requires PHP: 7.4
  */
@@ -11,7 +11,7 @@ defined('ABSPATH') || exit;
 
 final class PTA_Admin_Todos {
 
-    const VERSION = '1.4.1';
+    const VERSION = '1.5.1';
     const APP_PATH = '/todo-app';
     const OPTION = 'pta_admin_todos';
     const CAP = 'manage_options';
@@ -51,7 +51,7 @@ final class PTA_Admin_Todos {
         foreach ((array) $plan as $owner => $projects) {
             foreach ((array) $projects as $proj) {
                 $pid = self::new_id();
-                $data['projects'][] = ['id' => $pid, 'owner' => self::clean_owner($owner), 'title' => (string) $proj[0], 'created_at' => self::stamp(), 'order' => count($data['projects']), 'section' => self::clean_section($proj[2] ?? '')];
+                $data['projects'][] = ['id' => $pid, 'owner' => self::clean_owner($owner), 'title' => (string) $proj[0], 'created_at' => self::stamp(), 'order' => count($data['projects']), 'section' => self::clean_section($proj[2] ?? ''), 'when' => (string) ($proj[3] ?? '')];
                 foreach ((array) $proj[1] as $item) {
                     [$text, $due] = is_array($item) ? [$item[0], $item[1] ?? ''] : [$item, ''];
                     $data['tasks'][] = ['id' => self::new_id(), 'project' => $pid, 'text' => (string) $text, 'due' => self::clean_date($due), 'done' => false, 'done_at' => '', 'created_at' => self::stamp($n++), 'created_by' => 0];
@@ -122,7 +122,7 @@ final class PTA_Admin_Todos {
     }
 
     private static function public_project(array $p): array {
-        return ['id' => (string) $p['id'], 'owner' => (string) $p['owner'], 'title' => (string) $p['title'], 'created_at' => (string) ($p['created_at'] ?? ''), 'order' => (int) ($p['order'] ?? 0), 'section' => (string) ($p['section'] ?? '')];
+        return ['id' => (string) $p['id'], 'owner' => (string) $p['owner'], 'title' => (string) $p['title'], 'created_at' => (string) ($p['created_at'] ?? ''), 'order' => (int) ($p['order'] ?? 0), 'section' => (string) ($p['section'] ?? ''), 'when' => (string) ($p['when'] ?? '')];
     }
 
     /** Card groups below the main list. '' is the main list. */
@@ -135,7 +135,7 @@ final class PTA_Admin_Todos {
     private static function public_file(array $f): array {
         return [
             'id' => (string) $f['id'], 'project' => (string) $f['project'], 'name' => (string) $f['name'],
-            'size' => (int) $f['size'], 'ext' => (string) $f['ext'], 'created_at' => (string) $f['created_at'],
+            'size' => (int) $f['size'], 'ext' => (string) $f['ext'], 'created_at' => (string) $f['created_at'], 'order' => (int) ($f['order'] ?? 0),
             'url' => home_url(self::APP_PATH . '/file/' . $f['id']),
         ];
     }
@@ -154,7 +154,10 @@ final class PTA_Admin_Todos {
             ['methods' => 'DELETE', 'permission_callback' => $perm, 'callback' => [__CLASS__, 'rest_task_delete']],
         ]);
         register_rest_route(self::NS, '/projects/(?P<id>[a-z0-9]+)/files', [['methods' => 'POST', 'permission_callback' => $perm, 'callback' => [__CLASS__, 'rest_file_upload']]]);
-        register_rest_route(self::NS, '/files/(?P<id>[a-z0-9]+)', [['methods' => 'DELETE', 'permission_callback' => $perm, 'callback' => [__CLASS__, 'rest_file_delete']]]);
+        register_rest_route(self::NS, '/files/(?P<id>[a-z0-9]+)', [
+            ['methods' => 'PATCH,POST', 'permission_callback' => $perm, 'callback' => [__CLASS__, 'rest_file_update']],
+            ['methods' => 'DELETE', 'permission_callback' => $perm, 'callback' => [__CLASS__, 'rest_file_delete']],
+        ]);
     }
 
     public static function rest_data(): WP_REST_Response {
@@ -196,6 +199,9 @@ final class PTA_Admin_Todos {
             }
             if ($req->has_param('order')) {
                 $p['order'] = (int) $req->get_param('order');
+            }
+            if ($req->has_param('when')) {
+                $p['when'] = self::clean_text($req->get_param('when'), 120);
             }
             if ($req->has_param('section')) {
                 $p['section'] = self::clean_section($req->get_param('section'));
@@ -371,6 +377,13 @@ final class PTA_Admin_Todos {
             'stored' => $stored, 'created_at' => self::stamp(), 'created_by' => get_current_user_id(),
         ];
         $d = self::data(); // re-read in case the list changed during the upload
+        $max = 0;
+        foreach ($d['files'] as $x) {
+            if ($x['project'] === $project) {
+                $max = max($max, (int) ($x['order'] ?? 0));
+            }
+        }
+        $f['order'] = $max + 1;
         $d['files'][] = $f;
         self::save($d);
         return new WP_REST_Response(self::public_file($f), 201);
@@ -388,6 +401,33 @@ final class PTA_Admin_Todos {
             }
         }
         update_option('pta_admin_todos_swept', self::VERSION, false);
+    }
+
+    /** Rename (the extension is kept) or reorder a file. */
+    public static function rest_file_update(WP_REST_Request $req) {
+        $d = self::data();
+        foreach ($d['files'] as &$f) {
+            if ($f['id'] !== (string) $req['id']) {
+                continue;
+            }
+            if ($req->has_param('name')) {
+                $name = self::clean_text(wp_basename((string) $req->get_param('name')), 180);
+                $name = preg_replace('/\.' . preg_quote($f['ext'], '/') . '$/i', '', $name);
+                if ($name === '') {
+                    return new WP_Error('pta_todo_empty', 'Give the file a name.', ['status' => 400]);
+                }
+                $f['name'] = $name . '.' . $f['ext'];
+            }
+            if ($req->has_param('order')) {
+                $f['order'] = (int) $req->get_param('order');
+            }
+            $out = self::public_file($f);
+            unset($f);
+            self::save($d);
+            return new WP_REST_Response($out);
+        }
+        unset($f);
+        return new WP_Error('pta_todo_missing', 'That file is already gone.', ['status' => 404]);
     }
 
     public static function rest_file_delete(WP_REST_Request $req) {

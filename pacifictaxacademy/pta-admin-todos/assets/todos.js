@@ -49,12 +49,17 @@
   var showDone = {};       // project id -> bool
   var adding = false;      // new-project input open
 
+  // Your own list opens first. Other logins (e.g. the shared admin) reopen the list they looked at last.
+  function myPerson() {
+    var me = (C.me || '').toLowerCase();
+    for (var i = 0; i < people.length; i++) if (me.indexOf(people[i]) === 0) return people[i];
+    return null;
+  }
   function pickPerson() {
+    var mine = myPerson(); if (mine) return mine;
     var saved = null;
     try { saved = localStorage.getItem('ptaTodosPerson'); } catch (e) {}
     if (saved && C.people[saved]) return saved;
-    var me = (C.me || '').toLowerCase();
-    for (var i = 0; i < people.length; i++) if (me.indexOf(people[i]) === 0) return people[i];
     return people[0];
   }
   function setPerson(p) { person = p; try { localStorage.setItem('ptaTodosPerson', p); } catch (e) {} render(); }
@@ -79,6 +84,7 @@
       plus: '<path d="M12 5v14M5 12h14"/>',
       dots: '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
       swap: '<path d="M7 7h11l-3-3M17 17H6l3 3"/>',
+      clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
       folder: '<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>',
       clip: '<path d="M20.5 11.5l-8.1 8.1a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.4 8.4a1.7 1.7 0 0 1-2.4-2.4l7.7-7.7"/>',
       down: '<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>'
@@ -97,7 +103,10 @@
       : new Date(due + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
     return { text: text, state: diff < 0 ? 'overdue' : diff === 0 ? 'today' : diff <= 3 ? 'soon' : '' };
   }
-  function filesOf(pid) { return (state.files || []).filter(function (f) { return f.project === pid; }); }
+  function filesOf(pid) {
+    return (state.files || []).filter(function (f) { return f.project === pid; })
+      .sort(function (a, b) { return ((a.order || 0) - (b.order || 0)) || (a.created_at < b.created_at ? -1 : 1); });
+  }
   function fmtSize(b) {
     if (b < 1024) return b + ' B';
     if (b < 1048576) return Math.round(b / 1024) + ' KB';
@@ -160,10 +169,11 @@
     if (!files.length) return null;
     var ul = el('ul', 'pta-td-files');
     files.forEach(function (f) {
-      var li = el('li', 'pta-td-file' + (f.pending ? ' is-pending' : ''));
+      var all = /^print all/i.test(f.name);
+      var li = el('li', 'pta-td-file' + (f.pending ? ' is-pending' : '') + (all ? ' is-all' : ''));
       var ext = (f.ext || (f.name.split('.').pop() || '')).toLowerCase();
       var kind = ext === 'pdf' ? 'pdf' : /^(jpe?g|png|gif|webp|heic)$/.test(ext) ? 'img' : /^(docx?|rtf|txt)$/.test(ext) ? 'doc' : /^(xlsx?|csv)$/.test(ext) ? 'xls' : 'other';
-      li.appendChild(el('span', 'pta-td-file-badge kind-' + kind, f.pending ? '' : (ext || 'file').slice(0, 4).toUpperCase()));
+      li.appendChild(el('span', 'pta-td-file-badge kind-' + (all ? 'all' : kind), f.pending ? '' : all ? 'ALL' : (ext || 'file').slice(0, 4).toUpperCase()));
       var info = el('span', 'pta-td-file-info');
       if (f.pending) {
         info.appendChild(el('span', 'pta-td-file-name', f.name));
@@ -209,9 +219,23 @@
 
   /* ---------- render ---------- */
 
+  var TIPS = {
+    melissa: '<strong>How this works:</strong> start with the cards marked <b>Do now</b>, top to bottom. Tap the circle when a step is done. '
+      + 'The papers for each card are listed at the top of it, numbered in the order you need them. Tap a paper to open it, then print it from there.'
+  };
+  function tipFor(p) {
+    if (!TIPS[p]) return null;
+    try { if (localStorage.getItem('ptaTodosTip-' + p)) return null; } catch (e) {}
+    var box = el('div', 'pta-td-tip'); box.innerHTML = '<div>' + TIPS[p] + '</div>';
+    var x = el('button', 'pta-td-tip-x'); x.type = 'button'; x.setAttribute('aria-label', 'Hide'); x.innerHTML = '&times;';
+    x.onclick = function () { try { localStorage.setItem('ptaTodosTip-' + p, '1'); } catch (e) {} box.remove(); };
+    box.appendChild(x); return box;
+  }
+
   function render() {
     root.innerHTML = '';
     root.appendChild(topbar());
+    var tip = tipFor(person); if (tip) root.appendChild(tip);
     var list = projectsOf(person);
     var main = list.filter(function (p) { return !p.section; });
     var apps = list.filter(function (p) { return p.section === 'applications'; });
@@ -313,6 +337,14 @@
     head.appendChild(menu);
     c.appendChild(head);
 
+    if (p.when && open.length) {
+      var now = /^now$/i.test(p.when);
+      var wc = el('div', 'pta-td-when ' + (now ? 'is-now' : 'is-wait'));
+      wc.innerHTML = now ? '<span class="pta-td-when-dot"></span>Do now' : icon('clock');
+      if (!now) wc.appendChild(document.createTextNode('Wait: ' + p.when.charAt(0).toLowerCase() + p.when.slice(1)));
+      c.appendChild(wc);
+    }
+
     var prog = el('div', 'pta-td-progress');
     prog.appendChild(el('span', 'pta-td-progress-text', all.length ? done.length + ' of ' + all.length + ' done' : 'No items yet'));
     var bar = el('div', 'pta-td-bar'); var fill = el('span'); fill.style.width = pct + '%'; bar.appendChild(fill); prog.appendChild(bar);
@@ -370,6 +402,21 @@
     return f;
   }
 
+  // Phone numbers, emails and web addresses become tappable.
+  var LINK_RE = /(https?:\/\/[^\s)]+)|([\w.+-]+@[\w-]+(?:\.[\w-]+)+)|(\b\d{3}-\d{3}-\d{4}\b)|(\b[a-z0-9-]+\.(?:com|org|us|gov|net)\b(?:\/[^\s)]*)?)/gi;
+  function linkText(span, text) {
+    var last = 0, m; LINK_RE.lastIndex = 0;
+    while ((m = LINK_RE.exec(text))) {
+      if (m.index > last) span.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var a = el('a', 'pta-td-link', m[0]); a.rel = 'noopener';
+      var href = m[1] ? m[1] : m[2] ? 'mailto:' + m[2] : m[3] ? 'tel:+1' + m[3].replace(/-/g, '') : 'https://' + m[4];
+      a.href = href.replace(/[.,;:]$/, ''); if (!m[2] && !m[3]) a.target = '_blank';
+      a.addEventListener('click', function (e) { e.stopPropagation(); });
+      span.appendChild(a); last = m.index + m[0].length;
+    }
+    if (last < text.length) span.appendChild(document.createTextNode(text.slice(last)));
+  }
+
   function row(t) {
     var li = el('li', 'pta-td-item' + (t.done ? ' is-done' : ''));
     var cb = el('button', 'pta-td-check'); cb.type = 'button'; cb.setAttribute('role', 'checkbox');
@@ -388,7 +435,7 @@
       inp.addEventListener('blur', function () { fin(true); });
       body.appendChild(inp);
     } else {
-      var txt = el('span', 'pta-td-text', t.text);
+      var txt = el('span', 'pta-td-text'); linkText(txt, t.text);
       if (!t.done) { txt.title = 'Click to edit'; txt.onclick = function () { editing = 'task:' + t.id; render(); }; }
       body.appendChild(txt);
     }
