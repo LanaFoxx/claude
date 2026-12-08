@@ -11,7 +11,7 @@
   if (wrap && h1) h1.insertAdjacentElement('afterend', wrap);
 
   var people = Object.keys(C.people);
-  var state = { projects: [], tasks: [] };
+  var state = { projects: [], tasks: [], files: [] };
   var person = pickPerson();
   var editing = null;      // 'task:<id>' or 'project:<id>'
   var showDone = {};       // project id -> bool
@@ -46,7 +46,10 @@
       chev: '<path d="M9 6l6 6-6 6"/>',
       plus: '<path d="M12 5v14M5 12h14"/>',
       dots: '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
-      swap: '<path d="M7 7h11l-3-3M17 17H6l3 3"/>'
+      swap: '<path d="M7 7h11l-3-3M17 17H6l3 3"/>',
+      folder: '<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>',
+      clip: '<path d="M20.5 11.5l-8.1 8.1a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.4 8.4a1.7 1.7 0 0 1-2.4-2.4l7.7-7.7"/>',
+      down: '<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>'
     }[name];
     return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
   }
@@ -62,6 +65,102 @@
       : new Date(due + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
     return { text: text, state: diff < 0 ? 'overdue' : diff === 0 ? 'today' : diff <= 3 ? 'soon' : '' };
   }
+  function filesOf(pid) { return (state.files || []).filter(function (f) { return f.project === pid; }); }
+  function fmtSize(b) {
+    if (b < 1024) return b + ' B';
+    if (b < 1048576) return Math.round(b / 1024) + ' KB';
+    return (b / 1048576).toFixed(b < 10485760 ? 1 : 0) + ' MB';
+  }
+
+  /* ---------- files ---------- */
+
+  // One file picker for the whole app, so a re-render while the picker is open can't lose the selection.
+  var picker = document.createElement('input');
+  picker.type = 'file'; picker.multiple = true; picker.hidden = true;
+  picker.accept = '.pdf,.jpg,.jpeg,.png,.gif,.webp,.heic,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.csv,.txt,.rtf,.zip';
+  document.body.appendChild(picker);
+  var pickFor = null, picking = false;
+  picker.addEventListener('change', function () {
+    picking = false;
+    var files = Array.prototype.slice.call(picker.files || []);
+    picker.value = '';
+    if (pickFor && files.length) uploadFiles(pickFor, files);
+  });
+  function pickFiles(pid) { pickFor = pid; picking = true; picker.click(); }
+
+  var tmpId = 0;
+  function uploadFiles(pid, files) {
+    var queue = files.filter(function (file) {
+      if (C.maxUpload && file.size > C.maxUpload) { toast('"' + file.name + '" is too big (limit ' + fmtSize(C.maxUpload) + ').'); return false; }
+      return true;
+    }).map(function (file) {
+      var temp = { id: 'tmp' + (++tmpId), project: pid, name: file.name, size: file.size, ext: '', pending: true };
+      state.files.push(temp);
+      return { file: file, temp: temp };
+    });
+    render();
+    queue.reduce(function (chain, job) {
+      return chain.then(function () {
+        var fd = new FormData(); fd.append('file', job.file, job.file.name);
+        return fetch(C.api + '/projects/' + pid + '/files', { method: 'POST', credentials: 'same-origin', headers: { 'X-WP-Nonce': C.nonce }, body: fd })
+          .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j && j.message ? j.message : 'Upload failed.'); return j; }); })
+          .then(function (saved) {
+            var i = state.files.indexOf(job.temp); if (i > -1) state.files[i] = saved; else state.files.push(saved);
+            render();
+          })
+          .catch(function (e) {
+            state.files = state.files.filter(function (f) { return f !== job.temp; }); render();
+            toast('"' + job.file.name + '": ' + e.message);
+          });
+      });
+    }, Promise.resolve());
+  }
+
+  function removeFile(f) {
+    if (!confirm('Remove "' + f.name + '" from this card?')) return;
+    var before = state.files.slice();
+    state.files = state.files.filter(function (x) { return x.id !== f.id; }); render();
+    api('DELETE', '/files/' + f.id).catch(function (e) { state.files = before; render(); toast(e.message); });
+  }
+
+  function fileList(p) {
+    var files = filesOf(p.id);
+    if (!files.length) return null;
+    var ul = el('ul', 'pta-td-files');
+    files.forEach(function (f) {
+      var li = el('li', 'pta-td-file' + (f.pending ? ' is-pending' : ''));
+      var ext = (f.ext || (f.name.split('.').pop() || '')).toLowerCase();
+      var kind = ext === 'pdf' ? 'pdf' : /^(jpe?g|png|gif|webp|heic)$/.test(ext) ? 'img' : /^(docx?|rtf|txt)$/.test(ext) ? 'doc' : /^(xlsx?|csv)$/.test(ext) ? 'xls' : 'other';
+      li.appendChild(el('span', 'pta-td-file-badge kind-' + kind, f.pending ? '' : (ext || 'file').slice(0, 4).toUpperCase()));
+      var info = el('span', 'pta-td-file-info');
+      if (f.pending) {
+        info.appendChild(el('span', 'pta-td-file-name', f.name));
+        info.appendChild(el('span', 'pta-td-file-meta', 'Uploading…'));
+      } else {
+        var a = el('a', 'pta-td-file-name', f.name); a.href = f.url; a.target = '_blank'; a.rel = 'noopener'; a.title = 'Open to view or print';
+        info.appendChild(a);
+        info.appendChild(el('span', 'pta-td-file-meta', fmtSize(f.size)));
+      }
+      li.appendChild(info);
+      if (!f.pending) {
+        var acts = el('span', 'pta-td-file-acts');
+        var dl = el('a', 'pta-td-act'); dl.href = f.url + '?download=1'; dl.setAttribute('download', f.name); dl.title = 'Download'; dl.setAttribute('aria-label', 'Download ' + f.name); dl.innerHTML = icon('down');
+        var rm = el('button', 'pta-td-act pta-td-del'); rm.type = 'button'; rm.title = 'Remove file'; rm.setAttribute('aria-label', 'Remove ' + f.name); rm.innerHTML = icon('trash');
+        rm.onclick = function () { removeFile(f); };
+        acts.appendChild(dl); acts.appendChild(rm); li.appendChild(acts);
+      }
+      ul.appendChild(li);
+    });
+    return ul;
+  }
+
+  function attachRow(p) {
+    var b = el('button', 'pta-td-attach'); b.type = 'button';
+    b.innerHTML = '<span class="pta-td-add-plus">' + icon('clip') + '</span><span>Attach a file</span>';
+    b.onclick = function () { pickFiles(p.id); };
+    return b;
+  }
+
   function tasksOf(pid) { return state.tasks.filter(function (t) { return t.project === pid; }); }
   function projectsOf(p) {
     return state.projects.filter(function (x) { return x.owner === p; })
@@ -81,11 +180,22 @@
   function render() {
     root.innerHTML = '';
     root.appendChild(topbar());
-    var grid = el('div', 'pta-td-grid');
     var list = projectsOf(person);
-    list.forEach(function (p, i) { grid.appendChild(card(p, i)); });
+    var main = list.filter(function (p) { return !p.section; });
+    var apps = list.filter(function (p) { return p.section === 'applications'; });
+    var grid = el('div', 'pta-td-grid');
+    main.forEach(function (p, i) { grid.appendChild(card(p, i)); });
     grid.appendChild(newProjectCard());
     root.appendChild(grid);
+    if (apps.length) {
+      var sec = el('section', 'pta-td-section');
+      var sh = el('h2', 'pta-td-section-title', 'Applications');
+      sec.appendChild(sh);
+      var ag = el('div', 'pta-td-grid');
+      apps.forEach(function (p, i) { ag.appendChild(card(p, main.length + i)); });
+      sec.appendChild(ag);
+      root.appendChild(sec);
+    }
     if (editing) {
       var inp = root.querySelector('[data-edit="' + editing + '"]');
       if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
@@ -153,12 +263,18 @@
       mv.onclick = function () { patchProject(p, { owner: others[0] }, 'Moved to ' + C.people[others[0]]); };
       menu.appendChild(mv);
     }
+    var inApps = p.section === 'applications';
+    var sx = el('button', 'pta-td-act'); sx.type = 'button'; sx.title = inApps ? 'Move out of Applications' : 'Move to Applications'; sx.innerHTML = icon('folder');
+    sx.onclick = function () { patchProject(p, { section: inApps ? '' : 'applications' }, inApps ? 'Moved out of Applications' : 'Moved to Applications'); };
+    menu.appendChild(sx);
     var del = el('button', 'pta-td-act pta-td-del'); del.type = 'button'; del.title = 'Delete project'; del.innerHTML = icon('trash');
     del.onclick = function () {
-      if (!confirm('Delete "' + p.title + '" and its ' + all.length + ' item' + (all.length === 1 ? '' : 's') + '?')) return;
+      var nf = filesOf(p.id).length;
+      if (!confirm('Delete "' + p.title + '" and its ' + all.length + ' item' + (all.length === 1 ? '' : 's') + (nf ? ' and ' + nf + ' file' + (nf === 1 ? '' : 's') : '') + '?')) return;
       var before = JSON.parse(JSON.stringify(state));
       state.projects = state.projects.filter(function (x) { return x.id !== p.id; });
-      state.tasks = state.tasks.filter(function (t) { return t.project !== p.id; }); render();
+      state.tasks = state.tasks.filter(function (t) { return t.project !== p.id; });
+      state.files = state.files.filter(function (f) { return f.project !== p.id; }); render();
       api('DELETE', '/projects/' + p.id).catch(function (e) { state = before; render(); toast(e.message); });
     };
     menu.appendChild(del);
@@ -170,11 +286,24 @@
     var bar = el('div', 'pta-td-bar'); var fill = el('span'); fill.style.width = pct + '%'; bar.appendChild(fill); prog.appendChild(bar);
     c.appendChild(prog);
 
+    var fl = fileList(p); if (fl) c.appendChild(fl);
+
     var ul = el('ul', 'pta-td-list');
     open.forEach(function (t) { ul.appendChild(row(t)); });
     if (all.length && !open.length) ul.appendChild(el('li', 'pta-td-empty', 'All done.'));
     c.appendChild(ul);
     c.appendChild(addItem(p));
+    c.appendChild(attachRow(p));
+
+    // Drop files onto a card to attach them.
+    var depth = 0;
+    c.addEventListener('dragenter', function (e) { if (!hasFiles(e)) return; e.preventDefault(); depth++; c.classList.add('is-drop'); });
+    c.addEventListener('dragover', function (e) { if (!hasFiles(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; });
+    c.addEventListener('dragleave', function () { if (--depth <= 0) { depth = 0; c.classList.remove('is-drop'); } });
+    c.addEventListener('drop', function (e) {
+      if (!hasFiles(e)) return; e.preventDefault(); depth = 0; c.classList.remove('is-drop');
+      uploadFiles(p.id, Array.prototype.slice.call(e.dataTransfer.files || []));
+    });
 
     if (done.length) {
       var tg = el('button', 'pta-td-done-toggle' + (showDone[p.id] ? ' open' : '')); tg.type = 'button';
@@ -185,6 +314,8 @@
     }
     return c;
   }
+
+  function hasFiles(e) { return e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], 'Files') > -1; }
 
   function addItem(p) {
     var f = el('form', 'pta-td-add');
@@ -301,10 +432,11 @@
   // Pick up changes the other person made when the app/tab comes back into view.
   var lastLoad = Date.now();
   document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState !== 'visible' || editing || adding || Date.now() - lastLoad < 15000) return;
-    api('GET', '/data').then(function (d) { lastLoad = Date.now(); state = d; render(); }).catch(function () {});
+    if (document.visibilityState !== 'visible' || editing || adding || picking || Date.now() - lastLoad < 15000) return;
+    if ((state.files || []).some(function (f) { return f.pending; })) return;
+    api('GET', '/data').then(function (d) { lastLoad = Date.now(); d.files = d.files || []; state = d; render(); }).catch(function () {});
   });
 
-  api('GET', '/data').then(function (d) { state = d; render(); })
+  api('GET', '/data').then(function (d) { d.files = d.files || []; state = d; render(); })
     .catch(function (err) { root.innerHTML = ''; root.appendChild(el('p', 'pta-td-error', 'Could not load to-dos: ' + err.message)); });
 })();

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: PTA To-dos
  * Description: Project checklists for site admins, split into Michael and Melissa. Shown at the top of the Dashboard, under the "To-dos" menu, and as an installable phone app at /todo-app/.
- * Version: 1.2.2
+ * Version: 1.3.1
  * Author: Pacific Tax Academy
  * Requires PHP: 7.4
  */
@@ -11,7 +11,7 @@ defined('ABSPATH') || exit;
 
 final class PTA_Admin_Todos {
 
-    const VERSION = '1.2.2';
+    const VERSION = '1.3.1';
     const APP_PATH = '/todo-app';
     const OPTION = 'pta_admin_todos';
     const CAP = 'manage_options';
@@ -36,6 +36,7 @@ final class PTA_Admin_Todos {
         // The Dashboard shows only the to-do list.
         add_action('wp_dashboard_setup', [__CLASS__, 'clear_dashboard'], PHP_INT_MAX);
         add_action('admin_head-index.php', [__CLASS__, 'dashboard_css']);
+        add_action('admin_init', [__CLASS__, 'sweep_files']);
         add_filter('screen_options_show_screen', [__CLASS__, 'no_dashboard_screen_options'], 10, 2);
         remove_action('welcome_panel', 'wp_welcome_panel');
     }
@@ -50,7 +51,7 @@ final class PTA_Admin_Todos {
         foreach ((array) $plan as $owner => $projects) {
             foreach ((array) $projects as $proj) {
                 $pid = self::new_id();
-                $data['projects'][] = ['id' => $pid, 'owner' => self::clean_owner($owner), 'title' => (string) $proj[0], 'created_at' => self::stamp(), 'order' => count($data['projects'])];
+                $data['projects'][] = ['id' => $pid, 'owner' => self::clean_owner($owner), 'title' => (string) $proj[0], 'created_at' => self::stamp(), 'order' => count($data['projects']), 'section' => self::clean_section($proj[2] ?? '')];
                 foreach ((array) $proj[1] as $item) {
                     [$text, $due] = is_array($item) ? [$item[0], $item[1] ?? ''] : [$item, ''];
                     $data['tasks'][] = ['id' => self::new_id(), 'project' => $pid, 'text' => (string) $text, 'due' => self::clean_date($due), 'done' => false, 'done_at' => '', 'created_at' => self::stamp($n++), 'created_by' => 0];
@@ -82,11 +83,16 @@ final class PTA_Admin_Todos {
         }
         $data['projects'] = array_values((array) $data['projects']);
         $data['tasks'] = array_values((array) $data['tasks']);
+        $data['files'] = array_values((array) ($data['files'] ?? []));
         return $data;
     }
 
     private static function save(array $data): void {
-        update_option(self::OPTION, ['projects' => array_values($data['projects']), 'tasks' => array_values($data['tasks'])], false);
+        update_option(self::OPTION, [
+            'projects' => array_values($data['projects']),
+            'tasks' => array_values($data['tasks']),
+            'files' => array_values((array) ($data['files'] ?? [])),
+        ], false);
     }
 
     private static function new_id(): string {
@@ -116,10 +122,23 @@ final class PTA_Admin_Todos {
     }
 
     private static function public_project(array $p): array {
-        return ['id' => (string) $p['id'], 'owner' => (string) $p['owner'], 'title' => (string) $p['title'], 'created_at' => (string) ($p['created_at'] ?? ''), 'order' => (int) ($p['order'] ?? 0)];
+        return ['id' => (string) $p['id'], 'owner' => (string) $p['owner'], 'title' => (string) $p['title'], 'created_at' => (string) ($p['created_at'] ?? ''), 'order' => (int) ($p['order'] ?? 0), 'section' => (string) ($p['section'] ?? '')];
+    }
+
+    /** Card groups below the main list. '' is the main list. */
+    private static function clean_section($s): string {
+        return in_array((string) $s, ['applications'], true) ? (string) $s : '';
     }
 
     /* ---------------- REST API ---------------- */
+
+    private static function public_file(array $f): array {
+        return [
+            'id' => (string) $f['id'], 'project' => (string) $f['project'], 'name' => (string) $f['name'],
+            'size' => (int) $f['size'], 'ext' => (string) $f['ext'], 'created_at' => (string) $f['created_at'],
+            'url' => home_url(self::APP_PATH . '/file/' . $f['id']),
+        ];
+    }
 
     public static function routes(): void {
         $perm = static fn() => current_user_can(self::CAP);
@@ -134,6 +153,8 @@ final class PTA_Admin_Todos {
             ['methods' => 'PATCH,POST', 'permission_callback' => $perm, 'callback' => [__CLASS__, 'rest_task_update']],
             ['methods' => 'DELETE', 'permission_callback' => $perm, 'callback' => [__CLASS__, 'rest_task_delete']],
         ]);
+        register_rest_route(self::NS, '/projects/(?P<id>[a-z0-9]+)/files', [['methods' => 'POST', 'permission_callback' => $perm, 'callback' => [__CLASS__, 'rest_file_upload']]]);
+        register_rest_route(self::NS, '/files/(?P<id>[a-z0-9]+)', [['methods' => 'DELETE', 'permission_callback' => $perm, 'callback' => [__CLASS__, 'rest_file_delete']]]);
     }
 
     public static function rest_data(): WP_REST_Response {
@@ -141,6 +162,7 @@ final class PTA_Admin_Todos {
         return new WP_REST_Response([
             'projects' => array_map([__CLASS__, 'public_project'], $d['projects']),
             'tasks' => array_map([__CLASS__, 'public_task'], $d['tasks']),
+            'files' => array_map([__CLASS__, 'public_file'], $d['files']),
         ]);
     }
 
@@ -172,6 +194,9 @@ final class PTA_Admin_Todos {
             if ($req->has_param('owner')) {
                 $p['owner'] = self::clean_owner($req->get_param('owner'));
             }
+            if ($req->has_param('section')) {
+                $p['section'] = self::clean_section($req->get_param('section'));
+            }
             $out = self::public_project($p);
             unset($p);
             self::save($d);
@@ -190,6 +215,12 @@ final class PTA_Admin_Todos {
             return new WP_Error('pta_todo_missing', 'That project no longer exists.', ['status' => 404]);
         }
         $d['tasks'] = array_filter($d['tasks'], static fn($t) => $t['project'] !== $id);
+        foreach ($d['files'] as $f) {
+            if ($f['project'] === $id) {
+                self::remove_stored($f);
+            }
+        }
+        $d['files'] = array_filter($d['files'], static fn($f) => $f['project'] !== $id);
         self::save($d);
         return new WP_REST_Response(['deleted' => $id]);
     }
@@ -267,6 +298,144 @@ final class PTA_Admin_Todos {
         return new WP_REST_Response(['deleted' => $id]);
     }
 
+    /* ---------------- files ---------------- */
+
+    /** Types people attach to print: documents, spreadsheets and pictures. Nothing that runs in a browser. */
+    private static function allowed_mimes(): array {
+        return [
+            'pdf' => 'application/pdf',
+            'jpg|jpeg' => 'image/jpeg', 'png' => 'image/png', 'gif' => 'image/gif', 'webp' => 'image/webp', 'heic' => 'image/heic',
+            'doc' => 'application/msword', 'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'xls' => 'application/vnd.ms-excel', 'xlsx' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'ppt' => 'application/vnd.ms-powerpoint', 'pptx' => 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+            'csv' => 'text/csv', 'txt' => 'text/plain', 'rtf' => 'application/rtf', 'zip' => 'application/zip',
+        ];
+    }
+
+    private static function max_upload(): int {
+        return (int) min(wp_max_upload_size(), 25 * MB_IN_BYTES);
+    }
+
+    /** Private folder outside the Media Library. Files are only served through the logged-in download route. */
+    private static function file_dir(): string {
+        $dir = trailingslashit(wp_upload_dir(null, false)['basedir']) . 'pta-todos-private';
+        if (!is_dir($dir)) {
+            wp_mkdir_p($dir);
+        }
+        if (!file_exists($dir . '/.htaccess')) {
+            file_put_contents($dir . '/.htaccess', "Require all denied\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n");
+        }
+        if (!file_exists($dir . '/index.php')) {
+            file_put_contents($dir . '/index.php', "<?php // Silence.\n");
+        }
+        return $dir;
+    }
+
+    private static function remove_stored(array $f): void {
+        $path = self::file_dir() . '/' . basename((string) $f['stored']);
+        if (is_file($path)) {
+            wp_delete_file($path);
+        }
+    }
+
+    public static function rest_file_upload(WP_REST_Request $req) {
+        $project = (string) $req['id'];
+        $d = self::data();
+        if (!self::project_exists($d, $project)) {
+            return new WP_Error('pta_todo_missing', 'That project no longer exists.', ['status' => 404]);
+        }
+        $file = $req->get_file_params()['file'] ?? null;
+        if (!$file || !empty($file['error']) || empty($file['tmp_name']) || !is_uploaded_file($file['tmp_name'])) {
+            $too_big = $file && in_array((int) ($file['error'] ?? 0), [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true);
+            return new WP_Error('pta_todo_upload', $too_big ? 'That file is too big.' : 'The upload did not come through. Try again.', ['status' => 400]);
+        }
+        if ((int) $file['size'] > self::max_upload()) {
+            return new WP_Error('pta_todo_upload', 'That file is too big. The limit is ' . size_format(self::max_upload()) . '.', ['status' => 400]);
+        }
+        $check = wp_check_filetype_and_ext($file['tmp_name'], $file['name'], self::allowed_mimes());
+        if (empty($check['ext']) || empty($check['type'])) {
+            return new WP_Error('pta_todo_type', 'That type of file can\'t be attached. Use a PDF, Word, Excel, image or text file.', ['status' => 400]);
+        }
+        $id = self::new_id();
+        $stored = $id . '-' . strtolower(wp_generate_password(24, false, false)) . '.bin';
+        if (!@move_uploaded_file($file['tmp_name'], self::file_dir() . '/' . $stored)) {
+            return new WP_Error('pta_todo_upload', 'The file could not be saved on the server.', ['status' => 500]);
+        }
+        $name = self::clean_text(wp_basename((string) $file['name']), 180);
+        $f = [
+            'id' => $id, 'project' => $project, 'name' => $name !== '' ? $name : 'file.' . $check['ext'],
+            'ext' => strtolower((string) $check['ext']), 'type' => (string) $check['type'], 'size' => (int) $file['size'],
+            'stored' => $stored, 'created_at' => self::stamp(), 'created_by' => get_current_user_id(),
+        ];
+        $d = self::data(); // re-read in case the list changed during the upload
+        $d['files'][] = $f;
+        self::save($d);
+        return new WP_REST_Response(self::public_file($f), 201);
+    }
+
+    /** Once per version: delete stored files that no card points to any more. */
+    public static function sweep_files(): void {
+        if (!current_user_can(self::CAP) || get_option('pta_admin_todos_swept') === self::VERSION) {
+            return;
+        }
+        $keep = array_map(static fn($f) => basename((string) $f['stored']), self::data()['files']);
+        foreach ((array) glob(self::file_dir() . '/*.bin') as $path) {
+            if (!in_array(basename($path), $keep, true)) {
+                wp_delete_file($path);
+            }
+        }
+        update_option('pta_admin_todos_swept', self::VERSION, false);
+    }
+
+    public static function rest_file_delete(WP_REST_Request $req) {
+        $d = self::data();
+        foreach ($d['files'] as $i => $f) {
+            if ($f['id'] === (string) $req['id']) {
+                self::remove_stored($f);
+                unset($d['files'][$i]);
+                self::save($d);
+                return new WP_REST_Response(['deleted' => $f['id']]);
+            }
+        }
+        return new WP_Error('pta_todo_missing', 'That file is already gone.', ['status' => 404]);
+    }
+
+    /** /todo-app/file/{id}: opens in the browser (PDFs, pictures) or downloads with ?download=1. */
+    private static function serve_file(string $id): void {
+        if (!is_user_logged_in()) {
+            wp_safe_redirect(wp_login_url(home_url(self::APP_PATH . '/file/' . $id)));
+            exit;
+        }
+        if (!current_user_can(self::CAP)) {
+            wp_die('You do not have access to this file.', 403);
+        }
+        foreach (self::data()['files'] as $f) {
+            if ($f['id'] !== $id) {
+                continue;
+            }
+            $path = self::file_dir() . '/' . basename((string) $f['stored']);
+            if (!is_file($path)) {
+                break;
+            }
+            $inline = empty($_GET['download']) && in_array($f['ext'], ['pdf', 'jpg', 'jpeg', 'png', 'gif', 'webp'], true);
+            $ascii = preg_replace('/[^A-Za-z0-9._ -]/', '_', (string) $f['name']);
+            while (ob_get_level()) {
+                ob_end_clean();
+            }
+            nocache_headers();
+            header('Content-Type: ' . $f['type']);
+            header('Content-Length: ' . filesize($path));
+            header('Content-Disposition: ' . ($inline ? 'inline' : 'attachment') . '; filename="' . $ascii . '"; filename*=UTF-8\'\'' . rawurlencode((string) $f['name']));
+            header('X-Content-Type-Options: nosniff');
+            header('X-Robots-Tag: noindex, nofollow');
+            readfile($path);
+            exit;
+        }
+        status_header(404);
+        nocache_headers();
+        wp_die('That file is no longer attached.', 'File not found', ['response' => 404]);
+    }
+
     /* ---------------- screens ---------------- */
 
     public static function menu(): void {
@@ -298,6 +467,7 @@ final class PTA_Admin_Todos {
             'today' => wp_date('Y-m-d'),
             'appUrl' => home_url(self::APP_PATH . '/'),
             'inApp' => $in_app,
+            'maxUpload' => self::max_upload(),
         ];
     }
 
@@ -348,6 +518,8 @@ final class PTA_Admin_Todos {
             self::service_worker();
         } elseif ($path === self::APP_PATH) {
             self::app_page();
+        } elseif (preg_match('#^' . preg_quote(self::APP_PATH, '#') . '/file/([a-z0-9]+)$#', $path, $m)) {
+            self::serve_file($m[1]);
         }
     }
 
@@ -409,7 +581,7 @@ final class PTA_Admin_Todos {
             . "var CACHE='pta-todos-" . esc_js(self::VERSION) . "';var ASSETS=" . $assets . ";\n"
             . "self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(ASSETS).catch(function(){});}));});\n"
             . "self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n.indexOf('pta-todos-')===0&&n!==CACHE;}).map(function(n){return caches.delete(n);}));}).then(function(){return self.clients.claim();}));});\n"
-            . "self.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);if(u.pathname.indexOf('/wp-json/')===0)return;\n"
+            . "self.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);if(u.pathname.indexOf('/wp-json/')===0||u.pathname.indexOf('/todo-app/file/')===0)return;\n"
             . " if(r.mode==='navigate'){e.respondWith(fetch(r).then(function(res){var copy=res.clone();caches.open(CACHE).then(function(c){c.put(r,copy);});return res;}).catch(function(){return caches.match(r).then(function(m){return m||new Response('<!doctype html><meta name=viewport content=\"width=device-width\"><body style=\"font-family:sans-serif;padding:32px;color:#04243F\"><h2>You are offline</h2><p>Your to-dos will load when you are back online.</p>',{headers:{'Content-Type':'text/html'}});});}));return;}\n"
             . " if(ASSETS.some(function(a){return r.url.indexOf(a.split('?')[0])===0;})){e.respondWith(caches.match(r).then(function(m){var net=fetch(r).then(function(res){caches.open(CACHE).then(function(c){c.put(r,res.clone());});return res;}).catch(function(){return m;});return m||net;}));}\n"
             . "});\n";
