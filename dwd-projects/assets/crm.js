@@ -2413,7 +2413,31 @@
 		var foot = '<div class="dd-rvfoot">' + (nSel ? '<b>' + nSel + ' selected</b><button type="button" class="dd-btn primary sm" data-revsend>' + lu('mail', 14) + 'Send review request</button><button type="button" class="dd-btn ghost sm" data-revmark>Mark as asked</button><button type="button" class="dd-btn ghost sm" data-revclear>Clear</button>' : '<span>Showing ' + from + '–' + to + ' of ' + list.length + '</span>')
 			+ '<span class="dd-sp"></span><span>' + from + '–' + to + ' of ' + list.length + '</span><button type="button" class="dd-ibtn sm dd-pgb"' + (pg > 1 ? ' data-revpage="' + (pg - 1) + '"' : ' disabled') + ' aria-label="Previous page">' + lu('chevron-right', 15).replace('<svg', '<svg style="transform:rotate(180deg)"') + '</button><button type="button" class="dd-ibtn sm dd-pgb"' + (pg < pages ? ' data-revpage="' + (pg + 1) + '"' : ' disabled') + ' aria-label="Next page">' + lu('chevron-right', 15) + '</button></div>';
 		return '<div class="dd-btop"><h1>Get reviews <em>' + (cnt.not ? all.length + ' finished projects' : 'All finished projects have been asked') + '</em></h1></div>'
-			+ '<section class="dd-card dd-rvcard">' + tools + head + body + foot + '</section>';
+			+ revChecklist() + '<section class="dd-card dd-rvcard">' + tools + head + body + foot + '</section>';
+	}
+	// Has this project's review request been done? Its own tick wins; otherwise the client being asked on or after it finished counts.
+	function revDone(c) {
+		var rd = c.review_done || '';
+		if (rd === 'no') { return ''; }
+		if (rd) { return rd; }
+		var k = clientOf(c), rs = k && k.review_sent ? String(k.review_sent).slice(0, 10) : '';
+		return rs && rs >= (doneDate(c) || '') ? rs : '';
+	}
+	// Checklist: projects finished in the last 3 months, newest first, each with a tick to confirm the review request went out.
+	function revChecklist() {
+		var cut = new Date(Date.now() - 92 * 864e5).toISOString().slice(0, 10);
+		var L = S.contacts.filter(function (c) { return c.list === 'complete' && (doneDate(c) || '') >= cut; }).sort(function (a, b) { return (doneDate(b) || '') < (doneDate(a) || '') ? -1 : 1; });
+		if (!L.length) { return ''; }
+		var nDone = L.filter(function (c) { return revDone(c); }).length, hide = !!S.revHideDone;
+		var rows = L.filter(function (c) { return !hide || !revDone(c); }).map(function (c) {
+			var d = revDone(c), k = clientOf(c), kn = k ? k.name : '';
+			return '<div class="dd-rvck' + (d ? ' done' : '') + '"><button type="button" class="dd-cb' + (d ? ' on' : '') + '" data-rvdone="' + c.id + '" aria-label="' + (d ? 'Mark not done: ' : 'Mark done: ') + esc(c.name) + '">' + TD_CHECK + '</button>'
+				+ '<span class="nm"><a href="#client/' + c.id + '">' + esc(c.name) + '</a>' + (kn && kn !== c.name ? '<small>' + esc(kn) + '</small>' : '') + '</span>'
+				+ '<span class="dt">Finished ' + fmt(doneDate(c), true) + '</span>'
+				+ '<span class="st">' + (d ? lu('check', 12) + 'Done ' + fmt(d, true) : '<i>Not yet</i>') + '</span></div>';
+		}).join('') || '<p class="dd-help">All done 🎉</p>';
+		return '<section class="dd-card dd-rvcl"><div class="dd-rvcl-h"><h2>' + lu('check', 18) + 'Review requests · last 3 months</h2><span class="dd-sp"></span><b>' + nDone + ' of ' + L.length + ' done</b>'
+			+ '<button type="button" class="dd-btn ghost sm" data-rvhide>' + (hide ? 'Show all' : 'Hide done') + '</button></div>' + rows + '</section>';
 	}
 
 	/* ---------- shell ---------- */
@@ -5654,6 +5678,8 @@
 		if ((el = t.closest('[data-mtpre]'))) { clearInterval(MT.t); MT.run = false; MT.len = MT.left = +el.getAttribute('data-mtpre') * 60; [].forEach.call(document.querySelectorAll('[data-mtpre]'), function (b) { b.classList.toggle('on', b === el); }); mtPaint(); return; }
 		if (t.closest('[data-mtgo]')) { if (MT.run) { clearInterval(MT.t); MT.run = false; MT.len = MT.len; MT.pausedLeft = MT.left; } else { if (MT.left <= 0) { MT.left = MT.len; } MT.start = Date.now() - (MT.len - MT.left) * 1000; MT.run = true; clearInterval(MT.t); MT.t = setInterval(mtTick, 250); } mtPaint(); return; }
 		if (t.closest('[data-mtreset]')) { var el2 = MT.len - MT.left; clearInterval(MT.t); MT.run = false; if (el2 >= 60) { mtFill(Math.round(el2 / 60)); } MT.left = MT.len; mtPaint(); return; }
+		if ((el = t.closest('[data-rvhide]'))) { S.revHideDone = !S.revHideDone; render(); return; }
+		if ((el = t.closest('[data-rvdone]'))) { var rc = S.contacts.filter(function (x) { return String(x.id) === el.getAttribute('data-rvdone'); })[0]; if (rc) { var on = !revDone(rc), was = rc.review_done; rc.review_done = on ? DWDC.today : 'no'; render(); api('/contact/' + rc.id + '/review-done', 'POST', { done: on ? 1 : 0 }).then(function (x) { rc.review_done = x.review_done; render(); }).catch(function (er) { rc.review_done = was; render(); fail(er); }); } return; }
 		if ((el = t.closest('[data-mindrvedit]'))) { S.mindRvEdit = el.getAttribute('data-mindrvedit') !== '0'; render(); return; }
 		if ((el = t.closest('[data-mindrm]'))) { if (confirm('Remove this session and its note?')) { api('/mindfulness', 'POST', { date: el.getAttribute('data-mindrm'), remove: 1 }).then(function (x) { S.mind = x; S.mindAt = Date.now(); render(); api('/personal').then(function (d) { S.pers = d; render(); }).catch(function () {}); toast('Session removed'); }).catch(fail); } return; }
 		if ((el = t.closest('[data-fitusew]'))) { var ubox = el.closest('.dd-fit-log'); [].forEach.call(ubox.querySelectorAll('[name=w]'), function (i) { if (i.value === '') { i.value = el.getAttribute('data-fitusew'); } }); fitSave(ubox, true); return; }

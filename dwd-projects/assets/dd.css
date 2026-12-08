@@ -2045,3 +2045,17 @@ body:has(.dd-calbar) .dwdc-main.dd-main{overflow:visible !important;overflow-x:c
 .dd .dd-mind-rv .dd-mind-act .dwdc-btn2{height:40px;padding:0 18px;border-radius:12px}
 .dd .dd-mind-rvp{border-top:1px solid var(--border);padding:10px 0 0;margin:12px 0 0}
 .dd .dd-mind-rvp summary{cursor:pointer;font:600 14px Inter,sans-serif;color:var(--text-2,var(--text));margin:0 0 10px}
+/* Get reviews · last-3-months checklist */
+.dd .dd-rvcl{margin:0 0 16px;padding:16px 18px}
+.dd .dd-rvcl-h{display:flex;align-items:center;gap:12px;margin:0 0 8px;flex-wrap:wrap}
+.dd .dd-rvcl-h h2{display:flex;align-items:center;gap:8px;margin:0;font:600 17px Inter,sans-serif}
+.dd .dd-rvcl-h h2 .lu{color:#22c55e}
+.dd .dd-rvcl-h>b{font:600 13px Inter,sans-serif;color:var(--text-2,var(--text))}
+.dd .dd-rvck{display:grid;grid-template-columns:28px minmax(0,1fr) 130px 120px;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--border)}
+.dd .dd-rvck .nm{display:flex;flex-direction:column;min-width:0}
+.dd .dd-rvck .nm a{font:600 14px/1.35 Inter,sans-serif;color:var(--text);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd .dd-rvck .nm small,.dd .dd-rvck .dt{font:400 12.5px Inter,sans-serif;color:var(--text-3)}
+.dd .dd-rvck .st{font:500 12.5px Inter,sans-serif;color:#16a34a;display:flex;align-items:center;gap:4px}
+.dd .dd-rvck .st i{color:var(--text-3);font-style:normal}
+.dd .dd-rvck.done .nm a{color:var(--text-3);text-decoration:line-through}
+@media (max-width:640px){.dd .dd-rvck{grid-template-columns:28px minmax(0,1fr) auto}.dd .dd-rvck .dt{display:none}}
