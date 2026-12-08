@@ -10,6 +10,38 @@
   var h1 = document.querySelector('#wpbody-content .wrap > h1');
   if (wrap && h1) h1.insertAdjacentElement('afterend', wrap);
 
+  // Phones viewing the Dashboard: offer the home-screen app.
+  if (wrap && !C.inApp) installNotice(wrap);
+  function installNotice(anchor) {
+    var mobile = /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    var hidden = false;
+    try { hidden = !!localStorage.getItem('ptaTodosAppNotice'); } catch (e) {}
+    if (!mobile || standalone || hidden) return;
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var deferred = null;
+    var n = document.createElement('div');
+    n.className = 'pta-td-install';
+    n.innerHTML = '<img src="' + C.icon + '" alt="" width="44" height="44">'
+      + '<div class="pta-td-install-text"><strong>Install the To-dos app</strong><span>Puts the checkmark icon on your home screen. Tap it to open your list full screen, like an app.</span></div>'
+      + '<button type="button" class="pta-td-install-btn">Install</button>'
+      + '<button type="button" class="pta-td-install-x" aria-label="Hide this notice">&times;</button>';
+    anchor.insertAdjacentElement('beforebegin', n);
+    function done() { try { localStorage.setItem('ptaTodosAppNotice', '1'); } catch (e) {} n.remove(); }
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; });
+    window.addEventListener('appinstalled', done);
+    n.querySelector('.pta-td-install-btn').onclick = function () {
+      if (deferred) {
+        deferred.prompt();
+        deferred.userChoice.then(function (c) { if (c && c.outcome === 'accepted') done(); deferred = null; });
+        return;
+      }
+      // iPhone (Share > Add to Home Screen) and browsers without a prompt: open the app page with the steps showing.
+      window.location.href = C.appUrl + (C.appUrl.indexOf('?') > -1 ? '&' : '?') + 'install=1';
+    };
+    n.querySelector('.pta-td-install-x').onclick = done;
+  }
+
   var people = Object.keys(C.people);
   var state = { projects: [], tasks: [], files: [] };
   var person = pickPerson();

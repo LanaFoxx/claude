@@ -2,7 +2,7 @@
 /**
  * Plugin Name: PTA To-dos
  * Description: Project checklists for site admins, split into Michael and Melissa. Shown at the top of the Dashboard, under the "To-dos" menu, and as an installable phone app at /todo-app/.
- * Version: 1.3.1
+ * Version: 1.4.1
  * Author: Pacific Tax Academy
  * Requires PHP: 7.4
  */
@@ -11,7 +11,7 @@ defined('ABSPATH') || exit;
 
 final class PTA_Admin_Todos {
 
-    const VERSION = '1.3.1';
+    const VERSION = '1.4.1';
     const APP_PATH = '/todo-app';
     const OPTION = 'pta_admin_todos';
     const CAP = 'manage_options';
@@ -194,6 +194,9 @@ final class PTA_Admin_Todos {
             if ($req->has_param('owner')) {
                 $p['owner'] = self::clean_owner($req->get_param('owner'));
             }
+            if ($req->has_param('order')) {
+                $p['order'] = (int) $req->get_param('order');
+            }
             if ($req->has_param('section')) {
                 $p['section'] = self::clean_section($req->get_param('section'));
             }
@@ -308,7 +311,7 @@ final class PTA_Admin_Todos {
             'doc' => 'application/msword', 'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
             'xls' => 'application/vnd.ms-excel', 'xlsx' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
             'ppt' => 'application/vnd.ms-powerpoint', 'pptx' => 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-            'csv' => 'text/csv', 'txt' => 'text/plain', 'rtf' => 'application/rtf', 'zip' => 'application/zip',
+            'csv' => 'text/csv', 'txt' => 'text/plain', 'md' => 'text/plain', 'rtf' => 'application/rtf', 'zip' => 'application/zip',
         ];
     }
 
@@ -417,13 +420,14 @@ final class PTA_Admin_Todos {
             if (!is_file($path)) {
                 break;
             }
-            $inline = empty($_GET['download']) && in_array($f['ext'], ['pdf', 'jpg', 'jpeg', 'png', 'gif', 'webp'], true);
+            $text = in_array($f['ext'], ['txt', 'md', 'csv'], true);
+            $inline = empty($_GET['download']) && ($text || in_array($f['ext'], ['pdf', 'jpg', 'jpeg', 'png', 'gif', 'webp'], true));
             $ascii = preg_replace('/[^A-Za-z0-9._ -]/', '_', (string) $f['name']);
             while (ob_get_level()) {
                 ob_end_clean();
             }
             nocache_headers();
-            header('Content-Type: ' . $f['type']);
+            header('Content-Type: ' . ($text ? 'text/plain; charset=utf-8' : $f['type']));
             header('Content-Length: ' . filesize($path));
             header('Content-Disposition: ' . ($inline ? 'inline' : 'attachment') . '; filename="' . $ascii . '"; filename*=UTF-8\'\'' . rawurlencode((string) $f['name']));
             header('X-Content-Type-Options: nosniff');
@@ -468,6 +472,7 @@ final class PTA_Admin_Todos {
             'appUrl' => home_url(self::APP_PATH . '/'),
             'inApp' => $in_app,
             'maxUpload' => self::max_upload(),
+            'icon' => self::icon_url('icon-192.png'),
         ];
     }
 
@@ -494,6 +499,12 @@ final class PTA_Admin_Todos {
     }
 
     public static function dashboard_css(): void {
+        // Lets a phone install the To-dos app straight from the Dashboard.
+        if (current_user_can(self::CAP)) {
+            echo '<link rel="manifest" href="' . esc_url(home_url(self::APP_PATH . '/manifest.webmanifest')) . '">'
+                . '<link rel="apple-touch-icon" href="' . esc_url(self::icon_url('apple-touch-icon.png')) . '">'
+                . '<meta name="theme-color" content="#04243F">';
+        }
         // Fallback for widgets that are added after wp_dashboard_setup.
         echo '<style>#dashboard-widgets-wrap,#welcome-panel,.index-php #screen-meta-links,.index-php #screen-meta,.index-php #wpbody-content > .wrap > h1{display:none!important}</style>';
     }
@@ -656,6 +667,10 @@ final class PTA_Admin_Todos {
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; btn.hidden = false; });
   window.addEventListener('appinstalled', function () { btn.hidden = true; });
   if (ios) { btn.hidden = false; }
+  if (/[?&]install=1/.test(location.search)) {
+    btn.classList.add('is-attention');
+    if (ios) { sheet.hidden = false; }
+  }
   btn.addEventListener('click', function () {
     if (deferred) { deferred.prompt(); deferred.userChoice.finally(function () { deferred = null; btn.hidden = true; }); return; }
     if (ios) { sheet.hidden = false; }
