@@ -92,7 +92,12 @@ const MENUS = {
       const body = prep.pages[target]
         ? { title: label, menus: menu.id, type: 'post_type', object: 'page', object_id: prep.pages[target], status: 'publish', menu_order: order++ }
         : { title: label, menus: menu.id, type: 'custom', url: target, status: 'publish', menu_order: order++, ...(/^https?:/.test(target) ? { target: '_blank' } : {}) };
-      const r = await api('POST', '/wp-json/wp/v2/menu-items', body);
+      let r;
+      for (let i = 0; i < 6; i++) { // some hosts intermittently refuse rapid menu writes; retry with a pause
+        r = await api('POST', '/wp-json/wp/v2/menu-items', body);
+        if (r.id) break;
+        await p.waitForTimeout(2000 * (i + 1));
+      }
       if (!r.id) throw new Error(`menu item ${label}: ${JSON.stringify(r).slice(0, 200)}`);
     }
     prep.menus[name] = menu.id;
