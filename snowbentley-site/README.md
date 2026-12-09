@@ -48,6 +48,20 @@ Recorded in `build/deployed.json` → `prep`:
 * `dwd-projects/includes/frontend.php`: the `template_redirect` block that 301'd `/about` → `/#about` is commented out
   (marked "Disabled for the Snow Bentley site"), so the About page loads. Un-comment it to restore.
 
+## Live site (snowbentley.com) — launched 2026-12-09
+
+Copied from staging with All-in-One WP Migration in four packages (the host caps imports at 256 MB):
+1. database + Hello Elementor theme + Elementor, Elementor Pro, Yoast, Duplicate Page (no media; WooCommerce,
+   DWD Projects, W3 Total Cache and the Google Drive extension left out on purpose),
+2–4. Snow's media only (`uploads/2026/11`, 884 files) split in three.
+After import: database updated, permalinks saved, SiteGround Security / Central / AI Studio re-activated (the import
+replaces the active-plugin list), SiteGround's starter wizard exited, Dream Web Digital's 7 blog posts trashed,
+caches purged. Logins on live are now the staging account (username `dreamwebdigital`).
+
+Still to do on live: re-activate the **Elementor Pro license** (Elementor → License shows "Mismatch" because the key
+was bound to the staging domain); set form recipients; optionally delete the ~630 old DWD media-library entries
+(their files were not copied, so they show as blank thumbnails) and the old DWD Elementor templates.
+
 ## Language switcher notes
 
 `lib/site.html`: Google Translate runs hidden behind a custom dropdown. In Chinese, "Snow Bentley Realty" / "Snow Bentley"
