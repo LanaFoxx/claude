@@ -1042,7 +1042,8 @@ section.dd-health.warn .dd-healthb .dd-hld { background: var(--warning-text); }
 .dd-ph-t .dd-health.ok { margin: 4px 0 0 !important; padding: 0 !important; }
 
 /* Phones: hide "Needs your attention" when there is nothing in it */
-@media (max-width: 767px) { .dd-wait.empty { display: none !important; } }
+/* Needs your attention: hidden whenever there's nothing in it (all screen sizes). */
+.dd .dd-wait.empty { display: none !important; }
 
 /* Today's schedule: Business / Personal to-do group rows read as section headers */
 .dd-tl-r.grp { background: var(--surface-2, rgba(255,255,255,.045)); margin: 6px -10px 0 !important; padding: 10px 10px !important; border-radius: 8px; border-bottom: 0 !important; }
