@@ -184,7 +184,7 @@ const testimonials = () => band(C.wood, [
 module.exports = {
   slug: 'home', title: 'Home',
   seo: {
-    title: 'Personal Injury Lawyer Norcross, GA | Cabrera Torres Law Firm',
+    title: 'Personal Injury Lawyer Norcross GA | Cabrera Torres Law Firm',
     description: 'Injured in Norcross or Gwinnett County? Attorney Jennifer Cabrera-Torres handles car, truck, dog bite and slip and fall cases. Free consultation.',
     focus: 'personal injury lawyer Norcross GA',
   },

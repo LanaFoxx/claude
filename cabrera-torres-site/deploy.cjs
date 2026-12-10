@@ -59,6 +59,8 @@ const PAGES = !ESL ? EN_PAGES : EN_PAGES.filter((d) => I.PAGES[d.slug]).map((d) 
 const POSTS = ESL ? [] : require('./posts.cjs');
 // Meta ad landing pages + thank-you page (English only, Elementor Canvas, noindex).
 if (!ESL) PAGES.push(...require('./pages/lp.cjs').pages);
+// SEO keyword pages (seo/content/*.json), noindex until the client approves them (SEO_PUBLISH=1 to index).
+PAGES.push(...require('./pages/seo.cjs').load(ESL ? 'es' : 'en').map((d) => (ESL ? { ...d, build: (m) => I.translate(d.build(m)) } : d)));
 // Main menu order (labels from homepage-v2). A leading "/" means a custom link instead of a page.
 const MENU = ESL ? I.MENU : [['About', 'about'], ['Cases We Handle', 'practice-areas'], ['Results', 'case-results'], ['Our Approach', 'our-approach'], ['Testimonials', 'testimonials'], ['Contact', 'contact']];
 
