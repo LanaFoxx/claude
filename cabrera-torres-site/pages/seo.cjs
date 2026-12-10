@@ -146,7 +146,7 @@ function build(pg) {
         content_width: 'full', container_type: 'grid', grid_columns_grid: { unit: 'custom', size: 'minmax(0,1fr) 340px' },
         grid_columns_grid_tablet: px(1, 'fr'), grid_columns_grid_mobile: px(1, 'fr'), grid_rows_grid: auto, grid_rows_grid_tablet: auto, grid_rows_grid_mobile: auto,
         grid_gaps: gap(64, 48), grid_align_items: 'start', padding: box(0),
-      }, [container({ content_width: 'full', padding: box(0), width: px(100, '%'), max_width: px(780) }, [article(pg, m)]), callCard(m, t)])], { pad: [88, 96], width: 1240 }),
+      }, [container({ content_width: 'full', padding: box(0), width: px(100, '%'), max_width: px(780) }, [article(pg, m)]), callCard(m, t)])], { pad: [88, 96], width: 1240, settings: { overflow: '' } }), // overflow visible so the call card can stick
       ...resultsBand(pg, t),
       band(C.light, [
         heading(t.faq, 'h2', [36, 32, 28], C.ink, 'left', { lh: 1.2, settings: { _margin: box(0, 0, 26, 0) } }),
