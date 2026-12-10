@@ -23,7 +23,9 @@ const SOCIAL = [
 ];
 const URL = { about: '/about/', action: '/take-action/', petition: '/take-action/tell-congress-stop-the-war-on-wind/', template: '/take-action/petition-template/', contact: '/contact/' };
 const NAV = [['About', URL.about], ['Take Action', URL.action], ['Contact', URL.contact]];
-const EMBED = 'https://www.brightside.now'; // switch to https://act.brightside.now once that host is live
+// Solidarity Tech's default host for the Brightside org. brightside.now itself is now WordPress, so forms
+// must not load from it. Swap to a custom subdomain (e.g. act.brightside.now) once one is set up.
+const EMBED = 'https://brightsidenow.solidarity.tech';
 const PRIVACY = '/privacy-policy/';
 const SMS = 'By submitting this form, you agree to receive occasional text messages from Fossil Free Media at the phone number provided. Message frequency varies. Message and data rates may apply. Reply STOP to unsubscribe.';
 // The featured petition (client-supplied copy; body from brightside.now/tell-congress-stop-the-war-on-wind).
