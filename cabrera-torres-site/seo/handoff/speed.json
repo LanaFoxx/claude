@@ -1,0 +1,254 @@
+[
+ {
+  "url": "/car-accident-lawyer/",
+  "mobile": 95,
+  "desktop": 100,
+  "a11y": 100,
+  "bp": 100,
+  "lcp": "2.6 s",
+  "cls": "0"
+ },
+ {
+  "url": "/truck-accident-lawyer/",
+  "mobile": 99,
+  "desktop": 100,
+  "a11y": 100,
+  "bp": 100,
+  "lcp": "2.0 s",
+  "cls": "0"
+ },
+ {
+  "url": "/motorcycle-accident-lawyer/",
+  "mobile": 98,
+  "desktop": 100,
+  "a11y": 100,
+  "bp": 100,
+  "lcp": "2.2 s",
+  "cls": "0"
+ },
+ {
+  "url": "/pedestrian-accident-lawyer/",
+  "mobile": 98,
+  "desktop": 100,
+  "a11y": 100,
+  "bp": 100,
+  "lcp": "2.2 s",
+  "cls": "0"
+ },
+ {
+  "url": "/bicycle-accident-lawyer/",
+  "mobile": 98,
+  "desktop": 100,
+  "a11y": 100,
+  "bp": 100,
+  "lcp": "2.1 s",
+  "cls": "0"
+ },
+ {
+  "url": "/uber-lyft-accident-lawyer/",
+  "mobile": 99,
+  "desktop": 100,
+  "a11y": 100,
+  "bp": 100,
+  "lcp": "1.8 s",
+  "cls": "0"
+ },
+ {
+  "url": "/hit-and-run-accident-lawyer/",
+  "mobile": 95,
+  "desktop": 100,
+  "a11y": 100,
+  "bp": 100,
+  "lcp": "2.8 s",
+  "cls": "0"
+ },
+ {
+  "url": "/drunk-driving-accident-lawyer/",
+  "mobile": 98,
+  "desktop": 100,
+  "a11y": 100,
+  "bp": 100,
+  "lcp": "2.0 s",
+  "cls": "0"
+ },
+ {
+  "url": "/uninsured-motorist-claims/",
+  "mobile": 99,
+  "desktop": 100,
+  "a11y": 100,
+  "bp": 100,
+  "lcp": "1.8 s",
+  "cls": "0"
+ },
+ {
+  "url": "/slip-and-fall-lawyer/",
+  "mobile": 95,
+  "desktop": 100,
+  "a11y": 100,
+  "bp": 100,
+  "lcp": "2.8 s",
+  "cls": "0"
+ },
+ {
+  "url": "/dog-bite-lawyer/",
+  "mobile": 98,
+  "desktop": 100,
+  "a11y": 100,
+  "bp": 100,
+  "lcp": "2.1 s",
+  "cls": "0"
+ },
+ {
+  "url": "/wrongful-death-lawyer/",
+  "mobile": 95,
+  "desktop": 100,
+  "a11y": 100,
+  "bp": 100,
+  "lcp": "2.8 s",
+  "cls": "0"
+ },
+ {
+  "url": "/catastrophic-injury-lawyer/",
+  "mobile": 99,
+  "desktop": 100,
+  "a11y": 100,
+  "bp": 100,
+  "lcp": "1.9 s",
+  "cls": "0"
+ },
+ {
+  "url": "/gwinnett-county-personal-injury-lawyer/",
+  "mobile": 97,
+  "desktop": 100,
+  "a11y": 100,
+  "bp": 100,
+  "lcp": "2.2 s",
+  "cls": "0"
+ },
+ {
+  "url": "/lawrenceville-personal-injury-lawyer/",
+  "mobile": 98,
+  "desktop": 100,
+  "a11y": 100,
+  "bp": 100,
+  "lcp": "2.2 s",
+  "cls": "0"
+ },
+ {
+  "url": "/duluth-personal-injury-lawyer/",
+  "mobile": 96,
+  "desktop": 100,
+  "a11y": 100,
+  "bp": 100,
+  "lcp": "2.6 s",
+  "cls": "0"
+ },
+ {
+  "url": "/lilburn-personal-injury-lawyer/",
+  "mobile": 98,
+  "desktop": 100,
+  "a11y": 100,
+  "bp": 100,
+  "lcp": "2.2 s",
+  "cls": "0"
+ },
+ {
+  "url": "/peachtree-corners-personal-injury-lawyer/",
+  "mobile": 96,
+  "desktop": 100,
+  "a11y": 100,
+  "bp": 100,
+  "lcp": "2.6 s",
+  "cls": "0"
+ },
+ {
+  "url": "/snellville-personal-injury-lawyer/",
+  "mobile": 99,
+  "desktop": 100,
+  "a11y": 100,
+  "bp": 100,
+  "lcp": "1.8 s",
+  "cls": "0"
+ },
+ {
+  "url": "/buford-personal-injury-lawyer/",
+  "mobile": 99,
+  "desktop": 100,
+  "a11y": 100,
+  "bp": 100,
+  "lcp": "1.8 s",
+  "cls": "0"
+ },
+ {
+  "url": "/norcross-car-accident-lawyer/",
+  "mobile": 96,
+  "desktop": 100,
+  "a11y": 100,
+  "bp": 100,
+  "lcp": "2.6 s",
+  "cls": "0"
+ },
+ {
+  "url": "/es/abogado-de-accidentes-de-auto/",
+  "mobile": 98,
+  "desktop": 100,
+  "a11y": 100,
+  "bp": 100,
+  "lcp": "2.0 s",
+  "cls": "0"
+ },
+ {
+  "url": "/es/abogado-de-accidentes-de-camion/",
+  "mobile": 98,
+  "desktop": 100,
+  "a11y": 100,
+  "bp": 100,
+  "lcp": "2.1 s",
+  "cls": "0"
+ },
+ {
+  "url": "/es/abogado-de-resbalones-y-caidas/",
+  "mobile": 98,
+  "desktop": 100,
+  "a11y": 100,
+  "bp": 100,
+  "lcp": "2.0 s",
+  "cls": "0"
+ },
+ {
+  "url": "/es/que-hacer-despues-de-un-accidente/",
+  "mobile": 97,
+  "desktop": 100,
+  "a11y": 100,
+  "bp": 100,
+  "lcp": "2.5 s",
+  "cls": "0"
+ },
+ {
+  "url": "/georgia-statute-of-limitations-personal-injury/",
+  "mobile": 99,
+  "desktop": 100,
+  "a11y": 100,
+  "bp": 100,
+  "lcp": "2.0 s",
+  "cls": "0"
+ },
+ {
+  "url": "/georgia-comparative-negligence/",
+  "mobile": 98,
+  "desktop": 100,
+  "a11y": 100,
+  "bp": 100,
+  "lcp": "2.2 s",
+  "cls": "0"
+ },
+ {
+  "url": "/do-i-need-a-lawyer-after-an-accident/",
+  "mobile": 99,
+  "desktop": 100,
+  "a11y": 100,
+  "bp": 100,
+  "lcp": "1.8 s",
+  "cls": "0"
+ }
+]
