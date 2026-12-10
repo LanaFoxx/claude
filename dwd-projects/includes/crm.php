@@ -508,6 +508,60 @@ function dwdc_find_open_project( $business, $person ) {
 }
 
 /**
+ * True when project $id already has an onboarding form for another business than $business (or another website
+ * than $url). Business names match loosely: one containing the other counts as the same ("Dance All Night" and
+ * "Dance All Night Ballroom"). With no business name and no website on the new form, it's the same project.
+ */
+function dwdc_other_business( $id, $business, $url = '' ) {
+	$norm = function ( $s ) { return preg_replace( '/[^a-z0-9]/', '', strtolower( html_entity_decode( (string) $s, ENT_QUOTES ) ) ); };
+	$host = function ( $u ) { $u = strtolower( trim( (string) $u ) ); if ( '' === $u ) { return ''; } $h = wp_parse_url( preg_match( '#^https?://#', $u ) ? $u : 'http://' . $u, PHP_URL_HOST ); return preg_replace( '/^www\./', '', (string) $h ); };
+	$b    = $norm( $business );
+	$h    = $host( $url );
+	if ( strlen( $b ) < 3 && '' === $h ) {
+		return false;
+	}
+	$names = array();
+	$hosts = array();
+	$had   = false;
+	foreach ( (array) get_post_meta( $id, '_dwdc_entries', true ) as $e ) {
+		if ( ! is_array( $e ) ) {
+			continue;
+		}
+		if ( false !== stripos( (string) ( $e['form'] ?? '' ), 'onboard' ) ) {
+			$had = true;
+		}
+		foreach ( (array) ( $e['fields'] ?? array() ) as $f ) {
+			$fid = (string) ( $f['id'] ?? '' );
+			if ( in_array( $fid, array( 'company', 'business_name', 'business' ), true ) ) {
+				$names[] = $norm( $f['value'] ?? '' );
+			} elseif ( in_array( $fid, array( 'existing_url', 'website' ), true ) ) {
+				$hosts[] = $host( $f['value'] ?? '' );
+			}
+		}
+	}
+	if ( ! $had ) {
+		return false; // the project hasn't been onboarded yet: this form is for it
+	}
+	$names[] = $norm( get_the_title( $id ) );
+	$names[] = $norm( get_post_meta( $id, '_dwdc_company', true ) );
+	$hosts[] = $host( get_post_meta( $id, '_dwdc_website', true ) );
+	$names   = array_filter( array_unique( $names ), function ( $x ) { return strlen( $x ) >= 3; } );
+	$hosts   = array_filter( array_unique( $hosts ) );
+	if ( '' !== $h && $hosts ) {
+		return ! in_array( $h, $hosts, true );
+	}
+	if ( strlen( $b ) < 3 || ! $names ) {
+		return false;
+	}
+	foreach ( $names as $x ) {
+		if ( false !== strpos( $x, $b ) || false !== strpos( $b, $x ) ) {
+			return false;
+		}
+	}
+	return true;
+}
+
+/**
  * File a form entry on the matching contact (created if new).
  * $fields: list of array( 'id', 'label', 'value' ).
  */
@@ -550,6 +604,12 @@ function dwdc_file_entry( $form, $fields, $date = '', $source = 'Website form', 
 	// Onboarding from someone whose earlier project is finished = a new project for the same client.
 	// (An active / on-hold / limbo project is the one they're onboarding for, so it's filed there.)
 	if ( $onboarding && $id && 'complete' === get_post_meta( $id, '_dwdc_list', true ) ) {
+		$client = (int) get_post_meta( $id, '_dwdc_client', true );
+		$id     = 0;
+	}
+	// A second onboarding form for a different business (the same person's second website) = a new project for the
+	// same client, not more answers on the first one.
+	if ( $onboarding && $id && dwdc_other_business( $id, $business, $get( array( 'existing_url', 'website' ) ) ) ) {
 		$client = (int) get_post_meta( $id, '_dwdc_client', true );
 		$id     = 0;
 	}
@@ -1095,6 +1155,45 @@ add_action( 'rest_api_init', function () {
 			}
 		}
 		return dwdc_purge_lead( (int) $r['id'] );
+	} ) );
+	// Move one form entry off a project onto its own new project for the same client (e.g. a second website's onboarding form).
+	register_rest_route( $ns, '/crm/contact/(?P<id>\d+)/split-entry', array( 'methods' => 'POST', 'permission_callback' => $can, 'callback' => function ( $r ) {
+		$id      = (int) $r['id'];
+		$i       = (int) $r->get_param( 'index' );
+		$entries = get_post_meta( $id, '_dwdc_entries', true );
+		if ( DWDC_CONTACT !== get_post_type( $id ) || ! is_array( $entries ) || ! isset( $entries[ $i ] ) || count( $entries ) < 2 ) {
+			return new WP_Error( 'dwdc_nf', 'Form entry not found.', array( 'status' => 404 ) );
+		}
+		$e    = $entries[ $i ];
+		$f    = (array) ( $e['fields'] ?? array() );
+		$biz  = '';
+		foreach ( $f as $x ) {
+			if ( in_array( $x['id'] ?? '', array( 'company', 'business_name', 'business' ), true ) && '' !== trim( (string) $x['value'] ) ) {
+				$biz = trim( (string) $x['value'] );
+				break;
+			}
+		}
+		$cid  = (int) get_post_meta( $id, '_dwdc_client', true );
+		$data = array( 'name' => $biz ?: get_the_title( $id ) . ' (2)', 'list' => 'leads', 'stage' => false !== stripos( (string) $e['form'], 'onboard' ) ? 'onboarding' : 'new', 'source' => 'Website form: ' . $e['form'], 'client' => $cid, 'person' => get_post_meta( $id, '_dwdc_person', true ) );
+		foreach ( array( 'email' => array( 'email' ), 'phone' => array( 'phone' ), 'company' => array( 'company', 'business_name', 'business' ), 'website' => array( 'existing_url', 'website' ) ) as $k => $keys ) {
+			foreach ( $f as $x ) {
+				if ( in_array( $x['id'] ?? '', $keys, true ) && '' !== trim( (string) $x['value'] ) ) {
+					$data[ $k ] = trim( (string) $x['value'] );
+					break;
+				}
+			}
+		}
+		$new = dwdc_save_contact( 0, $data );
+		update_post_meta( $new, '_dwdc_entries', array( $e ) );
+		array_splice( $entries, $i, 1 );
+		update_post_meta( $id, '_dwdc_entries', $entries );
+		foreach ( array( $id => 'Moved the ' . $e['form'] . ' form for ' . $data['name'] . ' to its own project.', $new => 'Split off from ' . get_the_title( $id ) . ': this ' . $e['form'] . ' form is for a different business.' ) as $pid => $txt ) {
+			$notes   = (array) get_post_meta( $pid, '_dwdc_notes', true );
+			$notes[] = array( 'date' => current_time( 'mysql', true ), 'text' => $txt );
+			update_post_meta( $pid, '_dwdc_notes', array_values( array_filter( $notes ) ) );
+			wp_update_post( array( 'ID' => $pid ) );
+		}
+		return array( 'from' => dwdc_contact( $id, true ), 'project' => dwdc_contact( $new, true ) );
 	} ) );
 	register_rest_route( $ns, '/crm/contact', array( 'methods' => 'POST', 'permission_callback' => $can, 'callback' => function ( $r ) {
 		$d = (array) $r->get_json_params();
