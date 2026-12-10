@@ -54,9 +54,23 @@ const T = {
 const para = (s, o = {}) => text(esc(s), { color: o.color || C.inkSoft, size: o.size || 17, lh: 1.75, settings: o.settings });
 const bullets = (items) => text(`<ul style="margin:0;padding-left:1.2em">${items.map((b) => `<li style="margin:0 0 8px">${esc(b)}</li>`).join('')}</ul>`, { size: 17, lh: 1.7 });
 
-function article(pg) {
+// One real photo per page (library alt text is used): topical photos where the library has one, otherwise
+// Jennifer or the office. Keyed by page number in the plan.
+const IMG = {
+  1: 'post_car', 2: 'litJen', 3: 'jenArms2', 4: 'jenDeskWide', 5: 'jenContact', 6: 'jenApproach', 7: 'area_mva', 8: 'jenDesk',
+  9: 'jenDeskWide', 10: 'area_fall', 11: 'post_dog', 12: 'jenApproach', 13: 'jenContact', 14: 'office', 15: 'jenArms2', 16: 'litJen',
+  17: 'office', 18: 'jenDesk', 19: 'jenContact', 20: 'post_fall', 21: 'area_mva', 22: 'post_car', 23: 'litJen', 24: 'area_fall',
+  25: 'post_car', 26: 'jenDeskWide', 27: 'jenApproach', 28: 'jenArms2',
+};
+const figure = (m, pg) => L.image(m[IMG[pg.n] || 'office'], {
+  size: 'large',
+  settings: { _margin: box(14, 0, 10, 0), custom_css: 'selector img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 30%; }' },
+});
+
+function article(pg, m) {
   const kids = (pg.intro || []).slice(1).map((s) => para(s));
-  for (const s of pg.sections || []) {
+  for (const [i, s] of (pg.sections || []).entries()) {
+    if (i === 1 && m) kids.push(figure(m, pg));
     kids.push(heading(esc(s.h2), 'h2', [34, 30, 26], C.ink, 'left', { lh: 1.2, settings: { _margin: box(28, 0, 0, 0) } }));
     (s.paragraphs || []).forEach((x) => kids.push(para(x)));
     if (s.bullets && s.bullets.length) kids.push(bullets(s.bullets));
@@ -132,7 +146,7 @@ function build(pg) {
         content_width: 'full', container_type: 'grid', grid_columns_grid: { unit: 'custom', size: 'minmax(0,1fr) 340px' },
         grid_columns_grid_tablet: px(1, 'fr'), grid_columns_grid_mobile: px(1, 'fr'), grid_rows_grid: auto, grid_rows_grid_tablet: auto, grid_rows_grid_mobile: auto,
         grid_gaps: gap(64, 48), grid_align_items: 'start', padding: box(0),
-      }, [container({ content_width: 'full', padding: box(0), width: px(100, '%'), max_width: px(780) }, [article(pg)]), callCard(m, t)])], { pad: [88, 96], width: 1240 }),
+      }, [container({ content_width: 'full', padding: box(0), width: px(100, '%'), max_width: px(780) }, [article(pg, m)]), callCard(m, t)])], { pad: [88, 96], width: 1240 }),
       ...resultsBand(pg, t),
       band(C.light, [
         heading(t.faq, 'h2', [36, 32, 28], C.ink, 'left', { lh: 1.2, settings: { _margin: box(0, 0, 26, 0) } }),
