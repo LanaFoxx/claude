@@ -103,7 +103,12 @@
     }
   ],
   "results": [],
-  "related": ["/es/abogado-de-accidentes-de-auto/", "/es/", "/es/abogado-de-accidentes-de-camion/", "/es/contacto/"],
+  "related": [
+    "/es/abogado-de-accidentes-de-auto/",
+    "/es/",
+    "/es/abogado-de-accidentes-de-camion/",
+    "/es/contacto/"
+  ],
   "ctaHeading": "¿Tuvo un accidente? Hable con nosotros hoy",
   "ctaText": "Llame al 770-777-HURT las 24 horas. Revisamos su caso gratis, en español y con total confidencialidad."
 }

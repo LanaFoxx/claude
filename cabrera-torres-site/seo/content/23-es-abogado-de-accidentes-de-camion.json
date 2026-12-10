@@ -87,8 +87,16 @@
       "a": "La revisión de su caso es gratuita y confidencial. Los honorarios del abogado dependen de que obtengamos una compensación; los gastos del caso se manejan por separado según nuestro acuerdo de honorarios por escrito, que le explicamos en español antes de que firme."
     }
   ],
-  "results": ["$1.2M", "$550K"],
-  "related": ["/es/abogado-de-accidentes-de-auto/", "/es/", "/es/que-hacer-despues-de-un-accidente/", "/es/contacto/"],
+  "results": [
+    "$1.2M",
+    "$550K"
+  ],
+  "related": [
+    "/es/abogado-de-accidentes-de-auto/",
+    "/es/",
+    "/es/que-hacer-despues-de-un-accidente/",
+    "/es/contacto/"
+  ],
   "ctaHeading": "Hable con un abogado de accidentes de camión hoy",
   "ctaText": "La evidencia de un camión puede perderse pronto. Llame al 770-777-HURT las 24 horas para una consulta gratis en español."
 }

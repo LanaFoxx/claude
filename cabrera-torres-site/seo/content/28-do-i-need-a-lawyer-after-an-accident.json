@@ -85,7 +85,12 @@
     }
   ],
   "results": [],
-  "related": ["/contingency-fees/", "/car-accident-lawyer/", "/slip-and-fall-lawyer/", "/georgia-statute-of-limitations-personal-injury/"],
+  "related": [
+    "/contingency-fees/",
+    "/car-accident-lawyer/",
+    "/slip-and-fall-lawyer/",
+    "/georgia-statute-of-limitations-personal-injury/"
+  ],
   "ctaHeading": "Not sure if you need a lawyer? Ask us free",
   "ctaText": "Call 770-777-HURT any time. We'll listen, answer your questions honestly and tell you whether we think we can help, in English or Spanish."
 }

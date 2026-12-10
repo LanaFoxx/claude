@@ -85,8 +85,15 @@
       "a": "No. Your case review is free and confidential. Attorney fees are contingent on recovery; case expenses are addressed separately under our written fee agreement. We will explain the agreement in plain English or Spanish before you sign anything, and you can ask as many questions as you need."
     }
   ],
-  "results": ["$425K", "$245K"],
-  "related": ["/car-accident-lawyer/", "/wrongful-death-lawyer/"],
+  "results": [
+    "$425K",
+    "$245K"
+  ],
+  "related": [
+    "/car-accident-lawyer/",
+    "/wrongful-death-lawyer/",
+    "/gwinnett-county-personal-injury-lawyer/"
+  ],
   "ctaHeading": "Talk to a Georgia drunk driving accident lawyer today",
   "ctaText": "Call 770-777-HURT any time, day or night, for a free, confidential case review in English or Spanish. There's strength in your story."
 }

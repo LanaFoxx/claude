@@ -82,7 +82,12 @@
       "a": "Your first consultation is free and confidential. Attorney fees are contingent on recovery; case expenses are addressed separately under our written fee agreement. We walk through that agreement with you in English or Spanish so you know exactly how it works before you decide to hire us."
     }
   ],
-  "results": ["$495K", "$278K", "$500K", "$245K"],
+  "results": [
+    "$495K",
+    "$278K",
+    "$500K",
+    "$245K"
+  ],
   "related": [
     "/car-accident-lawyer/",
     "/",

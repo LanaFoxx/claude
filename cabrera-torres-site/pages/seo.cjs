@@ -18,13 +18,17 @@ const EXISTING = {
   '/': 'Home', '/practice-areas/': 'Cases We Handle', '/case-results/': 'Case Results', '/meet-jennifer/': 'Meet Jennifer',
   '/contact/': 'Contact Us', '/faq/': 'Personal Injury FAQ', '/our-approach/': 'Our Approach', '/testimonials/': 'Testimonials',
   '/truck-accidents-different/': 'Why Truck Accident Cases Are Different',
+  '/first-7-days/': 'What to Do in the First 7 Days After a Crash', '/what-is-my-case-worth/': 'What Is My Injury Case Worth?',
+  '/fell-in-a-store/': 'I Fell in a Store. Do I Have a Case?', '/georgia-dog-bite-law/': 'Georgia’s Dog Bite Law, Explained', '/contingency-fees/': 'How Contingency Fees Work',
   '/es/': 'Inicio', '/es/contacto/': 'Contacto', '/es/casos-que-manejamos/': 'Casos que manejamos', '/es/resultados/': 'Resultados',
   '/es/conozca-a-jennifer/': 'Conozca a Jennifer', '/es/preguntas-frecuentes/': 'Preguntas frecuentes',
 };
-const planPages = () => (Array.isArray(PLAN) ? PLAN : PLAN.pages || PLAN.new || []);
+const planPages = () => (PLAN.groups || []).flatMap((g) => g.pages);
 const cap = (s) => s.replace(/(^|[\s/-])([a-z])/g, (a, b, c) => b + c.toUpperCase()).replace(/\bGa\b/, 'GA').replace(/\bAnd\b/g, 'and');
 function labelFor(url, lang) {
   if (EXISTING[url]) return EXISTING[url];
+  const own = fs.existsSync(DIR) && fs.readdirSync(DIR).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'))).find((c) => c.url === url);
+  if (own && own.eyebrow) return own.eyebrow;
   const pg = planPages().find((p) => p.url === url);
   if (pg) return lang === 'es' ? pg.kw.charAt(0).toUpperCase() + pg.kw.slice(1) : cap(pg.kw);
   return url.replace(/^\/|\/$/g, '').split('/').pop().replace(/-/g, ' ');

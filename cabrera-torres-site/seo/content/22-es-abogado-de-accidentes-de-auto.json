@@ -96,8 +96,17 @@
       "a": "La consulta inicial es gratuita. Los honorarios del abogado dependen de que obtengamos una compensación; los gastos del caso se manejan por separado según nuestro acuerdo de honorarios por escrito. Antes de que tome cualquier decisión, le explicamos ese acuerdo en español, punto por punto."
     }
   ],
-  "results": ["$500K", "$495K", "$490K"],
-  "related": ["/es/", "/es/que-hacer-despues-de-un-accidente/", "/es/abogado-de-accidentes-de-camion/", "/es/contacto/"],
+  "results": [
+    "$500K",
+    "$495K",
+    "$490K"
+  ],
+  "related": [
+    "/es/",
+    "/es/que-hacer-despues-de-un-accidente/",
+    "/es/abogado-de-accidentes-de-camion/",
+    "/es/contacto/"
+  ],
   "ctaHeading": "Hable hoy con un abogado de accidentes de auto en Gwinnett",
   "ctaText": "Llame al 770-777-HURT a cualquier hora. Su consulta es gratis, confidencial y en español."
 }

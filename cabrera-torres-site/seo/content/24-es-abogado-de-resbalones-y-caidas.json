@@ -94,8 +94,15 @@
       "a": "La primera consulta es gratis y confidencial. Los honorarios del abogado dependen de que obtengamos una compensación; los gastos del caso se manejan por separado según nuestro acuerdo de honorarios por escrito. Le explicamos el acuerdo en español antes de que tome cualquier decisión."
     }
   ],
-  "results": ["$275K", "$250K"],
-  "related": ["/es/", "/es/contacto/", "/es/abogado-de-accidentes-de-auto/"],
+  "results": [
+    "$275K",
+    "$250K"
+  ],
+  "related": [
+    "/es/",
+    "/es/contacto/",
+    "/es/abogado-de-accidentes-de-auto/"
+  ],
   "ctaHeading": "¿Se cayó y se lesionó? Hablemos hoy",
   "ctaText": "Llame al 770-777-HURT a cualquier hora para una revisión gratis y confidencial de su caso, en español."
 }
