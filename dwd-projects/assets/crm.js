@@ -196,8 +196,33 @@
 	function openLeads() { return leadRows().filter(function (c) { var s = stageOf(c); return s !== 'lost' && s !== 'active'; }); }
 	// Lists Mike reorders by dragging: saved ids first in his order, anything new on top.
 	// Price sort for the Active and Leads lists: click the Price header → high to low → low to high → back to your order.
-	function psort(key, list) { var d = (S.psort || {})[key]; if (!d) { return list; } return list.slice().sort(function (a, b) { var x = num(a.price) - num(b.price); return d === 'asc' ? x : -x; }); }
-	function phead(key, label) { var d = (S.psort || {})[key]; return '<button type="button" class="dwdc-sorth' + (d ? ' on' : '') + '" data-psort="' + key + '" title="Sort by price">' + label + ' <i>' + (d === 'asc' ? '↑' : d === 'desc' ? '↓' : '↕') + '</i></button>'; }
+	// Column sort: S.psort[key] is "desc"/"asc" (price) or "col:desc"/"col:asc" for any other column (PCOLS).
+	var PCOLS = {
+		price: function (c) { return num(c.price); },
+		name: function (c) { return String(clientName(c) || c.name || '').toLowerCase(); },
+		contact: function (c) { return String(c.email || c.phone || '').toLowerCase(); },
+		source: function (c) { return String(c.last_entry || String(c.source || 'Added by hand').replace(/^Website form: /, '')).toLowerCase(); },
+		stage: function (c) { return ['new', 'contacted', 'active', 'lost'].indexOf(c.stage && c.stage !== 'onboarding' ? c.stage : 'new'); },
+		received: function (c) { return String(received(c) || ''); },
+		followup: function (c) { return String(c.followup || ''); }
+	};
+	function psplit(d) { d = String(d || ''); var i = d.indexOf(':'); return i < 0 ? { col: d ? 'price' : '', dir: d } : { col: d.slice(0, i), dir: d.slice(i + 1) }; }
+	function psort(key, list) {
+		var d = psplit((S.psort || {})[key]), get = PCOLS[d.col];
+		if (!get) { return list; }
+		return list.slice().sort(function (a, b) {
+			var x = get(a), y = get(b);
+			if (x === '' && y !== '') { return 1; } // blanks always last
+			if (y === '' && x !== '') { return -1; }
+			var r = typeof x === 'number' ? x - y : (x < y ? -1 : x > y ? 1 : 0);
+			return d.dir === 'asc' ? r : -r;
+		});
+	}
+	function phead(key, label, col) {
+		col = col || 'price';
+		var d = psplit((S.psort || {})[key]), on = d.col === col ? d.dir : '';
+		return '<button type="button" class="dwdc-sorth' + (on ? ' on' : '') + '" data-psort="' + key + '" data-pcol="' + col + '" title="Sort by ' + esc(label.toLowerCase()) + '">' + label + ' <i>' + (on === 'asc' ? '↑' : on === 'desc' ? '↓' : '↕') + '</i></button>';
+	}
 	function inOrder(key, list) {
 		var ids = (S.order && S.order[key]) || [], pos = {};
 		ids.forEach(function (id, i) { pos[id] = i; });
@@ -4308,7 +4333,7 @@
 	function leadsList() {
 		var rows = lsorted('leads', leadList().filter(match));
 		return '<div class="dwdc-ltop"><p>People you’re talking to who haven’t hired you yet. When one signs up, click <b>Start project</b> and they become a client with an active project.</p>' + sortSel('leads') + '<button type="button" class="dwdc-btn" data-act="lead">' + ic('plus', 15) + 'Add lead</button></div>'
-			+ '<div class="dwdc-card dwdc-tbl"><div class="dwdc-grid g-leads2 head"><span>Name</span><span>Contact</span><span>Source</span><span>' + phead('leads', 'Price') + '</span><span>Stage</span><span>Received</span><span>Follow up</span><span></span></div>'
+			+ '<div class="dwdc-card dwdc-tbl"><div class="dwdc-grid g-leads2 head"><span>' + phead('leads', 'Name', 'name') + '</span><span>' + phead('leads', 'Contact', 'contact') + '</span><span>' + phead('leads', 'Source', 'source') + '</span><span>' + phead('leads', 'Price') + '</span><span>' + phead('leads', 'Stage', 'stage') + '</span><span>' + phead('leads', 'Received', 'received') + '</span><span>' + phead('leads', 'Follow up', 'followup') + '</span><span></span></div>'
 			+ (rows.length ? '<div class="dd-rows"' + sortAttr('leads') + '>' + rows.map(function (c) {
 				var st = c.stage && c.stage !== 'onboarding' ? c.stage : 'new', fu = c.followup;
 				return '<div class="dwdc-grid g-leads2 row" data-go="client/' + c.id + '" data-sid="' + c.id + '"><span><b>' + esc(clientName(c) || c.name) + '</b>' + (c.company || (clientName(c) && clientName(c) !== c.name) ? '<small>' + esc(c.company || c.name) + '</small>' : '') + '</span>'
@@ -6149,7 +6174,7 @@
 			}).then(render).catch(fail);
 			return;
 		}
-		if ((el = t.closest('[data-psort]'))) { e.preventDefault(); e.stopPropagation(); var pk = el.getAttribute('data-psort'); S.psort = S.psort || {}; S.psort[pk] = { '': 'desc', desc: 'asc', asc: '' }[S.psort[pk] || '']; try { localStorage.setItem('dwdc-psort', JSON.stringify(S.psort)); } catch (er) {} render(); return; }
+		if ((el = t.closest('[data-psort]'))) { e.preventDefault(); e.stopPropagation(); var pk = el.getAttribute('data-psort'), pc = el.getAttribute('data-pcol') || 'price'; S.psort = S.psort || {}; var pd = psplit(S.psort[pk]), txt = ['name', 'contact', 'source', 'stage'].indexOf(pc) > -1, first = txt ? 'asc' : 'desc', nx = pd.col !== pc ? first : pd.dir === first ? (first === 'asc' ? 'desc' : 'asc') : ''; S.psort[pk] = nx ? (pc === 'price' ? nx : pc + ':' + nx) : ''; try { localStorage.setItem('dwdc-psort', JSON.stringify(S.psort)); } catch (er) {} render(); return; }
 		if ((el = t.closest('[data-wkoff]'))) { var wo = +el.getAttribute('data-wkoff'); S.wkOff = wo === 0 ? 0 : (S.wkOff || 0) + wo; render(); return; }
 		if (t.closest('[data-moremoney]')) { S.moreMoney = !S.moreMoney; render(); return; }
 		if (t.closest('[data-winsmore]')) { S.winsMore = !S.winsMore; render(); return; }
