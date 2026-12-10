@@ -299,6 +299,37 @@ add_action( 'rest_api_init', function () {
 		wp_update_post( array( 'ID' => $id ) );
 		return dwdc_contact( $id, true );
 	} ) );
+	// Send a PayPal refund for real (full or partial) on a PayPal payment, then log it on the project.
+	register_rest_route( 'dwd/v1', '/crm/contact/(?P<id>\d+)/paypal-refund', array( 'methods' => 'POST', 'permission_callback' => $can, 'callback' => function ( $r ) {
+		$id  = (int) $r['id'];
+		$tx  = preg_replace( '/[^A-Za-z0-9]/', '', (string) $r->get_param( 'tx' ) );
+		$amt = round( (float) preg_replace( '/[^\d.]/', '', (string) $r->get_param( 'amount' ) ), 2 );
+		if ( ! $tx || $amt <= 0 || DWDC_CONTACT !== get_post_type( $id ) ) {
+			return new WP_Error( 'dwdc_amt', 'Need the PayPal transaction and the amount.', array( 'status' => 400 ) );
+		}
+		$note = sanitize_text_field( (string) $r->get_param( 'note' ) );
+		$body = array( 'amount' => array( 'value' => number_format( $amt, 2, '.', '' ), 'currency_code' => 'USD' ) );
+		if ( $note ) {
+			$body['note_to_payer'] = mb_substr( $note, 0, 255 );
+		}
+		$j = dwdi_paypal( 'POST', '/v2/payments/captures/' . $tx . '/refund', $body );
+		if ( is_wp_error( $j ) ) {
+			$j2 = dwdi_paypal( 'POST', '/v1/payments/sale/' . $tx . '/refund', array( 'amount' => array( 'total' => number_format( $amt, 2, '.', '' ), 'currency' => 'USD' ) ) );
+			if ( is_wp_error( $j2 ) ) {
+				return new WP_Error( 'dwdc_refund', $j->get_error_message() . ' / ' . $j2->get_error_message(), array( 'status' => 400 ) );
+			}
+			$j = $j2;
+		}
+		$ref = (string) ( $j['id'] ?? '' );
+		$req = new WP_REST_Request( 'POST', '/dwd/v1/crm/contact/' . $id . '/refund' );
+		$req->set_param( 'id', $id );
+		$req->set_param( 'amount', $amt );
+		$req->set_param( 'source', 'PayPal' );
+		$req->set_param( 'ref', 'PayPal refund ' . $ref );
+		$req->set_param( 'note', 'Refunded on PayPal (payment ' . $tx . ')' );
+		rest_do_request( $req );
+		return array( 'refund' => $ref, 'status' => (string) ( $j['status'] ?? $j['state'] ?? '' ), 'project' => dwdc_contact( $id, true ) );
+	} ) );
 	// Correct how a logged payment was paid (e.g. it came by check, not Stripe). Amount, date and owed stay the same.
 	register_rest_route( 'dwd/v1', '/crm/contact/(?P<id>\d+)/payment/(?P<i>\d+)/source', array( 'methods' => 'POST', 'permission_callback' => $can, 'callback' => function ( $r ) {
 		$id   = (int) $r['id'];
