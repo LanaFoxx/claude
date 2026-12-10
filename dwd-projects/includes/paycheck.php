@@ -25,6 +25,14 @@ function dwdpc_find() {
 		$ps = array_values( array_filter( $pays, function ( $p ) use ( $skip ) {
 			return is_array( $p ) && 'Upwork' !== ( $p['source'] ?? '' ) && ! in_array( strtolower( (string) ( $p['status'] ?? 'paid' ) ), $skip, true ) && strtotime( (string) ( $p['date'] ?? '' ) );
 		} ) );
+		// Paid invoices (PayPal/Stripe) by amount: as many same-amount payments as paid invoices are real money (e.g. a 50% deposit and a 50% final).
+		$inv = array();
+		foreach ( (array) get_post_meta( $id, '_dwdc_invoices', true ) as $v ) {
+			if ( is_array( $v ) && 'paid' === strtolower( (string) ( $v['status'] ?? '' ) ) ) {
+				$k         = (string) $num( $v['amount'] ?? 0 );
+				$inv[ $k ] = ( $inv[ $k ] ?? 0 ) + 1;
+			}
+		}
 		$n = count( $ps );
 		for ( $i = 0; $i < $n; $i++ ) {
 			for ( $j = $i + 1; $j < $n; $j++ ) {
@@ -35,6 +43,10 @@ function dwdpc_find() {
 				}
 				if ( abs( strtotime( $a['date'] ) - strtotime( $b['date'] ) ) > 14 * DAY_IN_SECONDS ) {
 					continue;
+				}
+				$same = count( array_filter( $ps, function ( $p ) use ( $num, $a ) { return $num( $p['amount'] ?? 0 ) === $num( $a['amount'] ?? 0 ); } ) );
+				if ( ( $inv[ (string) $num( $a['amount'] ) ] ?? 0 ) >= $same ) {
+					continue; // each of these payments has its own paid invoice
 				}
 				if ( ! $ref( $a['ref'] ?? '' ) && ! $ref( $b['ref'] ?? '' ) ) {
 					continue; // both have real transaction numbers: two real payments
