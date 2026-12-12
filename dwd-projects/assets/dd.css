@@ -2093,3 +2093,4 @@ body:has(.dd-calbar) .dwdc-main.dd-main{overflow:visible !important;overflow-x:c
 .dd .dd-diet-backup{margin:6px 0 0;padding-left:18px;font-size:14px}.dd .dd-diet-backup li{margin:0 0 8px}.dd .dd-diet-backup span{opacity:.75}
 .dd .dd-diet-packs{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:6px 0 14px;font-size:14px}.dd .dd-diet-packs dt{font-weight:700}.dd .dd-diet-packs dd{margin:0}
 @media (max-width:600px){.dd .dd-diet-cal{gap:3px}.dd .dd-diet-day{min-height:54px;padding:4px}.dd .dd-diet-day span{font-size:10px}.dd .dd-diet-packs{grid-template-columns:1fr}.dd .dd-diet-packs dd{margin-bottom:6px}}
+.dd .dd-caltodos{margin-top:28px}

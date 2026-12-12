@@ -338,6 +338,7 @@
 	function route() {
 		var h = location.hash.replace(/^#/, '').replace(/^clients\/active$/, 'projects/active').split('/'); // Clients → Active opens the active projects list
 		if (OLD[h[0]]) { return { view: OLD[h[0]].split('/')[0], arg: OLD[h[0]].split('/')[1] || '', id: 0 }; }
+		if (h[0] === 'todos' && !h[1]) { return { view: 'personal', arg: 'calendar', id: 0 }; } // Calendar and To-dos are one page
 		if (h[0] === 'personal' && !h[1]) { return { view: 'home', arg: '', id: 0 }; } // one dashboard now
 		return { view: TITLES[h[0]] || h[0] === 'client' || h[0] === 'cl' || h[0] === 'host' ? h[0] : 'home', arg: h[1] || '', id: +h[1] || 0 };
 	}
@@ -923,7 +924,7 @@
 		return '<aside class="dd-side">'
 			+ '<div class="dd-brand"><a href="#home" class="dd-brand-a"><img class="dd-mk-l" src="' + esc(DWDC.mark) + '" alt=""><img class="dd-mk-d" src="' + esc(String(DWDC.mark).replace('db-mark.png', 'db-mark-dark.png')) + '" alt=""><b>Dream Desk</b></a><button type="button" class="dd-ibtn dd-collapse" data-ddcollapse aria-label="Collapse sidebar">' + lu('panel-left') + '</button><button type="button" class="dd-ibtn dd-mclose" data-ddmenu aria-label="Close menu">' + lu('x', 18) + '</button></div>'
 			+ '<nav class="dd-navs">' + item('home', 'home', 'Home')
-			+ group('plan', 'Plan', item('personal/calendar', 'calendar', 'Calendar') + item('todos', 'circle-check', 'To-dos', openTasks().length + pOpen) + item('goals', 'target', 'Goals') + item('mindfulness', 'leaf', 'Mindfulness') + item('fitness', 'dumbbell', 'Fitness') + item('travel', 'plane', 'Travel'))
+			+ group('plan', 'Plan', item('personal/calendar', 'calendar', 'Calendar & to-dos', openTasks().length + pOpen) + item('goals', 'target', 'Goals') + item('mindfulness', 'leaf', 'Mindfulness') + item('fitness', 'dumbbell', 'Fitness') + item('travel', 'plane', 'Travel'))
 			+ group('projects', 'Projects', item('projects/active', 'play', 'Active', by('active').length) + item('leads', 'user-plus', 'Leads', leadList().length) + item('onboarding', 'clipboard-list', 'Onboarding', onboardList().length) + item('projects/paused', 'pause', 'Paused', by('hold').length + by('limbo').length) + item('projects/complete', 'check', 'Completed', by('complete').length))
 			+ group('clients', 'Clients', item('clients', 'users', 'All clients', S.clients.length) + item('hosting', 'cloud', 'Hosting', hosting().length) + item('reviews', 'star', 'Get reviews'))
 			+ group('money', 'Money', item('income', 'dollar-sign', 'Income overview') + item('money', 'bar-chart-3', 'Business revenue') + item('personal/spending', 'pie-chart', 'Spending') + item('personal/bills', 'repeat', 'Bills & subscriptions') + item('personal/suggestions', 'zap', 'Suggestions'))
@@ -2488,7 +2489,7 @@
 			+ '<a class="dwdc-brand" href="#home"><span class="dwdc-mark"><img src="' + esc(DWDC.mark) + '" alt=""></span><span><strong>Dream Desk</strong><small>Dream Web Digital</small></span></a>'
 			+ (true ? '' : '<label class="dwdc-ssearch">' + ic('search', 16) + '<input type="search" placeholder="Search..." value="' + esc(S.q) + '"><kbd>Ctrl K</kbd></label>')
 			+ '<nav>' + nav('home', 'home', 'Home')
-			+ '<div class="dwdc-navh"><i class="b1"></i>Plan</div>' + nav('personal/calendar', 'clock', 'Calendar') + nav('todos', 'todo', 'To-Dos', openTasks().length + (S.pers ? S.pers.todos.filter(function (x) { return !x.done && !x.gevent && !((x.source === 'Fitness' || x.source === 'Travel') && x.due > DWDC.today); }).length : 0)) + nav('goals', 'todo', 'Goals') + nav('mindfulness', 'todo', 'Mindfulness') + nav('fitness', 'todo', 'Fitness') + nav('travel', 'todo', 'Travel')
+			+ '<div class="dwdc-navh"><i class="b1"></i>Plan</div>' + nav('personal/calendar', 'clock', 'Calendar & To-Dos', openTasks().length + (S.pers ? S.pers.todos.filter(function (x) { return !x.done && !x.gevent && !((x.source === 'Fitness' || x.source === 'Travel') && x.due > DWDC.today); }).length : 0)) + nav('goals', 'todo', 'Goals') + nav('mindfulness', 'todo', 'Mindfulness') + nav('fitness', 'todo', 'Fitness') + nav('travel', 'todo', 'Travel')
 			+ '<div class="dwdc-navh"><i class="b1"></i>Projects</div>'
 			+ nav('projects/active', 'bolt', 'Active', by('active').length) + nav('leads', 'user', 'Leads', leadList().length) + nav('onboarding', 'filter', 'Onboarding', onboardList().length)
 			+ nav('projects/paused', 'pause', 'Paused', by('hold').length + by('limbo').length) + nav('projects/complete', 'done', 'Completed', by('complete').length)
@@ -2592,7 +2593,7 @@
 			t = ['Client', kw[0], kw.slice(1).join(' ')];
 			body = personView(r.id);
 		} else {
-			body = r.view === 'personal' ? (r.arg === 'spending' ? personalView(r) + '<h2 class="dwdc-sech">Money in &amp; out (logged by hand)</h2>' + personalView({ view: 'personal', arg: 'finances' }) : r.arg === 'bills' ? ddBills() : r.arg === 'suggestions' ? ddSuggest() : personalView(r)) : ({ home: ddHome, clients: ddClients, projects: projectsView, leads: leadsList, onboarding: onboardView, todos: ddTodos, goals: goalsView, mindfulness: mindView, fitness: fitView, travel: travelView, connections: connectionsView, hosting: hostingView, money: moneyView, income: incomeView, reviews: ddReviews, claude: ddClaude, archive: archiveView, search: searchView }[r.view] || home)();
+			body = r.view === 'personal' ? (r.arg === 'spending' ? personalView(r) + '<h2 class="dwdc-sech">Money in &amp; out (logged by hand)</h2>' + personalView({ view: 'personal', arg: 'finances' }) : r.arg === 'bills' ? ddBills() : r.arg === 'suggestions' ? ddSuggest() : r.arg === 'calendar' ? personalView(r) + '<div class="dd-caltodos" id="todos">' + ddTodos() + '</div>' : personalView(r)) : ({ home: ddHome, clients: ddClients, projects: projectsView, leads: leadsList, onboarding: onboardView, todos: ddTodos, goals: goalsView, mindfulness: mindView, fitness: fitView, travel: travelView, connections: connectionsView, hosting: hostingView, money: moneyView, income: incomeView, reviews: ddReviews, claude: ddClaude, archive: archiveView, search: searchView }[r.view] || home)();
 		}
 		app.setAttribute('data-view', r.view);
 		app.classList.add('dd');
