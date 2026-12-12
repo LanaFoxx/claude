@@ -7,6 +7,9 @@ const PATHS = {
   '/': '/es/', '/about/': '/es/nosotros/', '/our-approach/': '/es/nuestro-enfoque/', '/meet-jennifer/': '/es/conozca-a-jennifer/',
   '/practice-areas/': '/es/casos-que-manejamos/', '/case-results/': '/es/resultados/', '/testimonials/': '/es/testimonios/',
   '/faq/': '/es/preguntas-frecuentes/', '/contact/': '/es/contacto/',
+  // SEO project: the priority case pages have Spanish versions.
+  '/car-accident-lawyer/': '/es/abogado-de-accidentes-de-auto/', '/truck-accident-lawyer/': '/es/abogado-de-accidentes-de-camion/',
+  '/slip-and-fall-lawyer/': '/es/abogado-de-resbalones-y-caidas/',
 };
 // Page slug -> Spanish page: slug under /es/ (home is the /es/ page itself), title, and Yoast fields.
 const PAGES = {
@@ -21,7 +24,7 @@ const PAGES = {
   contact: { slug: 'contacto', title: 'Contacto', seo: { title: 'Contacto | Evaluación Gratuita | Cabrera Torres Law Firm', description: '¿Sufrió una lesión? Llame a Jennifer al 770-777-HURT o solicite una evaluación gratuita y confidencial en nuestra oficina de Norcross, GA.', focus: 'evaluación gratuita de caso Norcross' } },
 };
 // Short labels so the Spanish menu fits the header like the English one (full names stay on the pages and footer).
-const MENU = [['Nosotros', 'about'], ['Casos', 'practice-areas'], ['Resultados', 'case-results'], ['Enfoque', 'our-approach'], ['Testimonios', 'testimonials'], ['Contacto', 'contact']];
+const MENU = [['Nosotros', 'about'], ['Casos', 'practice-areas', [['Accidentes de camión', '/es/abogado-de-accidentes-de-camion/'], ['Accidentes de auto', '/es/abogado-de-accidentes-de-auto/'], ['Resbalones y caídas', '/es/abogado-de-resbalones-y-caidas/'], ['Qué hacer después de un accidente', '/es/que-hacer-despues-de-un-accidente/']]], ['Resultados', 'case-results'], ['Enfoque', 'our-approach'], ['Testimonios', 'testimonials'], ['Contacto', 'contact']];
 
 const SKIP = new Set(['custom_css', '_css_classes', 'css_classes', 'html_tag', 'custom_id', '_element_id', 'anchor', 'id', '_id']);
 const mapPath = (u) => {

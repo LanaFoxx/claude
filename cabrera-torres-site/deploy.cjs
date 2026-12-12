@@ -62,7 +62,7 @@ if (!ESL) PAGES.push(...require('./pages/lp.cjs').pages);
 // SEO keyword pages (seo/content/*.json), noindex until the client approves them (SEO_PUBLISH=1 to index).
 PAGES.push(...require('./pages/seo.cjs').load(ESL ? 'es' : 'en').map((d) => (ESL ? { ...d, build: (m) => I.translate(d.build(m)) } : d)));
 // Main menu order (labels from homepage-v2). A leading "/" means a custom link instead of a page.
-const MENU = ESL ? I.MENU : [['About', 'about'], ['Cases We Handle', 'practice-areas'], ['Results', 'case-results'], ['Our Approach', 'our-approach'], ['Testimonials', 'testimonials'], ['Contact', 'contact']];
+const MENU = ESL ? I.MENU : [['About', 'about'], ['Cases We Handle', 'practice-areas', [['Truck & 18-Wheeler Accidents', '/truck-accident-lawyer/'], ['Car Accidents', '/car-accident-lawyer/'], ['Slip & Fall', '/slip-and-fall-lawyer/'], ['Wrongful Death', '/wrongful-death-lawyer/'], ['Gwinnett County', '/gwinnett-county-personal-injury-lawyer/'], ['All Cases We Handle', '/practice-areas/']]], ['Results', 'case-results'], ['Our Approach', 'our-approach'], ['Testimonials', 'testimonials'], ['Contact', 'contact']];
 
 const args = process.argv.slice(2);
 const selected = (def) => args.includes(def.slug) || (def.enSlug && args.includes(def.enSlug)) || args.includes(def.type === 'post' ? 'posts' : 'pages');
@@ -132,10 +132,16 @@ async function rebuildMenu(p, menuId, pageIds) {
     const old = await (await fetch(`/wp-json/wp/v2/menu-items?menus=${menuId}&per_page=100&_fields=id`, { headers: h })).json();
     for (const it of old) await fetch(`/wp-json/wp/v2/menu-items/${it.id}?force=true`, { method: 'DELETE', headers: h });
     const out = [];
-    for (const [i, [title, id]] of items.entries()) {
+    let order = 0;
+    for (const [title, id, kids] of items) {
       const item = typeof id === 'string' ? { type: 'custom', url: id } : { type: 'post_type', object: 'page', object_id: id };
-      const r = await fetch('/wp-json/wp/v2/menu-items', { method: 'POST', headers: h, body: JSON.stringify({ title, menus: menuId, menu_order: i + 1, status: 'publish', ...item }) });
-      out.push((await r.json()).url);
+      const r = await (await fetch('/wp-json/wp/v2/menu-items', { method: 'POST', headers: h, body: JSON.stringify({ title, menus: menuId, menu_order: ++order, status: 'publish', ...item }) })).json();
+      out.push(r.url);
+      // Dropdown items (custom links) under this one.
+      for (const [kt, ku] of kids || []) {
+        const k = await (await fetch('/wp-json/wp/v2/menu-items', { method: 'POST', headers: h, body: JSON.stringify({ title: kt, menus: menuId, menu_order: ++order, parent: r.id, status: 'publish', type: 'custom', url: location.origin + ku }) })).json();
+        out.push('  ' + k.url);
+      }
     }
     return out;
   }, [menuId, pageIds, restNonce.toString()]);
@@ -257,7 +263,7 @@ async function setYoast(p, seo) {
   if (want('menu')) {
     await p.goto(`${SITE}/wp-admin/`, { waitUntil: 'domcontentloaded' });
     const ids = [];
-    for (const [label, slug] of MENU) ids.push([label, slug.startsWith('/') ? slug : (await ensurePage(p, PAGES.find((d) => d.slug === slug || d.enSlug === slug))).id]);
+    for (const [label, slug, kids] of MENU) ids.push([label, slug.startsWith('/') ? slug : (await ensurePage(p, PAGES.find((d) => d.slug === slug || d.enSlug === slug))).id, kids]);
     console.log('menu:', (await rebuildMenu(p, ESL ? await esMenuId(p) : prep.menu.id, ids)).join(' '));
   }
   fs.writeFileSync(process.env.PREP.replace('prep.json', ESL ? 'deployed-es.json' : 'deployed.json'), JSON.stringify(out, null, 1));

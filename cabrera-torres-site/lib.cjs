@@ -281,7 +281,7 @@ function footer(m) {
     widget('html', { html: require('./i18n/translate.cjs').floatToggleHtml(C) }),
     container({
       container_type: 'grid', content_width: 'boxed', boxed_width: px(1320),
-      grid_columns_grid: { unit: 'custom', size: 'minmax(0,1.4fr) repeat(3,minmax(0,1fr))' }, grid_columns_grid_tablet: px(2, 'fr'), grid_columns_grid_mobile: px(1, 'fr'),
+      grid_columns_grid: { unit: 'custom', size: 'minmax(0,1.4fr) repeat(4,minmax(0,1fr))' }, grid_columns_grid_tablet: px(2, 'fr'), grid_columns_grid_mobile: px(1, 'fr'),
       grid_rows_grid: auto, grid_rows_grid_tablet: auto, grid_rows_grid_mobile: auto,
       grid_gaps: gap(40), grid_gaps_mobile: gap(36), grid_align_items: 'start',
       padding: box(64, 40, 40, 40), padding_mobile: box(56, 24, 32, 24),
@@ -295,6 +295,12 @@ function footer(m) {
       stack([
         label('Contact'),
         text(`<p><a href="${TEL}" style="color:${C.ivory};font-weight:600">${PHONE}</a><br><a href="mailto:${EMAIL}">${EMAIL}</a><br>Hablamos Español</p>`, { color: C.sand, size: 15, lh: 1.8, linkColor: C.sand, linkHover: C.rose }),
+      ], { gap: 10 }),
+      stack([
+        label(process.env.SITE_LANG === 'es' ? 'Casos' : 'Cases'),
+        links(process.env.SITE_LANG === 'es'
+          ? [['Accidentes de camión', '/es/abogado-de-accidentes-de-camion/'], ['Accidentes de auto', '/es/abogado-de-accidentes-de-auto/'], ['Resbalones y caídas', '/es/abogado-de-resbalones-y-caidas/'], ['Después de un accidente', '/es/que-hacer-despues-de-un-accidente/'], ['Todos los casos', '/es/casos-que-manejamos/']]
+          : [['Truck Accidents', '/truck-accident-lawyer/'], ['Car Accidents', '/car-accident-lawyer/'], ['Slip & Fall', '/slip-and-fall-lawyer/'], ['Wrongful Death', '/wrongful-death-lawyer/'], ['Gwinnett County', '/gwinnett-county-personal-injury-lawyer/'], ['All Cases', URL.practice]]),
       ], { gap: 10 }),
       stack([
         label('Firm'),

@@ -71,10 +71,10 @@ selector > .e-con-inner { position: relative; z-index: 1; }
 
 /* -------------------------------------------------------- practice areas */
 const AREAS = [
-  { name: 'Car Accidents', desc: 'Help after serious collisions involving cars, motorcycles, and rideshares.', icon: 'car', href: `${URL.practice}#mva` },
-  { name: 'Truck Accidents', desc: 'Holding trucking companies accountable for life-changing injuries.', icon: 'truck', href: `${URL.practice}#truck` },
-  { name: 'Slip & Fall', desc: 'Property owners must keep premises safe. We hold them accountable when they don’t.', icon: 'fall', href: `${URL.practice}#fall` },
-  { name: 'Dog Bites', desc: 'Advocating for victims of dog attacks and the care they need to move forward.', icon: 'dog', href: `${URL.practice}#dog` },
+  { name: 'Car Accidents', desc: 'Help after serious collisions involving cars, motorcycles, and rideshares.', icon: 'car', href: '/car-accident-lawyer/' },
+  { name: 'Truck Accidents', desc: 'Holding trucking companies accountable for life-changing injuries.', icon: 'truck', href: '/truck-accident-lawyer/' },
+  { name: 'Slip & Fall', desc: 'Property owners must keep premises safe. We hold them accountable when they don’t.', icon: 'fall', href: '/slip-and-fall-lawyer/' },
+  { name: 'Dog Bites', desc: 'Advocating for victims of dog attacks and the care they need to move forward.', icon: 'dog', href: process.env.SITE_LANG === 'es' ? `${URL.practice}#dog` : '/dog-bite-lawyer/' },
 ];
 const practice = () => band(C.ivory, [
   centerLabel('Cases We Handle'),
