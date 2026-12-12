@@ -3467,11 +3467,11 @@
 		if (n < 0) { n += 365; }
 		return isNaN(n) ? 0 : n;
 	}
-	// The dinner for a date from the plan's rotation (one entry per day, repeating; counted from Jan 1, 2026).
+	// The dinner for a date: a fixed day from the plan, else the repeating rotation counted from dinner_start.
 	function dinnerOn(P, d) {
-		var R = (P && P.dinner_rot) || [], L = (P && P.dinner_list) || {};
+		var R = (P && P.dinner_rot) || [], L = (P && P.dinner_list) || {}, fx = (P && P.dinner_fixed) || {};
 		if (!R.length) { return null; }
-		var n = Math.round((new Date(d + 'T12:00:00') - new Date('2026-01-01T12:00:00')) / 864e5), id = R[((n % R.length) + R.length) % R.length];
+		var n = Math.round((new Date(d + 'T12:00:00') - new Date(((P && P.dinner_start) || '2026-01-01') + 'T12:00:00')) / 864e5), id = fx[d] || R[((n % R.length) + R.length) % R.length];
 		return L[id] ? Object.assign({ id: id }, L[id]) : null;
 	}
 	/* Home: Today's wellness strip (meditation, workout, progress). Each tile opens its page. */
