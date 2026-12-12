@@ -17,6 +17,29 @@ function dwdfit_plan() {
 			array( 'id' => 'd', 'name' => 'Dinner', 'cut' => '7 oz cooked blackened salmon with asparagus, or 6 oz cooked chicken breast with hibachi veggies. 1 cup cooked rice, 1 tsp oil for cooking.', 'build' => 'Same dinner, with 1½ cups cooked rice.', 'add' => '1½ cups rice instead of 1' ),
 			array( 'id' => 's', 'name' => 'Snack', 'cut' => '1 apple and 1 oz almonds.', 'build' => 'Same snack.', 'add' => '' ),
 		),
+		// Today's dinner on Home: the rotation repeats day by day (one entry per day, in order). Each dinner:
+		// name, short line, minutes, ingredients (one serving at plan portions), steps, recipe link, estimate.
+		'dinner_rot' => array( 'salmon', 'salmon', 'hibachi', 'salmon', 'salmon', 'hibachi', 'salmon' ),
+		'dinner_list' => array(
+			'salmon'  => array(
+				'name'  => 'Blackened salmon, asparagus and rice',
+				'short' => 'Cajun-spiced salmon, roasted asparagus, 1 cup rice',
+				'min'   => '20',
+				'mac'   => '~680 cal · 51 g protein',
+				'ing'   => array( 'About 9 oz raw salmon fillet (7 oz cooked)', '2 tsp blackening or Cajun seasoning', '1 tsp oil', 'About 6 oz asparagus, woody ends snapped off', '1 cup cooked rice (1½ cups while building)', 'Lemon wedge, salt and pepper' ),
+				'steps' => array( 'Start the rice, or reheat 1 cup from your weekly batch.', 'Heat the oven to 425°F. Toss the asparagus with a few drops of the oil, salt and pepper, and roast for 10–12 minutes.', 'Pat the salmon dry and press the seasoning onto the flesh side.', 'Heat the rest of the oil in a skillet over medium-high until it shimmers. Cook the salmon seasoned side down for 3–4 minutes, until dark and crusty.', 'Flip and cook 3–4 minutes more, until it flakes easily (about 140°F inside).', 'Plate with the rice and asparagus and squeeze lemon over the top.' ),
+				'url'   => 'https://downshiftology.com/recipes/blackened-salmon/',
+			),
+			'hibachi' => array(
+				'name'  => 'Hibachi chicken and veggies with rice',
+				'short' => 'Garlic-soy chicken, zucchini, mushrooms and onion, 1 cup rice',
+				'min'   => '30',
+				'mac'   => '~620 cal · 59 g protein',
+				'ing'   => array( 'About 8 oz raw chicken breast (6 oz cooked), cut into bite-size pieces', '1 small zucchini, sliced', '4 oz mushrooms, sliced', '½ onion, chopped', '1 tsp oil or butter', '1 tbsp soy sauce (or hibachi sauce)', '1 clove garlic, minced', '1 cup cooked rice (1½ cups while building)', 'Yum yum sauce: 2 tbsp plain Greek yogurt, 1 tsp sriracha or ketchup, pinch of garlic powder' ),
+				'steps' => array( 'Start the rice, or reheat 1 cup from your weekly batch.', 'Stir together the yum yum sauce and put it in the fridge.', 'Heat half the oil in a large skillet over medium-high. Cook the onion, zucchini and mushrooms for 5–6 minutes, until browned. Move them to a plate.', 'Add the rest of the oil and the chicken. Season with salt and pepper and cook 5–7 minutes, until no longer pink inside (165°F).', 'Add the garlic and soy sauce, then put the veggies back in and toss for 1 minute.', 'Serve over the rice with the yum yum sauce on the side.' ),
+				'url'   => 'https://tastesbetterfromscratch.com/hibachi-chicken',
+			),
+		),
 		'dinners' => 'Blackened salmon five nights, homemade hibachi chicken two nights. Swap the order whenever you want.',
 		'cutnote' => 'About 2,000–2,200 calories and 150 g protein a day. Count any extra oil or hibachi sauce. Waist shrinking? Keep the portions. No change in waist or 7-day average weight after three consistent weeks? Take out 100–150 calories a day: extra oil, sauce, or a smaller rice portion first.',
 		'buildnote' => 'The oats and extra rice add about 250 calories a day. If your weight is steady and your lifts keep improving, stay there. No need to force a bulk.',

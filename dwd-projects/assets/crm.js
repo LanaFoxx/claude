@@ -3467,6 +3467,13 @@
 		if (n < 0) { n += 365; }
 		return isNaN(n) ? 0 : n;
 	}
+	// The dinner for a date from the plan's rotation (one entry per day, repeating; counted from Jan 1, 2026).
+	function dinnerOn(P, d) {
+		var R = (P && P.dinner_rot) || [], L = (P && P.dinner_list) || {};
+		if (!R.length) { return null; }
+		var n = Math.round((new Date(d + 'T12:00:00') - new Date('2026-01-01T12:00:00')) / 864e5), id = R[((n % R.length) + R.length) % R.length];
+		return L[id] ? Object.assign({ id: id }, L[id]) : null;
+	}
 	/* Home: Today's wellness strip (meditation, workout, progress). Each tile opens its page. */
 	function wellStrip() {
 		var M = mindLoad(), F = fitLoad(), T = DWDC.today, tiles = [];
@@ -3481,6 +3488,8 @@
 			else if (td.kind === 'lift') { tiles.push(fd[T] ? tile('#fitness/' + T, 'done', 'dumbbell', 'Workout', 'Done ✓', td.w.name) : tile('#fitness/' + T, 'todo', 'dumbbell', 'Workout', td.w.name, td.w.ex.length + ' exercises · tap to log')); }
 			else { var nx = ''; for (var i = 1; i < 7 && !nx; i++) { var dd = fitAdd(T, i), x = fitDay(P, dd); if (x.kind === 'lift') { nx = new Date(dd + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short' }); } } tiles.push(tile('#fitness', 'walk', 'footprints', 'Workout', 'Walk 25–30 min', nx ? 'Next lift: ' + nx : 'Rest day')); }
 		}
+		var dn2 = F ? dinnerOn(F.plan, T) : null;
+		if (dn2) { tiles.push('<button type="button" class="dd-well-t dinner" data-dinner="' + T + '"><span class="dd-well-i">' + lu('utensils', 18) + '</span><span class="dd-well-b"><small>Tonight’s dinner</small><b>' + esc(dn2.name) + '</b><em>' + esc(dn2.min + ' min · ' + dn2.mac) + '</em></span></button>'); }
 		return tiles.length ? '<div class="dd-well n' + tiles.length + '">' + tiles.join('') + '</div>' : '';
 	}
 	/* Send quote: an email in Mike's usual quote wording, built from the price typed in, plus (optionally) an
@@ -5182,6 +5191,18 @@
 		var inp = function (k, label, ph, type, wide) { return '<label' + (wide ? ' class="wide"' : '') + '><span>' + label + '</span><input name="' + k + '" type="' + (type || 'text') + '" value="' + esc(v[k] || '') + '" placeholder="' + esc(ph || '') + '"></label>'; };
 		var head = function (eb, a, b) { return '<button type="button" class="dwdc-mx" data-close-modal>' + ic('x', 20) + '</button><p class="dwdc-eyebrow">' + eb + '</p><h2><span>' + a + '</span> <em>' + b + '</em></h2>'; };
 		var body;
+		if (m.type === 'dinner') {
+			var Fd = S.fit, dm = Fd ? dinnerOn(Fd.plan, m.date) : null;
+			if (!dm) { S.modal = null; return ''; }
+			var host = String(dm.url || '').replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
+			return '<div class="dwdc-overlay" data-close-modal></div><div class="dwdc-modal dd-dinm" role="dialog"><button type="button" class="dwdc-mx" data-close-modal>' + ic('x', 20) + '</button>'
+				+ '<p class="dd-dinm-eb">' + lu('utensils', 15) + (m.date === DWDC.today ? 'Tonight’s dinner' : new Date(m.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })) + '</p><h2>' + esc(dm.name) + '</h2>'
+				+ '<p class="dd-dinm-meta"><span>' + ic('clock', 14) + esc(dm.min) + ' min</span><span>' + lu('flame', 14) + esc(dm.mac) + '</span></p>'
+				+ (dm.short ? '<p class="dd-dinm-sh">' + esc(dm.short) + '</p>' : '')
+				+ '<h3>' + lu('cart', 16) + 'Ingredients</h3><ul class="dd-dinm-ing">' + (dm.ing || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'
+				+ '<h3>' + lu('list-checks', 16) + 'Recipe</h3><ol class="dd-dinm-st">' + (dm.steps || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>'
+				+ '<div class="dd-dinm-act">' + (dm.url ? '<a class="dd-btn secondary" href="' + esc(dm.url) + '" target="_blank" rel="noopener">' + lu('external-link', 15) + 'Full recipe on ' + esc(host) + '</a>' : '') + '<a class="dd-btn ghost" href="#fitness/meals" data-close-modal>' + lu('utensils', 15) + 'Meal plan</a></div></div>';
+		}
 		if (m.type === 'wins') {
 			var wl = winsIn(m.from, m.to);
 			var wbody = wl.length ? '<div class="dwdc-mo-sum"><span>Jobs<b>' + wl.length + '</b></span><span>Paid / price<b>' + money(winVal(wl)) + '</b></span></div>'
@@ -6174,6 +6195,7 @@
 			}).then(render).catch(fail);
 			return;
 		}
+		if ((el = t.closest('[data-dinner]'))) { e.preventDefault(); S.modal = { type: 'dinner', date: el.getAttribute('data-dinner') }; render(); return; }
 		if ((el = t.closest('[data-psort]'))) { e.preventDefault(); e.stopPropagation(); var pk = el.getAttribute('data-psort'), pc = el.getAttribute('data-pcol') || 'price'; S.psort = S.psort || {}; var pd = psplit(S.psort[pk]), txt = ['name', 'contact', 'source', 'stage'].indexOf(pc) > -1, first = txt ? 'asc' : 'desc', nx = pd.col !== pc ? first : pd.dir === first ? (first === 'asc' ? 'desc' : 'asc') : ''; S.psort[pk] = nx ? (pc === 'price' ? nx : pc + ':' + nx) : ''; try { localStorage.setItem('dwdc-psort', JSON.stringify(S.psort)); } catch (er) {} render(); return; }
 		if ((el = t.closest('[data-wkoff]'))) { var wo = +el.getAttribute('data-wkoff'); S.wkOff = wo === 0 ? 0 : (S.wkOff || 0) + wo; render(); return; }
 		if (t.closest('[data-moremoney]')) { S.moreMoney = !S.moreMoney; render(); return; }

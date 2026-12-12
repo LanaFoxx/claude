@@ -2060,3 +2060,18 @@ body:has(.dd-calbar) .dwdc-main.dd-main{overflow:visible !important;overflow-x:c
 .dd .dd-rvck .st i{color:var(--text-3);font-style:normal}
 .dd .dd-rvck.done .nm a{color:var(--text-3);text-decoration:line-through}
 @media (max-width:640px){.dd .dd-rvck{grid-template-columns:28px minmax(0,1fr) auto}.dd .dd-rvck .dt{display:none}}
+
+/* Tonight's dinner tile + popup */
+.dd button.dd-well-t{font:inherit;text-align:left;cursor:pointer;width:100%}
+.dd .dd-well-t.dinner .dd-well-i{background:rgba(236,72,153,.13);color:#ec4899}
+.dwdc-modal.dd-dinm{max-width:560px}
+.dd-dinm .dd-dinm-eb{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3,#8a93a6)}
+.dd-dinm h2{margin:0 0 8px;font-size:22px;line-height:1.25}
+.dd-dinm .dd-dinm-meta{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 10px;font-size:13px;color:var(--text-2,#aab2c3)}
+.dd-dinm .dd-dinm-meta span{display:inline-flex;align-items:center;gap:5px}
+.dd-dinm .dd-dinm-sh{margin:0 0 14px;color:var(--text-2,#aab2c3)}
+.dd-dinm h3{display:flex;align-items:center;gap:7px;margin:18px 0 8px;font-size:15px}
+.dd-dinm ul,.dd-dinm ol{margin:0;padding-left:22px;line-height:1.55}
+.dd-dinm li{margin:0 0 5px}
+.dd-dinm .dd-dinm-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+@media (max-width:767px){.dd .dd-well.n3{grid-template-columns:1fr}}
