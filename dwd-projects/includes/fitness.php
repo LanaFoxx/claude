@@ -133,9 +133,11 @@ function dwdfit_plan() {
 		'checks'  => array(
 			array( 'id' => 'base', 'date' => '2027-01-01', 'title' => 'Day one: weigh in, measure your waist, take photos', 'detail' => 'Front, side and back photos in the same spot and light. This is what everything gets compared to.' ),
 			array( 'id' => 'm1', 'date' => '2027-02-01', 'title' => 'One-month check-in + photos', 'detail' => 'Getting most of your three workouts in? Is your waist starting to trend down? If neither your waist nor your average weight has moved after three consistent weeks, trim 100–150 calories a day.' ),
-			array( 'id' => 'apr', 'date' => '2027-04-01', 'title' => 'April check-in + photos: compare to January', 'detail' => 'Keep lifting while you cut. Happy with your waist? Switch to Building (add the oats and extra rice) and see where your weight settles. You don’t have to wait until April if you’re happy sooner.' ),
-			array( 'id' => 'mid', 'date' => '2027-07-01', 'title' => 'Mid-year check-in + photos: are your lifts going up?', 'detail' => 'Hip thrusts, curls and triceps should be stronger than in January while your waist stays roughly where you want it.' ),
+			array( 'id' => 'apr', 'date' => '2027-04-01', 'title' => '3-month check-in on your routine + photos', 'detail' => 'How are your workouts, meditation and diet holding up? Compare photos and waist to January. Keep lifting while you cut. Happy with your waist? Switch to Building (add the oats and extra rice) and see where your weight settles. You don’t have to wait until April if you’re happy sooner.' ),
+			array( 'id' => 'mid', 'date' => '2027-07-01', 'title' => '6-month check-in on your routine + photos', 'detail' => 'Halfway through the year of showing up for yourself. Are your lifts going up? Hip thrusts, curls and triceps should be stronger than in January while your waist stays roughly where you want it.' ),
+			array( 'id' => 'oct', 'date' => '2027-10-01', 'title' => '9-month check-in on your routine + photos', 'detail' => 'Workouts, meditation and diet: what is working, what slipped, and what to tighten up for the last three months. Compare photos to January and July.' ),
 			array( 'id' => 'dec', 'date' => '2027-12-01', 'title' => 'December 2027 + photos: compare to day one', 'detail' => 'Waist, photos and your strength numbers against January.' ),
+			array( 'id' => 'y1', 'date' => '2028-01-01', 'title' => 'One year of showing up for yourself: the 12-month check-in', 'detail' => 'You were curious what would happen if you consistently showed up for yourself for an entire year. Look at the photos, the numbers and the habits side by side with day one, and write down what changed.' ),
 		),
 		'photos'  => 'Take photos on the 1st of every month. They show changes the scale won’t.',
 		'mindset' => 'Three days you can keep doing beats a perfect plan. A two-workout week doesn’t reset anything, and there’s no need to add a fourth day just to make it feel more serious.',
@@ -179,10 +181,10 @@ function dwdfit_sync_todos( $force = false ) {
 		return;
 	}
 	$today = wp_date( 'Y-m-d' );
-	if ( ! $force && get_option( 'dwdfit_gen4' ) === $today ) {
+	if ( ! $force && get_option( 'dwdfit_gen5' ) === $today ) {
 		return;
 	}
-	update_option( 'dwdfit_gen4', $today, false );
+	update_option( 'dwdfit_gen5', $today, false );
 	$P    = dwdfit_plan();
 	$made = (array) get_option( 'dwdfit_made', array() );
 	$all  = get_option( 'dwdpe_data', array() );
@@ -236,6 +238,20 @@ function dwdfit_sync_todos( $force = false ) {
 		) );
 		$made[]  = $id;
 		$changed = true;
+	}
+	// Weekly reminder (Mondays, through 2027): the year-long promise.
+	for ( $i = 0; $i < 7; $i++ ) {
+		$d = gmdate( 'Y-m-d', strtotime( $today . ' +' . $i . ' days' ) );
+		if ( '1' !== gmdate( 'N', strtotime( $d ) ) || $d > '2027-12-31' ) {
+			continue;
+		}
+		$id = 'qtw' . str_replace( '-', '', $d );
+		if ( in_array( $id, $made, true ) || in_array( $id, $ids, true ) ) {
+			continue;
+		}
+		$all['todos'][] = dwdpe_clean( 'todos', array( 'id' => $id, 'text' => 'Show up for yourself this week', 'note' => '“I’m curious to see what happens when I consistently show up for myself for an entire year.”', 'due' => $d, 'done' => false, 'tag' => 'health', 'dirty' => false ) );
+		$made[]         = $id;
+		$changed        = true;
 	}
 	foreach ( dwdfit_checks() as $c ) {
 		$id = 'fitp' . $c['id'];
