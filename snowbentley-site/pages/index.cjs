@@ -27,10 +27,30 @@ const AREAS = {
   'palo-alto': [['Palo Alto', ['city', '0655282']]], piedmont: [['Piedmont', ['city', '0656938']]], 'san-francisco': [['San Francisco', ['city', '0667000']]],
 };
 
+// Quick-pick areas on Home Search (RealScout location ids; the map reads ?geo_type=&geo_id= from the page URL)
+const QUICK_AREAS = [
+  ['Atherton', 'city', '0603092'], ['Hillsborough', 'city', '0633798'], ['Lafayette', 'city', '0639122'], ['Moraga', 'city', '0649187'],
+  ['Orinda', 'city', '0654232'], ['Los Gatos', 'city', '0644112'], ['Menlo Park', 'city', '0646870'], ['Mountain View', 'city', '0649651'],
+  ['Pacific Heights', 'neighborhood', '194564'], ['Palo Alto', 'city', '0655282'], ['Piedmont', 'city', '0656938'], ['San Francisco', 'city', '0667000'],
+];
+
 function idxSearch(ctx) {
+  const { formStyle, field } = require('../lib/chrome.cjs');
   return section([
     H2('Search Bay Area Listings', { align: 'center', mb: 24 }),
-    text('Search every home for sale across the Bay Area MLSs. Create a free account to save searches and get new listings by email.', { align: 'center', maxW: 900, mb: 40 }),
+    text('Search every home for sale across the Bay Area MLSs. Create a free account to save searches and get new listings by email.', { align: 'center', maxW: 900, mb: 32 }),
+    // Search by city / neighborhood / ZIP: handled in the browser (lib/site.html) -> ?keyword= -> RealScout location filter
+    K.widget('form', {
+      form_name: 'Home search by area', submit_actions: [],
+      form_fields: [field('q', 'text', 'Search by city, neighborhood or ZIP code', { width: '70', extra: { width_tablet: '70', width_mobile: '100' } })],
+      button_text: 'Search', button_width: '30', button_width_tablet: '30', button_width_mobile: '100',
+      ...formStyle({ fieldSize: 17, btnPad: K.box(20, 24, 20, 24) }), column_gap: K.px(14), row_gap: K.px(12),
+      ...K.cls('sb-form sb-form-noicon sb-search-form sb-area-search'),
+      _element_width: 'initial', _element_custom_width: K.px(760), _element_custom_width_mobile: K.px(100, '%'),
+      custom_css: 'selector .elementor-field-textual { min-height: 56px; background: #fff !important; }',
+    }),
+    K.label('Or choose an area', { align: 'center', size: 13, weight: 600, ls: 1, upper: true, color: C.bronze, settings: { _margin: K.box(28, 0, 14, 0) } }),
+    row(QUICK_AREAS.map(([n, t, id]) => button(n, `/home-search/listings/?geo_type=${t}&geo_id=${id}`, 'outline', { size: 12, pad: K.box(11, 18, 11, 18), cls: 'sb-area-chip' })), { gap: 10, rowGap: 10, justify: 'center', settings: { _margin: K.box(0, 0, 36, 0), custom_css: 'selector { max-width: 1100px; }' } }),
     K.widget('html', { html: S.rsMap(null, 880), ...K.cls('sb-idx'), _element_width: 'initial', _element_custom_width: K.px(100, '%') }),
     row([button('Open Full Screen', LINKS.portal, 'dark'), button("Let's Connect", ctx.connect, 'outline')], { justify: 'center', settings: { _margin: K.box(40, 0, 0, 0) } }),
   ], { bg: C.cream, align: 'center' });

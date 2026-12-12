@@ -152,6 +152,9 @@ body:not(.elementor-editor-active) .sb-switch .sb-panel:not(.is-active) { displa
 .sb-hero-text .elementor-heading-title { text-shadow: 0 2px 14px rgba(0,0,0,.55), 0 0 2px rgba(0,0,0,.4); }
 .sb-list li + li { margin-top: 1.1em; }
 
+/* Home Search area buttons */
+.sb-area-chip a.is-active { background: #3A2C26 !important; color: #fff !important; }
+
 /* Keep form buttons on one line */
 .sb-form .elementor-button { white-space: nowrap; }
 
@@ -339,6 +342,18 @@ realscout-simple-search { --rs-ss-font-primary-color: #3A2C26; --rs-ss-searchbar
       location.href = '/home-search/listings/' + (v.trim() ? '?keyword=' + encodeURIComponent(v.trim()) : '');
     }, true);
 
+    /* Home Search: keep the area search box filled in and highlight the active area button */
+    (function () {
+      var qs2 = new URLSearchParams(location.search), kw0 = qs2.get('keyword'), gid = qs2.get('geo_id');
+      var inp = document.querySelector('.sb-area-search input[type=text]'); if (inp && kw0) inp.value = kw0;
+      Array.prototype.forEach.call(document.querySelectorAll('.sb-area-chip a'), function (a) {
+        if (gid && a.getAttribute('href').indexOf('geo_id=' + gid) > -1) a.classList.add('is-active');
+      });
+      var hasFilter = kw0 || gid || qs2.get('pmin');
+      var map = document.querySelector('iframe.sb-rs-map');
+      if (hasFilter && map) setTimeout(function () { var t = map.closest('.elementor-widget') || map; window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 140, behavior: 'smooth' }); }, 400);
+    })();
+
     /* Home Search with ?keyword=: look the city / ZIP / neighborhood up in RealScout and filter the map to it. */
     var kw = new URLSearchParams(location.search).get('keyword');
     var rsFrame = document.querySelector('iframe.sb-rs-map');
@@ -349,7 +364,12 @@ realscout-simple-search { --rs-ss-font-primary-color: #3A2C26; --rs-ss-searchbar
           var q = kw.toLowerCase().replace(/\s+/g, ' ').trim(), places = (d && d.places) || [];
           var ok = places.filter(function (x) { return /^(city|zipcode|neighborhood|county)$/.test(x.type); });
           var name = function (x) { return String(x.searchable_name || x.value || '').toLowerCase(); };
-          var best = ok.filter(function (x) { return name(x).indexOf(q) === 0; })[0] || ok[0];
+          // exact place name first ("Pacific Heights", not "Pacific Heights Tower"), then cities, then prefix matches
+          var head = function (x) { return name(x).split(',')[0].trim(); };
+          var rank = { city: 0, zipcode: 1, neighborhood: 2, county: 3 };
+          var byType = function (a, b) { return rank[a.type] - rank[b.type]; };
+          var best = ok.filter(function (x) { return head(x) === q; }).sort(byType)[0]
+            || ok.filter(function (x) { return name(x).indexOf(q) === 0; }).sort(byType)[0] || ok[0];
           if (!best) return;
           var u = new URL(rsFrame.src); u.searchParams.set('geo_type', best.type); u.searchParams.set('geo_id', best.id); rsFrame.src = u.toString();
         }).catch(function () {});
