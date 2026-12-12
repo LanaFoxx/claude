@@ -362,10 +362,7 @@ function dwdh_items() {
 			$add( 'Bank balances', $bal['at'], 30, 'daily at 5 AM', 'Balances have not updated today. Press refresh next to the bank balance on Home.' );
 		}
 	}
-	$up = get_option( 'dwd_upwork_snap', array() );
-	if ( ! empty( $up['checked'] ) ) {
-		$add( 'Upwork balances', $up['checked'], 30, 'every morning at 5', 'The Upwork check runs in Chrome on your computer at 5 AM: the computer has to be on and awake with Chrome open. Or press refresh on Home.' );
-	}
+	// Upwork balances are no longer flagged: the check depends on the laptop being awake, so a missed morning isn't an error.
 	if ( get_option( 'dwds_fireflies_key', '' ) ) {
 		$add( 'Fireflies meetings', get_option( 'dwdff_last', '' ), 4, 'hourly', 'Fireflies has not answered. Check the API key under Settings → Connections.' );
 	}
