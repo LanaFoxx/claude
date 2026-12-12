@@ -330,6 +330,31 @@ realscout-simple-search { --rs-ss-font-primary-color: #3A2C26; --rs-ss-searchbar
       var rs = document.createElement('script'); rs.type = 'module'; rs.src = 'https://em.realscout.com/widgets/realscout-web-components.umd.js'; document.head.appendChild(rs);
     }
 
+    /* Homepage search box: go straight to Home Search with what was typed (Elementor's redirect action only
+       accepts absolute URLs, so the form is handled here instead of on the server). */
+    document.addEventListener('submit', function (e) {
+      var w = e.target.closest && e.target.closest('.sb-search-form'); if (!w) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      var v = (e.target.querySelector('input[type=text], input[type=search]') || {}).value || '';
+      location.href = '/home-search/listings/' + (v.trim() ? '?keyword=' + encodeURIComponent(v.trim()) : '');
+    }, true);
+
+    /* Home Search with ?keyword=: look the city / ZIP / neighborhood up in RealScout and filter the map to it. */
+    var kw = new URLSearchParams(location.search).get('keyword');
+    var rsFrame = document.querySelector('iframe.sb-rs-map');
+    if (kw && rsFrame && !new URLSearchParams(location.search).get('geo_id')) {
+      fetch('https://www.realscout.com/widgets/api/omnisearch?query=' + encodeURIComponent(kw) + '&agent_encoded_id=QWdlbnQtMjgxNzU1')
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          var q = kw.toLowerCase().replace(/\s+/g, ' ').trim(), places = (d && d.places) || [];
+          var ok = places.filter(function (x) { return /^(city|zipcode|neighborhood|county)$/.test(x.type); });
+          var name = function (x) { return String(x.searchable_name || x.value || '').toLowerCase(); };
+          var best = ok.filter(function (x) { return name(x).indexOf(q) === 0; })[0] || ok[0];
+          if (!best) return;
+          var u = new URL(rsFrame.src); u.searchParams.set('geo_type', best.type); u.searchParams.set('geo_id', best.id); rsFrame.src = u.toString();
+        }).catch(function () {});
+    }
+
     /* Embedded RealScout search: forward filter params from the page URL (?pmin=3000000, ?bmin=3, ...) */
     var qs = new URLSearchParams(location.search), keep = new URLSearchParams();
     ['pmin', 'pmax', 'bmin', 'bamin', 'ptype', 'for_sale', 'for_rent', 'oh', 'geo_type', 'geo_id'].forEach(function (k) { if (qs.get(k)) keep.set(k, qs.get(k)); });

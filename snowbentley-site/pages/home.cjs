@@ -26,7 +26,7 @@ function hero(ctx) {
       ...formStyle({ fieldSize: 16, btnPad: box(22, 24, 22, 24) }), column_gap: px(16),
       field_border_width: box(0), field_background_color: 'rgba(255,255,255,0.25)', field_text_color: C.white,
       button_background_color: C.white, button_text_color: C.espresso, button_background_hover_color: C.cream, button_hover_color: C.espresso,
-      ...cls('sb-form sb-form-glass sb-form-icon-pin'),
+      ...cls('sb-form sb-form-glass sb-form-icon-pin sb-search-form'),
       _element_width: 'initial', _element_custom_width: px(428), _element_custom_width_mobile: px(100, '%'),
       custom_css: 'selector .elementor-field-textual { min-height: 56px; }',
     }),
@@ -96,9 +96,9 @@ function searchListings(ctx) {
   return section([
     H2('Search Listings', { align: 'center', mb: 40 }),
     grid([
-      t('sb-listings-commercial-sales', 'Commercial Sales', `${LINKS.search}?propertyType=COMMERCIAL`, { ratio: '869 / 564' }),
+      t('sb-listings-commercial-sales', 'Commercial Sales', '/commercial/', { ratio: '869 / 564' }),
       grid([
-        t('sb-listings-commercial-leasing', 'Commercial Leasing', `${LINKS.search}?propertyType=COMMERCIAL&isLease=true`, { minH: 200 }),
+        t('sb-listings-commercial-leasing', 'Commercial Leasing', '/commercial/', { minH: 200 }),
         t('sb-listings-luxury-residential', 'Luxury Residential', `${LINKS.search}?pmin=3000000`, { minH: 300 }),
       ], { cols: [1, 1, 1], gap: 15, rows: '217fr 332fr', settings: { grid_rows_grid: { unit: 'custom', size: '217fr 332fr' } } }),
     ], { cols: [2, 1, 1], gap: 15 }),
