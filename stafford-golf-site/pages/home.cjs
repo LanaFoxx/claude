@@ -19,7 +19,7 @@ function hero(m) {
     heading('Its brilliance is its simplicity.', 'p', 'clamp(21px, 2.2vw, 26px)', { family: SERIF, weight: 500, style: 'italic', color: C.white, ls: 0, lh: 1.4, margin: box(14, 0, 28, 0) }),
     row([
       button('Call to Book', TEL, 'red', { big: true }),
-      button('Location & Rates', URL.rates, 'white', { big: true }),
+      button('Location & Rates', URL.windham, 'white', { big: true }),
     ], { gap: 12 }),
   ], { maxW: 620 })], false);
 }
