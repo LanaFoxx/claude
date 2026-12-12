@@ -18,7 +18,7 @@ SITE = 'https://cabreratorres.com'
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'seo', 'handoff', 'Cabrera-Torres-SEO-Handoff.xlsx')
 
 # Page status for every new page (update at launch): 'Draft (noindex)' -> 'Live (indexed)'.
-PAGE_STATUS = 'Built, awaiting client review (noindex)'
+PAGE_STATUS = 'Live and indexable (Dec 12, 2026)'
 
 TECH = [
     # (item, what was done, status, date)
@@ -34,8 +34,9 @@ TECH = [
     ('Mobile', 'Every new page checked on an iPhone-size screen: no sideways scroll, call button and form present', 'Done', '2026-12-10'),
     ('Page speed', 'Lighthouse on the new pages (see Speed tab)', 'Done', '2026-12-10'),
     ('Images', 'One photo per new page; descriptive alt text on every image in the media library', 'Done', '2026-12-10'),
-    ('Indexing of new pages', 'Remove noindex after client approval; pages then enter the Yoast sitemap', 'After approval', ''),
-    ('Internal linking (nav, footer, hub)', 'Cases We Handle becomes the hub; nav/footer links; links from existing pages', 'After approval', ''),
+    ('Indexing of new pages', 'All 28 pages indexable and listed in the Yoast sitemap (page-sitemap.xml) after client approval', 'Done', '2026-12-12'),
+    ('Internal linking (nav, footer, hub)', 'Nav dropdown under Cases We Handle (top cases first); footer Cases column; hub links and directory of every new page; home page case cards; 3+ related links on every new page; English/Spanish pairs for the top cases', 'Done', '2026-12-12'),
+    ('Top case pages', 'Truck/18-wheeler, car accident and slip-and-fall pages (English and Spanish) expanded to 1,300+ words with 7 FAQs each', 'Done', '2026-12-12'),
     ('Sitemap submitted to Search Console', 'Submit /sitemap_index.xml and request indexing of the new pages', 'Needs Search Console access', ''),
     ('GA4 + conversion tracking verified', 'Form submissions and click-to-call recorded as conversions', 'Needs GA4 access', ''),
 ]
