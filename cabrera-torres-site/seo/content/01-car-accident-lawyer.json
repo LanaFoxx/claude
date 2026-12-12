@@ -4,7 +4,7 @@
   "lang": "en",
   "focusKeyword": "car accident lawyer Gwinnett County",
   "seoTitle": "Car Accident Lawyer Gwinnett County | Cabrera Torres Law",
-  "metaDescription": "Hurt in a crash? Our car accident lawyer in Gwinnett County deals with insurers while you heal. Free, confidential review in English or Spanish. Call 24/7.",
+  "metaDescription": "Hurt in a crash? Our car accident lawyer in Gwinnett County handles insurers while you heal. Free, confidential review in English or Spanish. Call 24/7.",
   "eyebrow": "Car Accident Lawyer",
   "h1": "Car Accident Lawyer for Gwinnett County Families",
   "intro": [
@@ -23,6 +23,22 @@
         "Handling every conversation with the insurance companies",
         "Checking each policy that may apply, including your own uninsured motorist coverage",
         "Preparing your case for court if a fair settlement is not offered"
+      ]
+    },
+    {
+      "h2": "What to Do in the First Days After a Motor Vehicle Accident",
+      "paragraphs": [
+        "A motor vehicle accident lawyer can guide you through what comes next, but some steps are worth taking even before you call anyone. They protect your health first and your claim second.",
+        "Each of these steps creates a record that is hard for an insurer to argue with later, after memories fade and the cars have been repaired or sold."
+      ],
+      "bullets": [
+        "Get checked by a doctor, urgent care or the emergency room, even if you feel mostly fine",
+        "Write down what you remember about the crash while it is still fresh",
+        "Photograph your injuries, your vehicle and the scene if you can return safely",
+        "Get the police report number and the other driver's insurance information",
+        "Report the crash to your own insurer, keeping it to the basic facts",
+        "Save receipts, medical paperwork and notes about the work you miss",
+        "Stay off social media about the crash and your injuries"
       ]
     },
     {
@@ -52,21 +68,42 @@
       ]
     },
     {
+      "h2": "Insurance Adjusters, Medical Bills and Your Own Coverage",
+      "paragraphs": [
+        "Once a claim is open, the same three questions come up again and again: what to say to the adjuster, how to pay for treatment, and whether your own policy can help."
+      ],
+      "subsections": [
+        {
+          "h3": "Recorded Statements and Quick Offers",
+          "paragraphs": [
+            "The other driver's adjuster may call within days, ask to record your account and suggest a fast payment. A quick check can look tempting when bills are arriving, but an early offer often comes before anyone knows the full extent of your injuries. Once you accept a settlement and sign a release, the claim is generally closed. You can politely decline a recorded statement and refer the adjuster to your lawyer."
+          ]
+        },
+        {
+          "h3": "Paying for Treatment While Your Claim Is Open",
+          "paragraphs": [
+            "The at-fault driver's insurer usually does not pay your medical bills as they come in. In the meantime, treatment may be paid through your health insurance or other coverage on your own auto policy, depending on what you have. Keep going to your appointments, because insurers often point to gaps in care to argue you were not really hurt. We track every bill and record so the full cost of your care is part of the claim."
+          ]
+        },
+        {
+          "h3": "Uninsured and Underinsured Motorist Coverage",
+          "paragraphs": [
+            "Some drivers carry too little insurance, or none at all. Your own UM coverage may fill that gap. It can also apply when a hit-and-run driver is never found. We read your declarations page with you to see whether your UM is the added-on type that stacks onto the at-fault driver's coverage or the reduced-by type."
+          ]
+        }
+      ]
+    },
+    {
       "h2": "Results for Our Car Accident Clients",
       "paragraphs": [
         "Every case is different, but our past work shows how seriously we take car crash claims. Results include $500K after a highway rear-end crash that required cervical disc replacement, $495K for a client hit by a driver who failed to yield while turning left (ACL tear), $490K after a multi-vehicle crash that led to spine surgery, $425K after a head-on crash caused by a drunk driver, and $278K after a driver failed to yield and totaled our client's vehicle. Prior results do not guarantee a similar outcome."
       ]
     },
     {
-      "h2": "Georgia Rules That Affect Your Car Accident Claim",
+      "h2": "Georgia Rules and Next Steps for Your Car Accident Claim",
       "paragraphs": [
         "Georgia generally gives you two years from the date of injury to file a personal injury lawsuit and four years for property damage. Claims involving a city, county or state vehicle may require written notice much sooner. Exceptions apply, so call early.",
-        "Georgia also follows modified comparative negligence. If you were partly at fault, your recovery is reduced by your share of fault, and you cannot recover at all if you are found 50% or more at fault. Insurers sometimes lean on this rule to shift blame, which is one reason to talk with an auto accident attorney before giving a recorded statement."
-      ]
-    },
-    {
-      "h2": "Getting Started With Our Norcross Office",
-      "paragraphs": [
+        "Georgia also follows modified comparative negligence. If you were partly at fault, your recovery is reduced by your share of fault, and you cannot recover at all if you are found 50% or more at fault. Insurers sometimes lean on this rule to shift blame, which is one reason to talk with an auto accident attorney before giving a recorded statement.",
         "If you have been searching for a car crash lawyer near me, our office is at 1770 Indian Trail Lilburn Rd NW, Suite 350, in Norcross. Your first conversation costs nothing. Attorney fees are contingent on recovery; case expenses are addressed separately under our written fee agreement. We answer calls 24/7, and home visits are available if travel is hard right now."
       ]
     }
@@ -91,6 +128,14 @@
     {
       "q": "Can I work with your firm in Spanish?",
       "a": "Yes. Jennifer Cabrera-Torres is fluent in English and Spanish, and you can talk with us in whichever language feels most comfortable. Your family is welcome to join the conversation too. We want you to understand every step of your case without relying on an outside interpreter."
+    },
+    {
+      "q": "Who pays my medical bills after a car accident in Georgia?",
+      "a": "In the end, the at-fault driver's insurer may be responsible for your medical expenses as part of a settlement or verdict, but that money usually comes at the end of the claim. Until then, your health insurance or coverage on your own auto policy may help. We look at every possible source with you so your treatment does not stall while the case moves forward."
+    },
+    {
+      "q": "Should I accept the insurance company's first offer?",
+      "a": "Not before you understand what your claim includes. Early offers often arrive before you finish treatment, so they may not account for future care, lost income or how the injury affects your daily life. Once you sign a release, you generally cannot reopen the claim. A free review can help you decide whether an offer makes sense for you."
     }
   ],
   "results": [

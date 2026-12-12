@@ -22,7 +22,17 @@
         "Faulty plumbing or roof leaks that create slick surfaces",
         "Torn carpet, uneven flooring, or broken stairs and handrails",
         "Poor lighting in stairwells, hallways and parking areas",
-        "Merchandise or debris left in store aisles"
+        "Merchandise or debris left in store aisles",
+        "Rain or tracked-in water at entrances with no mats",
+        "Loose or missing handrails on stairs and ramps"
+      ]
+    },
+    {
+      "h2": "What the Owner Knew or Should Have Known",
+      "paragraphs": [
+        "Many slip and fall cases turn on one question: did the owner know about the hazard, or should they have found it in time to fix it or warn you? A spill that happened seconds before your fall is viewed differently from a leak that dripped for days or a broken step employees walked past every shift.",
+        "We look for signs that the danger was known or easy to find, such as earlier complaints, repair requests, prior falls in the same spot, or an employee standing nearby. We also ask whether the business had a reasonable inspection and cleaning routine, and whether anyone actually followed it that day.",
+        "The owner may argue the hazard was open and obvious and that you should have avoided it. Lighting, eye-level displays designed to catch your attention and the reason you were walking where you were can all help answer that argument."
       ]
     },
     {
@@ -31,6 +41,24 @@
         "Premises liability is the broader area of law covering injuries caused by unsafe property. Our premises liability attorney team handles falls in grocery stores, big-box retailers, restaurants, hotels, apartment complexes and office buildings across Gwinnett County. If you had a fall in a store, our guide on what to do next walks you through the first steps."
       ],
       "subsections": [
+        {
+          "h3": "Grocery and Retail Stores",
+          "paragraphs": [
+            "Stores move a lot of products and people. Spilled liquids, produce on the floor, leaking coolers and boxes left in aisles are frequent causes of falls, especially when staff are stretched thin or floor checks get skipped."
+          ]
+        },
+        {
+          "h3": "Hotels, Restaurants and Apartment Complexes",
+          "paragraphs": [
+            "Pool decks, lobbies, restrooms and kitchens can turn slick from water, grease or plumbing problems. At apartment complexes, broken stairs, loose railings and dark walkways in shared areas are common hazards."
+          ]
+        },
+        {
+          "h3": "Parking Lots, Sidewalks and Stairways",
+          "paragraphs": [
+            "Potholes, uneven pavement, missing handrails and burned-out lights can turn an ordinary walk to your car into a serious injury. Hazards like these are often visible for weeks before someone finally gets hurt."
+          ]
+        },
         {
           "h3": "Negligent Security",
           "paragraphs": [
@@ -43,14 +71,18 @@
       "h2": "Evidence Disappears Fast After a Fall",
       "paragraphs": [
         "Surveillance video can be recorded over quickly, and the spill or broken step that caused your fall may be cleaned up or repaired the same day. Acting early gives us a better chance to preserve what happened.",
-        "After you are safe, contact a lawyer before giving a recorded statement to the property owner's insurer."
+        "Beyond video, much of the proof sits in the owner's files: the incident report, cleaning and inspection logs, work orders for the area, staff schedules showing who was on duty, and photos employees may have taken. A written request to preserve this material, sent early, gives it a far better chance of surviving.",
+        "After you are safe, contact a lawyer before giving a recorded statement to the property owner's insurer.",
+        "If an ambulance took you from the scene and you could not do any of this, do not worry. We can still request records, track down witnesses and piece together what happened, as long as we start before the evidence is gone."
       ],
       "bullets": [
         "Report the fall to a manager and ask for a copy of the incident report",
         "Photograph the hazard, your shoes and the surrounding area",
+        "Write down the time, the exact spot and anything employees said",
         "Get names and phone numbers of witnesses",
         "See a doctor promptly and follow the treatment plan",
-        "Keep the clothes and shoes you were wearing"
+        "Keep the clothes and shoes you were wearing",
+        "Keep a simple journal of your pain, appointments and the activities you can no longer do"
       ]
     },
     {
@@ -63,7 +95,7 @@
       "h2": "Personal Attention From a Slip and Fall Lawyer in Gwinnett County",
       "paragraphs": [
         "Jennifer Cabrera-Torres began her career as a personal injury trial paralegal and now has 20 years in personal injury law. That trial background shapes how we prepare every case: thoroughly, and ready for court if needed. She works with clients directly in English and Spanish, and we can meet you at home if getting to our Norcross office is difficult.",
-        "We know a fall can upend your routine, your job and your family's plans. When you call, you will get clear answers, regular updates and a team that treats your case as personally as you do."
+        "We know a fall can upend your routine, your job and your family's plans. When you call, you will get clear answers, regular updates and a team that treats your case as personally as you do. If you need to talk at night or on a weekend, call anyway. We answer 24/7."
       ]
     }
   ],
@@ -89,8 +121,12 @@
       "a": "Falls can cause broken wrists, ankles and hips, knee and shoulder injuries, back and neck injuries, and head injuries, sometimes serious enough to require surgery. Some symptoms show up days later. See a doctor promptly, describe exactly how you fell, and keep every record. Those records help show how the fall affected your life."
     },
     {
+      "q": "Should I sign the incident report or give a statement to the store?",
+      "a": "Reporting the fall is important, and asking for a copy of the incident report is wise. Be careful about signing statements someone else wrote, or giving a recorded statement to the owner's insurer. Stick to the basic facts, do not guess about what caused the fall, and talk with a lawyer before saying more."
+    },
+    {
       "q": "What does it cost to hire your firm?",
-      "a": "Your first conversation costs nothing. Attorney fees are contingent on recovery; case expenses are addressed separately under our written fee agreement. We explain how that works before you make any decision, and you can reach us with questions at any hour."
+      "a": "Your first conversation costs nothing. Attorney fees are contingent on recovery; case expenses are addressed separately under our written fee agreement. We explain how that works before you make any decision, and you can reach us with questions at any hour. There is no charge to find out whether you have a case."
     }
   ],
   "results": [

@@ -27,6 +27,41 @@
       ]
     },
     {
+      "h2": "Qué hacer en los primeros días después de un accidente de auto",
+      "paragraphs": [
+        "Lo que haga en las primeras horas y días puede proteger su salud y su reclamo. No tiene que resolverlo todo solo, pero estos pasos generalmente ayudan:"
+      ],
+      "bullets": [
+        "Vaya al médico o a urgencias aunque el dolor parezca leve",
+        "Pida el número del reporte policial y los datos del seguro del otro conductor",
+        "Tome fotos de su carro, de sus lesiones y del lugar del choque",
+        "Anote lo que recuerda: la hora, el lugar y lo que dijo el otro conductor",
+        "Guarde recibos, facturas médicas y constancias de los días que no trabajó",
+        "Avise a su propio seguro, limitándose a los hechos básicos",
+        "No publique nada sobre el accidente en redes sociales"
+      ],
+      "subsections": [
+        {
+          "h3": "Si el ajustador lo llama",
+          "paragraphs": [
+            "El ajustador del otro seguro trabaja para proteger a su compañía, no a usted. Puede sonar amable y hasta ofrecerle un intérprete, pero sus preguntas buscan detalles que reduzcan el pago. Si no entiende una pregunta, no tiene por qué contestarla en ese momento. Usted puede darle nuestro número y dejar que nosotros hablemos por usted."
+          ]
+        },
+        {
+          "h3": "Sus gastos médicos mientras el reclamo sigue abierto",
+          "paragraphs": [
+            "Por lo general, el seguro del responsable no paga las facturas médicas a medida que llegan; ese dinero suele llegar al final del reclamo. Mientras tanto, su seguro médico u otras coberturas de su propia póliza de auto podrían ayudar, según lo que tenga contratado. Lo importante es no abandonar el tratamiento, porque las interrupciones suelen usarse para decir que usted no estaba tan lesionado."
+          ]
+        },
+        {
+          "h3": "Una oferta rápida no siempre es una oferta justa",
+          "paragraphs": [
+            "Algunas aseguradoras ofrecen un cheque pocos días después del choque. Si lo acepta y firma un finiquito, generalmente ya no puede reclamar más, aunque después descubra que necesita cirugía o meses de terapia. Antes de firmar, deje que revisemos la oferta con usted."
+          ]
+        }
+      ]
+    },
+    {
       "h2": "Cómo trabajamos su caso de accidente de auto",
       "paragraphs": [
         "Cada choque es distinto, pero nuestro método es el mismo: atención personal, comunicación constante y preparación seria desde el primer día."
@@ -55,7 +90,7 @@
     {
       "h2": "Lo que dice la ley de Georgia sobre su reclamo por accidente de auto",
       "paragraphs": [
-        "En Georgia, el plazo para presentar una demanda por lesiones personales generalmente es de dos años a partir de la fecha de la lesión. Para daños a la propiedad, como su vehículo, el plazo general es de cuatro años. Si el reclamo es contra una ciudad, un condado o el estado, puede ser necesario enviar un aviso por escrito mucho antes, en el caso de una ciudad en tan solo seis meses. Hay excepciones, así que lo mejor es llamar pronto.",
+        "En Georgia, el plazo para presentar una demanda por lesiones personales generalmente es de dos años a partir de la fecha de la lesión. Para daños a la propiedad, como su vehículo, el plazo general es de cuatro años. Si el reclamo es contra una ciudad, un condado o el estado, puede ser necesario enviar un aviso por escrito mucho antes, en el caso de una ciudad en tan solo seis meses. Hay excepciones, así que conviene llamar pronto.",
         "Georgia también aplica la negligencia comparativa modificada. Si usted tuvo parte de la culpa, su compensación se reduce según su porcentaje de responsabilidad, y no puede recuperar nada si su culpa es del 50 % o más. Por eso no conviene aceptar la versión del seguro sin antes consultarlo.",
         "Si el otro conductor no tenía seguro o su póliza no alcanza, la cobertura de conductor sin seguro o con seguro insuficiente (UM/UIM) de su propia póliza podría ayudar, incluso cuando el responsable huyó del lugar."
       ]
@@ -90,6 +125,14 @@
     {
       "q": "¿Qué hago si el seguro me llama para pedirme una declaración?",
       "a": "Puede decirle con cortesía que prefiere hablar primero con un abogado. Una declaración grabada puede usarse para reducir su reclamo, sobre todo si se siente presionado o no domina el inglés. Llámenos antes de firmar algo o de dar detalles; revisamos su situación sin costo."
+    },
+    {
+      "q": "¿Qué pasa si el otro conductor no tenía seguro o se dio a la fuga?",
+      "a": "Su propia cobertura de conductor sin seguro (UM) podría responder. En Georgia, las aseguradoras deben ofrecerla, y según su póliza puede sumarse a la cobertura del responsable o reducirse por ella. También puede aplicarse cuando el conductor huyó y nunca se le encuentra. Revisamos su póliza con usted para ver qué protección tiene."
+    },
+    {
+      "q": "¿Puedo recibir compensación si tuve parte de la culpa?",
+      "a": "Es posible. Georgia aplica la negligencia comparativa modificada: lo que reciba se reduce según su porcentaje de culpa, y solo pierde el derecho a reclamar si su culpa es del 50 % o más. Cómo se reparte la culpa depende de la evidencia, así que no acepte la versión del ajustador sin que revisemos su caso."
     },
     {
       "q": "¿Cuánto cobra un abogado de accidentes de auto?",
