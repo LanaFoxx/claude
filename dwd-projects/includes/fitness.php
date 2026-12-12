@@ -17,6 +17,24 @@ function dwdfit_plan() {
 			array( 'id' => 'd', 'name' => 'Dinner', 'cut' => 'Tonight’s dinner from the calendar: about 6 oz raw fish, 8 oz raw beef or one chicken breast, 1 cup cooked rice and 1–2 cups vegetables. About 42 g protein.', 'build' => 'Same dinner, with 1½ cups cooked rice.', 'add' => '1½ cups rice instead of 1' ),
 			array( 'id' => 's', 'name' => 'Snack', 'cut' => '1 cup plain Greek yogurt, ½ cup cottage cheese and berries. About 34 g protein. Add ½ cup shelled edamame (+9 g) if dinner ran small.', 'build' => 'Same snack.', 'add' => '' ),
 		),
+		// The 2027 diet plan PDF and its January orders, shown on Fitness > Diet.
+		'doc'    => DWDP_URL . 'assets/diet-plan-2027.pdf',
+		'orders' => array(
+			array( 'name' => 'BN Acres beef', 'price' => '~$34.40', 'tel' => '336-238-3939', 'where' => '1043 Turner Rd, Lexington · ask for Maxine or Jeff', 'what' => '2 lb ground sirloin ($7.40/lb) and about 2 lb stir-fry strips ($9.80/lb) in small packs. Eight 8 oz portions for taco bowls and hibachi. Pickup by appointment.', 'when' => 'Call by Dec 14 · pick up Dec 28–31' ),
+			array( 'name' => 'Alaska Gold Standard Variety Pack', 'price' => '$175.00', 'tel' => '844-833-0120', 'where' => 'Free standard shipping to NC · 2–10 days', 'what' => '12 fish dinners: six coho, two halibut, two black cod and two rotating whitefish. Pick a delivery day you’re home. The $148.75 subscription saves $26.25 a box if you like the mix.', 'when' => 'Order by Dec 14', 'url' => 'https://www.alaskagold.com/' ),
+			array( 'name' => 'Joyce Farms Poulet Rouge chicken (optional)', 'price' => '$89.99', 'tel' => '336-766-9900', 'where' => 'Local pickup · 4787 Kinnamon Rd, Winston-Salem · allow two days', 'what' => 'Eight packs of two boneless, skinless heritage breasts (4–6 oz each). Confirm the G.A.P. Step 4 label and ask about transport and processing.', 'when' => 'Order by Dec 16 · pick up Dec 28–31', 'url' => 'https://www.joyce-farms.com/' ),
+		),
+		'backups' => array(
+			array( 'Granite Ridge Farms', '336-409-8910', '1210 Farmington Rd, Mocksville · grass-fed and grass-finished. Ask if a third party audits animal care.' ),
+			array( 'D&M Farms on Calahaln', '336-978-6110', '1039 Calahaln Rd, Mocksville · ask Jessica. 80/20 ground $10/lb, sirloin steak $16/lb.' ),
+			array( 'Whole Foods Market', '336-722-9233', '41 Miller St, Winston-Salem · Baldwin Family Farms beef with the Animal Welfare Approved seal.' ),
+		),
+		'packs' => array(
+			array( 'Fish', 'One portion per dinner. If the whitefish is one large rockfish pack, cook it Jan 17 and freeze the second serving for Jan 31.' ),
+			array( 'Beef', '8 oz raw per meal. Cook a 1 lb pack at once, split it, and freeze the cooked second half for the same night next week.' ),
+			array( 'Chicken', 'Cook one pack Jan 1 and chill half for Jan 3. Jan 4–24, cook both breasts each chicken night and save one for lunch. Jan 27, cook both and freeze one for Jan 30.' ),
+			array( 'No chicken?', 'On chicken nights, scramble 2 eggs with 1 cup shelled edamame, rice and vegetables. Make bean burritos for the six lunches.' ),
+		),
 		// Dinner calendar from the 2027 diet plan: Jan 1–3 are fixed, then a 28-day cycle from Mon, Jan 4 that repeats every four weeks.
 		'dinner_start' => '2027-01-04',
 		'dinner_fixed' => array( '2027-01-01' => 'lemon_chicken', '2027-01-02' => 'burrito', '2027-01-03' => 'fried_rice' ),

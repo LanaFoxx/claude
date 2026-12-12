@@ -3983,7 +3983,7 @@
 		var P = F.plan, st = F.state, T = F.today, ph = st.phase, done = st.done || {}, groc = st.groc || {}, L = st.log || {}, arg = route().arg || '';
 		var dlong = function (d) { return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); };
 		var exList = function (w, intro) { return '<ol class="dd-fit-ex">' + w.ex.map(function (e) { return '<li><span>' + esc(e[0]) + '</span><b>' + esc(intro ? e[1].replace(/^\d+×/, '2×') : e[1]) + '</b></li>'; }).join('') + '</ol>'; };
-		var tabs = '<nav class="dd-fit-tabs">' + [['', 'dumbbell', 'Workouts'], ['meals', 'utensils', 'Meals'], ['groceries', 'cart', 'Groceries'], ['progress', 'trending-up', 'Progress']].map(function (x) { var on = x[0] === arg || (!/^(meals|groceries|progress)$/.test(arg) && !x[0]); return '<a href="#fitness' + (x[0] ? '/' + x[0] : '') + '" class="' + (on ? 'on' : '') + '">' + lu(x[1], 16) + x[2] + '</a>'; }).join('') + '</nav>';
+		var tabs = '<nav class="dd-fit-tabs">' + [['', 'dumbbell', 'Workouts'], ['diet', 'leaf', 'Diet'], ['meals', 'utensils', 'Meals'], ['groceries', 'cart', 'Groceries'], ['progress', 'trending-up', 'Progress']].map(function (x) { var on = x[0] === arg || (!/^(diet|meals|groceries|progress)$/.test(arg) && !x[0]); return '<a href="#fitness' + (x[0] ? '/' + x[0] : '') + '" class="' + (on ? 'on' : '') + '">' + lu(x[1], 16) + x[2] + '</a>'; }).join('') + '</nav>';
 		var seg = '<div class="dd-fit-seg" role="group" aria-label="Phase"><button type="button" class="' + (ph === 'cut' ? 'on' : '') + '" data-fitphase="cut">Cutting</button><button type="button" class="' + (ph === 'build' ? 'on' : '') + '" data-fitphase="build">Building</button></div>';
 		// ---- One workout day: log each exercise (weight × reps per set, plus a note) ----
 		if (/^\d{4}-\d{2}-\d{2}$/.test(arg)) {
@@ -4011,10 +4011,31 @@
 				+ doneBtn + '</header>' + rows + '<div class="dd-fit-foot">' + doneBtn + '</div></section>';
 		}
 		// ---- Meal prep ----
+		// ---- Diet: the 2027 plan (PDF link, this month's dinner calendar, orders, typical day, packs) ----
+		if (arg === 'diet') {
+			var dS = T < '2027-01-01' ? '2027-01-01' : T.slice(0, 8) + '01', dY = +dS.slice(0, 4), dM = +dS.slice(5, 7) - 1;
+			var dDays = new Date(dY, dM + 1, 0).getDate(), dLead = (new Date(dY, dM, 1).getDay() + 6) % 7, cells = '';
+			for (var di = 0; di < dLead; di++) { cells += '<span class="dd-diet-blank"></span>'; }
+			for (var dd = 1; dd <= dDays; dd++) {
+				var dds = dY + '-' + String(dM + 1).padStart(2, '0') + '-' + String(dd).padStart(2, '0'), dn = dinnerOn(P, dds), kind = !dn ? '' : /coho|halibut|cod|whitefish/.test(dn.id) ? 'fish' : /beef|taco/.test(dn.id) ? 'beef' : /burrito/.test(dn.id) ? 'egg' : 'chick';
+				cells += '<button type="button" class="dd-diet-day ' + kind + (dds === T ? ' today' : '') + '"' + (dn ? ' data-dinner="' + dds + '"' : '') + '><b>' + dd + '</b><span>' + (dn ? esc(dn.name.split(',')[0]) : '') + '</span></button>';
+			}
+			var mLbl = new Date(dY, dM, 15).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+			var meal = function (m) { return '<div class="dd-fit-meal"><small>' + esc(m.name) + '</small><p>' + esc(ph === 'build' && m.build && m.build.indexOf('Same') !== 0 ? m.build : m.cut) + '</p>' + (ph === 'build' && m.add ? '<em>' + esc(m.add) + '</em>' : '') + '</div>'; };
+			return tabs + '<section class="dd-card dd-fit"><header class="dd-fit-h"><div><h2>' + lu('leaf', 20) + '2027 diet plan</h2><p>About 150 g protein a day · fish, beef and chicken dinners on a four-week cycle.</p></div>' + (P.doc ? '<a class="dwdc-btn dd-diet-pdf" href="' + esc(P.doc) + '" target="_blank" rel="noopener">' + lu('external-link', 15) + 'Open the plan (PDF)</a>' : '') + '</header>'
+				+ '<h3 class="dd-fit-ih">What’s for dinner · ' + esc(mLbl) + '</h3><div class="dd-diet-cal"><i>Mon</i><i>Tue</i><i>Wed</i><i>Thu</i><i>Fri</i><i>Sat</i><i>Sun</i>' + cells + '</div>'
+				+ '<p class="dd-fit-note">Tap a day for the recipe and ingredients. Every plate gets 1 cup cooked rice and 1–2 cups vegetables, sauce on the side. From February the last four weeks repeat.</p></section>'
+				+ '<section class="dd-card dd-fit"><h2 class="dd-fit-sub">' + lu('cart', 18) + 'Orders for January</h2><div class="dd-diet-orders">' + (P.orders || []).map(function (o) {
+					return '<div class="dd-diet-order"><div class="dd-diet-oh"><b>' + esc(o.name) + '</b><span>' + esc(o.price) + '</span></div><p class="dd-diet-ow"><a href="tel:' + esc(o.tel.replace(/\D/g, '')) + '">' + esc(o.tel) + '</a> · ' + esc(o.where) + '</p><p>' + esc(o.what) + '</p><p class="dd-diet-due">' + esc(o.when) + (o.url ? ' · <a href="' + esc(o.url) + '" target="_blank" rel="noopener">Website</a>' : '') + '</p></div>';
+				}).join('') + '</div><h3 class="dd-fit-ih">Backup beef</h3><ul class="dd-diet-backup">' + (P.backups || []).map(function (b) { return '<li><b>' + esc(b[0]) + '</b> <a href="tel:' + b[1].replace(/\D/g, '') + '">' + esc(b[1]) + '</a><br><span>' + esc(b[2]) + '</span></li>'; }).join('') + '</ul></section>'
+				+ '<section class="dd-card dd-fit"><header class="dd-fit-h"><div><h2 class="dd-fit-sub">' + lu('utensils', 18) + 'A typical day</h2></div>' + seg + '</header><div class="dd-fit-meals">' + P.meals.map(meal).join('') + '</div>'
+				+ '<h3 class="dd-fit-ih">How to divide the packs</h3><dl class="dd-diet-packs">' + (P.packs || []).map(function (x) { return '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') + '</dl>'
+				+ '<div class="dd-fit-prep"><h3>' + lu('list-checks', 16) + 'Sunday and Wednesday prep</h3><p>' + esc(P.prep) + '</p></div></section>';
+		}
 		if (arg === 'meals') {
 			return tabs + '<section class="dd-card dd-fit"><header class="dd-fit-h"><div><h2>' + lu('utensils', 20) + 'Meal prep · ' + (ph === 'cut' ? 'cutting' : 'building') + '</h2><p>About 150 g protein a day · ' + (ph === 'cut' ? '2,000–2,200' : '2,250–2,450') + ' calories.</p></div>' + seg + '</header><div class="dd-fit-meals">' + P.meals.map(function (m) {
 				return '<div class="dd-fit-meal"><small>' + esc(m.name) + '</small><p>' + esc(m.cut) + '</p>' + (ph === 'build' && m.add ? '<em>' + esc(m.add) + '</em>' : '') + '</div>';
-			}).join('') + '</div><div class="dd-fit-prep"><h3>' + lu('list-checks', 16) + 'Prep once a week</h3><p>' + esc(P.prep) + '</p><p>' + esc(P.dinners) + '</p></div><p class="dd-fit-note">' + esc(ph === 'cut' ? P.cutnote : P.buildnote) + '</p></section>'
+			}).join('') + '</div><div class="dd-fit-prep"><h3>' + lu('list-checks', 16) + 'Prep once a week</h3><p>' + esc(P.prep) + '</p><p>' + esc(P.dinners) + '</p>' + (P.doc ? '<p><a class="dd-diet-doc" href="' + esc(P.doc) + '" target="_blank" rel="noopener">' + lu('external-link', 14) + 'Open the 2027 diet plan (PDF)</a> · <a href="#fitness/diet">Dinner calendar</a></p>' : '') + '</div><p class="dd-fit-note">' + esc(ph === 'cut' ? P.cutnote : P.buildnote) + '</p></section>'
 				+ (P.ideas ? '<section class="dd-card dd-fit"><h2 class="dd-fit-sub">' + lu('utensils', 18) + 'Meal ideas</h2><p class="dd-fit-note" style="margin:0 0 12px">Simple, well-seasoned swaps that fit the plan. Keep the portions: about 6–7 oz cooked chicken or salmon, 1 cup rice (1½ while building), and veggies. Calories and protein are estimates for those portions. Tap one for the recipe.</p>' + P.ideas.map(function (g) { return '<h3 class="dd-fit-ih">' + esc(g[0]) + '</h3><div class="dd-fit-ideas">' + g[1].map(function (r) { var host = String(r[3]).replace(/^https?:\/\/(www\.)?/, '').split('/')[0]; return '<a class="dd-fit-idea" href="' + esc(r[3]) + '" target="_blank" rel="noopener"><b>' + esc(r[0]) + '</b>' + (r[5] ? '<i class="dd-fit-mac">' + esc(r[5]) + '</i>' : '') + '<span>' + esc(r[1]) + '</span><em>' + esc(r[4]) + '</em><small>' + lu('external-link', 12) + esc(host) + ' · ' + esc(r[2]) + ' min</small></a>'; }).join('') + '</div>'; }).join('') + '</section>' : '')
 				+ '<section class="dd-card dd-fit"><h2 class="dd-fit-sub">' + lu('zap', 18) + 'Can’t do lunch? Shake swaps</h2><p class="dd-fit-note" style="margin:0 0 12px">' + esc(P.shakenote) + '</p><div class="dd-fit-shakes">' + (P.shakes || []).map(function (s) { return '<div class="dd-fit-shake"><h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p><b>' + esc(s[2]) + '</b></div>'; }).join('') + '</div></section>';
 		}

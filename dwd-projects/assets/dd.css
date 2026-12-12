@@ -2075,3 +2075,21 @@ body:has(.dd-calbar) .dwdc-main.dd-main{overflow:visible !important;overflow-x:c
 .dd-dinm li{margin:0 0 5px}
 .dd-dinm .dd-dinm-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 @media (max-width:767px){.dd .dd-well.n3{grid-template-columns:1fr}}
+/* Fitness > Diet */
+.dd .dd-diet-pdf{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none}
+.dd .dd-diet-doc{display:inline-flex;align-items:center;gap:5px;font-weight:600}
+.dd .dd-diet-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:8px 0 12px}
+.dd .dd-diet-cal i{font-style:normal;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.6;text-align:center}
+.dd .dd-diet-day{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:64px;padding:7px 8px;border:1px solid transparent;border-radius:10px;background:rgba(127,127,127,.08);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.dd .dd-diet-day b{font-size:12px}.dd .dd-diet-day span{font-size:12px;line-height:1.25}
+.dd .dd-diet-day.fish{background:rgba(56,140,180,.14)}.dd .dd-diet-day.beef{background:rgba(214,96,70,.14)}.dd .dd-diet-day.chick{background:rgba(76,160,100,.14)}.dd .dd-diet-day.egg{background:rgba(220,170,60,.18)}
+.dd .dd-diet-day.today{border-color:var(--accent,#4f6bff)}
+.dd .dd-diet-day:hover{filter:brightness(1.05)}
+.dd .dd-diet-orders{display:grid;gap:10px}
+.dd .dd-diet-order{padding:12px 14px;border-radius:12px;background:rgba(127,127,127,.07)}
+.dd .dd-diet-order p{margin:4px 0;font-size:14px}
+.dd .dd-diet-oh{display:flex;justify-content:space-between;gap:10px}.dd .dd-diet-oh span{font-weight:700;color:var(--accent,#4f6bff)}
+.dd .dd-diet-ow,.dd .dd-diet-due{font-size:13px!important;opacity:.8}
+.dd .dd-diet-backup{margin:6px 0 0;padding-left:18px;font-size:14px}.dd .dd-diet-backup li{margin:0 0 8px}.dd .dd-diet-backup span{opacity:.75}
+.dd .dd-diet-packs{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:6px 0 14px;font-size:14px}.dd .dd-diet-packs dt{font-weight:700}.dd .dd-diet-packs dd{margin:0}
+@media (max-width:600px){.dd .dd-diet-cal{gap:3px}.dd .dd-diet-day{min-height:54px;padding:4px}.dd .dd-diet-day span{font-size:10px}.dd .dd-diet-packs{grid-template-columns:1fr}.dd .dd-diet-packs dd{margin-bottom:6px}}
