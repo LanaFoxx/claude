@@ -181,10 +181,10 @@ function dwdfit_sync_todos( $force = false ) {
 		return;
 	}
 	$today = wp_date( 'Y-m-d' );
-	if ( ! $force && get_option( 'dwdfit_gen5' ) === $today ) {
+	if ( ! $force && get_option( 'dwdfit_gen6' ) === $today ) {
 		return;
 	}
-	update_option( 'dwdfit_gen5', $today, false );
+	update_option( 'dwdfit_gen6', $today, false );
 	$P    = dwdfit_plan();
 	$made = (array) get_option( 'dwdfit_made', array() );
 	$all  = get_option( 'dwdpe_data', array() );
@@ -239,19 +239,25 @@ function dwdfit_sync_todos( $force = false ) {
 		$made[]  = $id;
 		$changed = true;
 	}
-	// Weekly reminder (Mondays, through 2027): the year-long promise.
-	for ( $i = 0; $i < 7; $i++ ) {
-		$d = gmdate( 'Y-m-d', strtotime( $today . ' +' . $i . ' days' ) );
-		if ( '1' !== gmdate( 'N', strtotime( $d ) ) || $d > '2027-12-31' ) {
-			continue;
+	// Weekly reminders: [ id prefix, ISO weekday (1 = Mon), title, note, tag, last date ('' = forever) ]. Each lands a few days ahead.
+	$weekly = array(
+		array( 'qtw', 1, 'Show up for yourself this week', '“I’m curious to see what happens when I consistently show up for myself for an entire year.”', 'health', '2027-12-31' ),
+		array( 'flw', 3, 'Check the weather and schedule flight training', 'Look at the forecast for the coming days and book your next flight lesson.', 'important', '' ),
+	);
+	foreach ( $weekly as $wk ) {
+		for ( $i = 0; $i < 7; $i++ ) {
+			$d = gmdate( 'Y-m-d', strtotime( $today . ' +' . $i . ' days' ) );
+			if ( (string) $wk[1] !== gmdate( 'N', strtotime( $d ) ) || ( $wk[5] && $d > $wk[5] ) ) {
+				continue;
+			}
+			$id = $wk[0] . str_replace( '-', '', $d );
+			if ( in_array( $id, $made, true ) || in_array( $id, $ids, true ) ) {
+				continue;
+			}
+			$all['todos'][] = dwdpe_clean( 'todos', array( 'id' => $id, 'text' => $wk[2], 'note' => $wk[3], 'due' => $d, 'done' => false, 'tag' => $wk[4], 'dirty' => false ) );
+			$made[]         = $id;
+			$changed        = true;
 		}
-		$id = 'qtw' . str_replace( '-', '', $d );
-		if ( in_array( $id, $made, true ) || in_array( $id, $ids, true ) ) {
-			continue;
-		}
-		$all['todos'][] = dwdpe_clean( 'todos', array( 'id' => $id, 'text' => 'Show up for yourself this week', 'note' => '“I’m curious to see what happens when I consistently show up for myself for an entire year.”', 'due' => $d, 'done' => false, 'tag' => 'health', 'dirty' => false ) );
-		$made[]         = $id;
-		$changed        = true;
 	}
 	foreach ( dwdfit_checks() as $c ) {
 		$id = 'fitp' . $c['id'];
