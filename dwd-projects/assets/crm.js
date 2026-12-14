@@ -3490,7 +3490,7 @@
 			else { var nx = ''; for (var i = 1; i < 7 && !nx; i++) { var dd = fitAdd(T, i), x = fitDay(P, dd); if (x.kind === 'lift') { nx = new Date(dd + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short' }); } } tiles.push(tile('#fitness', 'walk', 'footprints', 'Workout', 'Walk 25–30 min', nx ? 'Next lift: ' + nx : 'Rest day')); }
 		}
 		var dn2 = F ? dinnerOn(F.plan, T) : null;
-		if (dn2) { tiles.push('<button type="button" class="dd-well-t dinner" data-dinner="' + T + '"><span class="dd-well-i">' + lu('utensils', 18) + '</span><span class="dd-well-b"><small>Dinner</small><b>' + esc(dn2.name) + '</b><em>' + esc(dn2.min + ' min · ' + dn2.mac) + '</em></span></button>'); }
+		if (dn2) { tiles.push('<button type="button" class="dd-well-t dinner" data-dinner="' + T + '"><span class="dd-well-i">' + lu('utensils', 18) + '</span><span class="dd-well-b"><small>Dinner</small><b>' + esc(dn2.name) + '</b></span></button>'); }
 		return tiles.length ? '<div class="dd-well n' + tiles.length + '">' + tiles.join('') + '</div>' : '';
 	}
 	/* Send quote: an email in Mike's usual quote wording, built from the price typed in, plus (optionally) an

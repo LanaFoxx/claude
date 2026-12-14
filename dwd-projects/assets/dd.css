@@ -2076,12 +2076,12 @@ body:has(.dd-calbar) .dwdc-main.dd-main{overflow:visible !important;overflow-x:c
 .dd-dinm .dd-dinm-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 @media (max-width:767px){
 .dd .dd-well.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px !important}
-.dd .dd-well.n3 .dd-well-t{gap:8px !important;padding:10px 9px 11px !important}
-.dd .dd-well.n3 .dd-well-i{width:32px !important;height:32px !important;border-radius:9px !important}
+.dd .dd-well.n3 .dd-well-t{gap:8px !important;padding:11px 10px 12px !important;height:100%;justify-content:flex-start}
+.dd .dd-well.n3 .dd-well-i{width:34px !important;height:34px !important;border-radius:9px !important}
 .dd .dd-well.n3 .dd-well-i .lu{width:17px !important;height:17px !important}
-.dd .dd-well.n3 .dd-well-b small{font-size:9.5px !important;letter-spacing:.03em !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dd .dd-well.n3 .dd-well-b b{font-size:13.5px !important;line-height:1.2;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.dd .dd-well.n3 .dd-well-b em{font-size:11px !important;line-height:1.25;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dd .dd-well.n3 .dd-well-b small{font-size:11px !important;letter-spacing:.03em !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dd .dd-well.n3 .dd-well-b b{font-size:15px !important;line-height:1.2;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dd .dd-well.n3 .dd-well-b em{font-size:12.5px !important;line-height:1.25;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 }
 /* Fitness > Diet */
 .dd .dd-diet-pdf{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none}
