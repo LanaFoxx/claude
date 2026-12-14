@@ -198,7 +198,7 @@ function contactForm(rows = 4) {
 selector .elementor-field-textual::placeholder { color: #9C8B80; opacity: 1; }
 selector .elementor-field-textual:focus { border-color: ${C.wood} !important; box-shadow: none; }
 selector .elementor-field-type-acceptance .elementor-field-subgroup label { color: ${C.inkMuted}; font-size: 13px; line-height: 1.5; }
-selector .elementor-field-type-acceptance input { accent-color: ${C.wood}; }
+selector .elementor-field-type-acceptance input { accent-color: ${C.wood}; width: 20px; height: 20px; flex: none; margin-top: 1px; } /* 20px tap target on phones */
 selector .elementor-button { transition: background-color .15s, color .15s; }`,
     }),
   ]);

@@ -151,7 +151,7 @@ function button(label, url, variant = 'gold', o = {}) {
     text: label, link: link(url), align: o.align || '', ...(o.alignM ? { align_mobile: o.alignM } : {}),
     ...typo('typography', o.size || 14, 700, { lh: 1.2, ls: o.ls ?? 0.2, transform: 'uppercase' }),
     border_radius: box(0), text_padding: o.pad || box(18, 32, 18, 32),
-    custom_css: 'selector .elementor-button { transition: background-color .15s, color .15s, border-color .15s; white-space: nowrap; }',
+    custom_css: 'selector .elementor-button { transition: background-color .15s, color .15s, border-color .15s; white-space: nowrap; }\n@media (max-width: 767px) { selector .elementor-button { white-space: normal; max-width: 100%; text-align: center; line-height: 1.4; } }', // long labels wrap on phones instead of running off-screen
   };
   if (variant === 'gold') Object.assign(base, o.dark === false ? {
     // On cream: espresso button, ivory text (Jen: no taupe on cream).
