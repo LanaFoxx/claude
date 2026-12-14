@@ -52,7 +52,8 @@ const T = {
 };
 
 const para = (s, o = {}) => text(esc(s), { color: o.color || C.inkSoft, size: o.size || 17, lh: 1.75, settings: o.settings });
-const bullets = (items) => text(`<ul style="margin:0;padding-left:1.2em">${items.map((b) => `<li style="margin:0 0 8px">${esc(b)}</li>`).join('')}</ul>`, { size: 17, lh: 1.7 });
+// Native Icon List widgets (editable in the Elementor panel), not hand-written list markup.
+const bullets = (items) => P.plusList(items.map(esc), { cols: 1, size: 17, rowGap: 10, color: C.inkSoft });
 
 // One real photo per page (library alt text is used): topical photos where the library has one, otherwise
 // Jennifer or the office. Keyed by page number in the plan.
@@ -112,10 +113,12 @@ function resultsBand(pg, t) {
 
 function relatedBand(pg, t) {
   if (!pg.related || !pg.related.length) return [];
-  const links = pg.related.map((u) => `<a href="${u}" style="display:inline-block;margin:0 10px 12px 0;padding:12px 18px;border:1px solid ${C.line};text-decoration:none">${esc(labelFor(u, pg.lang))}&nbsp;→</a>`).join('');
   return [band(C.light, [
     heading(t.related, 'h2', [28, 26, 24], C.ink, 'left', { lh: 1.2, settings: { _margin: box(0, 0, 20, 0) } }),
-    text(`<p>${links}</p>`, { size: 15, lh: 1.4, color: C.ink, linkColor: C.ink, linkHover: C.espMid }),
+    L.iconList(pg.related.map((u) => [esc(labelFor(u, pg.lang)), u]), {
+      inline: true, icon: 'fas fa-arrow-right', iconSize: 11, indent: 8, iconColor: C.wood, color: C.ink, hover: C.espMid, size: 16, weight: 500, space: 28, lh: 1.6,
+      settings: { custom_css: 'selector .elementor-icon-list-items { row-gap: 14px; }' },
+    }),
   ], { pad: [64, 52], width: 1240, settings: { border_border: 'solid', border_width: box(1, 0, 0, 0), border_color: C.hair } })];
 }
 

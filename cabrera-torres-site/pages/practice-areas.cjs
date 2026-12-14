@@ -42,7 +42,7 @@ const directory = () => band(C.light, [
   heading(ESL ? 'Más información' : 'Explore by case type and city', 'h2', [36, 32, 28], C.ink, 'center', { lh: 1.2, settings: { _margin: box(0, 0, 40, 0) } }),
   grid(DIRECTORY.map(([h, items]) => stack([
     H3(h, C.ink, [20, 20, 18], { ls: 0.04 }),
-    text(`<p>${items.map(([t, u]) => `<a href="${u}" style="text-decoration:none">${t}&nbsp;→</a>`).join('<br>')}</p>`, { size: 16, lh: 2, color: C.ink, linkColor: C.ink, linkHover: C.espMid }),
+    L.iconList(items, { icon: 'fas fa-arrow-right', iconSize: 11, indent: 10, iconColor: C.wood, color: C.ink, hover: C.espMid, size: 16, weight: 400, space: 10, lh: 1.6 }),
   ], { gap: 14 })), { cols: [DIRECTORY.length, 1, 1], gap: 48, align: 'start' }),
 ], { pad: [88, 88], width: 1240, settings: { border_border: 'solid', border_width: box(1, 0, 0, 0), border_color: C.hair } });
 
