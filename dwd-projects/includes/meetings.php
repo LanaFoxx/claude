@@ -242,6 +242,8 @@ add_action( 'rest_api_init', function () {
 				}
 			}
 			$res['calls'] = dwdin_apply_meetings( dwdmt_parse( (array) ( $d['events'] ?? array() ) ) );
+			$res['todos']   = dwdmt_todos();
+			$res['headsup'] = dwdmt_headsup();
 			update_option( 'dwdin_last', current_time( 'mysql' ), false );
 			if ( function_exists( 'dwdcm_plan' ) ) {
 				$res['mail'] = dwdcm_plan(); // the script then sends emails to/from these clients
@@ -255,6 +257,7 @@ add_action( 'rest_api_init', function () {
 		dwdmt_save_links( array( (string) $r->get_param( 'id' ) => (string) $r->get_param( 'link' ) ) );
 		return array( 'ok' => true, 'meetings' => dwdmt_summary() );
 	} ) );
+	register_rest_route( 'dwd/v1', '/crm/meetings/todos', array( 'methods' => 'POST', 'permission_callback' => $admin, 'callback' => function () { return array( 'changed' => dwdmt_todos() ); } ) );
 	register_rest_route( 'dwd/v1', '/crm/meetings', array(
 		array( 'methods' => 'GET', 'permission_callback' => $admin, 'callback' => function () { return array( 'meetings' => dwdmt_summary(), 'script' => dwdmt_script() ); } ),
 		// Admin load (used once to fill today in before the script is set up).
@@ -267,3 +270,122 @@ add_action( 'rest_api_init', function () {
 		} ),
 	) );
 } );
+
+/**
+ * Every meeting becomes a to-do with its join link, and Mike gets an email heads-up shortly before it starts.
+ * Runs on each calendar sync (every 15 minutes). Meeting to-dos have source 'Meeting' and id 'mtg' + a hash of the
+ * event id; they follow the calendar (time changes, cancellations) until they are done.
+ */
+function dwdmt_todos() {
+	if ( ! function_exists( 'dwdpe_get' ) || ! function_exists( 'dwdpe_clean' ) ) {
+		return 0;
+	}
+	$d = get_option( 'dwdmt_data', array() );
+	$tz = new DateTimeZone( 'America/New_York' );
+	$now = time();
+	$want = array();
+	foreach ( (array) ( $d['meetings'] ?? array() ) as $m ) {
+		$s = strtotime( (string) $m['start'] );
+		if ( ! $s || $s < $now - 2 * HOUR_IN_SECONDS || $s > $now + 14 * DAY_IN_SECONDS ) {
+			continue;
+		}
+		$link = (string) ( $m['link'] ?? '' );
+		if ( '' === $link ) {
+			$lk = (array) get_option( 'dwdmt_links', array() );
+			$k  = preg_replace( '/@google\.com$/', '', (string) $m['id'] );
+			$link = (string) ( $lk[ $k ] ?? '' );
+		}
+		$id = 'mtg' . substr( md5( preg_replace( '/@google\.com$/', '', (string) $m['id'] ) . '|' . gmdate( 'Ymd', $s ) ), 0, 10 );
+		$want[ $id ] = array(
+			'text'   => $m['title'],
+			'due'    => wp_date( 'Y-m-d', $s, $tz ),
+			'time'   => wp_date( 'g:i A', $s, $tz ),
+			'link'   => $link,
+			'note'   => trim( ( $link ? 'Join: ' . $link . "\n" : '' ) . ( ! empty( $m['kind'] ) && 'Meeting' !== $m['kind'] ? $m['kind'] . ' meeting' : 'Meeting' ) . ( ! empty( $m['guests'] ) ? ' with ' . implode( ', ', array_map( function ( $g ) { return strstr( $g, '@', true ); }, (array) $m['guests'] ) ) : '' ) ),
+			'tag'    => 'work',
+			'source' => 'Meeting',
+		);
+	}
+	$all     = get_option( 'dwdpe_data', array() );
+	$all     = is_array( $all ) ? $all : array();
+	$todos   = isset( $all['todos'] ) && is_array( $all['todos'] ) ? array_values( $all['todos'] ) : array();
+	$deleted = (array) get_option( 'dwdmt_todo_gone', array() );
+	$have    = array();
+	$changed = 0;
+	foreach ( $todos as $i => $t ) {
+		$id = (string) ( $t['id'] ?? '' );
+		if ( 0 !== strpos( $id, 'mtg' ) ) {
+			continue;
+		}
+		$have[ $id ] = 1;
+		if ( ! empty( $t['done'] ) ) {
+			continue;
+		}
+		if ( isset( $want[ $id ] ) ) {
+			$n = $want[ $id ];
+			if ( $n['text'] !== ( $t['text'] ?? '' ) || $n['due'] !== ( $t['due'] ?? '' ) || $n['time'] !== ( $t['time'] ?? '' ) || $n['link'] !== ( $t['link'] ?? '' ) ) {
+				$todos[ $i ] = dwdpe_clean( 'todos', $n + array( 'dirty' => false ), $t );
+				$changed++;
+			}
+		} else {
+			unset( $todos[ $i ] ); // over, cancelled or moved off the calendar
+			$changed++;
+		}
+	}
+	foreach ( $want as $id => $n ) {
+		if ( isset( $have[ $id ] ) || in_array( $id, $deleted, true ) ) {
+			continue;
+		}
+		$todos[] = dwdpe_clean( 'todos', $n + array( 'id' => $id, 'done' => false, 'dirty' => false ) );
+		$changed++;
+	}
+	if ( $changed ) {
+		$all['todos'] = array_values( $todos );
+		update_option( 'dwdpe_data', $all, false );
+	}
+	return $changed;
+}
+
+/** Email heads-up about 15–35 minutes before each meeting, with the join link. Once per meeting. */
+function dwdmt_headsup() {
+	$d    = get_option( 'dwdmt_data', array() );
+	$sent = (array) get_option( 'dwdmt_warned', array() );
+	$tz   = new DateTimeZone( 'America/New_York' );
+	$now  = time();
+	$to   = function_exists( 'dwdac_me' ) ? dwdac_me() : get_option( 'admin_email' );
+	$n    = 0;
+	foreach ( (array) ( $d['meetings'] ?? array() ) as $m ) {
+		$s   = strtotime( (string) $m['start'] );
+		$key = md5( (string) $m['id'] . '|' . $s );
+		if ( ! $s || $s <= $now || $s > $now + 40 * MINUTE_IN_SECONDS || in_array( $key, $sent, true ) ) {
+			continue;
+		}
+		$link = (string) ( $m['link'] ?? '' );
+		if ( '' === $link ) {
+			$lk   = (array) get_option( 'dwdmt_links', array() );
+			$link = (string) ( $lk[ preg_replace( '/@google\.com$/', '', (string) $m['id'] ) ] ?? '' );
+		}
+		$mins = max( 1, (int) round( ( $s - $now ) / 60 ) );
+		$when = wp_date( 'g:i A', $s, $tz ) . ' ET';
+		$html = dwdp_email_html( array(
+			'eyebrow' => 'Meeting soon',
+			'title'   => $m['title'],
+			'intro'   => 'Starts at <strong>' . esc_html( $when ) . '</strong> (in about ' . $mins . ' minutes).' . ( $link ? '' : '<br><br>No join link was found on the calendar invite. Check the invite email.' ),
+			'rows'    => array_values( array_filter( array(
+				array( 'When', $when ),
+				! empty( $m['kind'] ) ? array( 'Where', $m['kind'] ) : null,
+				! empty( $m['guests'] ) ? array( 'With', implode( ', ', (array) $m['guests'] ) ) : null,
+				$link ? array( 'Link', $link ) : null,
+			) ) ),
+			'buttons' => $link ? array( array( 'Join meeting', $link ) ) : array(),
+			'footer'  => 'Dream Desk ·',
+		) );
+		wp_mail( $to, 'In ' . $mins . ' min: ' . $m['title'] . ' (' . $when . ')', $html, array( 'Content-Type: text/html; charset=UTF-8', 'X-DWD-Own: 1' ) );
+		$sent[] = $key;
+		$n++;
+	}
+	if ( $n ) {
+		update_option( 'dwdmt_warned', array_slice( $sent, -200 ), false );
+	}
+	return $n;
+}

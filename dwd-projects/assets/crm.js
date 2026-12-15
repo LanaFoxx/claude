@@ -574,7 +574,7 @@
 		var meta = [t.due ? (t.due === DWDC.today ? 'Today' : fmt(t.due)) + (t.time ? ' · ' + t.time : '') : '', t.note ? 'Has notes' : ''].filter(Boolean).join(' · ');
 		return '<div class="dwdc-todo' + (t.done ? ' done' : '') + (t.due && t.due < DWDC.today && !t.done ? ' late' : '') + '" data-ptask="' + t.id + '"><span class="dwdc-chk" data-ptoggle="' + t.id + '">' + ic('check', 12) + '</span>'
 			+ '<span class="dwdc-tt"><b>' + esc(ptx(t.text)) + '</b><small>' + src + esc(meta) + '</small></span>'
-			+ '<button class="dwdc-del" data-pdel="todos:' + t.id + '" title="Delete">' + ic('x', 14) + '</button></div>';
+			+ (t.link && !t.done ? '<a class="dwdc-btn sm coral" href="' + esc(t.link) + '" target="_blank" rel="noopener">Join</a>' : '') + '<button class="dwdc-del" data-pdel="todos:' + t.id + '" title="Delete">' + ic('x', 14) + '</button></div>';
 	}
 	function personalView(r) {
 		var D = pData(), tab = r.arg || 'home';
@@ -1542,7 +1542,7 @@
 		var hid = schedHidden();
 		var byDue = function (a, b) { return (a.due || '9') < (b.due || '9') ? -1 : (a.due || '9') > (b.due || '9') ? 1 : mins(a.time) - mins(b.time); };
 		var tdW = openTasks().filter(function (t) { return (!t.due || t.due <= T) && hid.indexOf('w:' + t.id) < 0; }).sort(byDue);
-		var tdP = (P ? P.todos.filter(function (t) { return !t.gevent && !t.done && t.due && t.due <= T && hid.indexOf('p:' + t.id) < 0; }) : []).sort(byDue);
+		var tdP = (P ? P.todos.filter(function (t) { return !t.gevent && t.source !== 'Meeting' && !t.done && t.due && t.due <= T && hid.indexOf('p:' + t.id) < 0; }) : []).sort(byDue);
 		var nLate = tdW.concat(tdP).filter(function (t) { return t.due && t.due < T; }).length;
 		tdP = tdP.concat(evP).sort(function (x, y) { return (x.due || '9') < (y.due || '9') ? -1 : (x.due || '9') > (y.due || '9') ? 1 : (x.time ? mins(x.time) : -1) - (y.time ? mins(y.time) : -1); });
 		// One list, no group headers: personal first (to-dos, then personal calendar events by time), then business
@@ -1911,11 +1911,11 @@
 			+ '<div class="dd-trc">' + (!t.done && t.due && t.due < DWDC.today ? resetBtn('w:' + t.id, 'sm') : '') + tdDue(t) + '<span class="dd-tacts"><button type="button" class="dd-ibtn sm" data-del-task="' + t.id + '" aria-label="Delete to-do" title="Delete">' + lu('x', 14) + '</button></span></div></div>';
 	}
 	function tdPersRow(t) {
-		var src = t.source === 'Google Tasks' ? '<span class="dd-tchip">Google Tasks</span>' : '';
+		var src = t.source === 'Google Tasks' ? '<span class="dd-tchip">Google Tasks</span>' : t.source === 'Meeting' ? '<span class="dd-tchip">Meeting</span>' : '';
 		var dates = t.due ? fmt(t.due) + (t.time ? ' · ' + t.time : '') : (t.note ? 'Has notes' : '');
 		return '<div class="dd-trow' + (t.done ? ' done' : '') + '" data-ptask="' + t.id + '"><button type="button" class="dd-tchk' + (t.done ? ' on' : '') + '" data-ptoggle="' + t.id + '" aria-label="' + (t.done ? 'Mark not done' : 'Mark done') + '">' + TD_CHECK + '</button>'
 			+ '<div class="dd-ttx"><b title="' + esc(ptx(t.text)) + '">' + esc(ptx(t.text)) + '</b>' + (src || dates ? '<div class="dd-tmeta">' + src + (dates ? '<span>' + esc(dates) + '</span>' : '') + '</div>' : '') + '</div>'
-			+ '<div class="dd-trc">' + (!t.done && !t.gevent && t.due && t.due < DWDC.today ? resetBtn('p:' + t.id, 'sm') : '') + tdDue(t) + '<span class="dd-tacts"><button type="button" class="dd-ibtn sm" data-pdel="todos:' + t.id + '" aria-label="Delete to-do" title="Delete">' + lu('x', 14) + '</button></span></div></div>';
+			+ '<div class="dd-trc">' + (t.link && !t.done ? '<a class="dd-btn primary sm dd-join" href="' + esc(t.link) + '" target="_blank" rel="noopener">Join</a>' : '') + (!t.done && !t.gevent && t.source !== 'Meeting' && t.due && t.due < DWDC.today ? resetBtn('p:' + t.id, 'sm') : '') + tdDue(t) + '<span class="dd-tacts"><button type="button" class="dd-ibtn sm" data-pdel="todos:' + t.id + '" aria-label="Delete to-do" title="Delete">' + lu('x', 14) + '</button></span></div></div>';
 	}
 	function tdGroupRow(it) {
 		var c = contact(it.id), open = !!tdExp()[it.id], first = it.tasks[0], late = it.tasks.filter(function (t) { return t.due && t.due < DWDC.today; }).length;

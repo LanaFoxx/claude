@@ -43,7 +43,7 @@ function dwdpe_from_google( $t ) {
 function dwdpe_fuzzy( $todos ) {
 	$own = array();
 	foreach ( $todos as $j => $t ) {
-		if ( empty( $t['done'] ) && ! dwdpe_from_google( $t ) && '' !== (string) ( $t['due'] ?? '' ) ) {
+		if ( empty( $t['done'] ) && ! dwdpe_from_google( $t ) && 'Meeting' !== ( $t['source'] ?? '' ) && '' !== (string) ( $t['due'] ?? '' ) ) {
 			$own[ $j ] = $t;
 		}
 	}
@@ -89,7 +89,7 @@ function dwdpe_dedupe( $d ) {
 			continue;
 		}
 		$j    = $keep[ $k ];
-		$link = function ( $x ) { return ! empty( $x['gevent'] ) ? 2 : ( ! empty( $x['gtask'] ) ? 1 : 0 ); };
+		$link = function ( $x ) { return 'Meeting' === ( $x['source'] ?? '' ) ? 3 : ( ! empty( $x['gevent'] ) ? 2 : ( ! empty( $x['gtask'] ) ? 1 : 0 ) ); }; // a meeting to-do carries the join link
 		if ( $link( $t ) > $link( $d['todos'][ $j ] ) ) { // the new one is the better-linked copy: keep it instead
 			$drop[]     = $j;
 			$keep[ $k ] = $i;
@@ -184,6 +184,7 @@ function dwdpe_clean( $kind, $x, $old = array() ) {
 			'gowner'  => is_email( (string) ( $x['gowner'] ?? '' ) ) ? strtolower( (string) $x['gowner'] ) : '', // the calendar's account (whose Gmail has the booking)
 			'gsrc'    => preg_match( '#^https://(mail\.google\.com|www\.google\.com)/#', (string) ( $x['gsrc'] ?? '' ) ) ? esc_url_raw( (string) $x['gsrc'] ) : '', // link to the email that created the event
 			'source'  => $txt( $x['source'] ?? '', 40 ),
+			'link'    => preg_match( '#^https://#', (string) ( $x['link'] ?? '' ) ) ? esc_url_raw( (string) $x['link'] ) : '', // meeting join link
 			'time'    => $txt( $x['time'] ?? '', 40 ),
 			'tag'     => in_array( (string) ( $x['tag'] ?? '' ), array( 'urgent', 'important', 'errand', 'birthday', 'home', 'work', 'health', 'bills' ), true ) ? (string) $x['tag'] : '',
 			'updated' => gmdate( 'c' ),
@@ -226,6 +227,26 @@ function dwdpe_clean( $kind, $x, $old = array() ) {
  */
 function dwdpe_get_local() {
 	$d = dwdpe_get();
+	// A meeting already has its own to-do (with the join link, from the calendar sync), so the plain Google copy is left out.
+	$mt = array();
+	foreach ( $d['todos'] as $t ) {
+		if ( 'Meeting' === ( $t['source'] ?? '' ) ) {
+			$mt[] = $t;
+		}
+	}
+	if ( $mt ) {
+		$d['todos'] = array_values( array_filter( $d['todos'], function ( $t ) use ( $mt ) {
+			if ( empty( $t['gevent'] ) ) {
+				return true;
+			}
+			foreach ( $mt as $m ) {
+				if ( $m['due'] === ( $t['due'] ?? '' ) && ( dwdpe_alike( $m['text'], $t['text'] ?? '' ) || ( '' !== (string) $m['time'] && $m['time'] === ( $t['time'] ?? '' ) && array_intersect( dwdpe_words( $m['text'] ), dwdpe_words( $t['text'] ?? '' ) ) ) ) ) {
+					return false;
+				}
+			}
+			return true;
+		} ) );
+	}
 	// Possible duplicates to ask about (Needs your attention on Home): the Google copy and Dream Desk's own.
 	list( , $wk ) = dwdpe_fuzzy( $d['todos'] );
 	$d['dupes'] = array();
@@ -280,6 +301,11 @@ add_action( 'rest_api_init', function () {
 							$gs   = (array) get_option( 'dwdpe_gone_sig', array() ); // and its title (and date), so a re-created copy stays gone too
 							$gs[] = dwdpe_sig( $x['text'] ?? '', $x['due'] ?? '' );
 							update_option( 'dwdpe_gone_sig', array_slice( array_values( array_unique( $gs ) ), -300 ), false );
+						}
+						if ( 'todos' === $kind && ( $x['id'] ?? '' ) === (string) $d['delete'] && 0 === strpos( (string) $x['id'], 'mtg' ) ) { // a meeting to-do deleted here stays off the list
+							$mg   = (array) get_option( 'dwdmt_todo_gone', array() );
+							$mg[] = (string) $x['id'];
+							update_option( 'dwdmt_todo_gone', array_slice( array_values( array_unique( $mg ) ), -300 ), false );
 						}
 						if ( 'todos' === $kind && ( $x['id'] ?? '' ) === (string) $d['delete'] && preg_match( '/^trv[it]/', (string) $x['id'] ) ) { // a trip item deleted here stays off the list
 							$tg   = (array) get_option( 'dwdtr_gone', array() );
@@ -488,7 +514,7 @@ function dwdpe_sync( $d ) {
 			}
 			continue; // calendar items stay on the calendar
 		}
-		if ( empty( $t['gtask'] ) && empty( $t['done'] ) && '' === $acct && ! in_array( $t['source'] ?? '', array( 'Fitness', 'Mindfulness', 'Travel' ), true ) ) { // new Dream Desk to-dos go to the work account's Google Tasks (not the workout days)
+		if ( empty( $t['gtask'] ) && empty( $t['done'] ) && '' === $acct && ! in_array( $t['source'] ?? '', array( 'Fitness', 'Mindfulness', 'Travel', 'Meeting' ), true ) ) { // new Dream Desk to-dos go to the work account's Google Tasks (not the workout days)
 			$create[] = array( 'id' => $t['id'], 'title' => $t['text'], 'notes' => $t['note'], 'due' => $t['due'] );
 		} elseif ( ! empty( $t['gtask'] ) && ! empty( $t['dirty'] ) && $mine( $t['gtask'] ) ) {
 			$update[]            = array( 'gid' => substr( $t['gtask'], strlen( $pfx ) ), 'title' => $t['text'], 'notes' => $t['note'], 'due' => $t['due'], 'done' => ! empty( $t['done'] ) );
