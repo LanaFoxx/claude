@@ -41,7 +41,9 @@ selector > .e-con-inner { position: relative; z-index: 1; }
 @media (max-width: 767px) { selector { background-image: none !important; } }`, // phones: the photo was ~invisible under the overlay; the headline becomes the LCP
 }, [
   stack([
-    heading("There's Strength in Your Story.<br>And Purpose Behind Ours.", 'h1', [64, 52, 42], C.ivory, 'left', { lh: 1.06, alignM: 'center', settings: { align_tablet: 'center' } }),
+    // SEO (Dec 15, Angel's scan): the H1 names the service and city; the tagline keeps its look as a paragraph.
+    eyebrow(`Personal Injury Lawyer in Norcross, GA<span style="display:inline-block;width:18px"></span><span style="display:inline-block;width:56px;height:1px;background:${C.rose};vertical-align:middle"></span>`, C.ivory, 'left', { tag: 'h1', size: 13, weight: 500, ls: 0.32, alignM: 'center', settings: { align_tablet: 'center', custom_css: '@media (max-width: 1024px) { selector span { display: none !important; } }' } }),
+    heading("There's Strength in Your Story.<br>And Purpose Behind Ours.", 'p', [64, 52, 42], C.ivory, 'left', { lh: 1.06, alignM: 'center', settings: { align_tablet: 'center' } }),
     text('At Cabrera Torres Law Firm, we represent people who have been injured and whose lives have changed unexpectedly. We fight for your rights with resilience, compassion, and a deep commitment to helping you move forward.', {
       color: C.ivory, size: 18, lh: 1.7, maxW: 540, alignM: 'center', settings: { align_tablet: 'center', _margin: box(12, 0, 0, 0) },
     }),

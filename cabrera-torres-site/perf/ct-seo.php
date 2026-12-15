@@ -102,3 +102,19 @@ foreach ( array( 'wpseo_opengraph_title' => 0, 'wpseo_opengraph_desc' => 1 ) as 
 		return ( is_page() && $p && isset( $ct_legal_meta[ $p->post_name ] ) ) ? $ct_legal_meta[ $p->post_name ][ $ct_i ] : $v;
 	} );
 }
+
+// 4. Spanish pages (/es/...): Spanish language tag and og:locale (Angel's SEO scan, Dec 15). The site has no
+//    translation plugin, so WordPress and Yoast would otherwise output en-US / en_US on every page.
+function ct_is_es_request() {
+	$path = wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH );
+	return is_string( $path ) && ( '/es' === untrailingslashit( $path ) || 0 === strpos( $path, '/es/' ) );
+}
+add_filter( 'language_attributes', function ( $output ) {
+	return ct_is_es_request() ? preg_replace( '/lang="[^"]*"/', 'lang="es-US"', $output ) : $output;
+} );
+add_filter( 'wpseo_locale', function ( $locale ) {
+	return ct_is_es_request() ? 'es_US' : $locale;
+} );
+add_filter( 'wpseo_og_locale', function ( $locale ) {
+	return ct_is_es_request() ? 'es_US' : $locale;
+} );
