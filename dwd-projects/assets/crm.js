@@ -1368,6 +1368,8 @@
 		var ign = {}; try { ign = JSON.parse(ddGet('dreamdesk-att-ignored', '{}')) || {}; } catch (e) { ign = {}; }
 		var hid = function (key) { var v = ign[key]; return v === -1 || v === 1 || (v > 1 && v > Date.now()); };
 		var note = function (key, href, name, sub, btn) { if (hid(key)) { return; } att.push('<div class="dd-wrow"><a class="dd-wn" href="' + href + '"><b>' + esc(name) + '</b><small>' + esc(sub) + '</small></a><span class="dd-wa">' + (btn || '') + '<button type="button" class="dd-btn ghost sm" data-attign="' + esc(key) + '" title="Hide this notice for 24 hours">Ignore</button><button type="button" class="dd-btn ghost sm" data-attign="' + esc(key) + '" data-forever="1" title="Never show this notice again">Dismiss</button></span></div>'); };
+		// Possible duplicate to-dos: a Google copy that looks like one Dream Desk made (close titles, dates within two weeks).
+		((S.pers && S.pers.dupes) || []).forEach(function (x) { note('dupe:' + x.id, '#personal/calendar', 'Possible duplicate to-do', '“' + x.text + '” (' + (x.from || 'Google') + ', ' + fmt(x.due) + ') looks like “' + x.own_text + '” (' + fmt(x.own_due) + ')', '<button type="button" class="dd-btn secondary sm" data-duphide="' + esc(x.id) + '">Hide the Google one</button>'); });
 		// New leads from the website forms (last 3 days): shown here too, so a lead is never missed if an email doesn't arrive.
 		var since3 = new Date(Date.now() - 3 * 864e5).toISOString();
 		C.filter(function (c) { return c.list === 'leads' && String(c.created || '') >= since3 && /quote|contact|form|google ads/i.test(String(c.source || '') + ' ' + String(c.lead_source || '')); }).forEach(function (c) { note('lead:' + c.id, '#client/' + c.id, 'New lead: ' + c.name, [c.company, String(c.source || c.lead_source || '').replace(/\s*·\s*[a-z0-9-]+-[a-z0-9-]+\s*·/i, ' ·'), 'came in ' + fmt(String(c.created).slice(0, 10))].filter(Boolean).join(' · ')); });
@@ -6217,6 +6219,7 @@
 			}).then(render).catch(fail);
 			return;
 		}
+		if ((el = t.closest('[data-duphide]'))) { e.preventDefault(); api('/personal/hide', 'POST', { id: el.getAttribute('data-duphide') }).then(function (d) { S.pers = d; render(); toast('Hidden from Dream Desk'); }).catch(fail); return; }
 		if ((el = t.closest('[data-dinner]'))) { e.preventDefault(); S.modal = { type: 'dinner', date: el.getAttribute('data-dinner') }; render(); return; }
 		if ((el = t.closest('[data-psort]'))) { e.preventDefault(); e.stopPropagation(); var pk = el.getAttribute('data-psort'), pc = el.getAttribute('data-pcol') || 'price'; S.psort = S.psort || {}; var pd = psplit(S.psort[pk]), txt = ['name', 'contact', 'source', 'stage'].indexOf(pc) > -1, first = txt ? 'asc' : 'desc', nx = pd.col !== pc ? first : pd.dir === first ? (first === 'asc' ? 'desc' : 'asc') : ''; S.psort[pk] = nx ? (pc === 'price' ? nx : pc + ':' + nx) : ''; try { localStorage.setItem('dwdc-psort', JSON.stringify(S.psort)); } catch (er) {} render(); return; }
 		if ((el = t.closest('[data-wkoff]'))) { var wo = +el.getAttribute('data-wkoff'); S.wkOff = wo === 0 ? 0 : (S.wkOff || 0) + wo; render(); return; }

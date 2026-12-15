@@ -17,6 +17,60 @@ function dwdpe_get() {
 	return dwdpe_dedupe( $d );
 }
 
+/** Words that matter in a to-do title (lowercase, no punctuation, possessives and filler words dropped). */
+function dwdpe_words( $txt ) {
+	$t = strtolower( preg_replace( "/['’]s\b/u", '', (string) $txt ) );
+	$w = preg_split( '/[^a-z0-9]+/', $t, -1, PREG_SPLIT_NO_EMPTY );
+	$stop = array( 'the', 'a', 'an', 'and', 'to', 'for', 'of', 'on', 'my', 'his', 'her', 'their', 'with', 'at', 'in', 'this', 'that', 'is', 'be' );
+	return array_values( array_unique( array_diff( $w, $stop ) ) );
+}
+/** Do two titles look like the same to-do? */
+function dwdpe_alike( $a, $b ) {
+	$x = dwdpe_words( $a );
+	$y = dwdpe_words( $b );
+	if ( ! $x || ! $y ) {
+		return false;
+	}
+	$in    = count( array_intersect( $x, $y ) );
+	$small = min( count( $x ), count( $y ) );
+	return ( $small >= 2 && $in / $small >= 0.75 ) || $in / count( array_unique( array_merge( $x, $y ) ) ) >= 0.6;
+}
+/** A to-do that came in from Google (not one made in Dream Desk and pushed to Google). */
+function dwdpe_from_google( $t ) {
+	return in_array( (string) ( $t['source'] ?? '' ), array( 'Google Tasks', 'Google Calendar' ), true ) && ( ! empty( $t['gevent'] ) || ! empty( $t['gtask'] ) );
+}
+/** Duplicates of Dream Desk's own to-dos that came in from Google: [ strong (hide) => [i => dd index], weak (ask) => [i => dd index] ]. */
+function dwdpe_fuzzy( $todos ) {
+	$own = array();
+	foreach ( $todos as $j => $t ) {
+		if ( empty( $t['done'] ) && ! dwdpe_from_google( $t ) && '' !== (string) ( $t['due'] ?? '' ) ) {
+			$own[ $j ] = $t;
+		}
+	}
+	$strong = array();
+	$weak   = array();
+	foreach ( $todos as $i => $t ) {
+		if ( ! empty( $t['done'] ) || ! dwdpe_from_google( $t ) || '' === (string) ( $t['due'] ?? '' ) ) {
+			continue;
+		}
+		foreach ( $own as $j => $o ) {
+			if ( ! dwdpe_alike( $t['text'] ?? '', $o['text'] ?? '' ) ) {
+				continue;
+			}
+			$days = abs( strtotime( $t['due'] ) - strtotime( $o['due'] ) ) / DAY_IN_SECONDS;
+			$rep  = (bool) preg_match( '/^(flw|qtw|mfp)/', (string) ( $o['id'] ?? '' ) ); // Dream Desk's own repeating reminders
+			if ( $days <= 3 || ( $rep && $days <= 31 ) ) {
+				$strong[ $i ] = $j;
+				break;
+			}
+			if ( $days <= 14 && ! isset( $weak[ $i ] ) ) {
+				$weak[ $i ] = $j;
+			}
+		}
+	}
+	return array( $strong, array_diff_key( $weak, $strong ) );
+}
+
 /**
  * Duplicate personal to-dos (same text, ignoring case and spacing, same day and time, both open):
  * keep one and delete the copy. The kept one is the one linked to Google, if either is.
@@ -64,6 +118,18 @@ function dwdpe_dedupe( $d ) {
 		}
 		$drop[] = $lose;
 		$hide[] = $d['todos'][ $lose ]['gevent'];
+	}
+	// A Google copy of one of Dream Desk's own to-dos (similar title, a few days apart, or any copy of a
+	// repeating Dream Desk reminder within a month): hidden here. Calendar events stay in Google; a Google Task copy is removed.
+	list( $fz ) = dwdpe_fuzzy( $d['todos'] );
+	foreach ( array_keys( $fz ) as $i ) {
+		if ( in_array( $i, $drop, true ) ) {
+			continue;
+		}
+		$drop[] = $i;
+		if ( ! empty( $d['todos'][ $i ]['gevent'] ) ) {
+			$hide[] = $d['todos'][ $i ]['gevent'];
+		}
 	}
 	update_option( 'dwdpe_hide_ev', array_slice( array_values( array_unique( $hide ) ), -300 ), false );
 	if ( ! $drop ) {
@@ -160,6 +226,14 @@ function dwdpe_clean( $kind, $x, $old = array() ) {
  */
 function dwdpe_get_local() {
 	$d = dwdpe_get();
+	// Possible duplicates to ask about (Needs your attention on Home): the Google copy and Dream Desk's own.
+	list( , $wk ) = dwdpe_fuzzy( $d['todos'] );
+	$d['dupes'] = array();
+	foreach ( $wk as $i => $j ) {
+		$g = $d['todos'][ $i ];
+		$o = $d['todos'][ $j ];
+		$d['dupes'][] = array( 'id' => $g['id'], 'text' => $g['text'], 'due' => $g['due'], 'from' => $g['source'] ?? '', 'own' => $o['id'], 'own_text' => $o['text'], 'own_due' => $o['due'] );
+	}
 	if ( ! function_exists( 'dwdtr_local' ) ) {
 		return $d;
 	}
@@ -656,6 +730,33 @@ add_action( 'rest_api_init', function () {
 				return dwdpe_work_sync( (array) ( $d['work_tasks'] ?? array() ) );
 			}
 			return isset( $d['links'] ) ? dwdpe_link( $d['links'] ) : dwdpe_sync( $d );
+		},
+	) );
+	// Hide one Google copy of a to-do in Dream Desk only (the calendar event or Google Task is left alone).
+	register_rest_route( 'dwd/v1', '/crm/personal/hide', array(
+		'methods'             => 'POST',
+		'permission_callback' => function () { return current_user_can( 'manage_options' ); },
+		'callback'            => function ( $r ) {
+			$id  = (string) $r->get_param( 'id' );
+			$all = dwdpe_get();
+			foreach ( $all['todos'] as $i => $t ) {
+				if ( ( $t['id'] ?? '' ) !== $id ) {
+					continue;
+				}
+				if ( ! empty( $t['gevent'] ) ) {
+					$h   = (array) get_option( 'dwdpe_hide_ev', array() );
+					$h[] = $t['gevent'];
+					update_option( 'dwdpe_hide_ev', array_slice( array_values( array_unique( $h ) ), -300 ), false );
+				}
+				$gs   = (array) get_option( 'dwdpe_gone_sig', array() ); // a re-sent copy (Google Task) stays hidden too
+				$gs[] = dwdpe_sig( $t['text'] ?? '', $t['due'] ?? '' );
+				update_option( 'dwdpe_gone_sig', array_slice( array_values( array_unique( $gs ) ), -300 ), false );
+				unset( $all['todos'][ $i ] );
+				$all['todos'] = array_values( $all['todos'] );
+				update_option( 'dwdpe_data', $all, false );
+				break;
+			}
+			return dwdpe_get_local();
 		},
 	) );
 	register_rest_route( 'dwd/v1', '/crm/personal/event', array(
