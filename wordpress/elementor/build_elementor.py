@@ -486,7 +486,9 @@ def home():
 # ---- About ------------------------------------------------------------------------
 def about():
     story = section([grid([
-        stack([image('PLACEHOLDER', 'Portrait of Heys McMath', '45'),
+        stack([image('photos/heys-mcmath-family.webp',
+                     'Heys McMath, owner of Magnolia Property Care, with his family', '45',
+                     custom_css='selector img { aspect-ratio: auto; height: auto; }\n'),
                stack([display('Heys McMath', 'p', FOREST, 26, 26, 24, lh=1.2),
                       heading('Owner &amp; Operator', 'p', OLIVE, size=13, weight=500, ls=0.16, transform='uppercase')],
                      gap=4)], gap=20, **resp('width', None, None, None)),

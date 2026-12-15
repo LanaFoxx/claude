@@ -167,7 +167,7 @@ function magnolia_importer_asset( $name, &$media ) {
 			'tmp_name' => $tmp,
 		),
 		0,
-		ucwords( str_replace( array( '-', '.jpg', '.png' ), array( ' ', '', '' ), basename( $name ) ) )
+		ucwords( str_replace( array( '-', '.jpg', '.png', '.webp' ), array( ' ', '', '', '' ), basename( $name ) ) )
 	);
 	if ( is_wp_error( $id ) ) {
 		@unlink( $tmp ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged

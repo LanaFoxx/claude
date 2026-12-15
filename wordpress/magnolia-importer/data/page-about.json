@@ -359,9 +359,9 @@
         "isInner": false,
         "settings": {
          "image": {
-          "url": "%%PLACEHOLDER%%",
-          "id": "",
-          "alt": "Portrait of Heys McMath",
+          "url": "%%IMG:photos/heys-mcmath-family.webp%%",
+          "id": "%%IMGID:photos/heys-mcmath-family.webp%%",
+          "alt": "Heys McMath, owner of Magnolia Property Care, with his family",
           "source": "library"
          },
          "image_size": "full",
@@ -372,6 +372,7 @@
           "sizes": []
          },
          "_css_classes": "mpc-ratio-45",
+         "custom_css": "selector img { aspect-ratio: auto; height: auto; }\n",
          "__globals__": {}
         },
         "elements": []

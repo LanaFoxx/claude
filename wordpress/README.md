@@ -33,10 +33,11 @@ The importer:
 
 Every section has tablet (≤1024px) and mobile (≤767px) settings.
 
-## Things to finish by hand
+## Owner photo
 
-- **About Us:** the owner portrait is an Elementor placeholder image. Replace it
-  with a photo of Heys.
+The About Us owner photo (`assets/photos/heys-mcmath-family.webp`, photo by
+Kaptured By Kathy, credit kept on the image) shows at its natural shape rather
+than the 4:5 crop used elsewhere, so the photographer's mark stays visible.
 
 ## Rebuilding the data
 
