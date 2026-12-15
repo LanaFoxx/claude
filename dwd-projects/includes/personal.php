@@ -58,7 +58,7 @@ function dwdpe_fuzzy( $todos ) {
 				continue;
 			}
 			$days = abs( strtotime( $t['due'] ) - strtotime( $o['due'] ) ) / DAY_IN_SECONDS;
-			$rep  = (bool) preg_match( '/^(flw|qtw|mfp)/', (string) ( $o['id'] ?? '' ) ); // Dream Desk's own repeating reminders
+			$rep  = (bool) preg_match( '/^(flw|qtw|mfp|mwr)/', (string) ( $o['id'] ?? '' ) ); // Dream Desk's own repeating reminders
 			if ( $days <= 3 || ( $rep && $days <= 31 ) ) {
 				$strong[ $i ] = $j;
 				break;

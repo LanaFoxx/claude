@@ -181,10 +181,10 @@ function dwdfit_sync_todos( $force = false ) {
 		return;
 	}
 	$today = wp_date( 'Y-m-d' );
-	if ( ! $force && get_option( 'dwdfit_gen8' ) === $today ) {
+	if ( ! $force && get_option( 'dwdfit_gen9' ) === $today ) {
 		return;
 	}
-	update_option( 'dwdfit_gen8', $today, false );
+	update_option( 'dwdfit_gen9', $today, false );
 	$P    = dwdfit_plan();
 	$made = (array) get_option( 'dwdfit_made', array() );
 	$all  = get_option( 'dwdpe_data', array() );
@@ -242,6 +242,7 @@ function dwdfit_sync_todos( $force = false ) {
 	// Weekly reminders: [ id prefix, ISO weekday (1 = Mon), title, note, tag, last date ('' = forever) ]. Each lands a few days ahead.
 	$weekly = array(
 		array( 'qtw', 1, 'Show up for yourself this week', '“I’m curious to see what happens when I consistently show up for myself for an entire year.”', 'health', '2027-12-31' ),
+		array( 'mwr', 7, 'Fill out your weekly meditation review', 'On the Mindfulness page: what you actually practiced this week, what you avoided, and whether you are becoming more present.', 'health', '' ),
 		array( 'flw', 3, 'Check the weather and schedule flight training', 'Look at the forecast for the coming days and book your next flight lesson.', 'important', '' ),
 	);
 	foreach ( $weekly as $wk ) {
