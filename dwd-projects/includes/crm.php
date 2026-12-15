@@ -197,7 +197,7 @@ function dwdc_markup_email_html( $first, $project, $link, $staging = '' ) {
 			. '<strong>When you’re ready to leave notes or revisions, please use your Markup link</strong> (the button below). It opens the same site, and you can click any spot on the page and type what you’d like changed. Each note is pinned to that exact spot.<br><br>'
 			. 'I get a notification every time you leave a new note or revision in Markup, so I see it right away and can get started on it. That makes it the best way for us to get work done together. Nothing gets lost in email threads, and we get your site launched sooner.',
 		'buttons' => array( array( 'Leave notes in Markup', $link ) ),
-		'outro'   => 'Questions? Just reply to this email.<br>Michael Tarr, Dream Web Digital',
+		'outro'   => '<div style="margin:0 0 18px;padding:14px 16px;border-radius:10px;background:#f4f6fb;font-size:14px;line-height:1.55"><strong>A quick reminder on next steps:</strong> please send your consolidated feedback within seven calendar days. The remaining 50% balance is due within seven calendar days of this delivery, even if revisions are still in progress, and your unlimited revisions continue as agreed within the original scope after final payment. Projects with no feedback for 30 days may be paused and rescheduled based on availability.</div>Questions? Just reply to this email.<br>Michael Tarr, Dream Web Digital',
 		'footer'  => 'Dream Web Digital ·',
 	) );
 	return str_replace( 'padding:14px 26px;border-radius:8px;font-size:13px', 'padding:20px 44px;border-radius:10px;font-size:16px', $html ); // a bigger, bolder button
