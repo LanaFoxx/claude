@@ -181,10 +181,10 @@ function dwdfit_sync_todos( $force = false ) {
 		return;
 	}
 	$today = wp_date( 'Y-m-d' );
-	if ( ! $force && get_option( 'dwdfit_gen6' ) === $today ) {
+	if ( ! $force && get_option( 'dwdfit_gen8' ) === $today ) {
 		return;
 	}
-	update_option( 'dwdfit_gen6', $today, false );
+	update_option( 'dwdfit_gen8', $today, false );
 	$P    = dwdfit_plan();
 	$made = (array) get_option( 'dwdfit_made', array() );
 	$all  = get_option( 'dwdpe_data', array() );
@@ -255,6 +255,25 @@ function dwdfit_sync_todos( $force = false ) {
 				continue;
 			}
 			$all['todos'][] = dwdpe_clean( 'todos', array( 'id' => $id, 'text' => $wk[2], 'note' => $wk[3], 'due' => $d, 'done' => false, 'tag' => $wk[4], 'dirty' => false ) );
+			$made[]         = $id;
+			$changed        = true;
+		}
+	}
+	// Monthly reminders: [ id prefix, day of month, title, note, tag ]. The next one is always on the list, forever.
+	$monthly = array(
+		array( 'mfp', 15, 'Give Murphy his flea and tick pill', 'Monthly, on the 15th (last given Dec 15, 2026).', 'home' ),
+	);
+	foreach ( $monthly as $mo ) {
+		for ( $i = 0; $i < 32; $i++ ) {
+			$d = gmdate( 'Y-m-d', strtotime( $today . ' +' . $i . ' days' ) );
+			if ( (int) gmdate( 'j', strtotime( $d ) ) !== (int) $mo[1] || $d <= '2026-12-15' ) {
+				continue;
+			}
+			$id = $mo[0] . str_replace( '-', '', $d );
+			if ( in_array( $id, $made, true ) || in_array( $id, $ids, true ) ) {
+				continue;
+			}
+			$all['todos'][] = dwdpe_clean( 'todos', array( 'id' => $id, 'text' => $mo[2], 'note' => $mo[3], 'due' => $d, 'done' => false, 'tag' => $mo[4], 'dirty' => false ) );
 			$made[]         = $id;
 			$changed        = true;
 		}
