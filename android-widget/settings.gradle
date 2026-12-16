@@ -1,0 +1,5 @@
+// Google's Maven repo plus Google's mirror of Maven Central (steadier than Maven Central from this build machine).
+pluginManagement { repositories { google(); maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }; gradlePluginPortal() } }
+dependencyResolutionManagement { repositories { google(); maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' } } }
+rootProject.name = "DreamDeskWidget"
+include ':app'
