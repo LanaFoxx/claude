@@ -43,7 +43,7 @@ function dwdob_apply() {
 		. 'Your answers save as you go, so you can come back and finish later.<br><br>'
 		. '<strong>Most important:</strong> the websites you like for inspiration (in step 4). Please paste the links and tell me what you like about each one.</div>';
 	// Answers that are nice to have but never block a build.
-	$optional = array( 'social_links', 'competitors', 'differentiators', 'existing_url', 'redesign_feedback', 'preserve_content', 'integrations', 'avoid', 'shared_folder', 'social_proof', 'domain_details', 'hosting_provider', 'email_service', 'deadline_event', 'anything_else', 'features_other', 'visitor_action_other', 'accounts_access', 'top_questions', 'search_terms', 'hours', 'credentials', 'color_mode', 'photo_source', 'mobile_tap' );
+	$optional = array( 'hero_message', 'home_sections', 'brand_words', 'brand_colors', 'font_style', 'density', 'motion', 'logo_dark', 'photo_subjects', 'social_links', 'competitors', 'differentiators', 'existing_url', 'redesign_feedback', 'preserve_content', 'integrations', 'avoid', 'shared_folder', 'social_proof', 'domain_details', 'hosting_provider', 'email_service', 'deadline_event', 'anything_else', 'features_other', 'visitor_action_other', 'accounts_access', 'top_questions', 'search_terms', 'hours', 'credentials', 'color_mode', 'photo_source', 'mobile_tap' );
 	$labels   = array(
 		'approver'       => array( 'Who will give feedback and approve the website? (name and email)', 'Jane Smith, jane@company.com' ),
 		'pages_needed'   => array( 'List every page you need, with one line on what each page should say or do', "Home – who we are and a button to book\nServices – our three services with prices\nAbout – our story and team\nContact – form, phone and map" ),
@@ -154,9 +154,22 @@ https://example2.com – I like how easy it is to book
 			$add( 'site_tone', 'has_logo', 'color_mode', 'Light or dark design?', '', false, "No preference\nLight\nDark" );
 			$add( 'has_media', 'has_logo', 'photo_source', 'Which photos should the website use?', '', false, "No preference\nOnly my own photos\nMy photos plus stock photos\nStock photos only" );
 			$add( 'social_proof', 'integrations', 'credentials', 'Licenses, insurance, years in business, number of customers served: anything factual I should mention', 'Licensed and insured in NC, 12 years in business, 800+ homes painted', false );
+			// Design direction for the first mockup (Claude Design): homepage top, sections, brand words, colors, fonts, logo, density, motion, photos.
+			$add( 'main_goal', 'integrations', 'hero_message', 'What should the very top of your homepage say? (your main headline or offer, and the button text)', "Eco-friendly restoration that brings land back to life.\nButton: Get a free consultation", false );
+			$add( 'pages_needed', 'integrations', 'home_sections', 'Must-have sections on your homepage, in order of importance', "1. Services\n2. Before and after photos\n3. Reviews\n4. Service area map\n5. About the owner", false );
+			$add( 'look_feel', 'approver', 'brand_words', 'Pick 3 words that describe how your brand should feel', 'Bold, warm, premium (or: playful, rugged, calm…)', false );
+			$add( 'color_mode', 'approver', 'brand_colors', 'Colors you love or must use (hex codes if you have them)', '#1B4D3E and #F2C14E, or “navy and gold”', false );
+			$add( 'brand_colors', 'has_logo', 'font_style', 'What style of font do you like?', '', false, "No preference\nClassic and elegant (serif)\nClean and modern (sans-serif)\nBold and strong (condensed)" );
+			$add( 'font_style', 'has_logo', 'density', 'Clean and minimal, or rich with lots of content?', '', false, "No preference\nClean and minimal\nBalanced\nRich, with lots of content" );
+			$add( 'density', 'has_logo', 'motion', 'How much motion and animation?', '', false, "No preference\nSubtle\nBold and eye-catching\nNone" );
+			$add( 'brand_upload', 'has_logo', 'logo_dark', 'Does your logo work on a dark background? Do you have a white version?', '', false, "Not sure\nYes, I have a white or light version\nNo, I only have a dark version\nI don’t have a logo yet" );
+			$add( 'photo_source', 'integrations', 'photo_subjects', 'What should the photos on your website show?', 'Our crew at work, finished projects, before and after, our location, customers using our service…', false );
 			$st['form_fields'] = $ff;
 		} );
 		if ( $changed ) {
+			if ( ! get_post_meta( $id, '_dwdob_backup2', true ) ) {
+				update_post_meta( $id, '_dwdob_backup2', wp_slash( $orig ) ); // copy from before the design questions
+			}
 			if ( ! get_post_meta( $id, '_dwdob_backup', true ) ) {
 				update_post_meta( $id, '_dwdob_backup', wp_slash( $orig ) );
 			}
