@@ -14,6 +14,9 @@ const { C } = require('./lib/core.cjs');
 const SITE = process.env.WP_URL || 'https://staging195.dreamwebdigital.com';
 const BUILD = path.join(__dirname, 'build');
 const media = JSON.parse(fs.readFileSync(path.join(BUILD, 'media.json'), 'utf8'));
+// Live (snowbentley.com) re-uploaded four images after launch (their originals were deleted there), so they have
+// different media ids than staging: overrides live in build/media-live.json.
+if (/snowbentley\.com/.test(SITE) && fs.existsSync(path.join(BUILD, 'media-live.json'))) Object.assign(media, JSON.parse(fs.readFileSync(path.join(BUILD, 'media-live.json'), 'utf8')));
 const DEPLOYED = path.join(BUILD, 'deployed.json');
 const deployed = fs.existsSync(DEPLOYED) ? JSON.parse(fs.readFileSync(DEPLOYED, 'utf8')) : { pages: {}, templates: {}, prep: {} };
 const save = () => fs.writeFileSync(DEPLOYED, JSON.stringify(deployed, null, 1));

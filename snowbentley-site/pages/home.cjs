@@ -53,18 +53,7 @@ function homeWorth(ctx) {
       icon_color: C.white, text_color: C.white, icon_size: px(12), text_indent: px(8), space_between: px(28), icon_align: 'center',
       ...typo('icon_typography', SANS, 15, 300, { lh: 1, ls: 0.3 }), _margin: box(0, 0, 44, 0),
     }),
-    row([
-      widget('icon', { selected_icon: fa('fas fa-map-marker-alt'), primary_color: C.white, size: px(18), _element_width: 'auto' }),
-      widget('form', {
-        form_name: 'Home valuation', submit_actions: ['redirect'], redirect_to: LINKS.valuation,
-        form_fields: [field('address', 'text', 'Enter your home address...', { width: '80', extra: { width_tablet: '75', width_mobile: '100' } })],
-        button_text: 'Home Valuation', button_width: '20', button_width_tablet: '25', button_width_mobile: '100',
-        ...formStyle({ fieldSize: 17, border: C.white, btnPad: box(22, 36, 22, 36) }), column_gap: px(20), field_text_color: C.white,
-        button_background_color: 'rgba(255,255,255,0.8)', button_text_color: C.espresso, button_background_hover_color: C.white, button_hover_color: C.espresso,
-        ...cls('sb-form sb-form-light sb-form-noicon'), _flex_size: 'grow',
-        custom_css: 'selector .elementor-field-textual { min-height: 56px; }',
-      }),
-    ], { gap: 20, nowrap: true, settings: { width: px(100, '%'), custom_css: 'selector { max-width: 1450px; }' } }),
+    button('Get Your Home Valuation', LINKS.valuation, 'glass', { align: 'center', pad: box(22, 40, 22, 40) }),
   ], { image: ctx.m('sb-home-worth-bg'), bg: C.espresso, align: 'center', justify: 'center', minH: 630 });
 }
 
@@ -142,5 +131,5 @@ function neighborhoods(ctx) {
 
 module.exports = {
   slug: 'home', title: 'Home', homeWorth,
-  build: (ctx) => [hero(ctx), vision(ctx), homeWorth(ctx), meetSnow(ctx), S.testimonialsSlider(ctx), searchListings(ctx), neighborhoods(ctx), S.newsletterBand(ctx)],
+  build: (ctx) => [hero(ctx), vision(ctx), meetSnow(ctx), S.testimonialsSlider(ctx), searchListings(ctx), neighborhoods(ctx), S.newsletterBand(ctx)],
 };

@@ -144,9 +144,12 @@ body:not(.elementor-editor-active) .sb-switch .sb-panel:not(.is-active) { displa
 .sb-list li { margin-bottom: .55em; padding-left: .2em; }
 @media (max-width: 767px) { .sb-rs-map { height: 640px !important; } }
 
-/* Seven header links: tighten on smaller laptop screens */
-@media (max-width: 1400px) { .sb-header .sb-navlink .elementor-button { font-size: 14px !important; letter-spacing: .3px !important; } .sb-header .e-con-full > .e-con:has(.sb-navlink) { --gap: 16px !important; gap: 16px !important; } }
-@media (max-width: 1180px) { .sb-header .sb-navlink a[href^="tel:"] { display: none; } }
+/* Eight header links: tighten step by step on smaller screens so the menu button always fits */
+.sb-header .e-con:has(> .sb-navlink) { flex-wrap: nowrap !important; }
+@media (max-width: 1700px) { .sb-header .sb-navlink .elementor-button { font-size: 14px !important; letter-spacing: .3px !important; } .sb-header .e-con:has(> .sb-navlink) { --gap: 16px !important; gap: 16px !important; } }
+@media (max-width: 1500px) { .sb-header .sb-navlink:has(a[href^="tel:"]) { display: none !important; } .sb-header .sb-logo img { height: 78px; } }
+@media (max-width: 1340px) { .sb-header .sb-navlink .elementor-button { font-size: 13px !important; letter-spacing: .2px !important; } .sb-header .e-con:has(> .sb-navlink) { --gap: 12px !important; gap: 12px !important; } .sb-header .sb-logo img { height: 66px; } }
+@media (max-width: 1180px) { .sb-header .sb-navlink.sb-lang { display: none !important; } }
 
 /* Homepage hero copy: shadow so it reads on the video */
 .sb-hero-text .elementor-heading-title { text-shadow: 0 2px 14px rgba(0,0,0,.55), 0 0 2px rgba(0,0,0,.4); }

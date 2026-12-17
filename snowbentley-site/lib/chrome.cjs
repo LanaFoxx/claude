@@ -25,6 +25,7 @@ function header(ctx) {
     image(m('sb-logo-color'), { width: 'auto', link: '/', cls: 'sb-logo sb-logo-dark', settings: { height: px(95), height_mobile: px(64), _flex_size: 'none' } }),
     row([
       nav("What We're Looking For", '/what-were-looking-for/'),
+      nav('For Developers', 'https://gammabuild.global/snow-bentley'),
       nav('Home Search', LINKS.search),
       nav('Home Valuation', LINKS.valuation),
       nav('Guides', '/guides/'),
@@ -105,7 +106,7 @@ function menuPopup(ctx) {
     padding: cbox('130px', 'clamp(24px, 11vw, 212px)', '80px', 'clamp(24px, 6vw, 113px)'), padding_mobile: box(90, 24, 60, 24),
   }, [
     grid([
-      col([item('01', 'Home', '/'), item('02', 'About Snow', '/about/'), stack([item('03', 'Properties', ''), sub([['Residential', '/residential/'], ['Commercial', '/commercial/'], ['Done Deals', '/done-deals/'], ["What We're Looking For?", '/what-were-looking-for/']])], { gap: 16 })]),
+      col([item('01', 'Home', '/'), item('02', 'About Snow', '/about/'), stack([item('03', 'Properties', ''), sub([['Residential', '/residential/'], ['Commercial', '/commercial/'], ['Done Deals', '/done-deals/'], ["What We're Looking For?", '/what-were-looking-for/'], ['For Developers', 'https://gammabuild.global/snow-bentley']])], { gap: 16 })]),
       col([item('04', 'Home Search', LINKS.search), item('05', 'Home Valuation', LINKS.valuation), item('06', 'Neighborhoods', '/neighborhoods/')]),
       col([item('07', 'Testimonials', '/testimonials/'), item('08', 'Blog', '/blog/'), stack([item('09', 'Resources', ''), sub([["Buyer's Guide", '/buyers/'], ["Seller's Guide", '/sellers/'], ['Guides', '/guides/']])], { gap: 16 })]),
       col([item('10', "Let's Connect", '/contact/'), item('11', 'My Search Portal', LINKS.portal)]),
