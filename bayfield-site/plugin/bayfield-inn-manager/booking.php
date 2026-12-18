@@ -101,9 +101,18 @@ add_action( 'rest_api_init', function () {
 			}
 			$r = bi_booking_availability( $p );
 			if ( is_wp_error( $r ) ) {
-				return new WP_Error( 'eviivo', $r->get_error_message(), array( 'status' => 502, 'fallback' => BI_EVIIVO_BASE . '/s?' . http_build_query( $p + array( 'noofrooms' => 1, 'hli' => 'true', 'currency' => 'USD' ) ) ) );
+				// Live availability unavailable (eviivo blocks automated requests): still offer every
+				// property, each linking to its eviivo booking page with the dates and party filled in.
+				$all = array();
+				foreach ( bi_booking_properties() as $short => $k ) {
+					$all[] = array(
+						'id' => $short, 'name' => $k['name'], 'type' => $k['type'], 'eyebrow' => $k['eyebrow'], 'desc' => $k['desc'],
+						'available' => null, 'price' => null, 'reason' => '', 'link' => bi_booking_link( $short, $k['slug'], $p ),
+					);
+				}
+				return array( 'search' => $p, 'live' => false, 'properties' => $all );
 			}
-			return array( 'search' => $p, 'properties' => $r );
+			return array( 'search' => $p, 'live' => true, 'properties' => $r );
 		},
 	) );
 } );

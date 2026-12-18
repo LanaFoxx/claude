@@ -38,7 +38,7 @@
     .then(function (res) {
       loading.hidden = true;
       if (!res.ok) throw res.d;
-      render(res.d.properties || []);
+      if (res.d.live === false) renderOffline(res.d.properties || []); else render(res.d.properties || []);
     })
     .catch(function (err) {
       loading.hidden = true; error.hidden = false;
@@ -81,6 +81,35 @@
       c.querySelector('.bi-book__desc').textContent = p.desc;
       c.querySelector('strong').textContent = money(p.price);
       c.querySelector('button').addEventListener('click', function () { open(p); });
+      grid.appendChild(c);
+    });
+  }
+
+  // Live availability couldn't be checked: show every property with a direct booking link.
+  // eviivo's page opens on its own (not in the frame) so its security check can run normally.
+  function renderOffline(list) {
+    var order = { inn: 0, condos: 1 };
+    list = list.slice().sort(function (x, y) { return order[x.type] - order[y.type]; });
+    results.hidden = false;
+    var live = $('.bi-book__live'); if (live) live.hidden = true;
+    $('.bi-book__summary').textContent = summaryText;
+    $('.bi-book__status').textContent = 'Choose a property to see rooms and rates for your dates.';
+    $('.bi-book__empty').hidden = true;
+    $('.bi-book__note').hidden = false;
+    $('.bi-book__note').textContent = 'Rooms, rates and booking are shown securely by eviivo, our booking partner, with your dates and guests filled in.';
+    filters.innerHTML = '';
+    grid.innerHTML = '';
+    list.forEach(function (p) {
+      var c = document.createElement('article'); c.className = 'bi-book__card'; c.dataset.type = p.type;
+      c.innerHTML = '<div class="bi-book__img">' + (images[p.id] ? '<img alt="" loading="lazy">' : '') + '</div>' +
+        '<div class="bi-book__body"><p class="bi-book__eyebrow"></p><h3></h3><p class="bi-book__desc"></p>' +
+        '<div class="bi-book__price"><span><small>' + plural(nights, 'night') + ' · ' + plural(guests, 'guest') + '</small></span>' +
+        '<a class="bi-btn">Check availability &amp; book <span aria-hidden="true">&#8594;</span></a></div></div>';
+      if (images[p.id]) { var im = c.querySelector('img'); im.src = images[p.id]; im.alt = p.name; }
+      c.querySelector('.bi-book__eyebrow').textContent = p.eyebrow;
+      c.querySelector('h3').textContent = p.name;
+      c.querySelector('.bi-book__desc').textContent = p.desc;
+      c.querySelector('a').href = p.link;
       grid.appendChild(c);
     });
   }
