@@ -3,7 +3,7 @@
 // Keep this file in sync with the live snippet.
 //
 //  1. LegalService (LocalBusiness) structured data on every page, next to Yoast's Organization/WebPage graph:
-//     name, address, phone, languages, founder and the Gwinnett County area the firm serves.
+//     name, address, geo/map, phone, languages, founder and the Gwinnett County area the firm serves.
 //  2. Server-side hreflang links for every page that has an English and a Spanish version (the header toggle's
 //     script only adds them in the browser, which crawlers may not run).
 
@@ -32,6 +32,21 @@ add_action( 'wp_head', function () {
 			return array( '@type' => 'City', 'name' => $c . ', GA' );
 		}, array( 'Norcross', 'Lawrenceville', 'Duluth', 'Lilburn', 'Peachtree Corners', 'Snellville', 'Buford', 'Atlanta' ) ),
 		'knowsLanguage' => array( 'en', 'es' ),
+		'geo'          => array(
+			'@type'     => 'GeoCoordinates',
+			'latitude'  => '33.92196',
+			'longitude' => '-84.17117',
+		),
+		'hasMap'       => 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( 'Cabrera Torres Law Firm, 1770 Indian Trail Lilburn Rd NW, Suite 350, Norcross, GA 30093' ),
+		// Office hours as published on the Contact page (Angel to confirm, Dec 18).
+		'openingHoursSpecification' => array(
+			array(
+				'@type'     => 'OpeningHoursSpecification',
+				'dayOfWeek' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday' ),
+				'opens'     => '09:00',
+				'closes'    => '18:00',
+			),
+		),
 		'priceRange'   => 'Free consultation',
 		'founder'      => array(
 			'@type'    => 'Person',
@@ -118,3 +133,49 @@ add_filter( 'wpseo_locale', function ( $locale ) {
 add_filter( 'wpseo_og_locale', function ( $locale ) {
 	return ct_is_es_request() ? 'es_US' : $locale;
 } );
+
+// 5. Blog posts that repeat the new case pages: 301 to the page (Angel's list, Dec 18), and keep them out of the
+//    post sitemap. The posts stay in WordPress (credited to Jennifer); only the public URL moves.
+function ct_post_redirects() {
+	return array(
+		'truck-accidents-different' => '/truck-accident-lawyer/',
+		'georgia-dog-bite-law'      => '/dog-bite-lawyer/',
+		'fell-in-a-store'           => '/slip-and-fall-lawyer/',
+	);
+}
+add_action( 'template_redirect', function () {
+	if ( ! is_singular( 'post' ) ) {
+		return;
+	}
+	$map = ct_post_redirects();
+	$slug = get_post_field( 'post_name', get_queried_object_id() );
+	if ( isset( $map[ $slug ] ) ) {
+		wp_safe_redirect( home_url( $map[ $slug ] ), 301 );
+		exit;
+	}
+}, 1 );
+add_filter( 'wpseo_exclude_from_sitemap_by_post_ids', function ( $ids ) {
+	foreach ( array_keys( ct_post_redirects() ) as $slug ) {
+		$post = get_page_by_path( $slug, OBJECT, 'post' );
+		if ( $post ) {
+			$ids[] = $post->ID;
+		}
+	}
+	return $ids;
+} );
+
+// 6. Security headers (HSTS with subdomains, X-Frame-Options SAMEORIGIN, X-Content-Type-Options nosniff) are set
+//    in W3 Total Cache > Browser Cache > Security Headers, which writes them to .htaccess so cached pages get them too.
+
+// 7. Twitter title and image: Yoast leaves them out when they match Open Graph; output them explicitly.
+add_filter( 'wpseo_twitter_title', function ( $title, $presentation = null ) {
+	return ( '' === (string) $title && $presentation ) ? $presentation->open_graph_title : $title;
+}, 10, 2 );
+add_filter( 'wpseo_twitter_image', function ( $image, $presentation = null ) {
+	if ( '' !== (string) $image || ! $presentation ) {
+		return $image;
+	}
+	$images = $presentation->open_graph_images;
+	$first  = is_array( $images ) ? reset( $images ) : null;
+	return ( is_array( $first ) && ! empty( $first['url'] ) ) ? $first['url'] : $image;
+}, 10, 2 );

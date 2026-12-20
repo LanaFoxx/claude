@@ -183,6 +183,22 @@ const testimonials = () => band(C.wood, [
   button('Read more reviews  →', URL.testimonials, 'underline', { dark: true, align: 'center', settings: { _margin: box(44, 0, 0, 0) } }),
 ], { pad: [96, 100], width: 1320, anchor: 'testimonials' });
 
+/* ------------------------------------------------------- consultation form */
+// Angel (Dec 18): short consultation form on the home page, the same form as the case-type pages.
+const consult = () => band(C.ivory, [container({
+  content_width: 'full', container_type: 'grid', grid_columns_grid: { unit: 'custom', size: 'minmax(0,.9fr) minmax(0,1.1fr)' },
+  grid_columns_grid_tablet: px(1, 'fr'), grid_columns_grid_mobile: px(1, 'fr'), grid_rows_grid: auto, grid_rows_grid_tablet: auto, grid_rows_grid_mobile: auto,
+  grid_gaps: gap(56, 40), padding: box(0),
+}, [
+  stack([
+    kicker('Free consultation', C.roseDeep),
+    heading('Request a Free Case Review', 'h2', [38, 34, 30], C.ink, 'left', { lh: 1.15 }),
+    text('Tell us what happened. We respond quickly, keep everything confidential, and you pay nothing unless we recover for you.', { color: C.inkSoft, size: 17, lh: 1.75 }),
+    P.phoneDetail(30),
+  ], { gap: 20 }),
+  P.contactForm(3),
+])], { pad: [96, 104], width: 1240, anchor: 'contact-form' });
+
 module.exports = {
   slug: 'home', title: 'Home',
   seo: {
@@ -190,5 +206,5 @@ module.exports = {
     description: 'Injured in Norcross or Gwinnett County? Attorney Jennifer Cabrera-Torres handles car, truck, dog bite and slip and fall cases. Free consultation.',
     focus: 'personal injury lawyer Norcross GA',
   },
-  build: (m) => [hero(m), practice(), results(), P.awardsStrip(m), story(m), approach(), litigation(m), testimonials(), P.ctaBand()],
+  build: (m) => [hero(m), practice(), results(), P.awardsStrip(m), story(m), approach(), litigation(m), testimonials(), consult(), P.ctaBand()],
 };

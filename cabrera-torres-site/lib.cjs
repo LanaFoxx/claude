@@ -269,9 +269,37 @@ function header(m, menuId) {
 }
 
 /* ---------------------------------------------------------------- footer */
-// Black footer: light lockup + tagline, Office / Contact / Firm columns, legal line.
+// Black footer: light lockup + tagline, Office & Contact, Case Types, Areas We Serve and Firm columns, legal line.
+// Case Types / Areas We Serve (Angel, Dec 18): every case-type and Gwinnett page, so each gets a site-wide link.
+// [English label, Spanish label, URL]; Spanish pages are used where they exist.
+const FOOT_CASES = [
+  ['Car Accidents', 'Accidentes de auto', '/car-accident-lawyer/', '/es/abogado-de-accidentes-de-auto/'],
+  ['Truck & 18-Wheeler Accidents', 'Accidentes de camión', '/truck-accident-lawyer/', '/es/abogado-de-accidentes-de-camion/'],
+  ['Motorcycle Accidents', 'Accidentes de motocicleta', '/motorcycle-accident-lawyer/'],
+  ['Pedestrian Accidents', 'Accidentes de peatones', '/pedestrian-accident-lawyer/'],
+  ['Bicycle Accidents', 'Accidentes de bicicleta', '/bicycle-accident-lawyer/'],
+  ['Uber & Lyft Accidents', 'Accidentes de Uber y Lyft', '/uber-lyft-accident-lawyer/'],
+  ['Hit-and-Run Accidents', 'Choques con fuga', '/hit-and-run-accident-lawyer/'],
+  ['Drunk Driving Accidents', 'Conductores ebrios', '/drunk-driving-accident-lawyer/'],
+  ['Uninsured Motorist Claims', 'Conductores sin seguro', '/uninsured-motorist-claims/'],
+  ['Slip & Fall', 'Resbalones y caídas', '/slip-and-fall-lawyer/', '/es/abogado-de-resbalones-y-caidas/'],
+  ['Dog Bites', 'Mordeduras de perro', '/dog-bite-lawyer/'],
+  ['Wrongful Death', 'Muerte injusta', '/wrongful-death-lawyer/'],
+  ['Catastrophic Injuries', 'Lesiones catastróficas', '/catastrophic-injury-lawyer/'],
+].map(([en, es, u, esU]) => [en, es, process.env.SITE_LANG === 'es' && esU ? esU : u]);
+const FOOT_AREAS = [
+  ['Gwinnett County', 'Condado de Gwinnett', '/gwinnett-county-personal-injury-lawyer/'],
+  ['Norcross Car Accidents', 'Accidentes de auto en Norcross', '/norcross-car-accident-lawyer/'],
+  ['Lawrenceville', 'Lawrenceville', '/lawrenceville-personal-injury-lawyer/'],
+  ['Duluth', 'Duluth', '/duluth-personal-injury-lawyer/'],
+  ['Lilburn', 'Lilburn', '/lilburn-personal-injury-lawyer/'],
+  ['Peachtree Corners', 'Peachtree Corners', '/peachtree-corners-personal-injury-lawyer/'],
+  ['Snellville', 'Snellville', '/snellville-personal-injury-lawyer/'],
+  ['Buford', 'Buford', '/buford-personal-injury-lawyer/'],
+];
 function footer(m) {
-  const label = (t) => eyebrow(t, C.rose, 'left', { size: 13, weight: 600, ls: 0.24 });
+  const ES = process.env.SITE_LANG === 'es';
+  const label = (t, o = {}) => eyebrow(t, C.rose, 'left', { size: 13, weight: 600, ls: 0.24, ...o });
   const links = (items) => iconList(items, { color: C.sand, hover: C.rose, size: 15, weight: 400, space: 4, lh: 1.8 });
   return [container({
     content_width: 'full', flex_direction: 'column', padding: box(0), flex_gap: gap(0),
@@ -281,7 +309,7 @@ function footer(m) {
     widget('html', { html: require('./i18n/translate.cjs').floatToggleHtml(C) }),
     container({
       container_type: 'grid', content_width: 'boxed', boxed_width: px(1320),
-      grid_columns_grid: { unit: 'custom', size: 'minmax(0,1.4fr) repeat(4,minmax(0,1fr))' }, grid_columns_grid_tablet: px(2, 'fr'), grid_columns_grid_mobile: px(1, 'fr'),
+      grid_columns_grid: { unit: 'custom', size: 'minmax(0,1.3fr) minmax(0,1.05fr) minmax(0,1.25fr) minmax(0,1fr) minmax(0,.85fr)' }, grid_columns_grid_tablet: px(2, 'fr'), grid_columns_grid_mobile: px(1, 'fr'),
       grid_rows_grid: auto, grid_rows_grid_tablet: auto, grid_rows_grid_mobile: auto,
       grid_gaps: gap(40), grid_gaps_mobile: gap(36), grid_align_items: 'start',
       padding: box(64, 40, 40, 40), padding_mobile: box(56, 24, 32, 24),
@@ -291,16 +319,18 @@ function footer(m) {
         eyebrow('Advocate. Protect. Deliver.', C.rose, 'left', { size: 13, weight: 600, ls: 0.24 }),
         heading('There’s strength in your story.', 'p', 17, C.ivory, 'left', { lh: 1.3, weight: 400, style: 'italic', settings: { _margin: box(6, 0, 0, 0) } }), // Jen: catch phrase, smaller and italic
       ], { gap: 18 }),
-      stack([label('Office'), text(`<p>${ADDRESS}</p>`, { color: C.sand, size: 15, lh: 1.8 })], { gap: 10 }),
       stack([
-        label('Contact'),
+        label('Office'), text(`<p>${ADDRESS}</p>`, { color: C.sand, size: 15, lh: 1.8 }),
+        label('Contact', { settings: { _margin: box(18, 0, 0, 0) } }),
         text(`<p><a href="${TEL}" style="color:${C.ivory};font-weight:600">${PHONE}</a><br><a href="mailto:${EMAIL}">${EMAIL}</a><br>Hablamos Español</p>`, { color: C.sand, size: 15, lh: 1.8, linkColor: C.sand, linkHover: C.rose }),
       ], { gap: 10 }),
       stack([
-        label(process.env.SITE_LANG === 'es' ? 'Casos' : 'Cases'),
-        links(process.env.SITE_LANG === 'es'
-          ? [['Accidentes de camión', '/es/abogado-de-accidentes-de-camion/'], ['Accidentes de auto', '/es/abogado-de-accidentes-de-auto/'], ['Resbalones y caídas', '/es/abogado-de-resbalones-y-caidas/'], ['Después de un accidente', '/es/que-hacer-despues-de-un-accidente/'], ['Todos los casos', '/es/casos-que-manejamos/']]
-          : [['Truck Accidents', '/truck-accident-lawyer/'], ['Car Accidents', '/car-accident-lawyer/'], ['Slip & Fall', '/slip-and-fall-lawyer/'], ['Wrongful Death', '/wrongful-death-lawyer/'], ['Gwinnett County', '/gwinnett-county-personal-injury-lawyer/'], ['All Cases', URL.practice]]),
+        label(ES ? 'Tipos de casos' : 'Case Types'),
+        links(ES ? FOOT_CASES.map(([en, es, u]) => [es, u]) : FOOT_CASES.map(([en, es, u]) => [en, u])),
+      ], { gap: 10 }),
+      stack([
+        label(ES ? 'Áreas que servimos' : 'Areas We Serve'),
+        links(FOOT_AREAS.map(([en, es, u]) => [ES ? es : en, u])),
       ], { gap: 10 }),
       stack([
         label('Firm'),

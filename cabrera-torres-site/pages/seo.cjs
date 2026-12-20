@@ -122,6 +122,30 @@ function relatedBand(pg, t) {
   ], { pad: [64, 52], width: 1240, settings: { border_border: 'solid', border_width: box(1, 0, 0, 0), border_color: C.hair } })];
 }
 
+// City pages (Angel, Dec 18): "Cases we handle in <City>" linking every case-type page, so each city page passes
+// links to the case types; case-type pages link back to the Gwinnett hub through their related links (see load()).
+const CITY = { 15: 'Lawrenceville', 16: 'Duluth', 17: 'Lilburn', 18: 'Peachtree Corners', 19: 'Snellville', 20: 'Buford', 21: 'Norcross' };
+const CASE_TYPES = [
+  ['Car Accidents', '/car-accident-lawyer/'], ['Truck & 18-Wheeler Accidents', '/truck-accident-lawyer/'],
+  ['Motorcycle Accidents', '/motorcycle-accident-lawyer/'], ['Pedestrian Accidents', '/pedestrian-accident-lawyer/'],
+  ['Bicycle Accidents', '/bicycle-accident-lawyer/'], ['Uber & Lyft Accidents', '/uber-lyft-accident-lawyer/'],
+  ['Hit-and-Run Accidents', '/hit-and-run-accident-lawyer/'], ['Drunk Driving Accidents', '/drunk-driving-accident-lawyer/'],
+  ['Uninsured Motorist Claims', '/uninsured-motorist-claims/'], ['Slip & Fall', '/slip-and-fall-lawyer/'],
+  ['Dog Bites', '/dog-bite-lawyer/'], ['Wrongful Death', '/wrongful-death-lawyer/'], ['Catastrophic Injuries', '/catastrophic-injury-lawyer/'],
+];
+const HUB = '/gwinnett-county-personal-injury-lawyer/';
+function cityCasesBand(pg) {
+  const city = CITY[pg.n];
+  if (!city) return [];
+  return [band(C.ivory, [
+    heading(`Cases We Handle in ${city}`, 'h2', [28, 26, 24], C.ink, 'left', { lh: 1.2, settings: { _margin: box(0, 0, 20, 0) } }),
+    L.iconList(CASE_TYPES, {
+      inline: true, icon: 'fas fa-arrow-right', iconSize: 11, indent: 8, iconColor: C.wood, color: C.ink, hover: C.espMid, size: 16, weight: 500, space: 28, lh: 1.6,
+      settings: { custom_css: 'selector .elementor-icon-list-items { row-gap: 14px; }' },
+    }),
+  ], { pad: [64, 52], width: 1240, settings: { border_border: 'solid', border_width: box(1, 0, 0, 0), border_color: C.hair } })];
+}
+
 function contactBand(pg, t) {
   return band(C.ivory, [container({
     content_width: 'full', container_type: 'grid', grid_columns_grid: { unit: 'custom', size: 'minmax(0,.9fr) minmax(0,1.1fr)' },
@@ -155,6 +179,7 @@ function build(pg) {
         heading(t.faq, 'h2', [36, 32, 28], C.ink, 'left', { lh: 1.2, settings: { _margin: box(0, 0, 26, 0) } }),
         P.faqAccordion(pg.faqs || [], { sizes: [19, 19, 17], aSize: 16 }),
       ], { pad: [88, 88], width: 900 }),
+      ...cityCasesBand(pg),
       ...relatedBand(pg, t),
       contactBand(pg, t),
     ];
@@ -167,6 +192,10 @@ function load(lang) {
   return fs.readdirSync(DIR).filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')))
     .filter((pg) => (pg.lang || 'en') === lang)
     .map((pg) => {
+      // Blog posts that now 301 to a case page are dropped from related links; case-type pages link to the hub.
+      const moved = ['/truck-accidents-different/', '/georgia-dog-bite-law/', '/fell-in-a-store/'];
+      pg = { ...pg, related: (pg.related || []).filter((u) => !moved.includes(u)) };
+      if (pg.n >= 1 && pg.n <= 13 && !pg.related.includes(HUB)) pg.related = [HUB, ...pg.related];
       const slug = pg.url.replace(/^\/(es\/)?|\/$/g, '');
       return {
         slug, title: pg.h1, seoPage: true, child: lang === 'es', noTranslate: false,

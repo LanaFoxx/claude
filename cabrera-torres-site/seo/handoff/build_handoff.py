@@ -36,15 +36,25 @@ TECH = [
     ('Page speed', 'Lighthouse on the new pages (see Speed tab)', 'Done', '2026-12-10'),
     ('Images', 'One photo per new page; descriptive alt text on every image in the media library', 'Done', '2026-12-10'),
     ('Indexing of new pages', 'All 28 pages indexable and listed in the Yoast sitemap (page-sitemap.xml) after client approval', 'Done', '2026-12-12'),
-    ('Internal linking (nav, footer, hub)', 'Nav dropdown under Cases We Handle (top cases first); footer Cases column; hub links and directory of every new page; home page case cards; 3+ related links on every new page; English/Spanish pairs for the top cases', 'Done', '2026-12-12'),
+    ('Internal linking (nav, footer, hub)', 'Nav dropdown under Cases We Handle (top cases first); footer Case Types and Areas We Serve lists; city pages list every case type; hub links and directory of every new page; home page case cards; 3+ related links on every new page; English/Spanish pairs for the top cases', 'Done', '2026-12-12'),
     ('Top case pages', 'Truck/18-wheeler, car accident and slip-and-fall pages (English and Spanish) expanded to 1,300+ words with 7 FAQs each', 'Done', '2026-12-12'),
-    ('Sitemap submitted to Search Console', 'Submit /sitemap_index.xml and request indexing of the new pages', 'Needs Search Console access', ''),
-    ('GA4 + conversion tracking verified', 'Form submissions and click-to-call recorded as conversions', 'Needs GA4 access', ''),
+    ('Archive pages hidden from Google', 'Yoast: category archives set to noindex, author archives turned off (they redirect to the home page); category and author sitemaps removed', 'Done', '2026-12-20'),
+    ('Blog posts credited to Jennifer', 'WordPress author "Jennifer Cabrera-Torres, Esq." (bio, link to /meet-jennifer/); all 6 posts reassigned, so the byline, Article schema and twitter:data show her name', 'Done', '2026-12-20'),
+    ('301 redirects', '/truck-accidents-different/ to /truck-accident-lawyer/, /georgia-dog-bite-law/ to /dog-bite-lawyer/, /fell-in-a-store/ to /slip-and-fall-lawyer/; removed from the post sitemap, Resources page and related links', 'Done', '2026-12-20'),
+    ('Footer link lists', '"Case Types" (all 13 case pages) and "Areas We Serve" (Gwinnett hub + 7 city pages) in the English and Spanish footers; Spanish pages used where they exist', 'Done', '2026-12-20'),
+    ('City and case-page cross-links', '"Cases We Handle in <City>" list (all 13 case types) on the 7 city pages; every case-type page links to the Gwinnett County hub', 'Done', '2026-12-20'),
+    ('Cache preload', 'W3 Total Cache page-cache preload on, from /sitemap_index.xml (20 pages every 15 minutes)', 'Done', '2026-12-20'),
+    ('LegalService schema additions', 'geo (lat/long from the street address), hasMap (Google Maps link), openingHoursSpecification (Mon-Fri 9-6, as on the Contact page). sameAs waits for the firm\'s updated profile links', 'Done (sameAs pending)', '2026-12-20'),
+    ('Security headers', 'Strict-Transport-Security (1 year, includeSubDomains), X-Content-Type-Options nosniff, X-Frame-Options SAMEORIGIN via W3 Total Cache (cached pages included)', 'Done', '2026-12-20'),
+    ('Twitter tags', 'twitter:title and twitter:image on every page (from the Open Graph title and image)', 'Done', '2026-12-20'),
+    ('Home page consultation form', 'Free case review form (same as the case pages) on the English and Spanish home pages, above the closing call-to-action', 'Done', '2026-12-20'),
+    ('Sitemap submitted to Search Console', 'Submit /sitemap_index.xml and request indexing of the new pages', 'Access granted Dec 17; in progress', ''),
+    ('GA4 + conversion tracking verified', 'Form submissions and click-to-call recorded as conversions', 'Access granted Dec 17; in progress', ''),
 ]
 
 ACCESS = [
-    ('Google Search Console', 'Add mike@dreamwebdigital.com as Owner (or Full user) on the cabreratorres.com property', 'Requested Dec 10'),
-    ('Google Analytics 4', 'Add mike@dreamwebdigital.com as Editor on the GA4 property; share the Measurement ID (G-...)', 'Requested Dec 10'),
+    ('Google Search Console', 'Add mike@dreamwebdigital.com as Owner (or Full user) on the cabreratorres.com property', 'Granted Dec 17'),
+    ('Google Analytics 4', 'Add mike@dreamwebdigital.com as Editor on the GA4 property; share the Measurement ID (G-...)', 'Granted Dec 17'),
 ]
 
 AFTER = [
@@ -59,6 +69,16 @@ AFTER = [
 HEAD = Font(bold=True, color='FFFFFF')
 FILL = PatternFill('solid', fgColor='2B1D17')
 WRAP = Alignment(wrap_text=True, vertical='top')
+
+
+MOVED = ('/truck-accidents-different/', '/georgia-dog-bite-law/', '/fell-in-a-store/')
+HUB = '/gwinnett-county-personal-injury-lawyer/'
+
+
+def related(p):
+    # Same rules as pages/seo.cjs: redirected posts dropped, case-type pages (1-13) link to the Gwinnett hub.
+    r = [u for u in p.get('related', []) if u not in MOVED]
+    return ([HUB] if 1 <= p['n'] <= 13 and HUB not in r else []) + r
 
 
 def sheet(wb, title, cols, rows, widths):
@@ -101,7 +121,7 @@ def main():
 
     sheet(wb, 'Pages', ['#', 'Group', 'Language', 'URL', 'Primary keyword', 'SEO title', 'Title chars', 'Meta description', 'Meta chars', 'H1', 'Related pages', 'Status'], [
         (p['n'], groups.get(p['url'], ''), 'Spanish' if p.get('lang') == 'es' else 'English', SITE + p['url'], p['focusKeyword'], p['seoTitle'], len(p['seoTitle']),
-         p['metaDescription'], len(p['metaDescription']), p['h1'], ', '.join(p.get('related', [])), PAGE_STATUS) for p in pages
+         p['metaDescription'], len(p['metaDescription']), p['h1'], ', '.join(related(p)), PAGE_STATUS) for p in pages
     ], [5, 16, 10, 48, 34, 44, 8, 60, 8, 44, 50, 28])
 
     sheet(wb, 'Existing pages', ['URL', 'Role after this project'], [(SITE + u, r) for u, r in plan['keep'].items()], [48, 90])
