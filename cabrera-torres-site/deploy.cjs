@@ -1,4 +1,4 @@
-// Deploys the Cabrera-Torres Law Firm site to WordPress through the Elementor editor (so Elementor validates
+// Deploys the Cabrera Torres Law Firm site to WordPress through the Elementor editor (so Elementor validates
 // the data and regenerates CSS). Usage:
 //   WP_URL=... STATE=playwright-state.json PREP=prep.json node deploy.cjs [chrome] [menu] [<page-or-post-slug> ...] [pages] [posts] [seo] [unassign:<id>,<id>]
 // "chrome" = header + footer templates, "menu" = rebuild the main menu from the pages, "seo" = Yoast fields for the

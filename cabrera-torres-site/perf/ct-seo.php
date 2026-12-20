@@ -38,13 +38,25 @@ add_action( 'wp_head', function () {
 			'longitude' => '-84.17117',
 		),
 		'hasMap'       => 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( 'Cabrera Torres Law Firm, 1770 Indian Trail Lilburn Rd NW, Suite 350, Norcross, GA 30093' ),
-		// Office hours as published on the Contact page (Angel to confirm, Dec 18).
+		// Office hours Mon-Fri 9-5 (Angel, Dec 20); the phone is answered 24/7.
 		'openingHoursSpecification' => array(
 			array(
 				'@type'     => 'OpeningHoursSpecification',
 				'dayOfWeek' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday' ),
 				'opens'     => '09:00',
-				'closes'    => '18:00',
+				'closes'    => '17:00',
+			),
+		),
+		'contactPoint' => array(
+			'@type'             => 'ContactPoint',
+			'telephone'         => '+1-770-777-4878',
+			'contactType'       => 'customer service',
+			'availableLanguage' => array( 'English', 'Spanish' ),
+			'hoursAvailable'    => array(
+				'@type'     => 'OpeningHoursSpecification',
+				'dayOfWeek' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday' ),
+				'opens'     => '00:00',
+				'closes'    => '23:59',
 			),
 		),
 		'priceRange'   => 'Free consultation',
