@@ -284,7 +284,7 @@ add_action( 'wp_ajax_dwdp_set_media', function () {
 	if ( isset( $_POST['sections'] ) ) {
 		update_post_meta( $post_id, '_dwdp_sections', implode( ',', dwdp_ids( wp_unslash( $_POST['sections'] ) ) ) ); // phpcs:ignore
 	}
-	foreach ( array( 'cover', 'mockup', 'thumb_upwork', 'thumb_linkedin', 'thumb_youtube' ) as $k ) {
+	foreach ( array( 'cover', 'mockup', 'thumb_upwork', 'thumb_linkedin', 'thumb_youtube', 'fullshot', 'mobileshot' ) as $k ) {
 		if ( isset( $_POST[ $k ] ) ) {
 			update_post_meta( $post_id, '_dwdp_' . $k, absint( $_POST[ $k ] ) ? absint( $_POST[ $k ] ) : '' );
 		}
