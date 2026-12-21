@@ -1,0 +1,267 @@
+/* Dream Desk redesign H · "Rounded Classic".
+   Shapes only: every colour still comes from dd-tokens.css (no colour values change).
+   Loaded last so it wins over dd.css and the page sheets. Phone rules (<768px) are at the bottom. */
+
+/* ---------- shape tokens ---------- */
+[data-theme] {
+	--radius-sm: 10px;   /* small chips, inner bits */
+	--radius-md: 14px;   /* controls, inputs, menus */
+	--radius-lg: 16px;   /* inner cards, toasts */
+	--radius-xl: 24px;   /* page cards, tables */
+	--radius-ctl: 14px;  /* nav items */
+	--control-h: 38px;
+	--control-h-lg: 40px;
+	--font-head: Poppins, Inter, system-ui, sans-serif;
+}
+[data-theme="dark"] { --shadow-card: 0 12px 32px rgba(0,0,0,.3); }
+[data-theme="light"] { --shadow-card: 0 10px 28px rgba(15,23,42,.06); }
+
+/* ---------- sidebar: a floating rounded panel ---------- */
+@media (min-width: 768px) {
+	.dwdc.dd .dd-side { margin: 16px 0 16px 16px; top: 16px; height: calc(100vh - 32px); border: 1px solid var(--border); border-radius: 24px; background: var(--surface); padding: 14px 12px 12px; box-shadow: var(--shadow-card); }
+	.dwdc.dd.dd-rail .dd-side { padding: 14px 8px 12px; }
+}
+@media (min-width: 768px) and (max-width: 1279px) {
+	.dwdc.dd .dd-side { padding: 14px 8px 12px; }
+}
+.dwdc.dd .dd-brand { height: 52px; margin-bottom: 6px; }
+.dwdc.dd .dd-brand-a b { font-size: 15.5px; font-weight: 700; }
+.dwdc.dd .dd-fav { width: 32px; height: 32px; border-radius: 9px; flex: none; display: block; object-fit: cover; }
+.dwdc.dd .dd-brand-a .dd-mk-l, .dwdc.dd .dd-brand-a .dd-mk-d { display: none !important; }
+.dwdc.dd .dd-nav { height: 36px; padding: 0 12px; border-radius: var(--radius-ctl); font-size: 14px; }
+.dwdc.dd .dd-nav.on { background: var(--accent-soft); color: var(--accent-text) !important; font-weight: 600; }
+/* faint line between the groups (Home · Plan · Projects · Clients · Money · Settings) */
+.dwdc.dd .dd-grp { margin-top: 14px; padding-top: 16px; border-top: 1px solid var(--border-strong); }
+.dwdc.dd .dd-grp-h { padding: 0 12px; height: 26px; font-size: 11.5px; letter-spacing: .07em; }
+.dwdc.dd .dd-side-f { border-top-color: var(--border-strong); padding-top: 12px; margin-top: 12px; }
+@media (min-width: 768px) {
+	.dwdc.dd.dd-rail .dd-grp { margin-top: 8px; padding-top: 8px; }
+	.dwdc.dd.dd-rail .dd-grp-h { display: none; }
+	.dwdc.dd.dd-rail .dd-nav { padding: 0; }
+	.dwdc.dd.dd-rail .dd-fav { width: 30px; height: 30px; }
+}
+@media (min-width: 768px) and (max-width: 1279px) {
+	.dwdc.dd .dd-grp { margin-top: 8px; padding-top: 8px; }
+	.dwdc.dd .dd-grp-h { display: none; }
+	.dwdc.dd .dd-nav { padding: 0; }
+	.dwdc.dd .dd-fav { width: 30px; height: 30px; }
+}
+
+/* ---------- top bar: no rule, pill controls ---------- */
+.dwdc.dd .dd-top { border-bottom: 0; height: 70px; padding: 16px 28px 0 32px; gap: 10px; }
+.dwdc.dd .dd-tbrand { display: none; }
+.dwdc.dd .dd-search { width: 400px; max-width: 34vw; height: 38px; padding: 0 12px 0 14px; border-radius: 999px; background: var(--surface-2); }
+.dwdc.dd .dd-btn { height: 38px; padding: 0 16px; border-radius: 999px; font-weight: 600; }
+.dwdc.dd .dd-btn.sm { height: 32px; padding: 0 12px; font-size: 13px; }
+.dwdc.dd .dd-btn.secondary { background: var(--surface-2); border-color: var(--border-strong); }
+.dwdc.dd .dd-btn.ghost { border-radius: 999px; }
+.dwdc.dd .dd-top > .dd-ibtn { width: 38px; height: 38px; border-radius: 999px; }
+.dwdc.dd .dd-ibtn { border-radius: 999px; }
+.dwdc.dd .dd-avatar { width: 34px; height: 34px; }
+.dwdc.dd .dd-menu { border-radius: var(--radius-lg); padding: 6px; }
+.dwdc.dd .dd-menu button, .dwdc.dd .dd-menu a { border-radius: 10px; height: 36px; }
+@media (min-width: 768px) {
+	/* order: search · theme · Log payment · New · account */
+	.dwdc.dd .dd-top > .dd-crumbs { order: 0; }
+	.dwdc.dd .dd-top > .dd-search { order: 1; }
+	.dwdc.dd .dd-top > .dd-refresh { order: 2; }
+	.dwdc.dd .dd-top > .dd-themebtn { order: 3; }
+	.dwdc.dd .dd-top > .dd-div { display: none; }
+	.dwdc.dd .dd-top > .dd-logpay { order: 4; }
+	.dwdc.dd .dd-top > .dd-new { order: 5; }
+	.dwdc.dd .dd-top > .dd-me { order: 6; }
+}
+
+/* ---------- inputs ---------- */
+.dwdc.dd .dd-input, .dwdc.dd .dd-sort, .dwdc.dd .dd-tl-add input, .dwdc.dd .dd-tl-add .dd-tl-lane { border-radius: var(--radius-md) !important; }
+
+/* ---------- page heading ---------- */
+.dwdc.dd .dd-main { padding-top: 22px !important; }
+.dwdc.dd .dd-ph h1 { font-family: var(--font-head); font-weight: 700; letter-spacing: -.025em; }
+.dwdc.dd .dd-ph.home h1 { font-size: 32px; line-height: 1.2; }
+.dwdc.dd .dd-ph.home p { font-size: 15px; margin-top: 4px; }
+.dwdc.dd .dd-ph.home .dd-quote { font-size: 13px; }
+
+/* ---------- cards ---------- */
+.dwdc.dd .dd-card { border-radius: 24px; box-shadow: var(--shadow-card); }
+.dwdc.dd .dd-ch { padding: 18px 22px; }
+.dwdc.dd .dd-ch h2 { font-family: var(--font-head); font-size: 17px; font-weight: 600; letter-spacing: -.005em; }
+.dwdc.dd .dd-mbh, .dwdc.dd .dd-mmoney, .dwdc.dd .dd-mbmore { display: none; }
+
+/* list rows: 14px 22px with hairlines */
+.dwdc.dd .dd-wrow { padding: 14px 22px; border-top: 1px solid var(--border); }
+.dwdc.dd .dd-wsub { padding: 12px 22px 6px; margin: 0; border-top: 1px solid var(--border); }
+.dwdc.dd .dd-tl { padding: 0; }
+.dwdc.dd .dd-tl-r { padding: 14px 22px; border-bottom: 0; border-top: 1px solid var(--border); }
+.dwdc.dd .dd-tl-kids .dd-tl-r { padding-left: 40px; }
+.dwdc.dd .dd-tl .dd-ghostadd { width: auto; margin: 6px 14px 10px; border-radius: 999px; }
+.dwdc.dd .dd-tl .dd-tl-add { margin: 10px 22px 14px; }
+.dwdc.dd .dd-tl .dd-empty-l { padding: 14px 22px; }
+.dwdc.dd .dd-stats > a { padding: 14px 22px; }
+.dwdc.dd .dd-todo { padding: 14px 22px; }
+.dwdc.dd .dd-aplist { padding: 0 10px 10px; }
+.dwdc.dd .dd-ap-r { border-radius: 14px; }
+
+/* "Needs your attention": the count as a pill */
+.dwdc.dd .dd-npill { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; background: var(--danger-bg); color: var(--danger-text); font-size: 12px; font-weight: 600; white-space: nowrap; flex: none; }
+
+/* schedule: date tile becomes a solid accent square */
+.dwdc.dd .dd-sched .dd-dtile { width: 46px; height: 46px; border-radius: 14px; background: var(--accent); border: 0; }
+.dwdc.dd .dd-sched .dd-dtile small { color: #fff; opacity: .9; }
+.dwdc.dd .dd-sched .dd-dtile b { color: #fff; font-family: var(--font-head); font-weight: 700; }
+/* a meeting row: soft accent fill, Join as a small primary pill */
+.dwdc.dd .dd-tl-r.ev:has(.dd-join) { background: var(--accent-soft); }
+.dwdc.dd .dd-tl-r .dd-join { height: 32px; padding: 0 14px; border-radius: 999px; }
+
+/* personal tiles: 24px tiles, round tinted badges */
+.dwdc.dd .dd-well, .dwdc.dd .dd-well.n3 { gap: 16px !important; margin: 0 0 20px; }
+.dwdc.dd .dd-well-t, .dwdc.dd .dd-well.n3 .dd-well-t { flex-direction: row; align-items: center; padding: 18px 20px !important; gap: 14px !important; border-radius: 24px; box-shadow: var(--shadow-card); background: var(--surface); }
+.dwdc.dd .dd-well-i, .dwdc.dd .dd-well.n3 .dd-well-i { width: 44px !important; height: 44px !important; border-radius: 50% !important; }
+.dwdc.dd .dd-well-i .lu, .dwdc.dd .dd-well.n3 .dd-well-i .lu { width: 18px !important; height: 18px !important; }
+.dwdc.dd .dd-well-b small, .dwdc.dd .dd-well.n3 .dd-well-b small { font-size: 11.5px !important; font-weight: 600; letter-spacing: .07em !important; }
+.dwdc.dd .dd-well-b b, .dwdc.dd .dd-well.n3 .dd-well-b b { font-size: 15px !important; white-space: nowrap; display: block; overflow: hidden; text-overflow: ellipsis; }
+.dwdc.dd .dd-well-b em, .dwdc.dd .dd-well.n3 .dd-well-b em { font-size: 13px !important; white-space: nowrap; display: block; overflow: hidden; text-overflow: ellipsis; }
+.dwdc.dd .dd-well-t .dd-well-i { background: var(--info-bg); color: var(--info-text); }
+.dwdc.dd .dd-well-t[href^="#mindfulness"] .dd-well-i { background: var(--success-bg); color: var(--success-text); }
+.dwdc.dd .dd-well-t[href^="#fitness"] .dd-well-i { background: var(--info-bg); color: var(--info-text); }
+.dwdc.dd .dd-well-t.dinner .dd-well-i { background: var(--rose-bg); color: var(--rose-text); }
+.dwdc.dd .dd-well-t.done .dd-well-b b { color: var(--success-text); }
+
+/* money card */
+.dwdc.dd .dd-stats b { font-family: var(--font-head); font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+.dwdc.dd .dd-stats > a.dd-bank > b { font-size: 30px; color: var(--success-text); }
+.dwdc.dd .dd-stats > a.dd-made.dd-half > b { font-size: 20px; }
+.dwdc.dd .dd-stats > a.dd-half { padding: 16px 22px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; }
+.dwdc.dd .dd-stats > a.dd-half > span { font-size: 13px; color: var(--text-3); }
+.dwdc.dd .dd-home-l > .dd-wait { max-height: 380px; }
+.dwdc.dd .dd-wa .dd-btn.ghost { border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text) !important; }
+.dwdc.dd .dd-wa { display: flex; gap: 8px; align-items: center; }
+
+/* ---------- "Meeting today" banner ---------- */
+.dwdc.dd .dd-mtgs { display: flex; flex-direction: column; gap: 12px; margin: 0 0 20px; }
+.dwdc.dd .dd-mtg { display: flex; align-items: center; gap: 28px; padding: 22px 28px; border-radius: 24px; background: var(--accent); color: #fff; box-shadow: var(--shadow-card); }
+.dwdc.dd .dd-mtg-tm { font-family: var(--font-head); font-size: 40px; font-weight: 700; letter-spacing: -.02em; line-height: 1; white-space: nowrap; }
+.dwdc.dd .dd-mtg-b { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.dwdc.dd .dd-mtg-b small { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .9; }
+.dwdc.dd .dd-mtg-b b { font-family: var(--font-head); font-size: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dwdc.dd .dd-mtg-b span { font-size: 13px; opacity: .9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dwdc.dd .dd-mtg-cal { color: #fff !important; font-weight: 600; text-decoration: underline !important; text-underline-offset: 3px; white-space: nowrap; }
+.dwdc.dd .dd-mtg-join { display: inline-flex; align-items: center; height: 44px; padding: 0 26px; border-radius: 999px; background: #fff; color: #2A3FB8 !important; font-weight: 600; white-space: nowrap; text-decoration: none !important; }
+.dwdc.dd .dd-mtg-join:hover { opacity: .92; }
+.dwdc.dd .dd-mtg-js { display: none; }
+
+/* other pages: toasts, modals and tables pick up the rounder shapes */
+.dwdc.dd .dd-table { border-radius: 24px; }
+.dwdc.dd .dd-chip { border-radius: 999px; }
+.dwdc.dd .dd-pill { border-radius: 999px; }
+
+/* ================= phone ================= */
+@media (max-width: 767px) {
+	/* top bar: menu · favicon + name · search · theme · New */
+	.dwdc.dd .dd-top { height: 64px; padding: 10px 16px 0; gap: 8px; background: var(--bg); }
+	.dwdc.dd .dd-burger, .dwdc.dd .dd-top > .dd-ibtn, .dwdc.dd .dd-search { width: 44px !important; height: 44px !important; border-radius: 50% !important; border: 1px solid var(--border-strong) !important; background: var(--surface) !important; color: var(--text) !important; flex: none; }
+	.dwdc.dd .dd-search { justify-content: center; padding: 0; }
+	.dwdc.dd .dd-search:focus-within { border-radius: 0 !important; width: auto !important; height: 56px !important; border-width: 0 0 1px !important; }
+	.dwdc.dd .dd-tbrand { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; color: var(--text) !important; text-decoration: none !important; }
+	.dwdc.dd .dd-tbrand b { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+	.dwdc.dd .dd-tbrand .dd-fav { width: 32px; height: 32px; }
+	.dwdc.dd .dd-crumbs, .dwdc.dd .dd-refresh, .dwdc.dd .dd-me, .dwdc.dd .dd-logpay, .dwdc.dd .dd-div { display: none !important; }
+	.dwdc.dd .dd-top > .dd-new { flex: none; width: 44px; }
+	.dwdc.dd .dd-new .dd-btn { width: 44px; height: 44px; padding: 0; border-radius: 50%; }
+	.dwdc.dd .dd-new .dd-btn > span { display: none !important; }
+	.dwdc.dd .dd-new .dd-btn > .lu:last-child { display: none; }
+	.dwdc.dd .dd-new .dd-menu { border-radius: 22px; }
+	.dwdc.dd .dd-main { padding: 14px 16px 96px !important; }
+	.dwdc.dd .dd-top > .dd-burger { order: 0; } .dwdc.dd .dd-top > .dd-tbrand { order: 1; } .dwdc.dd .dd-top > .dd-search { order: 2; } .dwdc.dd .dd-top > .dd-themebtn { order: 3; } .dwdc.dd .dd-top > .dd-new { order: 4; }
+
+	/* heading */
+	.dwdc.dd .dd-ph.home h1 { font-size: 26px; }
+	.dwdc.dd .dd-ph.home p { font-size: 14px; margin-top: 2px; }
+	.dwdc.dd .dd-ph.home .dd-quote, .dwdc.dd .dd-ph.home .dd-health { display: none !important; }
+	.dwdc.dd[data-view="home"] .dd-main > .dwdc-screen > * + * { margin-top: 10px; }
+
+	/* banner, compact */
+	.dwdc.dd .dd-mtgs { gap: 10px; margin: 0 0 10px; }
+	.dwdc.dd .dd-mtg { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 16px 18px; border-radius: 22px; }
+	.dwdc.dd .dd-mtg-tm { grid-column: 1; grid-row: 2; font-size: 24px; }
+	.dwdc.dd .dd-mtg-b { display: contents; }
+	.dwdc.dd .dd-mtg-b small { grid-column: 1; grid-row: 1; font-size: 11px; }
+	.dwdc.dd .dd-mtg-b b { grid-column: 1; grid-row: 3; font-size: 14px; }
+	.dwdc.dd .dd-mtg-b span, .dwdc.dd .dd-mtg-cal, .dwdc.dd .dd-mtg-jl { display: none; }
+	.dwdc.dd .dd-mtg-js { display: inline; }
+	.dwdc.dd .dd-mtg-join { grid-column: 2; grid-row: 1 / span 3; align-self: center; height: 44px; padding: 0 20px; }
+
+	/* personal: one card, three single-line rows */
+	.dwdc.dd .dd-well, .dwdc.dd .dd-well.n3 { display: flex; flex-direction: column; gap: 0 !important; margin: 0 0 10px; border: 1px solid var(--border); border-radius: 22px; background: var(--surface); box-shadow: var(--shadow-card); overflow: hidden; }
+	.dwdc.dd .dd-well-t, .dwdc.dd .dd-well.n3 .dd-well-t { display: flex; flex-direction: row; align-items: center; gap: 12px !important; min-height: 48px; height: auto; padding: 8px 18px !important; border: 0; border-radius: 0; box-shadow: none; background: none; width: 100%; text-align: left; font: inherit; color: var(--text); }
+	.dwdc.dd .dd-well-t + .dd-well-t { border-top: 1px solid var(--border); }
+	.dwdc.dd .dd-well-i, .dwdc.dd .dd-well.n3 .dd-well-i { width: 32px !important; height: 32px !important; }
+	.dwdc.dd .dd-well-i .lu, .dwdc.dd .dd-well.n3 .dd-well-i .lu { width: 16px !important; height: 16px !important; }
+	.dwdc.dd .dd-well-b { flex: 1; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
+	.dwdc.dd .dd-well-b small, .dwdc.dd .dd-well.n3 .dd-well-b small { flex: none; font-size: 15px !important; font-weight: 500; letter-spacing: 0 !important; text-transform: none; color: var(--text-2); }
+	.dwdc.dd .dd-well-b b, .dwdc.dd .dd-well.n3 .dd-well-b b { min-width: 0; font-size: 15px !important; font-weight: 600; text-align: right; white-space: nowrap; display: block; overflow: hidden; text-overflow: ellipsis; }
+	.dwdc.dd .dd-well-b em, .dwdc.dd .dd-well.n3 .dd-well-b em { display: none !important; }
+
+	/* Home order: money, needs attention, today, money this month; the rest stays on its own pages */
+	.dwdc.dd .dd-home { gap: 10px; }
+	.dwdc.dd .dd-home .dd-stats { order: 1 !important; } .dwdc.dd .dd-home .dd-wait { order: 2 !important; max-height: none !important; overflow: hidden !important; } .dwdc.dd .dd-home .dd-sched { order: 3 !important; } .dwdc.dd .dd-home .dd-mmoney { order: 4 !important; }
+	.dwdc.dd .dd-home .dd-ap, .dwdc.dd .dd-home .dd-hinc, .dwdc.dd .dd-home .dd-hm, .dwdc.dd .dd-home section.dd-health { display: none !important; }
+	.dwdc.dd .dd-card { border-radius: 22px; }
+
+	/* money: bank balance, then Owed and Upwork pending side by side */
+	.dwdc.dd .dd-home .dd-stats { flex-direction: row; flex-wrap: wrap; }
+	.dwdc.dd .dd-home .dd-stats > a.more, .dwdc.dd .dd-home .dd-stats .dd-statsmore { display: none !important; }
+	.dwdc.dd .dd-home .dd-stats > a.dd-bank { flex: 0 0 100%; flex-direction: column; align-items: flex-start; gap: 2px; padding: 16px 18px 14px; }
+	.dwdc.dd .dd-home .dd-stats > a.dd-bank > span { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); }
+	.dwdc.dd .dd-home .dd-stats > a.dd-bank > span small { display: none; }
+	.dwdc.dd .dd-home .dd-stats > a.dd-bank > b { font-size: 32px; line-height: 1.15; }
+	.dwdc.dd .dd-home .dd-stats > a[data-owed], .dwdc.dd .dd-home .dd-stats > a[data-upmoney] { flex: 0 0 50%; max-width: 50%; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 18px 14px; border-top: 1px solid var(--border); }
+	.dwdc.dd .dd-home .dd-stats > a[data-upmoney] { border-left: 1px solid var(--border); }
+	.dwdc.dd .dd-home .dd-stats > a[data-owed] span, .dwdc.dd .dd-home .dd-stats > a[data-upmoney] span { font-size: 13px; }
+	.dwdc.dd .dd-home .dd-stats > a[data-owed] small, .dwdc.dd .dd-home .dd-stats > a[data-upmoney] small { display: none; }
+	.dwdc.dd .dd-home .dd-stats > a[data-owed] b, .dwdc.dd .dd-home .dd-stats > a[data-upmoney] b { font-size: 17px; }
+	.dwdc.dd .dd-home .dd-stats > a[data-upmoney] > span { font-size: 0; }
+	.dwdc.dd .dd-home .dd-stats > a[data-upmoney] > span::before { content: "Upwork pending"; font-size: 13px; }
+
+	/* closed boxes: a 52px header with a chevron */
+	.dwdc.dd .dd-mbh { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 0 18px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+	.dwdc.dd .dd-mbh > b { flex: 1; font-family: var(--font-head); font-size: 16px; font-weight: 600; }
+	.dwdc.dd .dd-mbh > .lu { color: var(--text-3); transition: transform .15s ease; }
+	.dwdc.dd .dd-mb.mopen > .dd-mbh > .lu { transform: rotate(180deg); }
+	.dwdc.dd .dd-mbh .dd-npill { height: 24px; min-width: 24px; justify-content: center; padding: 0 8px; }
+	.dwdc.dd .dd-mbs { font-size: 13px; color: var(--text-3); white-space: nowrap; }
+	.dwdc.dd .dd-mbs em.late { font-style: normal; font-weight: 600; color: var(--danger-text); }
+	.dwdc.dd .dd-mbs.ok { font-weight: 600; color: var(--success-text); }
+	.dwdc.dd .dd-mb:not(.mopen) > :not(.dd-mbh), .dwdc.dd .dd-mb > .dd-ch, .dwdc.dd .dd-mb .dd-wsub { display: none !important; }
+	.dwdc.dd .dd-wait.empty { display: block; }
+	/* needs attention, open: one Dismiss per notice */
+	.dwdc.dd .dd-wait .dd-wrow { display: flex !important; flex-direction: row; align-items: center; gap: 12px; padding: 12px 18px; }
+	.dwdc.dd .dd-wait .dd-wrow .dd-wn { flex: 1; min-width: 0; }
+	.dwdc.dd .dd-wait .dd-wrow { flex-wrap: nowrap !important; }
+	.dwdc.dd .dd-wait .dd-wa { flex: none; width: auto !important; margin: 0; }
+	.dwdc.dd .dd-wait .dd-wa [data-attign]:not([data-forever]) { display: none; }
+	/* today, open: 22px checkboxes, first five rows, then Show more */
+	.dwdc.dd .dd-sched .dd-tl-r { padding: 12px 18px; }
+	.dwdc.dd .dd-sched .dd-tl-chk { width: 22px; height: 22px; }
+	.dwdc.dd .dd-sched.mopen .dd-tl { display: flex !important; flex-direction: column; }
+	.dwdc.dd .dd-sched .dd-tl > .dd-tl-r.ev { order: -1; }
+	.dwdc.dd .dd-sched .dd-tl > .dd-tl-add, .dwdc.dd .dd-sched .dd-tl > .dd-ghostadd { order: 50; }
+	.dwdc.dd .dd-sched:not(.mall) .dd-tl > .dd-tl-r:not(.ev):nth-of-type(n+6), .dwdc.dd .dd-sched:not(.mall) .dd-tl > .dd-tl-kids, .dwdc.dd .dd-sched:not(.mall) .dd-tl > .dd-tl-tm { display: none !important; }
+	.dwdc.dd .dd-sched.mopen > .dd-mbmore { display: flex !important; align-items: center; justify-content: center; width: 100%; height: 48px; border: 0; border-top: 1px solid var(--border); background: none; color: var(--accent-text); font: 600 14px var(--font); cursor: pointer; }
+	/* money this month, open: one line each */
+	.dwdc.dd .dd-mmoney { display: block; }
+	.dwdc.dd .dd-mmoney-b > a { display: flex !important; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; border-top: 1px solid var(--border); color: var(--text) !important; text-decoration: none !important; }
+	.dwdc.dd .dd-mmoney-b > a > span { display: flex; flex-direction: column; font-size: 14px; color: var(--text-2); min-width: 0; }
+	.dwdc.dd .dd-mmoney-b > a > span small { display: none; }
+	.dwdc.dd .dd-mmoney-b > a > b { font-family: var(--font-head); font-size: 16px; font-weight: 700; white-space: nowrap; color: var(--text); }
+	.dwdc.dd .dd-mmoney-b > a.dd-made > b { color: var(--success-text); }
+
+	/* Ask: a 52px pill that clears the last box */
+	.dwdc-askfab { height: 52px; border-radius: 999px; }
+	.dwdc.dd[data-view="home"] .dd-main { padding-bottom: 84px !important; }
+	/* every tap target at least 44px */
+	.dwdc.dd .dd-btn.sm { height: 36px; }
+}
+
+/* the search hint uses the theme text colour (it was white-on-white in light) */
+.dwdc.dd .dd-search input::placeholder { color: var(--text-3) !important; }

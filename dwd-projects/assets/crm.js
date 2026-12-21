@@ -922,7 +922,7 @@
 		var item = function (h, icon, label, count) { var on = cur === h; return '<a class="dd-nav' + (on ? ' on' : '') + '" href="#' + h + '" data-tip="' + esc(label) + (count ? ' · ' + count : '') + '">' + lu(icon) + '<span class="dd-nav-l">' + label + '</span>' + (count ? '<em>' + count + '</em>' : '') + '</a>'; };
 		var group = function (id, label, items) { var closed = shut.indexOf(id) > -1; return '<div class="dd-grp' + (closed ? ' closed' : '') + '"><button type="button" class="dd-grp-h" data-ddgrp="' + id + '"><span>' + label + '</span>' + lu('chevron-down', 12) + '</button><div class="dd-grp-b">' + items + '</div></div>'; };
 		return '<aside class="dd-side">'
-			+ '<div class="dd-brand"><a href="#home" class="dd-brand-a"><img class="dd-mk-l" src="' + esc(DWDC.mark) + '" alt=""><img class="dd-mk-d" src="' + esc(String(DWDC.mark).replace('db-mark.png', 'db-mark-dark.png')) + '" alt=""><b>Dream Desk</b></a><button type="button" class="dd-ibtn dd-collapse" data-ddcollapse aria-label="Collapse sidebar">' + lu('panel-left') + '</button><button type="button" class="dd-ibtn dd-mclose" data-ddmenu aria-label="Close menu">' + lu('x', 18) + '</button></div>'
+			+ '<div class="dd-brand"><a href="#home" class="dd-brand-a"><img class="dd-fav" src="' + esc((DWDC.fav || String(DWDC.mark))) + '" alt="" width="32" height="32"><b>Dream Desk</b></a><button type="button" class="dd-ibtn dd-collapse" data-ddcollapse aria-label="Collapse sidebar">' + lu('panel-left') + '</button><button type="button" class="dd-ibtn dd-mclose" data-ddmenu aria-label="Close menu">' + lu('x', 18) + '</button></div>'
 			+ '<nav class="dd-navs">' + item('home', 'home', 'Home')
 			+ group('plan', 'Plan', item('personal/calendar', 'calendar', 'Calendar & to-dos', openTasks().length + pOpen) + item('mindfulness', 'leaf', 'Mindfulness') + item('fitness', 'dumbbell', 'Fitness') + item('goals', 'target', 'Goals'))
 			+ group('projects', 'Projects', item('projects/active', 'play', 'Active', by('active').length) + item('leads', 'user-plus', 'Leads', leadList().length) + item('onboarding', 'clipboard-list', 'Onboarding', onboardList().length) + item('projects/paused', 'pause', 'Paused', by('hold').length + by('limbo').length) + item('projects/complete', 'check', 'Completed', by('complete').length))
@@ -937,7 +937,7 @@
 	function ddTop(r, t) {
 		var crumbs = r.view === 'home' ? '<b>Home</b>' : (t[0] ? '<span>' + esc(t[0]) + '</span>' + lu('chevron-right', 14) : '') + '<b>' + esc(ddTitle(r, t)) + '</b>';
 		var open = !!S.newOpen, dark = ddTheme() === 'dark';
-		return '<header class="dd-top"><button type="button" class="dd-ibtn dd-burger" data-ddmenu aria-label="Menu">' + lu('menu', 18) + '</button><div class="dd-crumbs">' + crumbs + '</div>'
+		return '<header class="dd-top"><button type="button" class="dd-ibtn dd-burger" data-ddmenu aria-label="Menu">' + lu('menu', 18) + '</button><a href="#home" class="dd-tbrand"><img class="dd-fav" src="' + esc((DWDC.fav || String(DWDC.mark))) + '" alt="" width="32" height="32"><b>Dream Desk</b></a><div class="dd-crumbs">' + crumbs + '</div>'
 			+ '<label class="dd-search dwdc-ssearch">' + lu('search') + '<input type="search" name="dwdc-find" placeholder="Search" aria-label="Search" value="" autocomplete="off" readonly data-lpignore="true" data-1p-ignore data-form-type="other"><kbd>⌘K</kbd></label>'
 			+ '<div class="dd-new dwdc-ph-menu' + (open ? ' open' : '') + '"><button type="button" class="dd-btn primary" data-newmenu aria-haspopup="menu" aria-expanded="' + open + '">' + lu('plus') + '<span>New</span>' + lu('chevron-down', 14) + '</button>'
 			+ '<ul role="menu" class="dd-menu"><li class="dd-menu-top"><b>Add new</b><button type="button" class="dd-ibtn" data-newmenu aria-label="Close">' + lu('x', 20) + '</button></li>'
@@ -946,7 +946,7 @@
 			+ '<button type="button" class="dd-btn secondary dd-logpay" data-act="pay">' + lu('credit-card') + 'Log payment</button>'
 			+ '<span class="dd-div"></span>'
 			+ '<button type="button" class="dd-ibtn dd-refresh" data-ddrefresh aria-label="Refresh" title="Refresh">' + lu('refresh-cw', 18) + '</button>'
-			+ '<button type="button" class="dd-ibtn" data-ddtheme aria-label="' + (dark ? 'Light theme' : 'Dark theme') + '">' + lu(dark ? 'sun' : 'moon', 18) + '</button>'
+			+ '<button type="button" class="dd-ibtn dd-themebtn" data-ddtheme aria-label="' + (dark ? 'Light theme' : 'Dark theme') + '">' + lu(dark ? 'sun' : 'moon', 18) + '</button>'
 			+ '<div class="dd-me"><button type="button" class="dd-avatar" data-ddme aria-label="Profile">' + esc(ddInitials(DWDC.user || 'M')[0]) + '</button>'
 			+ '<ul class="dd-menu' + (S.meOpen ? ' open' : '') + '"><li class="dd-menu-h">' + esc(DWDC.user || 'Michael Tarr') + '</li><li><a href="' + esc(DWDC.logout) + '">' + lu('log-out') + 'Sign out</a></li></ul></div></header>';
 	}
@@ -1382,7 +1382,8 @@
 		if (owedDone.length > 4) { note('owedmore', '#projects/complete', (owedDone.length - 4) + ' more finished projects still owe money', 'Open Completed to see them'); }
 		C.filter(function (c) { if (!(num(c.hosting) > 0) || !c.renewal || c.list === 'archive') { return false; } var d = daysTo(String(c.renewal).slice(0, 10)); return !isNaN(d) && d <= 30 && d >= -30; }).forEach(function (c) { var d = daysTo(String(c.renewal).slice(0, 10)); note('host:' + c.id + ':' + c.renewal, '#client/' + c.id, c.name, 'Hosting ' + (d < 0 ? 'renewal was due ' + fmt(String(c.renewal).slice(0, 10)) : 'renews ' + fmt(String(c.renewal).slice(0, 10)) + (d === 0 ? ' (today)' : ' (in ' + d + ' day' + (d === 1 ? '' : 's') + ')'))); });
 		var headBits = [you.length ? you.length + ' waiting on your reply' : '', quiet.length ? quiet.length + ' quiet 7+ days' : '', att.length ? att.length + ' notice' + (att.length === 1 ? '' : 's') : ''].filter(Boolean).join(' · ');
-		return '<section class="dd-card dd-wait' + (!you.length && !quiet.length && !att.length ? ' empty' : '') + '"><header class="dd-ch"><div class="dd-ch-t"><h2>Needs your attention</h2><span>' + (headBits || 'You’re all caught up') + '</span></div></header>'
+		var nAll = you.length + quiet.length + att.length;
+		return '<section class="dd-card dd-wait dd-mb' + (mbOpen('att') ? ' mopen' : '') + (!nAll ? ' empty' : '') + '">' + mbHead('att', 'Needs attention', nAll ? '<span class="dd-npill">' + nAll + '</span>' : '<span class="dd-mbs">All caught up</span>') + '<header class="dd-ch"><div class="dd-ch-t"><h2>Needs your attention</h2>' + (headBits ? '' : '<span>You’re all caught up</span>') + '</div>' + (headBits ? '<span class="dd-npill">' + esc(headBits) + '</span>' : '') + '</header>'
 			+ (you.length ? '<p class="dd-wsub">Waiting on your reply</p>' : '') + you.map(function (c) { return row(c, false); }).join('')
 			+ (quiet.length ? '<p class="dd-wsub">Client quiet 7+ days</p>' + quiet.map(function (c) { return row(c, true); }).join('') : '')
 			+ (att.length ? '<p class="dd-wsub">Notices</p>' + att.join('') : '')
@@ -1513,6 +1514,9 @@
 			+ '<div class="dd-stm-b">' + (!t.done && t.due && t.due < DWDC.today ? resetBtn(m.key) : '') + '<button type="button" class="dd-btn primary" data-stdone="' + esc(m.key) + '">' + lu('check', 14) + (t.done ? 'Mark not done' : 'Complete') + '</button><button type="button" class="dd-btn secondary" data-sthide="' + esc(m.key) + '">Remove from today’s schedule</button><button type="button" class="dd-btn ghost" data-stedit="' + esc(m.key) + '">Open / edit</button></div>'
 			+ '<p class="dd-stm-n">Removing only hides it from Today’s schedule. It stays on your to-do list with the same date.</p></div>';
 	}
+	// Phone Home boxes: closed on every load, each opens and closes on its own (dd-h.css shows them under 768px only).
+	function mbOpen(k) { return !!(S.mbox && S.mbox[k]); }
+	function mbHead(k, label, right) { return '<button type="button" class="dd-mbh" data-mbox="' + k + '" aria-expanded="' + mbOpen(k) + '"><b>' + label + '</b>' + right + lu('chevron-down', 18) + '</button>'; }
 	function ddHome() {
 		var P = pData(), T = DWDC.today, dObj = new Date(T + 'T12:00:00');
 		var meet = (S.meet && S.meet.list) || [];
@@ -1553,7 +1557,8 @@
 		items.sort(function (x, y) { return (x.sec - y.sec) || (x.min - y.min); });
 		var TM = calAdd(T, 1), tmr = meet.filter(function (m) { return m.ts && nyD(m.ts) === TM; }).sort(function (x, y) { return x.ts - y.ts; });
 		var tmrHtml = tmr.length ? '<div class="dd-tl-tm"><h3>Tomorrow</h3>' + tmr.map(function (m) { var tm = lcT(m.ts); return '<div class="dd-tl-r"><span class="dd-tl-t">' + esc(tm) + '</span><span class="dd-tl-dot biz"></span><div class="dd-tl-c">' + (m.link ? '<a href="' + esc(m.link) + '" target="_blank" rel="noopener">' + esc(m.title || m.who) + '</a>' : '<b>' + esc(m.title || m.who) + '</b>') + '<small>Business' + (m.kind ? ' · ' + esc(m.kind) : '') + (away(m.ts) ? ' · ' + esc(nyT(m.ts)) + ' ET' : '') + '</small></div>' + (m.link ? '<a class="dd-btn secondary sm dd-join" href="' + esc(m.link) + '" target="_blank" rel="noopener">Join</a>' : '') + '</div>'; }).join('') + '</div>' : '';
-		var sched = '<section class="dd-card dd-sched"><header class="dd-ch"><div class="dd-dtile"><small>' + dObj.toLocaleDateString('en-US', { month: 'short' }).toUpperCase() + '</small><b>' + dObj.getDate() + '</b></div><div class="dd-ch-t"><h2>Today’s schedule</h2><span>' + items.filter(function (x) { return !x.todo && !x.group; }).length + ' event' + (items.filter(function (x) { return !x.todo && !x.group; }).length === 1 ? '' : 's') + ' · ' + dueToday + ' to-do' + (dueToday === 1 ? '' : 's') + ' due' + (nLate ? ' · <em class="late">' + nLate + ' overdue</em>' : '') + '</span></div><div class="dd-ch-a dd-sched-links"><a href="#todos">View to-dos</a><a href="#personal/calendar">Open calendar</a></div></header>'
+		var nEv = items.filter(function (x) { return !x.todo && !x.group; }).length;
+		var sched = '<section class="dd-card dd-sched dd-mb' + (mbOpen('today') ? ' mopen' : '') + (S.mbAll ? ' mall' : '') + '">' + mbHead('today', 'Today', '<span class="dd-mbs">' + nEv + ' event' + (nEv === 1 ? '' : 's') + (nLate ? ' · <em class="late">' + nLate + ' overdue</em>' : '') + '</span>') + '<header class="dd-ch"><div class="dd-dtile"><small>' + dObj.toLocaleDateString('en-US', { month: 'short' }).toUpperCase() + '</small><b>' + dObj.getDate() + '</b></div><div class="dd-ch-t"><h2>Today’s schedule</h2><span>' + items.filter(function (x) { return !x.todo && !x.group; }).length + ' event' + (items.filter(function (x) { return !x.todo && !x.group; }).length === 1 ? '' : 's') + ' · ' + dueToday + ' to-do' + (dueToday === 1 ? '' : 's') + ' due' + (nLate ? ' · <em class="late">' + nLate + ' overdue</em>' : '') + '</span></div><div class="dd-ch-a dd-sched-links"><a href="#todos">View to-dos</a><a href="#personal/calendar">Open calendar</a></div></header>'
 			+ '<div class="dd-tl">' + (items.length ? items.map(function (it) {
 				if (it.group) {
 					var gk = it.gkey, gw = gk === 'w', gOpen = (S.schedOpen || {})[gk] === undefined ? true : !!(S.schedOpen || {})[gk], gl = it.group.filter(function (t) { return t.due && t.due < T; }).length;
@@ -1574,7 +1579,13 @@
 			+ (S.schedAdd ? '<form class="dd-tl-add" data-pform="pdayadd"><input type="hidden" name="due" value="' + T + '"><input name="text" placeholder="Add a to-do for ' + dObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + '…" autocomplete="off" required>'
 				+ '<select name="lane" class="dd-tl-lane" aria-label="Work or personal">' + ['work', 'personal'].map(function (l) { return '<option value="' + l + '"' + (ddGet('dreamdesk-add-lane', 'work') === l ? ' selected' : '') + '>' + (l === 'work' ? 'Work' : 'Personal') + '</option>'; }).join('') + '</select>'
 				+ '<button class="dd-btn primary sm">Add</button></form>'
-				: '<button type="button" class="dd-ghostadd" data-schedadd>' + lu('plus') + 'Add a to-do for ' + dObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + '</button>') + '</div></section>';
+				: '<button type="button" class="dd-ghostadd" data-schedadd>' + lu('plus') + 'Add a to-do for ' + dObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + '</button>') + '</div>'
+			+ (items.length > 5 ? '<button type="button" class="dd-mbmore" data-mball>' + (S.mbAll ? 'Show less' : 'Show more') + '</button>' : '') + '</section>';
+		// "Meeting today" banner: one per meeting with a Join link, in start-time order, gone once it has ended.
+		var banners = items.filter(function (it) { return it.link && !it.todo && !it.ended; }).map(function (it) {
+			return '<div class="dd-mtg"><div class="dd-mtg-tm">' + esc(it.time) + '</div><div class="dd-mtg-b"><small>Meeting today</small><b>' + esc(it.title) + '</b><span>' + esc(it.sub) + '</span></div>'
+				+ '<a class="dd-mtg-cal" href="#personal/calendar">Open calendar</a><a class="dd-mtg-join" href="' + esc(it.link) + '" target="_blank" rel="noopener"><span class="dd-mtg-jl">Join meeting</span><span class="dd-mtg-js">Join</span></a></div>';
+		}).join('');
 		// Active projects: every active project, in your order (drag to arrange) or a chosen sort.
 		var apG = sortMine('active') ? actSegs() : null;
 		var ap = apG ? apG.now.concat([{ div: true, id: DIVID }], apG.wait) : lsorted('active', by('active'));
@@ -1588,6 +1599,7 @@
 					+ '<span class="dd-ap-m"><b class="' + (ow ? 'owe' : '') + '">' + (ow ? money(ow) : paidWord(c)) + '</b><small class="' + (late ? 'late' : '') + '">' + (c.deadline ? 'Due ' + fmt(c.deadline) : 'No due date') + '</small></span></a>';
 			}).join('') : '<p class="dd-empty-l">No active projects right now.</p>') + '</div></section>';
 		var statsOpen = ddGet('dreamdesk-stats-open', '') === '1';
+		var moreRows = '';
 		var stats = '<section class="dd-card dd-stats' + (statsOpen ? ' open' : '') + '">'
 			+ (function () {
 				// Cash only: checking + savings (credit cards and loans are left out). Available balance, as Plaid last reported it.
@@ -1612,14 +1624,18 @@
 				var MM = S.madeM || { total: 0 }, mmParts = ['Upwork', 'PayPal', 'Stripe', 'Other'].filter(function (k) { return num(MM[k]); }).map(function (k) { return k + ' ' + money(MM[k]); }).join(' · ');
 				// Left: this month (opens the line items). Right: this year so far, same rules (Money page totals).
 				var yr = DWDC.today.slice(0, 4), YO = (S.money || {})[yr] || {}, ytot = ['Stripe', 'PayPal', 'Upwork', 'Other'].reduce(function (a, k) { return a + (+YO[k] || 0); }, 0);
-				return '<a class="more dd-made dd-half" href="#money" data-mademodal title="' + esc(mmParts) + '"><span>Made in ' + mn.slice(0, 3) + '</span><b>' + money(MM.total || 0) + '</b></a>'
+				moreRows = '<a class="more dd-made dd-half" href="#money" data-mademodal title="' + esc(mmParts) + '"><span>Made in ' + mn.slice(0, 3) + '</span><b>' + money(MM.total || 0) + '</b></a>'
 					+ '<a class="more dd-made dd-half" href="#money"><span>Made in ' + yr + '</span><b>' + money(ytot) + '</b></a>'
 					+ '<a class="more dd-half dd-half2" href="#projects/active"><span>Active projects</span><b>' + by('active').length + '</b></a>'
 					+ '<a class="more dd-half dd-half2" href="#hosting"><span>Hosting clients</span><b>' + hosting().length + '</b></a>'
 					+ '<a class="more" href="#money" data-connmodal><span>Connects spent<small>' + mn + ' · last month ' + money(K.lastmonth || 0) + '</small></span><b>' + money(K.month || 0) + '</b></a>'
 					+ '<a class="more" href="#money" data-adsmodal><span>Google Ads spent<small>' + (G ? mn + ' · ' + (adsReturn().wonVal ? 'won ' + money(adsReturn().wonVal) + ' from ads' : money(G.week.cost) + ' this week') : 'Not connected') + '</small></span><b>' + (G ? money(G.month.cost) : '—') + '</b></a>'
 					+ (S.tax ? '<a class="more" href="#money"><span>Tax set-aside<small>' + (S.tax.held == null ? S.tax.pct + '% of Q' + S.tax.quarter + ' income' + (S.tax.next ? ' · due ' + fmt(S.tax.next.date) : '') : S.tax.held >= S.tax.need ? 'Covered · ' + money(S.tax.held) + ' set aside' : 'Short ' + money(S.tax.need - S.tax.held)) + '</small></span><b>' + money(S.tax.need) + '</b></a>' : '');
+				return moreRows;
 			})() + '</section>';
+		// Phone only: the same month figures in a box that starts closed.
+		var mmTot = (S.madeM || {}).total || 0;
+		var mbMoney = '<section class="dd-card dd-mb dd-mmoney' + (mbOpen('money') ? ' mopen' : '') + '">' + mbHead('money', 'Money this month', '<span class="dd-mbs ok">' + money(mmTot) + '</span>') + '<div class="dd-mmoney-b">' + moreRows + '</div></section>';
 		var rows = overdue.sort(function (a, b) { return a.t.due < b.t.due ? -1 : 1; }).concat(today), seenP = {};
 		rows = rows.filter(function (x) { if (!x.w || !x.t.contact) { return true; } if (seenP[x.t.contact]) { seenP[x.t.contact].n++; return false; } seenP[x.t.contact] = x; x.n = 1; return true; }).slice(0, 8);
 		var trow = function (x) {
@@ -1629,7 +1645,7 @@
 		};
 		var todos = '<section class="dd-card"><header class="dd-ch"><div class="dd-ch-t"><h2>To-dos</h2></div><div class="dd-ch-a"><button type="button" class="dd-hadd-btn" data-haddtog>' + lu('plus', 14) + 'Add</button><a href="#todos">All ' + all.length + '</a></div></header>'
 			+ (S.homeAdd ? '<form class="dd-hadd"><input name="text" placeholder="New to-do… e.g. Call Shane next Thursday at 4" autocomplete="off" required data-lpignore="true" data-1p-ignore><button class="dd-btn primary">Add</button></form>' : '') + (rows.length ? rows.map(trow).join('') : '<p class="dd-empty-l">Nothing overdue or due today.</p>') + '</section>';
-		return wellStrip() + '<div class="dd-home"><div class="dd-home-l">' + waitBox() + sched + act + homeIncomeBox() + '</div><div class="dd-home-r">' + (S.health && S.health.ok && !S.health.setup ? '' : healthStrip()) + stats + homeMailBox() + '</div></div>';
+		return (banners ? '<div class="dd-mtgs">' + banners + '</div>' : '') + wellStrip() + '<div class="dd-home"><div class="dd-home-l">' + waitBox() + sched + act + homeIncomeBox() + '</div><div class="dd-home-r">' + (S.health && S.health.ok && !S.health.setup ? '' : healthStrip()) + stats + mbMoney + homeMailBox() + '</div></div>';
 	}
 	// All clients (design 4.2): toolbar, chips, grouped table; rows stack on phones.
 	var DD_TONE = { Project: 'info', Hosting: 'success', Lead: 'warning', 'Past client': 'neutral' };
@@ -6414,6 +6430,8 @@
 		if (t.closest('[data-openconn]')) { e.preventDefault(); S.pConnOpen = true; if (location.hash !== '#personal') { location.hash = 'personal'; } else { render(); } setTimeout(function () { var c = document.querySelector('.dwdc-pconn'); if (c) { c.scrollIntoView({ behavior: 'smooth' }); } }, 300); return; }
 		if ((el = t.closest('[data-bmonth]'))) { if (el.getAttribute('data-bmonth')) { S.bMonth = el.getAttribute('data-bmonth'); S.bCat = ''; render(); } return; }
 		if ((el = t.closest('[data-bcat]'))) { var bc = el.getAttribute('data-bcat'); S.bCat = S.bCat === bc ? '' : bc; render(); return; }
+		if ((el = t.closest('[data-mbox]'))) { var mk = el.getAttribute('data-mbox'), mc = el.closest('.dd-mb'); S.mbox = S.mbox || {}; S.mbox[mk] = !S.mbox[mk]; if (mc) { mc.classList.toggle('mopen', S.mbox[mk]); } el.setAttribute('aria-expanded', S.mbox[mk]); return; }
+		if ((el = t.closest('[data-mball]'))) { S.mbAll = !S.mbAll; var ms = el.closest('.dd-sched'); if (ms) { ms.classList.toggle('mall', S.mbAll); } el.textContent = S.mbAll ? 'Show less' : 'Show more'; return; }
 		if ((el = t.closest('[data-statsmore]'))) { var sc2 = el.closest('.dd-stats'), so = !sc2.classList.contains('open'); sc2.classList.toggle('open', so); el.setAttribute('aria-expanded', so); el.querySelector('span').textContent = so ? 'Show less' : 'Show more'; ddSet('dreamdesk-stats-open', so ? '1' : ''); return; }
 		if ((el = t.closest('[data-sumgo]'))) { var sgo = +el.getAttribute('data-sumgo'); S.sumBusy = sgo; S.sumErr = ''; render(); api('/contact/' + sgo + '/summary', 'POST', {}).then(function (x) { if (S.full[sgo]) { S.full[sgo].ai_summary = x; } S.sumBusy = 0; render(); toast('Summary updated'); }).catch(function (er) { S.sumBusy = 0; S.sumErr = er && er.message; render(); }); return; }
 		if ((el = t.closest('[data-stgedit]'))) { S.stgEdit = +el.getAttribute('data-stgedit'); render(); var si3 = app.querySelector('.dd-stgf input'); if (si3) { si3.focus(); si3.select(); } return; }

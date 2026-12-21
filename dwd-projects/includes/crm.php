@@ -1833,6 +1833,7 @@ function dwdc_vars( $mode = 'admin' ) {
 		'pay'   => home_url( '/checkout/?dwd-order=hosting' ),
 		'markupHome' => 'https://app.markup.io/w/o7nvlGWC',
 		'mark'       => DWDP_URL . 'assets/db-mark.png',
+		'fav'        => ( wp_get_attachment_image_url( 5206, 'thumbnail' ) ?: get_site_icon_url( 100 ) ) ?: DWDP_URL . 'assets/db-mark.png', // site favicon (db-on-navy-512), shown next to "Dream Desk"
 		'logout' => html_entity_decode( wp_logout_url( admin_url( 'admin.php?page=client-desk' ) ) ),
 		'wp'     => admin_url(),
 		'wpadmin' => admin_url( 'index.php' ), // WordPress admin: the Dashboard (wpdash.php); only the bare /wp-admin/ opens Dream Desk
@@ -2014,6 +2015,7 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
 	wp_enqueue_style( 'dd-active', DWDP_URL . 'assets/dd-active.css', array( 'dd' ), DWDP_VERSION );
 	wp_enqueue_style( 'dd-project', DWDP_URL . 'assets/dd-project.css', array( 'dd' ), DWDP_VERSION );
 	wp_enqueue_style( 'dd-bills', DWDP_URL . 'assets/dd-bills.css', array( 'dd' ), DWDP_VERSION );
+	wp_enqueue_style( 'dd-h', DWDP_URL . 'assets/dd-h.css', array( 'dd', 'dd-cal', 'dd-todos', 'dd-active', 'dd-project', 'dd-bills' ), DWDP_VERSION ); // redesign H: rounder shapes
 	wp_enqueue_script( 'dwdc', DWDP_URL . 'assets/crm.js', array(), DWDP_VERSION, true );
 	wp_localize_script( 'dwdc', 'DWDC', dwdc_vars() );
 } );

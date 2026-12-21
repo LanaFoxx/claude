@@ -180,6 +180,7 @@ function dwda_app() {
 <link rel="stylesheet" href="<?php echo esc_url( DWDP_URL . 'assets/dd-active.css?ver=' . DWDP_VERSION ); ?>">
 <link rel="stylesheet" href="<?php echo esc_url( DWDP_URL . 'assets/dd-project.css?ver=' . DWDP_VERSION ); ?>">
 <link rel="stylesheet" href="<?php echo esc_url( DWDP_URL . 'assets/dd-bills.css?ver=' . DWDP_VERSION ); ?>">
+<link rel="stylesheet" href="<?php echo esc_url( DWDP_URL . 'assets/dd-h.css?ver=' . DWDP_VERSION ); ?>">
 <style>html,body{margin:0;background:var(--bg)}body{-webkit-tap-highlight-color:transparent}.dwdc{padding-top:env(safe-area-inset-top)}</style>
 </head>
 <body class="dwdc-standalone">
