@@ -3909,7 +3909,7 @@
 	function fitDay(P, d) {
 		if (d < P.start) { return { kind: 'pre' }; }
 		var wd = new Date(d + 'T12:00:00').getDay(), w = null;
-		if (d === P.start) { w = P.workouts[0]; } else if (d >= fitAdd(P.start, 3)) { P.workouts.forEach(function (x) { if (x.day === wd) { w = x; } }); }
+		if (d === P.start) { w = P.workouts[0]; } else if (d >= (P.first || fitAdd(P.start, 3))) { P.workouts.forEach(function (x) { if (x.day === wd) { w = x; } }); }
 		return w ? { kind: 'lift', w: w, intro: d <= P.intro } : { kind: 'walk' };
 	}
 	// Sets × reps target from "3×8–12 per leg": { n: 3, lo: 8, hi: 12 }.
@@ -4100,7 +4100,7 @@
 		var td = fitDay(P, T), today;
 		if (td.kind === 'pre') {
 			var left = Math.round((new Date(P.start + 'T12:00:00') - new Date(T + 'T12:00:00')) / 864e5);
-			today = '<div class="dd-fit-today"><p class="dd-fit-eb">' + lu('dumbbell', 15) + 'Starts ' + esc(dlong(P.start)) + ' · ' + left + ' day' + (left === 1 ? '' : 's') + ' to go</p><h3>First workout: ' + esc(P.workouts[0].name) + '</h3>' + exList(P.workouts[0], true) + '<a class="dwdc-btn" href="#fitness/' + P.start + '">' + lu('pencil', 16) + 'Open the Jan 1 log</a></div>';
+			today = '<div class="dd-fit-today"><p class="dd-fit-eb">' + lu('dumbbell', 15) + 'Starts ' + esc(dlong(P.start)) + ' · ' + left + ' day' + (left === 1 ? '' : 's') + ' to go</p><h3>First workout: ' + esc(P.workouts[0].name) + '</h3>' + exList(P.workouts[0], true) + '<a class="dwdc-btn" href="#fitness/' + P.start + '">' + lu('pencil', 16) + 'Open the ' + esc(new Date(P.start + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })) + ' log</a></div>';
 		} else if (td.kind === 'lift') {
 			today = '<div class="dd-fit-today"><p class="dd-fit-eb">' + lu('dumbbell', 15) + 'Today · ' + esc(td.w.name) + (td.intro ? ' · 2 sets each' : '') + (done[T] ? ' · done ✓' : '') + '</p><ol class="dd-fit-ex">' + td.w.ex.map(function (e) { var rr = td.intro ? e[1].replace(/^\d+×/, '2×') : e[1], av = fitActive(e, T, L), g = fitSuggest(av.name, fitRange(rr), L, T); return '<li><span>' + esc(av.name) + (g.w !== '' ? '<small class="sg ' + g.kind + '">' + (g.kind === 'up' ? '↑ ' : g.kind === 'down' ? '↓ ' : '') + g.w + ' lb today</small>' : '') + '</span><b>' + esc(rr) + '</b></li>'; }).join('') + '</ol>' + '<a class="dwdc-btn" href="#fitness/' + T + '">' + lu('pencil', 16) + 'Log today’s workout</a></div>';
 		} else {
