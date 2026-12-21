@@ -165,6 +165,7 @@ add_action( 'rest_api_init', function () {
 			$x['at']   = current_time( 'mysql' );
 			$R[ $wk ] = $x;
 			dwdmind_set_todo_id( 'mindrv' . str_replace( '-', '', $wk ), true );
+			dwdmind_set_todo_id( 'mwr' . gmdate( 'Ymd', strtotime( $wk . ' +6 days' ) ), true ); // the Sunday "Fill out your weekly meditation review" to-do
 		}
 		update_option( 'dwdmind_reviews', $R, false );
 		return $resp();
