@@ -80,13 +80,14 @@
 .dwdc.dd .dd-ph h1 { font-family: var(--font-head); font-weight: 700; letter-spacing: -.025em; }
 .dwdc.dd .dd-ph.home h1 { font-size: 32px; line-height: 1.2; }
 .dwdc.dd .dd-ph.home p { font-size: 15px; margin-top: 4px; }
+.dwdc.dd .dd-ph.home { margin-bottom: 28px; }
 .dwdc.dd .dd-ph.home .dd-quote { font-size: 13px; }
 
 /* ---------- cards ---------- */
 .dwdc.dd .dd-card { border-radius: 24px; box-shadow: var(--shadow-card); }
 .dwdc.dd .dd-ch { padding: 18px 22px; }
 .dwdc.dd .dd-ch h2 { font-family: var(--font-head); font-size: 17px; font-weight: 600; letter-spacing: -.005em; }
-.dwdc.dd .dd-mbh, .dwdc.dd .dd-mmoney, .dwdc.dd .dd-mbmore { display: none; }
+.dwdc.dd .dd-mbh, .dwdc.dd .dd-mbmore { display: none; }
 
 /* list rows: 14px 22px with hairlines */
 .dwdc.dd .dd-wrow { padding: 14px 22px; border-top: 1px solid var(--border); }
@@ -176,6 +177,7 @@
 
 	/* heading */
 	.dwdc.dd .dd-ph.home h1 { font-size: 26px; }
+	.dwdc.dd .dd-ph.home { margin-bottom: 18px; }
 	.dwdc.dd .dd-ph.home p { font-size: 14px; margin-top: 2px; }
 	.dwdc.dd .dd-ph.home .dd-quote, .dwdc.dd .dd-ph.home .dd-health { display: none !important; }
 	.dwdc.dd[data-view="home"] .dd-main > .dwdc-screen > * + * { margin-top: 10px; }
@@ -202,10 +204,10 @@
 	.dwdc.dd .dd-well-b b, .dwdc.dd .dd-well.n3 .dd-well-b b { min-width: 0; font-size: 15px !important; font-weight: 600; text-align: right; white-space: nowrap; display: block; overflow: hidden; text-overflow: ellipsis; }
 	.dwdc.dd .dd-well-b em, .dwdc.dd .dd-well.n3 .dd-well-b em { display: none !important; }
 
-	/* Home order: money, needs attention, today, money this month; the rest stays on its own pages */
+	/* Home order: money (month figures fold out of it), needs attention, today, active projects; the rest stays on its own pages */
 	.dwdc.dd .dd-home { gap: 10px; }
-	.dwdc.dd .dd-home .dd-stats { order: 1 !important; } .dwdc.dd .dd-home .dd-wait { order: 2 !important; max-height: none !important; overflow: hidden !important; } .dwdc.dd .dd-home .dd-sched { order: 3 !important; } .dwdc.dd .dd-home .dd-mmoney { order: 4 !important; }
-	.dwdc.dd .dd-home .dd-ap, .dwdc.dd .dd-home .dd-hinc, .dwdc.dd .dd-home .dd-hm, .dwdc.dd .dd-home section.dd-health { display: none !important; }
+	.dwdc.dd .dd-home .dd-stats { order: 1 !important; } .dwdc.dd .dd-home .dd-wait { order: 2 !important; max-height: none !important; overflow: hidden !important; } .dwdc.dd .dd-home .dd-sched { order: 3 !important; } .dwdc.dd .dd-home .dd-ap { order: 4 !important; }
+	.dwdc.dd .dd-home .dd-hinc, .dwdc.dd .dd-home .dd-hm, .dwdc.dd .dd-home section.dd-health { display: none !important; }
 	.dwdc.dd .dd-card { border-radius: 22px; }
 
 	/* money: bank balance, then Owed and Upwork pending side by side */
@@ -249,12 +251,22 @@
 	.dwdc.dd .dd-sched:not(.mall) .dd-tl > .dd-tl-r:not(.ev):nth-of-type(n+6), .dwdc.dd .dd-sched:not(.mall) .dd-tl > .dd-tl-kids, .dwdc.dd .dd-sched:not(.mall) .dd-tl > .dd-tl-tm { display: none !important; }
 	.dwdc.dd .dd-sched.mopen > .dd-mbmore { display: flex !important; align-items: center; justify-content: center; width: 100%; height: 48px; border: 0; border-top: 1px solid var(--border); background: none; color: var(--accent-text); font: 600 14px var(--font); cursor: pointer; }
 	/* money this month, open: one line each */
-	.dwdc.dd .dd-mmoney { display: block; }
-	.dwdc.dd .dd-mmoney-b > a { display: flex !important; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; border-top: 1px solid var(--border); color: var(--text) !important; text-decoration: none !important; }
-	.dwdc.dd .dd-mmoney-b > a > span { display: flex; flex-direction: column; font-size: 14px; color: var(--text-2); min-width: 0; }
-	.dwdc.dd .dd-mmoney-b > a > span small { display: none; }
-	.dwdc.dd .dd-mmoney-b > a > b { font-family: var(--font-head); font-size: 16px; font-weight: 700; white-space: nowrap; color: var(--text); }
-	.dwdc.dd .dd-mmoney-b > a.dd-made > b { color: var(--success-text); }
+	.dwdc.dd .dd-home .dd-stats > .dd-bankx { display: flex; order: 20; flex: 0 0 100%; border-top: 1px solid var(--border); }
+	.dwdc.dd .dd-home .dd-stats.mopen > .dd-bankx > .lu { transform: rotate(180deg); }
+	.dwdc.dd .dd-home .dd-stats.mopen > a.more { display: flex !important; order: 21; flex: 0 0 100%; max-width: 100%; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; border: 0; border-top: 1px solid var(--border); border-radius: 0; color: var(--text) !important; text-decoration: none !important; }
+	.dwdc.dd .dd-home .dd-stats.mopen > a.more > span { display: flex; flex-direction: column; font-size: 14px; color: var(--text-2); min-width: 0; }
+	.dwdc.dd .dd-home .dd-stats.mopen > a.more > span small { display: none; }
+	.dwdc.dd .dd-home .dd-stats.mopen > a.more > b { font-family: var(--font-head); font-size: 16px; font-weight: 700; white-space: nowrap; color: var(--text); }
+	.dwdc.dd .dd-home .dd-stats.mopen > a.more.dd-made > b { color: var(--success-text); }
+	/* Active projects on phone: compact rows, no sort menu */
+	.dwdc.dd .dd-home .dd-ap .dd-sort, .dwdc.dd .dd-home .dd-ap .dd-grip { display: none !important; }
+	.dwdc.dd .dd-home .dd-ap > .dd-ch { display: flex !important; flex-direction: row !important; align-items: center; gap: 10px; padding: 16px 18px 12px !important; }
+	.dwdc.dd .dd-home .dd-ap > .dd-ch .dd-ch-t { flex: 1; min-width: 0; }
+	.dwdc.dd .dd-home .dd-ap > .dd-ch h2 { font-size: 16px; }
+	.dwdc.dd .dd-home .dd-ap > .dd-ch > a { flex: none; font-size: 14px; }
+	.dwdc.dd .dd-home .dd-ap .dd-aplist { padding: 0 0 6px; }
+	.dwdc.dd .dd-home .dd-ap .dd-ap-r { padding: 12px 18px; border-radius: 0; gap: 12px; }
+	.dwdc.dd .dd-home .dd-ap .dd-act-n b { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.3; }
 
 	/* Ask: a 52px pill that clears the last box */
 	.dwdc-askfab { height: 52px; border-radius: 999px; }
@@ -265,3 +277,6 @@
 
 /* the search hint uses the theme text colour (it was white-on-white in light) */
 .dwdc.dd .dd-search input::placeholder { color: var(--text-3) !important; }
+/* Daily self-compassion line under the greeting */
+.dwdc.dd .dd-ph.home p.dd-selfq { margin-top: 6px; font-size: 14px; font-style: italic; color: var(--accent-text); max-width: 640px; }
+@media (max-width: 767px) { .dwdc.dd .dd-ph.home p.dd-selfq { font-size: 13px; margin-top: 4px; } }

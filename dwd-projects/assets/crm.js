@@ -951,12 +951,14 @@
 			+ '<ul class="dd-menu' + (S.meOpen ? ' open' : '') + '"><li class="dd-menu-h">' + esc(DWDC.user || 'Michael Tarr') + '</li><li><a href="' + esc(DWDC.logout) + '">' + lu('log-out') + 'Sign out</a></li></ul></div></header>';
 	}
 	function ddTitle(r, t) { if (r.view === 'client') { var pc = contact(r.id); if (pc) { return pc.name; } } return r.view === 'home' ? 'Home' : [t[1], t[2]].filter(Boolean).join(' ').replace(/\s+/g, ' ').replace(/^(.)/, function (m) { return m.toUpperCase(); }).replace(/ (\S)/g, function (m) { return m.toLowerCase(); }); }
+	var SELFQ = ['You don’t have to earn rest. You don’t have to earn love. Not even your own.', 'Talk to yourself today the way you’d talk to someone you love.', 'Your worth was never up for negotiation.', 'Be as patient with yourself as you are with your clients.', 'You can be a work in progress and a masterpiece at the same time.', 'Mistakes are proof you’re trying, not proof you’re failing.', 'Accept where you are. It’s the only place you can start from.', 'Treat the voice in your head like a friend’s voice, not a critic’s.', 'You are allowed to be proud of how far you’ve come.', 'Compassion for others starts with compassion for yourself.', 'Nothing about today has to be perfect for you to be okay.', 'Whatever you feel right now is allowed. Let it be here.', 'You are not behind. You are on your own path.', 'Forgive yourself for what you didn’t know back then.', 'Self-love isn’t selfish. It’s the fuel for everything else you give.', 'Slow down. You are allowed to take up space and time.', 'Being kind to yourself is a skill. Practice it today.', 'You are more than your to-do list.', 'Radical acceptance: this moment is exactly as it is, and you can meet it gently.', 'Notice one thing you did well today, and let yourself feel it.', 'The way you treat yourself sets the standard for everyone else.', 'You can hold high standards and still hold yourself with care.', 'Rest is productive. A calm mind does better work.', 'You’ve survived every hard day so far. Give yourself credit for that.', 'Let go of who you think you should be. Embrace who you are.', 'It’s okay to not have it all figured out.', 'Your feelings are messengers, not enemies.', 'Love yourself enough to set the boundaries you need.', 'Today, choose understanding over judgment, starting with you.', 'Growth is quiet. Trust that it’s happening.', 'Breathe in: I am here. Breathe out: I am enough.'];
+	function selfQuote() { var d = Math.floor(Date.parse(DWDC.today + 'T12:00:00Z') / 864e5); return SELFQ[((d % SELFQ.length) + SELFQ.length) % SELFQ.length]; }
 	function ddHead(r, t) {
 		if (r.view === 'home') {
 			var h = new Date().getHours(), greet = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
 			var q = quoteBar(), qm = /dwdc-quote-q">(.*?)<\/span><span class="dwdc-quote-a">— (.*?)<\/span>/.exec(q);
 			var hOk = S.health && S.health.items && S.health.ok && !S.health.setup; // all syncing: the small notice sits next to the date
-			return '<div class="dd-ph home"><div><div class="dd-ph-t"><h1>' + new Date(DWDC.today + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + '</h1>' + (hOk ? healthStrip() : '') + '</div><p>' + greet + ', ' + esc(String(DWDC.user || 'Michael').split(' ')[0]) + '</p></div>'
+			return '<div class="dd-ph home"><div><div class="dd-ph-t"><h1>' + new Date(DWDC.today + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + '</h1>' + (hOk ? healthStrip() : '') + '</div><p>' + greet + ', ' + esc(String(DWDC.user || 'Michael').split(' ')[0]) + '. Remember, you are enough as you are.</p><p class="dd-selfq">' + esc(selfQuote()) + '</p></div>'
 				+ (qm ? '<div class="dd-quote"><span>' + qm[1] + ' <i>— ' + qm[2] + '</i></span><button type="button" class="dd-ibtn sm" data-quotex aria-label="Hide for today">' + lu('x', 14) + '</button></div>' : '')
 				// Talk (or type) a to-do or reminder: Claude puts it on the work or personal list with its date and time.
 				+ '</div>';
@@ -1600,7 +1602,7 @@
 			}).join('') : '<p class="dd-empty-l">No active projects right now.</p>') + '</div></section>';
 		var statsOpen = ddGet('dreamdesk-stats-open', '') === '1';
 		var moreRows = '';
-		var stats = '<section class="dd-card dd-stats' + (statsOpen ? ' open' : '') + '">'
+		var stats = '<section class="dd-card dd-stats' + (statsOpen ? ' open' : '') + (mbOpen('money') ? ' mopen' : '') + '">'
 			+ (function () {
 				// Cash only: checking + savings (credit cards and loans are left out). Available balance, as Plaid last reported it.
 				var BK = bData(), BA = BK && BK.balances && BK.balances.accounts ? BK.balances.accounts.filter(function (x) { return /checking|savings|money market|cd|depository/i.test(x.type || ''); }) : [];
@@ -1617,6 +1619,7 @@
 					+ '<a href="#money" data-upmoney><span>Pending in Upwork<small>' + (UT.pnext ? 'Next frees up ' + fmt(UT.pnext) : 'Nothing on hold') + (uchk ? ' · ' + uchk : '') + '</small></span><b class="dd-tapnum" data-uprefresh role="button" tabindex="0" title="Tap to reload the Upwork numbers">' + money(UT.pend) + '</b></a>'
 					;
 			})()
+			+ mbHead('money', 'Money this month', '<span class="dd-mbs ok">' + money((S.madeM || {}).total || 0) + '</span>').replace('class="dd-mbh"', 'class="dd-mbh dd-bankx"')
 			+ '<button type="button" class="dd-statsmore" data-statsmore aria-expanded="' + statsOpen + '"><span>' + (statsOpen ? 'Show less' : 'Show more') + '</span>' + lu('chevron-down', 14) + '</button>'
 			+ (function () {
 				var A = S.ads || {}, G = A.google, K = A.connects || {}, mn = new Date(DWDC.today + 'T12:00:00').toLocaleDateString('en-US', { month: 'long' });
@@ -1633,9 +1636,6 @@
 					+ (S.tax ? '<a class="more" href="#money"><span>Tax set-aside<small>' + (S.tax.held == null ? S.tax.pct + '% of Q' + S.tax.quarter + ' income' + (S.tax.next ? ' · due ' + fmt(S.tax.next.date) : '') : S.tax.held >= S.tax.need ? 'Covered · ' + money(S.tax.held) + ' set aside' : 'Short ' + money(S.tax.need - S.tax.held)) + '</small></span><b>' + money(S.tax.need) + '</b></a>' : '');
 				return moreRows;
 			})() + '</section>';
-		// Phone only: the same month figures in a box that starts closed.
-		var mmTot = (S.madeM || {}).total || 0;
-		var mbMoney = '<section class="dd-card dd-mb dd-mmoney' + (mbOpen('money') ? ' mopen' : '') + '">' + mbHead('money', 'Money this month', '<span class="dd-mbs ok">' + money(mmTot) + '</span>') + '<div class="dd-mmoney-b">' + moreRows + '</div></section>';
 		var rows = overdue.sort(function (a, b) { return a.t.due < b.t.due ? -1 : 1; }).concat(today), seenP = {};
 		rows = rows.filter(function (x) { if (!x.w || !x.t.contact) { return true; } if (seenP[x.t.contact]) { seenP[x.t.contact].n++; return false; } seenP[x.t.contact] = x; x.n = 1; return true; }).slice(0, 8);
 		var trow = function (x) {
@@ -1645,7 +1645,7 @@
 		};
 		var todos = '<section class="dd-card"><header class="dd-ch"><div class="dd-ch-t"><h2>To-dos</h2></div><div class="dd-ch-a"><button type="button" class="dd-hadd-btn" data-haddtog>' + lu('plus', 14) + 'Add</button><a href="#todos">All ' + all.length + '</a></div></header>'
 			+ (S.homeAdd ? '<form class="dd-hadd"><input name="text" placeholder="New to-do… e.g. Call Shane next Thursday at 4" autocomplete="off" required data-lpignore="true" data-1p-ignore><button class="dd-btn primary">Add</button></form>' : '') + (rows.length ? rows.map(trow).join('') : '<p class="dd-empty-l">Nothing overdue or due today.</p>') + '</section>';
-		return (banners ? '<div class="dd-mtgs">' + banners + '</div>' : '') + wellStrip() + '<div class="dd-home"><div class="dd-home-l">' + waitBox() + sched + act + homeIncomeBox() + '</div><div class="dd-home-r">' + (S.health && S.health.ok && !S.health.setup ? '' : healthStrip()) + stats + mbMoney + homeMailBox() + '</div></div>';
+		return (banners ? '<div class="dd-mtgs">' + banners + '</div>' : '') + wellStrip() + '<div class="dd-home"><div class="dd-home-l">' + waitBox() + sched + act + homeIncomeBox() + '</div><div class="dd-home-r">' + (S.health && S.health.ok && !S.health.setup ? '' : healthStrip()) + stats + homeMailBox() + '</div></div>';
 	}
 	// All clients (design 4.2): toolbar, chips, grouped table; rows stack on phones.
 	var DD_TONE = { Project: 'info', Hosting: 'success', Lead: 'warning', 'Past client': 'neutral' };
@@ -6430,7 +6430,7 @@
 		if (t.closest('[data-openconn]')) { e.preventDefault(); S.pConnOpen = true; if (location.hash !== '#personal') { location.hash = 'personal'; } else { render(); } setTimeout(function () { var c = document.querySelector('.dwdc-pconn'); if (c) { c.scrollIntoView({ behavior: 'smooth' }); } }, 300); return; }
 		if ((el = t.closest('[data-bmonth]'))) { if (el.getAttribute('data-bmonth')) { S.bMonth = el.getAttribute('data-bmonth'); S.bCat = ''; render(); } return; }
 		if ((el = t.closest('[data-bcat]'))) { var bc = el.getAttribute('data-bcat'); S.bCat = S.bCat === bc ? '' : bc; render(); return; }
-		if ((el = t.closest('[data-mbox]'))) { var mk = el.getAttribute('data-mbox'), mc = el.closest('.dd-mb'); S.mbox = S.mbox || {}; S.mbox[mk] = !S.mbox[mk]; if (mc) { mc.classList.toggle('mopen', S.mbox[mk]); } el.setAttribute('aria-expanded', S.mbox[mk]); return; }
+		if ((el = t.closest('[data-mbox]'))) { var mk = el.getAttribute('data-mbox'), mc = el.closest('.dd-mb') || el.closest('.dd-stats'); S.mbox = S.mbox || {}; S.mbox[mk] = !S.mbox[mk]; if (mc) { mc.classList.toggle('mopen', S.mbox[mk]); } el.setAttribute('aria-expanded', S.mbox[mk]); return; }
 		if ((el = t.closest('[data-mball]'))) { S.mbAll = !S.mbAll; var ms = el.closest('.dd-sched'); if (ms) { ms.classList.toggle('mall', S.mbAll); } el.textContent = S.mbAll ? 'Show less' : 'Show more'; return; }
 		if ((el = t.closest('[data-statsmore]'))) { var sc2 = el.closest('.dd-stats'), so = !sc2.classList.contains('open'); sc2.classList.toggle('open', so); el.setAttribute('aria-expanded', so); el.querySelector('span').textContent = so ? 'Show less' : 'Show more'; ddSet('dreamdesk-stats-open', so ? '1' : ''); return; }
 		if ((el = t.closest('[data-sumgo]'))) { var sgo = +el.getAttribute('data-sumgo'); S.sumBusy = sgo; S.sumErr = ''; render(); api('/contact/' + sgo + '/summary', 'POST', {}).then(function (x) { if (S.full[sgo]) { S.full[sgo].ai_summary = x; } S.sumBusy = 0; render(); toast('Summary updated'); }).catch(function (er) { S.sumBusy = 0; S.sumErr = er && er.message; render(); }); return; }
