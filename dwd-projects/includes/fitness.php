@@ -243,7 +243,7 @@ function dwdfit_sync_todos( $force = false ) {
 	// Weekly reminders: [ id prefix, ISO weekday (1 = Mon), title, note, tag, last date ('' = forever) ]. Each lands a few days ahead.
 	$weekly = array(
 		array( 'qtw', 1, 'Show up for yourself this week', '“I’m curious to see what happens when I consistently show up for myself for an entire year.”', 'health', '2027-12-31' ),
-		array( 'mwr', 7, 'Fill out your weekly meditation review', 'On the Mindfulness page: what you actually practiced this week, what you avoided, and whether you are becoming more present.', 'health', '' ),
+		array( 'mwr', 7, 'Fill out your weekly meditation review', 'On the Mindfulness page: a few words on where you are with this week’s sessions, how they went, and anything you want to share.', 'health', '' ),
 		array( 'flw', 3, 'Check the weather and schedule flight training', 'Look at the forecast for the coming days and book your next flight lesson.', 'important', '' ),
 	);
 	foreach ( $weekly as $wk ) {

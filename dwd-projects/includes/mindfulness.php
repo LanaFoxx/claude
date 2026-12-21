@@ -113,7 +113,7 @@ function dwdmind_week( $d ) {
 	return gmdate( 'Y-m-d', $t - ( ( (int) gmdate( 'N', $t ) - 1 ) * DAY_IN_SECONDS ) );
 }
 
-/** Weekly reviews: monday => { practiced, avoided, presence, at }. */
+/** Weekly reviews: monday => { note, at } (older ones: practiced, avoided, presence). */
 function dwdmind_reviews() {
 	$R = get_option( 'dwdmind_reviews', array() );
 	$R = is_array( $R ) ? $R : array();
@@ -142,7 +142,7 @@ add_action( 'rest_api_init', function () {
 		dwdmind_sync_todo();
 		return array( 'log' => (object) dwdmind_log(), 'quotes' => dwdmind_quotes(), 'today' => wp_date( 'Y-m-d' ), 'week' => dwdmind_week( wp_date( 'Y-m-d' ) ), 'reviews' => (object) dwdmind_reviews() );
 	};
-	// The weekly review: { week (any day in it), practiced, avoided, presence }, or { week, remove: 1 }.
+	// The weekly review: { week (any day in it), note } (older reviews also have practiced, avoided, presence), or { week, remove: 1 }.
 	register_rest_route( 'dwd/v1', '/crm/mindfulness/review', array( 'methods' => 'POST', 'permission_callback' => $can, 'callback' => function ( $r ) use ( $resp ) {
 		$p = (array) $r->get_json_params();
 		$d = (string) ( $p['week'] ?? wp_date( 'Y-m-d' ) );
@@ -156,11 +156,11 @@ add_action( 'rest_api_init', function () {
 			unset( $R[ $wk ] );
 		} else {
 			$x = array();
-			foreach ( array( 'practiced', 'avoided', 'presence' ) as $k ) {
+			foreach ( array( 'note', 'practiced', 'avoided', 'presence' ) as $k ) {
 				$x[ $k ] = mb_substr( sanitize_textarea_field( (string) ( $p[ $k ] ?? '' ) ), 0, 4000 );
 			}
-			if ( '' === $x['practiced'] . $x['avoided'] . $x['presence'] ) {
-				return new WP_Error( 'dwdmind_empty', 'Answer at least one question.', array( 'status' => 400 ) );
+			if ( '' === $x['note'] . $x['practiced'] . $x['avoided'] . $x['presence'] ) {
+				return new WP_Error( 'dwdmind_empty', 'Write a few words about your week.', array( 'status' => 400 ) );
 			}
 			$x['at']   = current_time( 'mysql' );
 			$R[ $wk ] = $x;
