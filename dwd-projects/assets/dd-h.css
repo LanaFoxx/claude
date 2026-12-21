@@ -279,3 +279,6 @@
 .dwdc.dd .dd-search input::placeholder { color: var(--text-3) !important; }
 /* Daily self-compassion line under the greeting */
 .dwdc.dd .dd-ph.home .dd-selfq { font-style: italic; color: var(--accent-text); }
+/* "$" inside money inputs: keep the typed number clear of it (crm.css's .pv3-logf input padding was winning) */
+.dwdc .dd-dol > i:first-child { left: 12px; z-index: 1; pointer-events: none; }
+.dwdc .dd-dol > i:first-child + input { padding-left: 26px !important; }
