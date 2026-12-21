@@ -958,7 +958,7 @@
 			var h = new Date().getHours(), greet = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
 			var q = quoteBar(), qm = /dwdc-quote-q">(.*?)<\/span><span class="dwdc-quote-a">— (.*?)<\/span>/.exec(q);
 			var hOk = S.health && S.health.items && S.health.ok && !S.health.setup; // all syncing: the small notice sits next to the date
-			return '<div class="dd-ph home"><div><div class="dd-ph-t"><h1>' + new Date(DWDC.today + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + '</h1>' + (hOk ? healthStrip() : '') + '</div><p>' + greet + ', ' + esc(String(DWDC.user || 'Michael').split(' ')[0]) + '. Remember, you are enough as you are.</p><p class="dd-selfq">' + esc(selfQuote()) + '</p></div>'
+			return '<div class="dd-ph home"><div><div class="dd-ph-t"><h1>' + new Date(DWDC.today + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + '</h1>' + (hOk ? healthStrip() : '') + '</div><p>' + greet + ', ' + esc(String(DWDC.user || 'Michael').split(' ')[0]) + '. Remember, you are enough as you are. <span class="dd-selfq">' + esc(selfQuote()) + '</span></p></div>'
 				+ (qm ? '<div class="dd-quote"><span>' + qm[1] + ' <i>— ' + qm[2] + '</i></span><button type="button" class="dd-ibtn sm" data-quotex aria-label="Hide for today">' + lu('x', 14) + '</button></div>' : '')
 				// Talk (or type) a to-do or reminder: Claude puts it on the work or personal list with its date and time.
 				+ '</div>';

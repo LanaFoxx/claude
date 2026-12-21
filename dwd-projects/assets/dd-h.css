@@ -79,7 +79,7 @@
 .dwdc.dd .dd-main { padding-top: 22px !important; }
 .dwdc.dd .dd-ph h1 { font-family: var(--font-head); font-weight: 700; letter-spacing: -.025em; }
 .dwdc.dd .dd-ph.home h1 { font-size: 32px; line-height: 1.2; }
-.dwdc.dd .dd-ph.home p { font-size: 15px; margin-top: 4px; }
+.dwdc.dd .dd-ph.home p { font-size: 15px; margin-top: 4px; max-width: 760px; }
 .dwdc.dd .dd-ph.home { margin-bottom: 28px; }
 .dwdc.dd .dd-ph.home .dd-quote { font-size: 13px; }
 
@@ -278,5 +278,4 @@
 /* the search hint uses the theme text colour (it was white-on-white in light) */
 .dwdc.dd .dd-search input::placeholder { color: var(--text-3) !important; }
 /* Daily self-compassion line under the greeting */
-.dwdc.dd .dd-ph.home p.dd-selfq { margin-top: 6px; font-size: 14px; font-style: italic; color: var(--accent-text); max-width: 640px; }
-@media (max-width: 767px) { .dwdc.dd .dd-ph.home p.dd-selfq { font-size: 13px; margin-top: 4px; } }
+.dwdc.dd .dd-ph.home .dd-selfq { font-style: italic; color: var(--accent-text); }
