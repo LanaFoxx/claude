@@ -181,7 +181,7 @@ function dwdfit_sync_todos( $force = false ) {
 	if ( ! function_exists( 'dwdpe_clean' ) ) {
 		return;
 	}
-	$today = wp_date( 'Y-m-d' );
+	$today = wp_date( 'Y-m-d', null, new DateTimeZone( 'America/New_York' ) );
 	if ( ! $force && get_option( 'dwdfit_gen11' ) === $today ) {
 		return;
 	}
@@ -381,7 +381,7 @@ function dwdfit_state() {
 
 add_action( 'rest_api_init', function () {
 	$can  = function () { return current_user_can( 'manage_options' ); };
-	$resp = function () { dwdfit_sync_todos(); return array( 'plan' => dwdfit_plan(), 'checks' => dwdfit_checks(), 'state' => dwdfit_state(), 'today' => wp_date( 'Y-m-d' ) ); };
+	$resp = function () { dwdfit_sync_todos(); return array( 'plan' => dwdfit_plan(), 'checks' => dwdfit_checks(), 'state' => dwdfit_state(), 'today' => wp_date( 'Y-m-d', null, new DateTimeZone( 'America/New_York' ) ) ); };
 	register_rest_route( 'dwd/v1', '/crm/fitness', array(
 		array( 'methods' => 'GET', 'permission_callback' => $can, 'callback' => $resp ),
 		// One change at a time: phase, a grocery check, clear all grocery checks, or a workout done/undone.
@@ -434,7 +434,7 @@ add_action( 'rest_api_init', function () {
 			// for that date and ticks the checkpoint (and its to-do).
 			if ( isset( $p['checkin'] ) ) {
 				$cid  = substr( sanitize_key( (string) $p['checkin'] ), 0, 20 );
-				$date = preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) ( $p['date'] ?? '' ) ) ? $p['date'] : wp_date( 'Y-m-d' );
+				$date = preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) ( $p['date'] ?? '' ) ) ? $p['date'] : wp_date( 'Y-m-d', null, new DateTimeZone( 'America/New_York' ) );
 				$wt   = '' === (string) ( $p['wt'] ?? '' ) ? '' : round( (float) $p['wt'], 1 );
 				$ws   = '' === (string) ( $p['ws'] ?? '' ) ? '' : round( (float) $p['ws'], 2 );
 				$ph   = array_values( array_filter( array_map( function ( $x ) { return preg_match( '/^[a-f0-9]{24}$/', (string) $x ) ? (string) $x : ''; }, (array) ( $p['photos'] ?? array() ) ) ) );

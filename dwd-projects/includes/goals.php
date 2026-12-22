@@ -152,7 +152,7 @@ function dwdgoal_clean( $in ) {
 
 add_action( 'rest_api_init', function () {
 	$can  = function () { return current_user_can( 'manage_options' ); };
-	$resp = function ( $y ) { return array( 'year' => (int) $y, 'today' => wp_date( 'Y-m-d' ), 'areas' => dwdgoal_areas(), 'data' => dwdgoal_get( $y ), 'auto' => dwdgoal_auto( $y ) ); };
+	$resp = function ( $y ) { return array( 'year' => (int) $y, 'today' => wp_date( 'Y-m-d', null, new DateTimeZone( 'America/New_York' ) ), 'areas' => dwdgoal_areas(), 'data' => dwdgoal_get( $y ), 'auto' => dwdgoal_auto( $y ) ); };
 	register_rest_route( 'dwd/v1', '/crm/goals/(?P<y>20\d\d)', array(
 		array( 'methods' => 'GET', 'permission_callback' => $can, 'callback' => function ( $r ) use ( $resp ) { return $resp( $r['y'] ); } ),
 		array( 'methods' => 'POST', 'permission_callback' => $can, 'callback' => function ( $r ) use ( $resp ) {

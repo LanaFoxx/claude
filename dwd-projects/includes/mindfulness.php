@@ -59,7 +59,7 @@ function dwdmind_sync_todo() {
 	if ( ! function_exists( 'dwdpe_clean' ) ) {
 		return;
 	}
-	$today = wp_date( 'Y-m-d' );
+	$today = wp_date( 'Y-m-d', null, new DateTimeZone( 'America/New_York' ) );
 	if ( get_option( 'dwdmind_gen' ) === $today ) {
 		return;
 	}
@@ -87,7 +87,7 @@ function dwdmind_sync_todo() {
 	$wk  = dwdmind_week( $today );
 	$rid = 'mindrv' . str_replace( '-', '', $wk );
 	$rv  = dwdmind_reviews();
-	if ( '7' === wp_date( 'N' ) && empty( $rv[ $wk ] ) ) {
+	if ( '7' === wp_date( 'N', null, new DateTimeZone( 'America/New_York' ) ) && empty( $rv[ $wk ] ) ) {
 		$hasr = false;
 		foreach ( $todos as $t ) {
 			if ( ( $t['id'] ?? '' ) === $rid ) {
@@ -140,13 +140,13 @@ add_action( 'rest_api_init', function () {
 	$can  = function () { return current_user_can( 'manage_options' ); };
 	$resp = function () {
 		dwdmind_sync_todo();
-		return array( 'log' => (object) dwdmind_log(), 'quotes' => dwdmind_quotes(), 'today' => wp_date( 'Y-m-d' ), 'week' => dwdmind_week( wp_date( 'Y-m-d' ) ), 'reviews' => (object) dwdmind_reviews() );
+		return array( 'log' => (object) dwdmind_log(), 'quotes' => dwdmind_quotes(), 'today' => wp_date( 'Y-m-d', null, new DateTimeZone( 'America/New_York' ) ), 'week' => dwdmind_week( wp_date( 'Y-m-d', null, new DateTimeZone( 'America/New_York' ) ) ), 'reviews' => (object) dwdmind_reviews() );
 	};
 	// The weekly review: { week (any day in it), note } (older reviews also have practiced, avoided, presence), or { week, remove: 1 }.
 	register_rest_route( 'dwd/v1', '/crm/mindfulness/review', array( 'methods' => 'POST', 'permission_callback' => $can, 'callback' => function ( $r ) use ( $resp ) {
 		$p = (array) $r->get_json_params();
-		$d = (string) ( $p['week'] ?? wp_date( 'Y-m-d' ) );
-		if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $d ) || $d > wp_date( 'Y-m-d' ) ) {
+		$d = (string) ( $p['week'] ?? wp_date( 'Y-m-d', null, new DateTimeZone( 'America/New_York' ) ) );
+		if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $d ) || $d > wp_date( 'Y-m-d', null, new DateTimeZone( 'America/New_York' ) ) ) {
 			return new WP_Error( 'dwdmind_week', 'Pick this week or an earlier one.', array( 'status' => 400 ) );
 		}
 		$wk = dwdmind_week( $d );
@@ -176,7 +176,7 @@ add_action( 'rest_api_init', function () {
 		array( 'methods' => 'POST', 'permission_callback' => $can, 'callback' => function ( $r ) use ( $resp ) {
 			$p = (array) $r->get_json_params();
 			$d = (string) ( $p['date'] ?? '' );
-			if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $d ) || $d > wp_date( 'Y-m-d' ) ) {
+			if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $d ) || $d > wp_date( 'Y-m-d', null, new DateTimeZone( 'America/New_York' ) ) ) {
 				return new WP_Error( 'dwdmind_date', 'Pick today or an earlier day.', array( 'status' => 400 ) );
 			}
 			$L = get_option( 'dwdmind_log', array() );

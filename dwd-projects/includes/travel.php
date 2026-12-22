@@ -37,7 +37,7 @@ function dwdtr_sync_todos() {
 	if ( ! is_array( $all ) ) {
 		return;
 	}
-	$T     = wp_date( 'Y-m-d' );
+	$T     = wp_date( 'Y-m-d', null, new DateTimeZone( 'America/New_York' ) );
 	$todos = array_values( (array) ( $all['todos'] ?? array() ) );
 	$byId  = array();
 	foreach ( $todos as $i => $x ) {
@@ -141,10 +141,10 @@ function dwdtr_pull_done() {
 }
 
 add_action( 'init', function () {
-	if ( ! current_user_can( 'manage_options' ) || get_option( 'dwdtr_gen' ) === wp_date( 'Y-m-d' ) ) {
+	if ( ! current_user_can( 'manage_options' ) || get_option( 'dwdtr_gen' ) === wp_date( 'Y-m-d', null, new DateTimeZone( 'America/New_York' ) ) ) {
 		return;
 	}
-	update_option( 'dwdtr_gen', wp_date( 'Y-m-d' ), false );
+	update_option( 'dwdtr_gen', wp_date( 'Y-m-d', null, new DateTimeZone( 'America/New_York' ) ), false );
 	dwdtr_pull_done();
 	dwdtr_sync_todos();
 }, 42 );
@@ -300,7 +300,7 @@ function dwdtr_code( $s ) {
 /** Upcoming flights from the synced calendars (anything that reads like a flight, today or later). */
 function dwdtr_cal_flights() {
 	$out   = array();
-	$today = wp_date( 'Y-m-d' );
+	$today = wp_date( 'Y-m-d', null, new DateTimeZone( 'America/New_York' ) );
 	$d     = function_exists( 'dwdpe_get' ) ? dwdpe_get() : array();
 	$seen  = array();
 	foreach ( (array) ( $d['todos'] ?? array() ) as $t ) {
@@ -377,7 +377,7 @@ function dwdtr_parse( $text, $trip ) {
 	$text = trim( (string) $text );
 	$key  = function_exists( 'dwdc_ai_key' ) ? dwdc_ai_key() : '';
 	if ( $key ) {
-		$sys = 'You sort travel text for a personal trip planner. Today is ' . wp_date( 'Y-m-d' ) . '. The trip is "' . ( $trip['name'] ?? '' ) . '" (' . ( $trip['start'] ?? '' ) . ' to ' . ( $trip['end'] ?? '' ) . '). '
+		$sys = 'You sort travel text for a personal trip planner. Today is ' . wp_date( 'Y-m-d', null, new DateTimeZone( 'America/New_York' ) ) . '. The trip is "' . ( $trip['name'] ?? '' ) . '" (' . ( $trip['start'] ?? '' ) . ' to ' . ( $trip['end'] ?? '' ) . '). '
 			. 'Split the pasted text into itinerary items (things that happen at a time or on a day: flights, trains, hotel stays, tours, reservations, plans) and to-dos (things to do or pack). '
 			. 'Reply with JSON only, no prose: {"items":[{"date":"YYYY-MM-DD or empty","time":"e.g. 7:35 PM or empty","title":"short","detail":"booking refs, addresses, seats, notes","kind":"flight|hotel|transport|activity|food|other"}],"todos":[{"text":"...","due":"YYYY-MM-DD or empty"}]}. '
 			. 'Skip anything the text says was dropped, cancelled or refunded. Keep it short: titles like "FI820 RDU → Keflavík", details a few words (seat, arrival time, booking ref). To-dos short too. Use the trip dates to fill in missing years. Do not invent anything.';

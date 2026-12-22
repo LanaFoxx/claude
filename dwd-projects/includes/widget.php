@@ -24,10 +24,10 @@ function dwdw_mins( $t ) {
 }
 
 function dwdw_summary() {
-	$T     = wp_date( 'Y-m-d' );
-	$now   = (int) wp_date( 'G' ) * 60 + (int) wp_date( 'i' );
+	$T     = wp_date( 'Y-m-d', null, new DateTimeZone( 'America/New_York' ) );
+	$now   = (int) wp_date( 'G', null, new DateTimeZone( 'America/New_York' ) ) * 60 + (int) wp_date( 'i', null, new DateTimeZone( 'America/New_York' ) );
 	$short = function ( $d ) { return wp_date( 'M j', strtotime( $d . ' 12:00:00' ) ); };
-	$out   = array( 'date' => $T, 'label' => wp_date( 'l, M j' ), 'at' => wp_date( 'g:i A' ), 'open' => home_url( '/desk/#home' ) );
+	$out   = array( 'date' => $T, 'label' => wp_date( 'l, M j', null, new DateTimeZone( 'America/New_York' ) ), 'at' => wp_date( 'g:i A', null, new DateTimeZone( 'America/New_York' ) ), 'open' => home_url( '/desk/#home' ) );
 
 	// To-dos: work + personal, without routines (workouts, meditation) and calendar events.
 	$items = array();
@@ -127,7 +127,7 @@ function dwdw_summary() {
 		}
 	}
 	$made         = function_exists( 'dwdmm_made_month' ) ? dwdmm_made_month() : array( 'total' => 0 );
-	$out['money'] = array( 'bank' => null === $bank ? null : round( $bank, 2 ), 'owed' => round( $owed, 2 ), 'month' => round( (float) ( $made['total'] ?? 0 ), 2 ), 'month_label' => wp_date( 'M' ) );
+	$out['money'] = array( 'bank' => null === $bank ? null : round( $bank, 2 ), 'owed' => round( $owed, 2 ), 'month' => round( (float) ( $made['total'] ?? 0 ), 2 ), 'month_label' => wp_date( 'M', null, new DateTimeZone( 'America/New_York' ) ) );
 	return $out;
 }
 

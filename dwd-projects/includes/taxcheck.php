@@ -94,7 +94,7 @@ function dwdtax_read( $path, $mime ) {
 function dwdtax_resp() {
 	$out = array();
 	$all = dwdtax_all();
-	$now = (int) wp_date( 'Y' );
+	$now = (int) wp_date( 'Y', null, new DateTimeZone( 'America/New_York' ) );
 	$yrs = array_unique( array_merge( array_map( 'intval', array_keys( $all ) ), array( $now - 1 ) ) );
 	rsort( $yrs );
 	foreach ( $yrs as $y ) {
@@ -105,7 +105,7 @@ function dwdtax_resp() {
 			'file'   => ! empty( $r['file'] ) ? array( 'name' => (string) ( $r['name'] ?? 'Tax return' ), 'url' => home_url( '/dwd-tax-file/' . $y ), 'at' => (string) ( $r['at'] ?? '' ) ) : null,
 			'read'   => $r['read'] ?? null,
 			'manual' => isset( $r['manual'] ) && '' !== $r['manual'] ? (float) $r['manual'] : null,
-			'due'    => $y === $now - 1 && wp_date( 'm-d' ) >= '04-16' && empty( $r ),
+			'due'    => $y === $now - 1 && wp_date( 'm-d', null, new DateTimeZone( 'America/New_York' ) ) >= '04-16' && empty( $r ),
 		);
 	}
 	return array( 'years' => $out );
@@ -113,10 +113,10 @@ function dwdtax_resp() {
 
 /* Each year after April 15: a to-do to upload last year's return (once; ticks itself when it's uploaded). */
 function dwdtax_sync_todo() {
-	if ( ! function_exists( 'dwdpe_clean' ) || wp_date( 'm-d' ) < '04-16' ) {
+	if ( ! function_exists( 'dwdpe_clean' ) || wp_date( 'm-d', null, new DateTimeZone( 'America/New_York' ) ) < '04-16' ) {
 		return;
 	}
-	$y  = (int) wp_date( 'Y' ) - 1;
+	$y  = (int) wp_date( 'Y', null, new DateTimeZone( 'America/New_York' ) ) - 1;
 	$id = 'taxchk' . $y;
 	if ( get_option( 'dwdtax_todo' ) === $id ) {
 		return;
@@ -134,7 +134,7 @@ function dwdtax_sync_todo() {
 			return;
 		}
 	}
-	$all['todos'][] = dwdpe_clean( 'todos', array( 'id' => $id, 'text' => 'Upload your ' . $y . ' tax return from your CPA', 'note' => 'Dream Desk → Income overview → Tax return check. It compares the income on the return with what Dream Desk counted for ' . $y . '.', 'due' => wp_date( 'Y-m-d' ), 'done' => false, 'tag' => '', 'source' => 'Taxes', 'dirty' => false ) );
+	$all['todos'][] = dwdpe_clean( 'todos', array( 'id' => $id, 'text' => 'Upload your ' . $y . ' tax return from your CPA', 'note' => 'Dream Desk → Income overview → Tax return check. It compares the income on the return with what Dream Desk counted for ' . $y . '.', 'due' => wp_date( 'Y-m-d', null, new DateTimeZone( 'America/New_York' ) ), 'done' => false, 'tag' => '', 'source' => 'Taxes', 'dirty' => false ) );
 	update_option( 'dwdpe_data', $all, false );
 }
 add_action( 'init', function () {
