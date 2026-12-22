@@ -8,9 +8,9 @@ defined( 'ABSPATH' ) || exit;
 /** The plan itself: meals (cut / build), three workouts, the weekly grocery list and the rules. */
 function dwdfit_plan() {
 	return array(
-		'start'   => '2026-12-21',
-		'first'   => '2026-12-21', // Mon/Wed/Fri schedule runs from here
-		'intro'   => '2027-01-03', // first two weeks: two sets each
+		'start'   => '2027-01-01',
+		'first'   => '2027-01-04', // Mon/Wed/Fri schedule runs from here
+		'intro'   => '2027-01-17', // first two weeks: two sets each
 		'summary' => 'Lift three days a week, eat about 150 g of protein a day, and use the cutting portions until your waist is where you want it. Then keep the same meals and add food to support muscle growth.',
 		'meals'   => array(
 			array( 'id' => 'b', 'name' => 'Breakfast', 'cut' => '2 eggs, ½ cup liquid egg whites and 1 oz cheddar, scrambled, with ½ cup dry oats, cooked. About 37 g protein.', 'build' => 'Same breakfast, plus another ¼ cup dry oats.', 'add' => '+ ¼ cup dry oats' ),
@@ -88,7 +88,7 @@ function dwdfit_plan() {
 			) ),
 		),
 		'rules'   => array(
-			'Started Mon, Dec 21 with Upper + Glutes. The schedule is Mon/Wed/Fri from there.',
+			'Fri, Jan 1: do Upper + Glutes (the Monday workout). The normal schedule starts Mon, Jan 4.',
 			'First two weeks: two sets per exercise, ending each set with about three clean reps left.',
 			'After that, use the sets listed and end each set with 1–2 good reps left. Hit the top of the rep range on every set? Add a little weight.',
 			'Most non-lifting days: a 25–30 minute walk.',
@@ -182,10 +182,10 @@ function dwdfit_sync_todos( $force = false ) {
 		return;
 	}
 	$today = wp_date( 'Y-m-d' );
-	if ( ! $force && get_option( 'dwdfit_gen10' ) === $today ) {
+	if ( ! $force && get_option( 'dwdfit_gen11' ) === $today ) {
 		return;
 	}
-	update_option( 'dwdfit_gen10', $today, false );
+	update_option( 'dwdfit_gen11', $today, false );
 	$P    = dwdfit_plan();
 	$made = (array) get_option( 'dwdfit_made', array() );
 	$all  = get_option( 'dwdpe_data', array() );
