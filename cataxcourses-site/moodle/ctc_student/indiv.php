@@ -497,6 +497,39 @@ if ($do === 'fixq') {
     }
 }
 
+// ?do=ivend (POST, sesskey; file ends = JSON {"cmid": seconds, ...}; apply=1 to save, otherwise preview only):
+// give each interactive video exactly one submit screen, at the given second (the end of that video), so every video
+// ends with the submit button and the summary. A question placed at/after the end is moved to 15 s before it.
+if ($do === 'ivend') {
+    require_sesskey();
+    $apply = optional_param('apply', 0, PARAM_INT);
+    $ends = json_decode(file_get_contents($_FILES['ends']['tmp_name']), true);
+    foreach ($ends as $cmid => $t) {
+        $cm = get_coursemodule_from_id('hvp', (int) $cmid, 0, false, MUST_EXIST);
+        $h = $DB->get_record('hvp', ['id' => $cm->instance], 'id, json_content', MUST_EXIST);
+        $j = json_decode($h->json_content);
+        if (!$j || !isset($j->interactiveVideo->assets)) { echo "cm $cmid: not an interactive video, skipped\n"; continue; }
+        $t = (int) $t;
+        $old = array_map(function ($e) { return (int) round($e->time); }, $j->interactiveVideo->assets->endscreens ?? []);
+        $late = 0;
+        foreach ($j->interactiveVideo->assets->interactions ?? [] as $i) {
+            // A question placed after the end of the video can never be reached: move it to just before the submit screen.
+            if (isset($i->duration->from) && $i->duration->from >= $t - 5) {
+                $len = max(1, ($i->duration->to ?? $i->duration->from) - $i->duration->from);
+                $i->duration->from = $t - 15; $i->duration->to = min($t - 1, $t - 15 + $len); $late++;
+            }
+        }
+        $label = sprintf('%d:%02d:%02d Submit screen', intdiv($t, 3600), intdiv($t % 3600, 60), $t % 60);
+        $j->interactiveVideo->assets->endscreens = [(object) ['time' => $t, 'label' => $label]];
+        echo "cm $cmid course {$cm->course} \"{$cm->name}\": submit screen [" . implode(',', $old) . "] -> $t ($label)" . ($late ? "  moved $late question(s) that sat past the end to " . ($t - 15) . "s" : '') . "\n";
+        if ($apply) {
+            $DB->update_record('hvp', (object) ['id' => $h->id, 'json_content' => json_encode($j, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
+                'filtered' => '', 'timemodified' => time()]);
+        }
+    }
+    echo $apply ? "saved\n" : "preview only (add apply=1 to save)\n";
+}
+
 // ?do=reviewer&id=N (POST username, password, firstname, lastname, email; sesskey): create (or update the password of)
 // the CTEC reviewer's account and enrol it as a student in course N only.
 if ($do === 'reviewer') {
