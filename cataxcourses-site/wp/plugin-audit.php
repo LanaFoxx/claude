@@ -210,3 +210,37 @@ add_action( 'admin_init', function () {
 	}
 	wp_send_json( $out );
 } );
+
+// Book add-on SKUs (site admins, nonce). The book add-on products had no SKU, so anything that forwards orders by SKU
+// skipped them. They take the same Vervante item code as the course + book variation, which WooCommerce's SKU field
+// refuses as a duplicate, so the code is written directly.
+//   /wp-admin/?ctc_cfg=sku_show                         read-only: the add-ons' and variations' SKUs, plus a nonce
+//   /wp-admin/?ctc_cfg=sku_set&_wpnonce=N               apply the map below
+add_action( 'admin_init', function () {
+	$a = $_GET['ctc_cfg'] ?? '';
+	if ( ! in_array( $a, array( 'sku_show', 'sku_set' ), true ) || ! current_user_can( 'manage_options' ) ) return;
+	global $wpdb;
+	$map  = array( 14174 => 'V4081904346', 21204 => 'V4081906467' ); // 20 Hour / 60 Hour Book Addon
+	$show = function () use ( $wpdb ) {
+		$r = array();
+		foreach ( array( 14174, 21204, 9294, 9291 ) as $id ) {
+			$r[ $id ] = array( 'name' => get_the_title( $id ), 'sku' => get_post_meta( $id, '_sku', true ),
+				'lookup' => $wpdb->get_var( $wpdb->prepare( "SELECT sku FROM {$wpdb->prefix}wc_product_meta_lookup WHERE product_id = %d", $id ) ) );
+		}
+		return $r;
+	};
+	if ( 'sku_set' === $a ) {
+		check_admin_referer( 'ctc_sku_set' );
+		$before = $show();
+		foreach ( $map as $id => $sku ) {
+			if ( 'product' !== get_post_type( $id ) ) continue;
+			update_post_meta( $id, '_sku', $sku );
+			$wpdb->update( $wpdb->prefix . 'wc_product_meta_lookup', array( 'sku' => $sku ), array( 'product_id' => $id ) );
+			wc_delete_product_transients( $id );
+			clean_post_cache( $id );
+		}
+		wp_send_json( array( 'before' => $before, 'after' => $show() ) );
+	}
+	wp_send_json( array( 'skus' => $show(), 'nonce' => wp_create_nonce( 'ctc_sku_set' ) ) );
+} );
+
