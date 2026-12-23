@@ -1,0 +1,210 @@
+{
+ "schema_version": "2.0",
+ "generated_at": "2026-12-23",
+ "providers": [
+  {
+   "provider_name": "@ 1st Attempt (At Your Pace Online)",
+   "website": "https://www.taxce.com/",
+   "last_checked": "2026-12-23",
+   "ce": {
+    "last_checked": "2026-12-23"
+   }
+  },
+  {
+   "provider_name": "1 0 4 0 and More Continuing Education",
+   "website": "https://www.taxcoursesonline.com/",
+   "last_checked": "2026-12-23",
+   "ce": {
+    "last_checked": "2026-12-23"
+   }
+  },
+  {
+   "provider_name": "My Tax Courses Online",
+   "website": "https://mytaxcoursesonline.com/",
+   "last_checked": "2026-12-23",
+   "ce": {
+    "last_checked": "2026-12-23"
+   }
+  },
+  {
+   "provider_name": "101 Education Services Inc.",
+   "website": "https://www.irstaxtraining.com/",
+   "last_checked": "2026-12-23",
+   "ce": {
+    "last_checked": "2026-12-23"
+   },
+   "qe": {
+    "last_checked": "2026-12-23"
+   }
+  },
+  {
+   "provider_name": "Cal Tax School",
+   "website": "https://www.caltaxschool.org",
+   "last_checked": "2026-12-23",
+   "ce": {
+    "last_checked": "2026-12-23"
+   }
+  },
+  {
+   "provider_name": "California Tax Courses",
+   "website": "https://cataxcourses.com",
+   "last_checked": "2026-12-23",
+   "ce": {
+    "last_checked": "2026-12-23"
+   },
+   "qe": {
+    "last_checked": "2026-12-23"
+   }
+  },
+  {
+   "provider_name": "California Tax Institute",
+   "website": "https://www.californiataxinstitute.com",
+   "last_checked": "2026-12-23",
+   "ce": {
+    "last_checked": "2026-12-23"
+   },
+   "qe": {
+    "last_checked": "2026-12-23"
+   }
+  },
+  {
+   "provider_name": "CountingWorks, Inc.",
+   "website": "https://www.taxcpe.com",
+   "last_checked": "2026-12-23",
+   "ce": {
+    "last_checked": "2026-12-23"
+   }
+  },
+  {
+   "provider_name": "Preparer Training",
+   "website": "https://www.preparertraining.com",
+   "last_checked": "2026-12-23",
+   "ce": {
+    "last_checked": "2026-12-23"
+   },
+   "qe": {
+    "last_checked": "2026-12-23"
+   }
+  },
+  {
+   "provider_name": "Latin American Business Institute",
+   "website": "https://www.labitax.com",
+   "last_checked": "2026-12-23",
+   "ce": {
+    "last_checked": "2026-12-23"
+   },
+   "qe": {
+    "last_checked": "2026-12-23"
+   }
+  },
+  {
+   "provider_name": "Latino Tax Professionals Association",
+   "website": "https://latinotaxpro.com",
+   "last_checked": "2026-12-23",
+   "qe": {
+    "last_checked": "2026-12-23"
+   }
+  },
+  {
+   "provider_name": "Platinum Professional Services, Inc.",
+   "website": "https://www.platinumprostudies.com",
+   "last_checked": "2026-12-23",
+   "ce": {
+    "last_checked": "2026-12-23"
+   },
+   "qe": {
+    "last_checked": "2026-12-23"
+   }
+  },
+  {
+   "provider_name": "Pronto Tax School, Inc.",
+   "website": "https://prontotaxschool.com",
+   "last_checked": "2026-12-23",
+   "ce": {
+    "last_checked": "2026-12-23"
+   },
+   "qe": {
+    "last_checked": "2026-12-23"
+   }
+  },
+  {
+   "provider_name": "WebCE",
+   "website": "https://www.webce.com",
+   "last_checked": "2026-12-23",
+   "ce": {
+    "last_checked": "2026-12-23"
+   }
+  },
+  {
+   "provider_name": "A & B Office, Income Tax Training School",
+   "website": "https://abeducate.com/",
+   "last_checked": "2026-12-23",
+   "ce": {
+    "last_checked": "2026-12-23",
+    "current_price": 64.95,
+    "display_price": "$64.95–$134.95",
+    "price_status": "VERIFIED",
+    "source_url": "https://abeducate.com/product/20hr-ctec-renewal-course-2026/",
+    "notes": "Dec 23, 2026 scan: price range on the course page is $64.95 through $134.95 (was $55.95)."
+   },
+   "qe": {
+    "last_checked": "2026-12-23"
+   }
+  },
+  {
+   "provider_name": "Aardvark Tax Online",
+   "website": "https://www.aardvarktax.com/",
+   "last_checked": "2026-12-23",
+   "ce": {
+    "last_checked": "2026-12-23",
+    "current_price": 59.95,
+    "display_price": "$59.95",
+    "price_status": "VERIFIED",
+    "source_url": "https://www.aardvarktax.com/confirm?cid=96",
+    "notes": "Dec 23, 2026 scan: $59.95 on the course page."
+   }
+  },
+  {
+   "provider_name": "Fast Forward Academy",
+   "website": "https://fastforwardacademy.com",
+   "last_checked": "2026-12-23",
+   "ce": {
+    "last_checked": "2026-12-23",
+    "current_price": 139,
+    "display_price": "$139",
+    "price_status": "VERIFIED",
+    "source_url": "https://fastforwardacademy.com/continuing-education-packages",
+    "notes": "Dec 23, 2026 scan: 20 Hour CA Bundle $139; the earlier $125.10 promotion has ended."
+   },
+   "clear_fields": [
+    "ce_regular_price"
+   ],
+   "replace_offers": true,
+   "offers": []
+  },
+  {
+   "provider_name": "The Income Tax School",
+   "website": "https://www.theincometaxschool.com",
+   "last_checked": "2026-12-23",
+   "ce": {
+    "last_checked": "2026-12-23"
+   },
+   "qe": {
+    "last_checked": "2026-12-23"
+   },
+   "offers": [
+    {
+     "type": "Coupon Code",
+     "scope": "Both",
+     "title": "35% off all Income Tax School courses",
+     "coupon_code": "CHEER2026",
+     "discount_type": "Percent",
+     "discount_amount": "35%",
+     "description": "35% Off All Income Tax School Courses",
+     "source_url": "https://www.surgent.com/income-tax-school/product/20-hour-california-ctec-ce-package/",
+     "verified": true
+    }
+   ]
+  }
+ ]
+}
