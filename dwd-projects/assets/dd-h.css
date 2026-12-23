@@ -282,3 +282,8 @@
 /* "$" inside money inputs: keep the typed number clear of it (crm.css's .pv3-logf input padding was winning) */
 .dwdc .dd-dol > i:first-child { left: 12px; z-index: 1; pointer-events: none; }
 .dwdc .dd-dol > i:first-child + input { padding-left: 26px !important; }
+/* Double payment check result in the to-do popup */
+.dwdc.dd .dd-pcv { margin: 4px 0 16px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-2); display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.dwdc.dd .dd-pcv p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-2); }
+.dwdc.dd .dd-pcv.both { border-color: var(--success-text); }
+.dwdc.dd .dd-pcv.one { border-color: var(--danger-text); }

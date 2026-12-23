@@ -1513,6 +1513,8 @@
 		return '<div class="dwdc-overlay" data-close-modal></div><div class="dwdc-modal dd-drawer dd-stm"><button type="button" class="dwdc-mx" data-close-modal>' + ic('x', 20) + '</button>'
 			+ '<p class="dd-stm-k">' + (w ? 'Work to-do' : 'Personal to-do') + (t.done ? ' · Done' : '') + '</p><h2 class="dd-dh">' + esc(w ? t.text : ptx(t.text)) + '</h2>'
 			+ '<dl class="dd-stm-d">' + (c ? '<dt>Project</dt><dd><a href="#client/' + c.id + '">' + esc(c.name) + '</a></dd>' : '') + '<dt>Due</dt><dd>' + (t.due ? (t.due === DWDC.today ? 'Today' : fmt(t.due)) + (t.time ? ' at ' + esc(t.time) : '') : 'No date') + '</dd>' + (!w && t.source ? '<dt>From</dt><dd>' + esc(t.source) + '</dd>' : '') + (t.note ? '<dt>Notes</dt><dd>' + esc(t.note) + '</dd>' : '') + '</dl>'
+			// "Possible double payment" (paycheck.php): check the two payments against the bank feed before deciding.
+			+ (function () { var dp = w && /^Possible double payment/.test(t.text || ''), r = dp && S.pcv ? S.pcv[t.id] : null; return dp ? '<div class="dd-pcv' + (r ? ' ' + esc(r.verdict || '') : '') + '">' + (r ? '<p>' + esc(r.msg || '') + '</p>' : '<p>Check your bank feed for two separate deposits before removing anything.</p>') + (r && r.done ? '' : '<button type="button" class="dd-btn secondary" data-pcverify="' + t.id + '"' + (S.pcvBusy === t.id ? ' disabled' : '') + '>' + lu('search', 14) + (S.pcvBusy === t.id ? 'Checking…' : r ? 'Check again' : 'Check bank') + '</button>') + '</div>' : ''; })()
 			+ '<div class="dd-stm-b">' + (!t.done && t.due && t.due < DWDC.today ? resetBtn(m.key) : '') + '<button type="button" class="dd-btn primary" data-stdone="' + esc(m.key) + '">' + lu('check', 14) + (t.done ? 'Mark not done' : 'Complete') + '</button><button type="button" class="dd-btn secondary" data-sthide="' + esc(m.key) + '">Remove from today’s schedule</button><button type="button" class="dd-btn ghost" data-stedit="' + esc(m.key) + '">Open / edit</button></div>'
 			+ '<p class="dd-stm-n">Removing only hides it from Today’s schedule. It stays on your to-do list with the same date.</p></div>';
 	}
@@ -6443,6 +6445,11 @@
 		if ((el = t.closest('[data-stgmk]'))) { var mu = app.querySelector('[data-mkurl]'); if (mu) { mu.scrollIntoView({ behavior: 'smooth', block: 'center' }); mu.focus(); } return; }
 		if ((el = t.closest('[data-schedtask]')) && !t.closest('a')) { S.modal = { type: 'schedtask', key: el.getAttribute('data-schedtask') }; render(); return; }
 		if ((el = t.closest('[data-treset]'))) { e.preventDefault(); e.stopPropagation(); S.modal = null; resetDue(el.getAttribute('data-treset')); return; }
+		if ((el = t.closest('[data-pcverify]'))) {
+			var pv = +el.getAttribute('data-pcverify'); S.pcv = S.pcv || {}; S.pcvBusy = pv; render();
+			api('/paycheck/verify', 'POST', { task: pv }).then(function (x) { S.pcv[pv] = x; S.pcvBusy = 0; if (x.done) { var tk = S.tasks.find(function (y) { return y.id === pv; }); if (tk) { tk.done = true; } toast('Both payments are real. Ticked off.'); } render(); }).catch(function (e) { S.pcvBusy = 0; render(); fail(e); });
+			return;
+		}
 		if ((el = t.closest('[data-stdone]'))) {
 			var sk = el.getAttribute('data-stdone'), sid = sk.slice(2); S.modal = null;
 			if (sk.slice(0, 1) === 'w') { setDone(+sid); } else { var sp = (pData().todos || []).find(function (x) { return String(x.id) === sid; }); if (sp) { sp.done = !sp.done; render(); pSave('todos', { id: sp.id, done: sp.done }, sp.done ? 'Done' : 'Not done'); } }
