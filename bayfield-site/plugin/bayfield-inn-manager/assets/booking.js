@@ -91,7 +91,7 @@
     var order = { inn: 0, condos: 1 };
     list = list.slice().sort(function (x, y) { return order[x.type] - order[y.type]; });
     results.hidden = false;
-    var live = $('.bi-book__live'); if (live) live.hidden = true;
+    var live = $('.bi-book__live'); if (live) live.style.display = 'none';
     $('.bi-book__summary').textContent = summaryText;
     $('.bi-book__status').textContent = 'Choose a property to see rooms and rates for your dates.';
     $('.bi-book__empty').hidden = true;
