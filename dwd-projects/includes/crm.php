@@ -1460,7 +1460,7 @@ add_action( 'rest_api_init', function () {
 			$html = $seo ? dwdp_email_html( array(
 				'eyebrow' => 'Welcome',
 				'title'   => 'Let’s get your SEO started',
-				'intro'   => 'Hi there,<br><br>Thank you for choosing Dream Web Digital. To plan your SEO, please fill out my short SEO Onboarding form. It covers your services, where you want customers, who they are and how they search, your competitors, your goals, and any SEO done before.<br><br>'
+				'intro'   => 'Hi there,<br><br>Thank you for choosing Dream Web Digital. To plan your SEO, please fill out my short SEO Onboarding form. It covers your services, the areas you serve, your ideal customers and what they search for on Google, your competitors, your goals, and any SEO done before.<br><br>'
 					. 'It also shows you how to give me access to Google Search Console, Analytics and your Business Profile without sharing a password. It takes about 15 minutes and saves as you go, so you can come back to finish.',
 				'buttons' => array( array( 'Start my SEO Onboarding form', $link ) ),
 				'outro'   => 'Questions? Just reply to this email.<br>Michael Tarr, Dream Web Digital',

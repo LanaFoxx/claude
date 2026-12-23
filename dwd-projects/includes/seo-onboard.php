@@ -1,7 +1,7 @@
 <?php
 /**
  * SEO Onboarding form (dreamwebdigital.com/seo-onboarding/): what Michael needs before starting SEO work. That covers
- * the business and what earns the most, where they want customers, who those customers are and how they search,
+ * the business and what earns the most, the areas they serve, their ideal customers and how they search,
  * competitors, goals, past SEO, reviews and listings, content, and access to the Google accounts.
  *
  * Built the same way as the Project Kickoff form (kickoff.php): an Elementor form cloned from the Website Onboarding
@@ -31,7 +31,7 @@ function dwdseo_google_html() {
 /** The questions: [ id, type, label, required, placeholder or options or html ]. */
 function dwdseo_fields() {
 	$intro = '<div class="dwo-must dwo-v2" style="margin:0 0 18px;padding:14px 16px;border-radius:10px;background:#EEF4FF;border:1px solid #C9D8F5;color:#0F2447;font-size:15px;line-height:1.55">'
-		. '<strong>This form helps me plan your SEO</strong>: who you want to reach, where, which searches matter most, and who you’re up against on Google. '
+		. '<strong>This form helps me plan your SEO</strong>: your ideal customers, the areas you serve, what people search for on Google to find you, and your competitors. '
 		. 'You know your business and customers better than anyone, so the more detail you give me, the better the results. Questions marked with * are the ones I need. Your answers save as you go, so you can come back and finish later.</div>';
 	$p = function ( $t ) { return '<p style="margin:0 0 14px;color:#4B5563;font-size:15px;line-height:1.55">' . $t . '</p>'; };
 	return array(
@@ -52,7 +52,7 @@ function dwdseo_fields() {
 		array( 'differentiators', 'textarea', 'What makes you different from competitors? (experience, guarantees, awards, pricing, certifications, specialties)', true, '' ),
 		array( 'seasonality', 'textarea', 'Are there busy or slow seasons, or times of year you want more work?', false, '' ),
 
-		array( 'step_location_intro', 'html', '', false, $p( '<strong>Location.</strong> Google shows different results in different places, so where you want customers matters a lot.' ) ),
+		array( 'step_location_intro', 'html', '', false, $p( '<strong>Location.</strong> Google shows different results in different towns, so I need to know exactly which areas you serve.' ) ),
 		array( 'business_model', 'select', 'How do you serve customers?', true, "Customers come to my location\nI go to my customers (service area business)\nBoth\nOnline only, anywhere in the country\nOnline, worldwide\nMultiple locations" ),
 		array( 'address', 'textarea', 'Business address(es), exactly as listed on Google and other sites. If you work from home and hide your address, say so', true, "123 Main St, Suite 4, Charlotte, NC 28202\n…" ),
 		array( 'service_areas', 'textarea', 'Cities, counties or regions you serve, most important first', true, "Charlotte, Matthews, Huntersville, Concord…" ),
