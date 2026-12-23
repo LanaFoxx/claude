@@ -29,7 +29,7 @@ function dwdko_url() {
 
 /** True for a form entry from the Kickoff form. */
 function dwdko_is_kickoff( $form ) {
-	return false !== stripos( (string) $form, 'kickoff' );
+	return false !== stripos( (string) $form, 'kickoff' ) || false !== stripos( (string) $form, 'seo onboarding' ); // SEO projects are custom work too
 }
 
 /**
@@ -122,7 +122,7 @@ function dwdko_fields() {
 }
 
 /** Elementor field settings for one question, cloned from a field of the same type on the Website Onboarding form. */
-function dwdko_field( $q, $tpl ) {
+function dwdko_field( $q, $tpl, $half = null ) {
 	list( $id, $type, $label ) = $q;
 	$req  = ! empty( $q[3] );
 	$x    = $q[4] ?? '';
@@ -138,7 +138,7 @@ function dwdko_field( $q, $tpl ) {
 	$base['field_label'] = $label;
 	$base['required']    = $req ? 'true' : '';
 	// Side by side only in pairs; every other question takes the full width (no half-empty rows).
-	$half = array( 'full_name', 'email', 'phone', 'company', 'existing_url', 'staging_url', 'target_date', 'deadline_type' );
+	$half = is_array( $half ) ? $half : array( 'full_name', 'email', 'phone', 'company', 'existing_url', 'staging_url', 'target_date', 'deadline_type' );
 	if ( ! in_array( $type, array( 'step', 'html' ), true ) ) {
 		$base['width']        = in_array( $id, $half, true ) ? '50' : '100';
 		$base['width_mobile'] = '100';
@@ -159,8 +159,13 @@ function dwdko_field( $q, $tpl ) {
 	return $base;
 }
 
-/** Make (or refresh) the Kickoff page from the Website Onboarding page. Returns the page URL. */
-function dwdko_setup() {
+/**
+ * Make (or refresh) a form page by cloning the Website Onboarding page and swapping in other questions. Defaults
+ * make the Kickoff page; seo-onboard.php passes its own form. Returns the page URL.
+ */
+function dwdko_setup( $o = array() ) {
+	$o = array_merge( array( 'fields' => 'dwdko_fields', 'form' => DWDKO_FORM, 'slug' => DWDKO_SLUG, 'title' => 'Project Kickoff', 'button' => 'Submit Project Kickoff form', 'subject' => 'New Project Kickoff form from [field id="full_name"]', 'half' => null ), $o );
+	$qs = call_user_func( $o['fields'] );
 	$src = (int) ( function_exists( 'dwdob_pages' ) && dwdob_pages() ? dwdob_pages()[0][0] : 2993 );
 	foreach ( function_exists( 'dwdob_pages' ) ? dwdob_pages() : array() as $pg ) {
 		if ( 'onboarding' === get_post_field( 'post_name', $pg[0] ) ) {
@@ -172,7 +177,7 @@ function dwdko_setup() {
 		return new WP_Error( 'dwdko', 'The Website Onboarding page could not be read.', array( 'status' => 500 ) );
 	}
 	$done = false;
-	$walk = function ( &$els ) use ( &$walk, &$done ) {
+	$walk = function ( &$els ) use ( &$walk, &$done, $o, $qs ) {
 		foreach ( $els as &$el ) {
 			if ( 'widget' === ( $el['elType'] ?? '' ) && 'form' === ( $el['widgetType'] ?? '' ) && false !== stripos( (string) ( $el['settings']['form_name'] ?? '' ), 'onboard' ) ) {
 				$st  = &$el['settings'];
@@ -183,12 +188,12 @@ function dwdko_setup() {
 						$tpl[ $t ] = $f;
 					}
 				}
-				$st['form_fields'] = array_map( function ( $q ) use ( $tpl ) { return dwdko_field( $q, $tpl ); }, dwdko_fields() );
-				$st['form_name']   = DWDKO_FORM;
-				$st['button_text'] = 'Submit Project Kickoff form';
+				$st['form_fields'] = array_map( function ( $q ) use ( $tpl, $o ) { return dwdko_field( $q, $tpl, $o['half'] ); }, $qs );
+				$st['form_name']   = $o['form'];
+				$st['button_text'] = $o['button'];
 				foreach ( array( 'email_subject', 'email_subject_2' ) as $k ) {
 					if ( ! empty( $st[ $k ] ) ) {
-						$st[ $k ] = 'New Project Kickoff form from [field id="full_name"]';
+						$st[ $k ] = $o['subject'];
 					}
 				}
 				$done = true;
@@ -203,11 +208,12 @@ function dwdko_setup() {
 	if ( ! $done ) {
 		return new WP_Error( 'dwdko', 'No onboarding form was found on the Website Onboarding page.', array( 'status' => 500 ) );
 	}
-	$id = dwdko_page_id();
+	$pg = get_page_by_path( $o['slug'] );
+	$id = $pg ? (int) $pg->ID : 0;
 	if ( ! $id ) {
-		$id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Project Kickoff', 'post_name' => DWDKO_SLUG, 'post_content' => '' ) );
+		$id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $o['title'], 'post_name' => $o['slug'], 'post_content' => '' ) );
 		if ( is_wp_error( $id ) || ! $id ) {
-			return new WP_Error( 'dwdko', 'The Kickoff page could not be created.', array( 'status' => 500 ) );
+			return new WP_Error( 'dwdko', 'The ' . $o['title'] . ' page could not be created.', array( 'status' => 500 ) );
 		}
 	}
 	foreach ( get_post_meta( $src ) as $k => $v ) {
@@ -222,7 +228,7 @@ function dwdko_setup() {
 		\Elementor\Plugin::$instance->files_manager->clear_cache();
 	}
 	update_post_meta( $id, '_yoast_wpseo_meta-robots-noindex', '1' ); // a client form, not a page for Google
-	return array( 'id' => $id, 'url' => get_permalink( $id ), 'fields' => count( dwdko_fields() ) );
+	return array( 'id' => $id, 'url' => get_permalink( $id ), 'fields' => count( $qs ) );
 }
 
 add_action( 'rest_api_init', function () {

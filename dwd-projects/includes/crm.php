@@ -1419,8 +1419,10 @@ add_action( 'rest_api_init', function () {
 		if ( ! $email && ! $phone ) {
 			return new WP_Error( 'dwdc_to', 'Enter an email address or phone number.', array( 'status' => 400 ) );
 		}
-		$ko   = 'kickoff' === (string) $r->get_param( 'form' ) && function_exists( 'dwdko_url' ); // Project Kickoff form (kickoff.php) for one-off and custom jobs
-		$link = $ko ? dwdko_url() : ( get_permalink( 2993 ) ?: home_url( '/onboarding/' ) );
+		$seo  = 'seo' === (string) $r->get_param( 'form' ) && function_exists( 'dwdseo_url' ); // SEO Onboarding form (seo-onboard.php)
+		$ko   = ( $seo || 'kickoff' === (string) $r->get_param( 'form' ) ) && function_exists( 'dwdko_url' ); // Project Kickoff form (kickoff.php) for one-off and custom jobs
+		$link = $seo ? dwdseo_url() : ( $ko ? dwdko_url() : ( get_permalink( 2993 ) ?: home_url( '/onboarding/' ) ) );
+		$fname = $seo ? 'SEO Onboarding' : 'Project Kickoff';
 		$pid  = $email ? dwdc_find_by_email( $email ) : 0;
 		// Sent from a lead's own page: that lead gets the form (and the email / phone if it had none).
 		$lead = (int) $r->get_param( 'project' );
@@ -1455,7 +1457,15 @@ add_action( 'rest_api_init', function () {
 		$notes   = is_array( $notes ) ? $notes : array();
 		$sent    = false;
 		if ( $email ) {
-			$html = $ko ? dwdp_email_html( array(
+			$html = $seo ? dwdp_email_html( array(
+				'eyebrow' => 'Welcome',
+				'title'   => 'Let’s get your SEO started',
+				'intro'   => 'Hi there,<br><br>Thank you for choosing Dream Web Digital. To plan your SEO, please fill out my short SEO Onboarding form. It covers your services, where you want customers, who they are and how they search, your competitors, your goals, and any SEO done before.<br><br>'
+					. 'It also shows you how to give me access to Google Search Console, Analytics and your Business Profile without sharing a password. It takes about 15 minutes and saves as you go, so you can come back to finish.',
+				'buttons' => array( array( 'Start my SEO Onboarding form', $link ) ),
+				'outro'   => 'Questions? Just reply to this email.<br>Michael Tarr, Dream Web Digital',
+				'footer'  => 'Dream Web Digital ·',
+			) ) : ( $ko ? dwdp_email_html( array(
 				'eyebrow' => 'Welcome',
 				'title'   => 'Let’s get your project started',
 				'intro'   => 'Hi there,<br><br>Thank you for choosing Dream Web Digital. To get started, please fill out my short Project Kickoff form. It tells me exactly what needs to be done and in what order, links to your live and staging sites, any handoff notes, who else is involved, and the files I’ll need.<br><br>'
@@ -1471,17 +1481,17 @@ add_action( 'rest_api_init', function () {
 				'buttons' => array( array( 'Start my onboarding form', $link ) ),
 				'outro'   => 'Questions? Just reply to this email.<br>Michael Tarr, Dream Web Digital',
 				'footer'  => 'Dream Web Digital ·',
-			) );
+			) ) );
 			$html = str_replace( 'padding:14px 26px;border-radius:8px;font-size:13px', 'padding:20px 44px;border-radius:10px;font-size:16px', $html );
-			$sent = wp_mail( $email, $ko ? 'Your Project Kickoff form from Dream Web Digital' : 'Your onboarding form from Dream Web Digital', $html, array( 'Content-Type: text/html; charset=UTF-8', 'Reply-To: Michael Tarr <mike@dreamwebdigital.com>' ) );
+			$sent = wp_mail( $email, $ko ? 'Your ' . $fname . ' form from Dream Web Digital' : 'Your onboarding form from Dream Web Digital', $html, array( 'Content-Type: text/html; charset=UTF-8', 'Reply-To: Michael Tarr <mike@dreamwebdigital.com>' ) );
 		}
-		$notes[] = array( 'date' => current_time( 'mysql', true ), 'text' => ( $ko ? 'Project Kickoff' : 'Onboarding' ) . ( $email ? ( $sent ? ' form emailed to ' . $email . '.' : ' form: tried to email it to ' . $email . ', but it didn’t send.' ) : ' form link shared by text with ' . $phone . '.' ) );
+		$notes[] = array( 'date' => current_time( 'mysql', true ), 'text' => ( $ko ? $fname : 'Onboarding' ) . ( $email ? ( $sent ? ' form emailed to ' . $email . '.' : ' form: tried to email it to ' . $email . ', but it didn’t send.' ) : ' form link shared by text with ' . $phone . '.' ) );
 		update_post_meta( $pid, '_dwdc_notes', $notes );
 		return array(
 			'project' => dwdc_contact( $pid, true ),
 			'sent'    => $sent,
 			'link'    => $link,
-			'text'    => $ko ? 'Hi! This is Michael from Dream Web Digital. Here’s my Project Kickoff form so I can get started on your project. It takes about 10 minutes and saves as you go: ' . $link : 'Hi! This is Michael from Dream Web Digital. Here’s your onboarding form to get your website started. It takes about 10–15 minutes and saves as you go: ' . $link,
+			'text'    => $seo ? 'Hi! This is Michael from Dream Web Digital. Here’s my SEO Onboarding form so I can plan your SEO. It takes about 15 minutes and saves as you go: ' . $link : ( $ko ? 'Hi! This is Michael from Dream Web Digital. Here’s my Project Kickoff form so I can get started on your project. It takes about 10 minutes and saves as you go: ' . $link : 'Hi! This is Michael from Dream Web Digital. Here’s your onboarding form to get your website started. It takes about 10–15 minutes and saves as you go: ' . $link ),
 		);
 	} ) );
 
@@ -1854,6 +1864,7 @@ function dwdc_vars( $mode = 'admin' ) {
 	$v['zoomApi']    = function_exists( 'dwdz_api_ready' ) && dwdz_api_ready(); // copy-to-send links in the Zoom box
 	$v['obLink']     = get_permalink( 2993 ) ?: home_url( '/onboarding/' ); // the onboarding form, for Copy onboarding link
 	$v['koLink']     = function_exists( 'dwdko_url' ) ? dwdko_url() : home_url( '/kickoff/' ); // the Project Kickoff form (kickoff.php)
+	$v['seoLink']    = function_exists( 'dwdseo_url' ) ? dwdseo_url() : home_url( '/seo-onboarding/' ); // the SEO Onboarding form (seo-onboard.php)
 	$v['calendly']   = (string) get_option( 'dwdc_calendly', 'https://calendly.com/dreamwebdigital/dream-web-digital-consultation-call' );
 	$v['ver']        = DWDP_VERSION; // the app reloads itself when a newer version is live
 	$v['upLast']  = '';

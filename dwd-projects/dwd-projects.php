@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DWDP_VERSION', '5.4.45' );
+define( 'DWDP_VERSION', '5.4.46' );
 define( 'DWDP_FILE', __FILE__ );
 define( 'DWDP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DWDP_URL', plugin_dir_url( __FILE__ ) );
@@ -50,6 +50,7 @@ require_once DWDP_DIR . 'includes/summary.php';
 require_once DWDP_DIR . 'includes/clientmail.php';
 require_once DWDP_DIR . 'includes/onboard-form.php';
 require_once DWDP_DIR . 'includes/kickoff.php';
+require_once DWDP_DIR . 'includes/seo-onboard.php';
 require_once DWDP_DIR . 'includes/admin-clean.php';
 require_once DWDP_DIR . 'includes/wpdash.php';
 require_once DWDP_DIR . 'includes/desk-app.php';

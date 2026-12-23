@@ -2379,7 +2379,7 @@
 	/* ================= Zoom invite box (Home, project and client pages) ================= */
 	// ids: limit the picker to these projects (client page) or a single fixed project (project page).
 	// "Copy onboarding link": sits on its own line under each Send onboarding form button.
-	function obCopy() { return DWDC.obLink ? '<span class="dd-obcopy"><button type="button" class="dd-btn secondary sm" data-copy="' + esc(DWDC.obLink) + '" title="' + esc(DWDC.obLink) + '">' + lu('link', 14) + 'Copy onboarding link</button>' + (DWDC.koLink ? '<button type="button" class="dd-btn secondary sm" data-copy="' + esc(DWDC.koLink) + '" title="' + esc(DWDC.koLink) + '">' + lu('link', 14) + 'Copy Kickoff link</button>' : '') + '</span>' : ''; }
+	function obCopy() { return DWDC.obLink ? '<span class="dd-obcopy"><button type="button" class="dd-btn secondary sm" data-copy="' + esc(DWDC.obLink) + '" title="' + esc(DWDC.obLink) + '">' + lu('link', 14) + 'Copy onboarding link</button>' + (DWDC.koLink ? '<button type="button" class="dd-btn secondary sm" data-copy="' + esc(DWDC.koLink) + '" title="' + esc(DWDC.koLink) + '">' + lu('link', 14) + 'Copy Kickoff link</button>' : '') + (DWDC.seoLink ? '<button type="button" class="dd-btn secondary sm" data-copy="' + esc(DWDC.seoLink) + '" title="' + esc(DWDC.seoLink) + '">' + lu('link', 14) + 'Copy SEO link</button>' : '') + '</span>' : ''; }
 	// Project Kickoff form (kickoff.php): for one-off and custom jobs that aren't a new website or a redesign.
 	function koBtn(c, cls) { return '<button type="button" class="dd-btn ' + (cls || 'secondary') + '" data-leadinvite="' + c.id + '" data-form="kickoff">' + lu('mail', 14) + 'Send Project Kickoff form</button>'; }
 	// Which form to send: two clearly labelled choices, each with its own Send and Copy link buttons.
@@ -2390,7 +2390,9 @@
 			+ '<div class="dd-obc"><b>New website or redesign</b><small>Website Onboarding form: their business, pages, content, logo, colors and the sites they like.</small><div class="dd-obc-b">'
 			+ '<button type="button" class="dd-btn primary sm" data-leadinvite="' + c.id + '">' + lu('mail', 14) + (resend ? 'Resend' : 'Send') + ' Onboarding form</button>' + copy(DWDC.obLink, 'Copy link') + '</div></div>'
 			+ '<div class="dd-obc"><b>Fixes, updates or custom work</b><small>Project Kickoff form: for jobs on an existing site (fixes, new features, taking over or finishing a site): the scope, access and handoff notes.</small><div class="dd-obc-b">'
-			+ '<button type="button" class="dd-btn secondary sm" data-leadinvite="' + c.id + '" data-form="kickoff">' + lu('mail', 14) + 'Send Kickoff form</button>' + copy(DWDC.koLink, 'Copy link') + '</div></div></div>';
+			+ '<button type="button" class="dd-btn secondary sm" data-leadinvite="' + c.id + '" data-form="kickoff">' + lu('mail', 14) + 'Send Kickoff form</button>' + copy(DWDC.koLink, 'Copy link') + '</div></div>'
+			+ (DWDC.seoLink ? '<div class="dd-obc"><b>SEO</b><small>SEO Onboarding form: their services, locations, customers and search terms, competitors, goals, past SEO, reviews and Google access.</small><div class="dd-obc-b">'
+			+ '<button type="button" class="dd-btn secondary sm" data-leadinvite="' + c.id + '" data-form="seo">' + lu('mail', 14) + 'Send SEO form</button>' + copy(DWDC.seoLink, 'Copy link') + '</div></div>' : '') + '</div>';
 	}
 	function zoomBox(key, ids) {
 		var title = '<header class="dd-ch2"><span class="dd-lt z">' + lu('video', 16) + '</span><div><h2>Zoom meeting</h2></div></header>'
@@ -6035,13 +6037,13 @@
 		if (t.closest('[data-oldc]')) { keepVals(); S.modal.newc = false; S.modal.invite = false; S.modal.textMsg = ''; render(); focusIn('.dwdc-pick'); return; }
 		if (t.closest('[data-newinvite]')) { keepVals(); S.modal.invite = true; S.modal.newc = false; var qq = S.modal.q || ''; if (/@|\d{3}/.test(qq)) { S.modal.vals.invite_to = qq; } render(); focusIn('[name=invite_to]'); return; }
 		if ((el = t.closest('[data-leadinvite]'))) {
-			var lc = S.full[+el.getAttribute('data-leadinvite')] || contact(+el.getAttribute('data-leadinvite')), lko = el.getAttribute('data-form') === 'kickoff', lfn = lko ? 'Project Kickoff form' : 'onboarding form';
+			var lc = S.full[+el.getAttribute('data-leadinvite')] || contact(+el.getAttribute('data-leadinvite')), lfm = el.getAttribute('data-form') || '', lko = lfm === 'kickoff' || lfm === 'seo', lfn = lfm === 'seo' ? 'SEO Onboarding form' : lko ? 'Project Kickoff form' : 'onboarding form';
 			var lto = lc.email || window.prompt('Email or phone number to send ' + (lc.person || lc.name) + ' the ' + lfn + ':', lc.phone || '');
 			if (!lto || !String(lto).trim()) { return; }
 			lto = String(lto).trim(); el.disabled = true;
-			api('/invite', 'POST', { to: lto, project: lc.id, form: lko ? 'kickoff' : '' }).then(function (x) {
+			api('/invite', 'POST', { to: lto, project: lc.id, form: lko ? lfm : '' }).then(function (x) {
 				upsert(x.project); S.full[lc.id] = x.project; el.disabled = false; render();
-				if (x.sent) { toast((lko ? 'Project Kickoff' : 'Onboarding') + ' form emailed to ' + lto); }
+				if (x.sent) { toast((lfm === 'seo' ? 'SEO Onboarding' : lko ? 'Project Kickoff' : 'Onboarding') + ' form emailed to ' + lto); }
 				else if (/@/.test(lto)) { toast('The email didn’t send. Try again, or text them the link.', true); }
 				else {
 					var done = function () { toast('Text copied: paste it into a message to ' + lto); };
