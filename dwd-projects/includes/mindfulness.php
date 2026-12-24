@@ -200,3 +200,44 @@ add_action( 'rest_api_init', function () {
 		} ),
 	) );
 } );
+
+/**
+ * Nightly reminder email at 9 PM Eastern (checked hourly, sent once a night):
+ * - "Meditate" only if nothing is logged for today on the Mindfulness page.
+ * - "Burn your intention" every night from Dec 24, 2026 through Jan 5, 2027 (13 nights).
+ * Nothing is sent on a night with neither.
+ */
+function dwdmind_nightly() {
+	$tz  = new DateTimeZone( 'America/New_York' );
+	$now = new DateTime( 'now', $tz );
+	$day = $now->format( 'Y-m-d' );
+	if ( (int) $now->format( 'G' ) < 21 || get_option( 'dwdmind_nightly_sent' ) === $day ) {
+		return;
+	}
+	$items = array();
+	$log   = dwdmind_log();
+	if ( empty( $log[ $day ] ) ) {
+		$items[] = array( 'Meditate', 'You haven’t logged a session today. Even 5 minutes counts. Log it on Dream Desk when you’re done.' );
+	}
+	if ( $day >= '2026-12-24' && $day <= '2027-01-05' ) {
+		$n       = (int) ( new DateTime( '2026-12-24', $tz ) )->diff( new DateTime( $day, $tz ) )->days + 1;
+		$items[] = array( 'Burn your intention', 'Night ' . $n . ' of 13.' );
+	}
+	update_option( 'dwdmind_nightly_sent', $day, false );
+	if ( ! $items ) {
+		return;
+	}
+	$subj = 'Tonight: ' . implode( ' + ', array_map( function ( $i ) { return $i[0]; }, $items ) );
+	$html = '<div style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#1a1a1a;max-width:520px">';
+	foreach ( $items as $i ) {
+		$html .= '<p style="margin:0 0 16px"><b style="font-size:18px">☐ ' . esc_html( $i[0] ) . '</b><br>' . esc_html( $i[1] ) . '</p>';
+	}
+	$html .= '<p style="margin:20px 0 0"><a href="' . esc_url( home_url( '/desk/#mindfulness' ) ) . '" style="color:#1B7EC3;font-weight:600;text-decoration:none">Open Mindfulness in Dream Desk</a></p></div>';
+	wp_mail( 'mike@dreamwebdigital.com', $subj, $html, array( 'Content-Type: text/html; charset=UTF-8', 'X-DWD-Own: 1' ) );
+}
+add_action( 'dwdmind_nightly', 'dwdmind_nightly' );
+add_action( 'init', function () {
+	if ( ! wp_next_scheduled( 'dwdmind_nightly' ) ) {
+		wp_schedule_event( time() + 300, 'hourly', 'dwdmind_nightly' );
+	}
+}, 40 );
