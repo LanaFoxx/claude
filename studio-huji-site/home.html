@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Huji Architecture | Licensed Architect in NYC &amp; NJ</title>
+<meta name="description" content="Studio Huji Architecture is a licensed architecture and design firm serving New York City and the Northern Valley, NJ. Renovations, additions, new buildings, zoning and violations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#262728;--text:#55585a;--line:#dcdddd;--amber:#f7a83b;--dark:#333435;--gap:28px;--space:clamp(76px,9.5vw,136px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.6 Jost,"Century Gothic",Futura,sans-serif;color:var(--text);background:#fff;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{color:var(--ink);font-weight:300;text-wrap:balance}
+h1{font-size:clamp(31px,3.55vw,50px);line-height:1.2;letter-spacing:-.012em}
+h2{font-size:clamp(28px,2.7vw,38px);line-height:1.2;letter-spacing:-.008em}
+h3{font-size:21px;line-height:1.35;font-weight:400}
+.wrap{max-width:1400px;margin:auto;padding-inline:clamp(22px,4.2vw,60px)}
+.link{color:var(--ink);padding-bottom:3px;background:linear-gradient(var(--amber),var(--amber)) 0 100%/100% 1.5px no-repeat;transition:background-size .3s}
+.link:hover{background-size:35% 1.5px}
+.btn{display:inline-block;background:var(--ink);color:#fff;padding:13px 30px;transition:background .2s,color .2s}
+.btn:hover{background:var(--amber);color:var(--ink)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:24px}
+.logo{width:174px;flex:none}
+.logo img{height:auto}
+nav{display:flex;gap:40px;color:var(--ink)}
+nav a{padding:8px 0;background:linear-gradient(var(--amber),var(--amber)) 0 100%/0 1.5px no-repeat;transition:background-size .3s}
+nav a:hover{background-size:100% 1.5px}
+
+.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 64px;align-items:end;padding-block:clamp(32px,4vw,56px) clamp(32px,3.4vw,48px)}
+.intro h1{max-width:21em}
+.actions{display:flex;align-items:center;gap:30px;white-space:nowrap}
+
+.shot{display:block;overflow:hidden;background:#eee}
+.shot img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+a:hover>.shot img{transform:scale(1.025)}
+.lead .shot{aspect-ratio:2/1}
+.lead img{object-position:50% 78%}
+.cap{display:flex;justify-content:space-between;gap:20px;padding-top:14px}
+.cap b{font-weight:400;color:var(--ink)}
+
+section{padding-top:var(--space)}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:44px var(--gap)}
+.grid a{grid-column:span 4}
+.grid a .shot{aspect-ratio:1}
+.grid .wide{grid-column:span 7}
+.grid .tall{grid-column:span 5}
+.grid .wide .shot,.grid .tall .shot{aspect-ratio:auto;height:clamp(300px,37vw,530px)}
+
+.rows{border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:3fr 6fr 3fr;gap:var(--gap);align-items:baseline;border-top:1px solid var(--line);padding:30px 0}
+.row p{text-wrap:balance}
+.row p:last-child{text-align:right}
+
+.about{display:grid;grid-template-columns:5fr 7fr;gap:clamp(36px,6vw,92px);align-items:center}
+.about h2{margin-bottom:22px}
+.about ul{list-style:none;padding:0;margin:26px 0 32px;color:var(--ink)}
+.about li{padding:11px 0;border-top:1px solid var(--line)}
+.about li:last-child{border-bottom:1px solid var(--line)}
+.about .shot{aspect-ratio:3/2}
+.about .shot img{object-position:66% 50%}
+
+footer{margin-top:var(--space);background:var(--dark);color:#d3d5d5}
+footer h2,footer h3{color:#fff}
+.contact{display:grid;grid-template-columns:6fr 3fr 3fr;gap:44px var(--gap);padding-block:clamp(60px,6.6vw,96px)}
+.contact h2{margin-bottom:14px}
+.contact p{max-width:27em}
+.contact .btn{background:var(--amber);color:var(--ink);margin-top:28px}
+.contact .btn:hover{background:#fff}
+.contact h3{margin-bottom:10px}
+.contact .office a{display:block;width:fit-content;padding:4px 0}
+.contact .office a:hover{color:var(--amber)}
+.legal{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;border-top:1px solid #55585a;padding-block:22px;font-size:16px}
+
+@media(max-width:1000px){
+ .intro{grid-template-columns:1fr}
+ .row{grid-template-columns:1fr 1.5fr}
+ .row p:last-child{grid-column:2;text-align:left;margin-top:-12px}
+ .about{grid-template-columns:1fr}
+ .grid .cap{display:block}
+ .grid .cap>*{display:block}
+ .about>.shot{order:-1}
+ .contact{grid-template-columns:1fr 1fr}
+ .contact>:first-child{grid-column:1/-1}
+}
+@media(max-width:640px){
+ body{font-size:17px}
+ header .wrap{padding-block:16px}
+ .logo{width:126px}
+ nav{gap:17px;font-size:16px}
+ .lead .shot{aspect-ratio:6/5}
+ .lead img{object-position:54% 70%}
+ .grid{gap:32px 0}
+ .grid a,.grid .wide,.grid .tall{grid-column:1/-1}
+ .grid .wide .shot,.grid .tall .shot,.grid a .shot{height:auto;aspect-ratio:5/4}
+ .row{grid-template-columns:1fr;gap:8px;padding:24px 0}
+ .row p:last-child{grid-column:1;margin-top:6px}
+ .contact{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#top" aria-label="Studio Huji Architecture, home"><img src="images/logo.jpg" width="720" height="240" alt="Studio Huji Architecture"></a>
+  <nav aria-label="Main"><a href="{{site}}/projects/">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top" class="wrap">
+  <div class="intro">
+    <h1>We design homes and buildings in New York and New Jersey, and handle the approvals to get them built.</h1>
+    <div class="actions"><a class="btn" href="https://calendar.app.google/WcupubFvhjziSyRN7">Book a call</a></div>
+  </div>
+  <a class="lead" style="display:block" href="{{site}}/projects/grymes-hill-legalization-and-remodel/">
+    <span class="shot"><img src="images/grymes-hill.webp" width="1920" height="1392" fetchpriority="high" alt="Navy blue hillside house in Grymes Hill, Staten Island, lit from inside at dusk"></span>
+    <span class="cap"><b>Grymes Hill Remodel</b><span>Staten Island</span></span>
+  </a>
+
+  <section>
+    <div class="head"><h2>Projects</h2><a class="link" href="{{site}}/projects/">View all projects</a></div>
+    <div class="grid">
+      <a class="wide" href="{{site}}/projects/haworth-home-addition/"><span class="shot"><img loading="lazy" src="images/haworth.webp" alt="Open kitchen and dining room in the Haworth home addition"></span><span class="cap"><b>Haworth Home Addition</b><span>New Jersey</span></span></a>
+      <a class="tall" href="{{site}}/projects/west-village-apartment-remodel/"><span class="shot"><img loading="lazy" src="images/west-village.webp" alt="Black framed glass partition door in a West Village apartment"></span><span class="cap"><b>West Village Remodel</b><span>Manhattan</span></span></a>
+      <a href="{{site}}/projects/olinville-multifamily-mixed-use/"><span class="shot"><img loading="lazy" src="images/olinville.webp" alt="Rendering of a brick multifamily building in the Bronx"></span><span class="cap"><b>Olinville Multifamily</b><span>Bronx</span></span></a>
+      <a href="{{site}}/projects/little-caribbean-home-renovation/"><span class="shot"><img loading="lazy" src="images/little-caribbean.webp" alt="Kitchen with dark green cabinets and marble counters"></span><span class="cap"><b>Little Caribbean Renovation</b><span>Brooklyn</span></span></a>
+      <a href="{{site}}/projects/wanisa-restaurant-design/"><span class="shot"><img loading="lazy" src="images/wanisa.webp" alt="Walnut bar and wood paneled dining room at Wanisa"></span><span class="cap"><b>Wanisa Restaurant</b><span>Brooklyn</span></span></a>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><h2>How we can help</h2></div>
+    <div class="rows">
+      <div class="row"><h3>Practical design</h3><p>Space planning and interiors that balance function with aesthetics.</p><p><a class="link" href="{{site}}/projects/west-village-apartment-remodel/">West Village Remodel</a></p></div>
+      <div class="row"><h3>Zoning and approvals</h3><p>Navigating local zoning and building codes to secure approvals efficiently.</p><p><a class="link" href="{{site}}/projects/long-island-city-extension/">Long Island City Extension</a></p></div>
+      <div class="row"><h3>Violations and legalization</h3><p>Resolving Stop Work Orders and legalizing work done without a permit.</p><p><a class="link" href="{{site}}/projects/grymes-hill-legalization-and-remodel/">Grymes Hill Remodel</a></p></div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div>
+      <h2>We keep the design simple, and the process too.</h2>
+      <p>Studio Huji is a licensed architecture and design firm serving New York City and the Northern Valley, NJ.</p>
+      <ul><li>Licensed in New York and New Jersey</li><li>1,000+ NYC DOB filings across 465+ buildings</li><li>Best Architect in Staten Island 10304, BusinessRate 2026</li></ul>
+      <a class="link" href="{{site}}/about/">More about the studio</a>
+    </div>
+    <span class="shot"><img loading="lazy" src="images/model.webp" alt="White architectural model of a house on a set of construction drawings"></span>
+  </section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <div class="contact">
+    <div><h2>Tell us about your project</h2><p>Send your name, the project address and a short description. We respond within 24 hours.</p><a class="btn" href="https://calendar.app.google/WcupubFvhjziSyRN7">Book a call</a></div>
+    <div class="office"><h3>New York City</h3><a href="mailto:info@studiohuji.com">info@studiohuji.com</a><a href="tel:+19173652195">917.365.2195</a></div>
+    <div class="office"><h3>New Jersey</h3><a href="mailto:infoNJ@studiohuji.com">infoNJ@studiohuji.com</a><a href="tel:+13473282589">347.328.2589</a></div>
+  </div>
+  <div class="legal"><span>© 2026 Studio Huji Architecture, P.C.</span><span>Licensed Architect, NYC &amp; NJ</span></div>
+</div></footer>
+</body>
+</html>
