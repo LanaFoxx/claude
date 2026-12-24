@@ -165,7 +165,6 @@ def about():
 </div></section></div>'''
 
 LOGO = (f'<a href="/" aria-label="Tax Course Finder home" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:inherit">'
-        f'<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="{CORAL}"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
         f'<span style="font:200 24px/1 Manrope,sans-serif;letter-spacing:-.01em;white-space:nowrap">tax course <b style="font-weight:800">finder</b></span></a>')
 
 PLUG = 'https://taxcoursefinder.com/wp-content/plugins/tcf-directory-manager/assets/fonts/'
