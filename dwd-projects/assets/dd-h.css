@@ -287,3 +287,9 @@
 .dwdc.dd .dd-pcv p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-2); }
 .dwdc.dd .dd-pcv.both { border-color: var(--success-text); }
 .dwdc.dd .dd-pcv.one { border-color: var(--danger-text); }
+/* Phone: Active projects rows show the website on its own (third) line */
+@media (max-width: 767px) {
+	.dwdc.dd .dd-ap-r .dd-act-n small .dd-apsep { display: none; }
+	.dwdc.dd .dd-ap-r .dd-act-n small .dd-dom { display: block; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+.dwdc.dd .dd-ap-r .dd-act-n small .dd-apsep { font-style: normal; }
