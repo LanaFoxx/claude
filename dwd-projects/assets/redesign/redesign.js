@@ -346,6 +346,13 @@ window.addEventListener('load', pinLeft);
 
 function boot() {
   // Every dark section (and dark footer) without its own background gets the cubes too.
+  // Two dark sections never sit back to back: a dark band right after another dark section turns light.
+  document.querySelectorAll('section.dwr-band-dark[data-theme="dark"]').forEach(s => {
+    const prev = s.previousElementSibling;
+    if (prev && prev.getAttribute('data-theme') === 'dark' && getComputedStyle(prev).display !== 'none') {
+      s.classList.remove('dwr-band-dark'); s.classList.add('dwr-band-light'); s.setAttribute('data-theme', 'light');
+    }
+  });
   document.querySelectorAll('section[data-theme="dark"]').forEach((s, n) => {
     if (s.querySelector(':scope > canvas') || s.id === 'skills') return; // not behind the "I do it all" strip
     const cv = document.createElement('canvas'); cv.id = 'dw-cubes-' + n; cv.className = 'dw-cubes'; cv.setAttribute('aria-hidden', 'true');

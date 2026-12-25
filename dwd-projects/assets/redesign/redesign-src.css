@@ -593,3 +593,5 @@ body.dwr-portfolio #dw-trustbar,body.dwr-process #dw-trustbar,body.dwr-hosting #
 }
 /* Very small phones: not enough room side by side, so the pairs stack again */
 @media (max-width:370px){#dw-hero-cta>div{flex-direction:column !important}#dw-hero-cta>div>a{flex:none;font-size:15px !important}.dwr-cta,.dwr-doall-r{flex-direction:column !important;gap:10px !important}}
+/* A pricing band turned light (it followed another dark section) keeps its blue highlight */
+body .dwr-band.dwr-band-light .dwr-band-h span{color:#0A659F !important}
