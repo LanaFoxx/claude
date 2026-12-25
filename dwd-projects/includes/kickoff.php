@@ -164,7 +164,7 @@ function dwdko_field( $q, $tpl, $half = null ) {
  * make the Kickoff page; seo-onboard.php passes its own form. Returns the page URL.
  */
 function dwdko_setup( $o = array() ) {
-	$o = array_merge( array( 'fields' => 'dwdko_fields', 'form' => DWDKO_FORM, 'slug' => DWDKO_SLUG, 'title' => 'Project Kickoff', 'button' => 'Submit Project Kickoff form', 'subject' => 'New Project Kickoff form from [field id="full_name"]', 'half' => null ), $o );
+	$o = array_merge( array( 'fields' => 'dwdko_fields', 'form' => DWDKO_FORM, 'slug' => DWDKO_SLUG, 'title' => 'Project Kickoff', 'button' => 'Submit Project Kickoff form', 'subject' => 'New Project Kickoff form from [field id="full_name"]', 'half' => null, 'before' => '' ), $o );
 	$qs = call_user_func( $o['fields'] );
 	$src = (int) ( function_exists( 'dwdob_pages' ) && dwdob_pages() ? dwdob_pages()[0][0] : 2993 );
 	foreach ( function_exists( 'dwdob_pages' ) ? dwdob_pages() : array() as $pg ) {
@@ -188,7 +188,20 @@ function dwdko_setup( $o = array() ) {
 						$tpl[ $t ] = $f;
 					}
 				}
-				$st['form_fields'] = array_map( function ( $q ) use ( $tpl, $o ) { return dwdko_field( $q, $tpl, $o['half'] ); }, $qs );
+				$new = array_map( function ( $q ) use ( $tpl, $o ) { return dwdko_field( $q, $tpl, $o['half'] ); }, $qs );
+				if ( ! empty( $o['before'] ) ) {
+					// Keep the source form's own questions and add these ones in, just before the question named in "before".
+					$keep = array();
+					foreach ( (array) ( $st['form_fields'] ?? array() ) as $f ) {
+						if ( ( $f['custom_id'] ?? '' ) === $o['before'] ) {
+							$keep = array_merge( $keep, $new );
+							$new  = array();
+						}
+						$keep[] = $f;
+					}
+					$new = array_merge( $keep, $new );
+				}
+				$st['form_fields'] = $new;
 				$st['form_name']   = $o['form'];
 				$st['button_text'] = $o['button'];
 				foreach ( array( 'email_subject', 'email_subject_2' ) as $k ) {

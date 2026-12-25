@@ -82,7 +82,7 @@ function dwdr_page() {
 	if ( function_exists( 'dwdhl_city_now' ) && dwdhl_city_now() ) {
 		return 'city'; // homelike.php
 	}
-	foreach ( array( 'process', 'about', 'hosting', 'contact', 'quote', 'thank-you', 'onboarding', 'kickoff', 'seo-onboarding' ) as $slug ) {
+	foreach ( array( 'process', 'about', 'hosting', 'contact', 'quote', 'thank-you', 'onboarding', 'kickoff', 'seo-onboarding', 'website-seo-onboarding' ) as $slug ) {
 		if ( is_page( $slug ) ) {
 			return $slug;
 		}
@@ -346,7 +346,7 @@ function dwdr_body( $page ) {
 	if ( 'city' === $page ) {
 		return dwdhl_city_page();
 	}
-	if ( 'onboarding' === $page || 'kickoff' === $page || 'seo-onboarding' === $page ) {
+	if ( 'onboarding' === $page || 'kickoff' === $page || 'seo-onboarding' === $page || 'website-seo-onboarding' === $page ) {
 		return dwdr_onboarding();
 	}
 	$html = dwdr_render( $page );
@@ -644,7 +644,7 @@ add_action( 'wp_enqueue_scripts', function () {
 		);
 	wp_enqueue_script( 'dwdr', DWDP_URL . 'assets/redesign/redesign.js', array(), DWDP_VERSION, true );
 	// Theme, Elementor and the old page scripts have nothing to do on these pages.
-	foreach ( in_array( dwdr_page(), array( 'onboarding', 'kickoff', 'seo-onboarding' ), true ) ? array() : wp_scripts()->queue as $h ) {
+	foreach ( in_array( dwdr_page(), array( 'onboarding', 'kickoff', 'seo-onboarding', 'website-seo-onboarding' ), true ) ? array() : wp_scripts()->queue as $h ) {
 		if ( preg_match( '/^(elementor|hello|swiper|dwdp-front|dwdp-onboarding|e-sticky|imagesloaded|jquery|smartmenus)/', $h ) ) {
 			wp_dequeue_script( $h );
 		}
@@ -761,10 +761,15 @@ function dwdr_onboarding() {
 				. '<h1>Let’s get your project started<span>.</span></h1>'
 				. '<p>For fixes, finishing or taking over a site, new features and custom work: tell me what needs doing, how to get access, who’s involved, and send any files I’ll need.</p>'
 				. '<ul class="dwr-obnotes"><li>' . $check . 'About 10 minutes</li><li>' . $check . 'Saves as you go, so you can finish later</li><li>' . $check . 'No passwords needed</li></ul></div>'
+			: ( 'website-seo-onboarding' === dwdr_page()
+			? '<div class="dwr-obq-head"><span class="dwr-eyebrow"><i></i>Website &amp; SEO onboarding</span>'
+				. '<h1>Let’s plan your website and SEO<span>.</span></h1>'
+				. '<p>Tell me about your business, your goals, the pages you need and the look you have in mind, then the areas you serve, your customers and competitors, so your new site gets found on Google.</p>'
+				. '<ul class="dwr-obnotes"><li>' . $check . 'About 20 to 25 minutes</li><li>' . $check . 'Saves as you go, so you can finish later</li><li>' . $check . 'Skip anything you don’t have yet</li></ul></div>'
 			: '<div class="dwr-obq-head"><span class="dwr-eyebrow"><i></i>Client onboarding</span>'
 				. '<h1>Let’s plan your website<span>.</span></h1>'
 				. '<p>Seven short steps tell me everything I need: your business, your goals, the pages you need and the look you have in mind.</p>'
-				. '<ul class="dwr-obnotes"><li>' . $check . 'About 10 to 15 minutes</li><li>' . $check . 'Saves as you go, so you can finish later</li><li>' . $check . 'Skip anything you don’t have yet</li></ul></div>' ) )
+				. '<ul class="dwr-obnotes"><li>' . $check . 'About 10 to 15 minutes</li><li>' . $check . 'Saves as you go, so you can finish later</li><li>' . $check . 'Skip anything you don’t have yet</li></ul></div>' ) ) )
 		. '<div class="dwr-obcard dwo-form-wrap">' . $form . '</div>'
 		. '<p class="dwr-obhelp">Stuck on something? Call or text <a href="tel:+17722101728">(772) 210-1728</a> or email <a href="mailto:mike@dreamwebdigital.com">mike@dreamwebdigital.com</a>.</p>'
 		. '</div></section>';
@@ -793,7 +798,7 @@ function dwdr_div_end( $h, $start ) {
 }
 
 add_action( 'wp_enqueue_scripts', function () {
-	if ( ! in_array( dwdr_page(), array( 'onboarding', 'kickoff', 'seo-onboarding' ), true ) ) {
+	if ( ! in_array( dwdr_page(), array( 'onboarding', 'kickoff', 'seo-onboarding', 'website-seo-onboarding' ), true ) ) {
 		return;
 	}
 	// Elementor's form scripts (steps, uploads, sending) with their config, as on an Elementor page.

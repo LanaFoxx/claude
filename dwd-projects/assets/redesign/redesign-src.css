@@ -595,3 +595,12 @@ body.dwr-portfolio #dw-trustbar,body.dwr-process #dw-trustbar,body.dwr-hosting #
 @media (max-width:370px){#dw-hero-cta>div{flex-direction:column !important}#dw-hero-cta>div>a{flex:none;font-size:15px !important}.dwr-cta,.dwr-doall-r{flex-direction:column !important;gap:10px !important}}
 /* A pricing band turned light (it followed another dark section) keeps its blue highlight */
 body .dwr-band.dwr-band-light .dwr-band-h span{color:#0A659F !important}
+/* Forms with 10+ steps (Website & SEO onboarding): tighter step markers so all of them fit without scrolling */
+.e-form__indicators:has(> :nth-child(19)){gap:3px !important}
+.e-form__indicators:has(> :nth-child(19)) .e-form__indicators__indicator__separator{min-width:6px !important}
+.e-form__indicators:has(> :nth-child(19)) .e-form__indicators__indicator{font-size:11.5px !important}
+@media (max-width:767px){
+.e-form__indicators:has(> :nth-child(19)){gap:1px !important}
+.e-form__indicators:has(> :nth-child(19)) .e-form__indicators__indicator__number{width:24px !important;height:24px !important;font-size:12px !important}
+.e-form__indicators:has(> :nth-child(19)) .e-form__indicators__indicator__separator{min-width:3px !important;margin-top:12px !important}
+}

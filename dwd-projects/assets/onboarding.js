@@ -10,7 +10,7 @@
 	'use strict';
 	var form = document.getElementById('onboarding');
 	if (!form) { return; }
-	var KEY = 'dwd_onboarding_v1', DAYS = 60;
+	var KEY = 'dwd_onboarding_v1' + (/\/(onboarding)\/?$/.test(location.pathname) ? '' : '_' + location.pathname.replace(/\W+/g, '')), DAYS = 60; // each form page saves its own answers
 
 	var steps = function () { return [].slice.call(form.querySelectorAll('.e-form__step')); };
 	var current = function () { var s = steps(); for (var i = 0; i < s.length; i++) { if (!s[i].classList.contains('elementor-hidden')) { return i; } } return 0; };

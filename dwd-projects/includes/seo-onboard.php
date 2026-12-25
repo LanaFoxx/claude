@@ -130,3 +130,85 @@ function dwdseo_setup() {
 add_action( 'rest_api_init', function () {
 	register_rest_route( 'dwd/v1', '/crm/seo-setup', array( 'methods' => 'POST', 'permission_callback' => function () { return current_user_can( 'manage_options' ); }, 'callback' => function () { return dwdseo_setup(); } ) );
 } );
+
+/** The questions on a form page (id, type, label, required), read from its Elementor data. Admin only. */
+function dwdseo_page_fields( $slug ) {
+	$pg = get_page_by_path( $slug );
+	if ( ! $pg ) {
+		return array();
+	}
+	$data = json_decode( (string) get_post_meta( $pg->ID, '_elementor_data', true ), true );
+	$out  = array();
+	$walk = function ( $els ) use ( &$walk, &$out ) {
+		foreach ( (array) $els as $el ) {
+			if ( 'form' === ( $el['widgetType'] ?? '' ) ) {
+				foreach ( (array) ( $el['settings']['form_fields'] ?? array() ) as $f ) {
+					$out[] = array( $f['custom_id'] ?? '', $f['field_type'] ?? 'text', wp_strip_all_tags( (string) ( $f['field_label'] ?? '' ) ), ! empty( $f['required'] ) );
+				}
+			}
+			if ( ! empty( $el['elements'] ) ) {
+				$walk( $el['elements'] );
+			}
+		}
+	};
+	$walk( $data );
+	return $out;
+}
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'dwd/v1', '/crm/form-fields', array( 'methods' => 'GET', 'permission_callback' => function () { return current_user_can( 'manage_options' ); }, 'callback' => function ( $r ) { return dwdseo_page_fields( sanitize_title( (string) $r->get_param( 'slug' ) ) ); } ) );
+} );
+
+
+/**
+ * Website + SEO onboarding: the whole Website Onboarding form with three SEO steps added before Timeline.
+ * Questions the website form already asks (contact details, services, audience, competitors, search terms…) are not repeated.
+ */
+const DWDWS_FORM = 'Website Onboarding (with SEO)';
+const DWDWS_SLUG = 'website-seo-onboarding';
+
+function dwdws_fields() {
+	$p   = function ( $t ) { return '<p style="margin:0 0 14px;color:#4B5563;font-size:15px;line-height:1.55">' . $t . '</p>'; };
+	$all = array();
+	foreach ( dwdseo_fields() as $q ) {
+		$all[ $q[0] ] = $q;
+	}
+	$q = function ( $id ) use ( $all ) { return $all[ $id ]; };
+	return array(
+		array( 'seo_step_market', 'step', 'Your market' ),
+		array( 'seo_market_intro', 'html', '', false, $p( '<strong>The next three steps are for your SEO</strong>, so your new website gets found on Google. You know your business and customers best, so the more detail, the better the results.' ) ),
+		$q( 'business_about' ), $q( 'money_services' ), $q( 'customer_value' ), $q( 'seasonality' ),
+		$q( 'step_location_intro' ), $q( 'business_model' ),
+		array( 'seo_address', 'textarea', 'Business address(es), exactly as listed on Google and other sites. If you work from home and hide your address, say so', true, $all['address'][4] ),
+		$q( 'service_areas' ), $q( 'expand_areas' ), $q( 'languages' ),
+		$q( 'audience_type' ), $q( 'customer_problems' ), $q( 'how_found' ),
+
+		array( 'seo_step_goals', 'step', 'SEO goals' ),
+		$q( 'competitor_notes' ),
+		$q( 'goals' ), $q( 'priority_rankings' ), $q( 'current_numbers' ), $q( 'success_looks_like' ), $q( 'other_marketing' ),
+		$q( 'past_seo' ), $q( 'past_seo_details' ), $q( 'traffic_issues' ), $q( 'other_domains' ),
+		$q( 'rep_intro' ), $q( 'gbp_status' ), $q( 'gbp_link' ), $q( 'reviews' ), $q( 'listings' ), $q( 'nap_changes' ), $q( 'partners' ),
+
+		array( 'seo_step_access', 'step', 'SEO access' ),
+		array( 'seo_content_help', 'select', 'Who will write blog posts and new SEO pages after launch?', true, $all['content_help'][4] ),
+		$q( 'brand_voice' ), $q( 'compliance' ),
+		$q( 'google_help' ), $q( 'access_added' ), $q( 'access_notes' ),
+		array( 'seo_files', 'upload', 'Past SEO reports, keyword lists or anything else that helps (you can pick several files)', false, '' ),
+	);
+}
+
+function dwdws_setup() {
+	return dwdko_setup( array(
+		'fields'  => 'dwdws_fields',
+		'form'    => DWDWS_FORM,
+		'slug'    => DWDWS_SLUG,
+		'title'   => 'Website & SEO Onboarding',
+		'button'  => 'Submit Website & SEO Onboarding form',
+		'subject' => 'New Website & SEO Onboarding form from [field id="full_name"]',
+		'half'    => array( 'full_name', 'email', 'phone', 'company', 'existing_url', 'target_date', 'deadline_type', 'gbp_status', 'gbp_link' ),
+		'before'  => 'step_timeline',
+	) );
+}
+
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'dwd/v1', '/crm/website-seo-setup', array( 'methods' => 'POST', 'permission_callback' => function () { return current_user_can( 'manage_options' ); }, 'callback' => function () { return dwdws_setup(); } ) );
+} );
