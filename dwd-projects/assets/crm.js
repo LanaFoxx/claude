@@ -747,7 +747,8 @@
 			st.used.push(st.i);
 			try { localStorage.setItem('dwdcQuote', JSON.stringify(st)); } catch (e) {}
 		}
-		var q = ['I’m curious to see what happens when I consistently show up for myself for an entire year.', 'Me']; // Michael's main quote, every day
+		// Two main quotes, taking turns day by day (by date, so phone and computer agree)
+		var q = Math.round(Date.parse(d + 'T12:00:00Z') / 864e5) % 2 ? ['How you live today, is how you live your life.', 'Me'] : ['I’m curious to see what happens when I consistently show up for myself for an entire year.', 'Me'];
 		return '<div class="dwdc-quote" data-quote><span class="dwdc-quote-q">“' + esc(q[0]) + '”</span><span class="dwdc-quote-a">— ' + esc(q[1]) + '</span><button type="button" class="dwdc-quote-x" data-quotex aria-label="Hide until tomorrow" title="Hide until tomorrow">' + ic('x', 14) + '</button></div>';
 	}
 	function hideQuote(el) {
