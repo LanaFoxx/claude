@@ -16,9 +16,9 @@ def find(root,eid):
         st+=x.get('elements',[])
     raise KeyError(eid)
 def walk(root):
-    st=[root] if isinstance(root,dict) else list(root)
-    while st:
-        x=st.pop(); yield x; st+=x.get('elements',[])
+    for x in ([root] if isinstance(root,dict) else list(root)):
+        yield x
+        yield from walk(x.get('elements',[]))
 FA={'facebook-logo-light.svg':('fab fa-facebook-f','fa-brands'),'phone.svg':('fas fa-phone-alt','fa-solid'),'menu.svg':('fas fa-bars','fa-solid'),'shield-check-light.svg':('fas fa-shield-alt','fa-solid'),'instagram-logo-light.svg':('fab fa-instagram','fa-brands')}
 def fix_icons(root):
     for x in walk(root):
