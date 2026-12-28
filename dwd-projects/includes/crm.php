@@ -1515,7 +1515,13 @@ add_action( 'rest_api_init', function () {
 		$pays   = is_array( $pays ) ? $pays : array();
 		// Upwork: client paid, so the money sits in Upwork (5-day hold, then ready to withdraw) until Mike ticks "In bank".
 		$inUp   = 'Upwork' === $method && 'bank' !== (string) $r->get_param( 'stage' );
-		$pays[] = array( 'date' => $date, 'amount' => (string) $amt, 'source' => $method, 'ref' => 'Upwork' === $method ? 'dd' . substr( md5( uniqid( '', true ) ), 0, 10 ) : 'Logged in Dream Desk', 'status' => $inUp ? 'held' : 'paid', 'note' => $note );
+		// Upwork: Mike enters the milestone amount; Upwork keeps 10%, so the payment is logged at 90% (what he gets)
+		// and the milestone amount is kept as "gross". What's owed still goes down by the full milestone amount.
+		$gross = $amt;
+		if ( 'Upwork' === $method && ! $r->get_param( 'net' ) ) {
+			$amt = round( $gross * 0.9, 2 );
+		}
+		$pays[] = array( 'date' => $date, 'amount' => (string) $amt, 'gross' => 'Upwork' === $method ? (string) $gross : '', 'source' => $method, 'ref' => 'Upwork' === $method ? 'dd' . substr( md5( uniqid( '', true ) ), 0, 10 ) : 'Logged in Dream Desk', 'status' => $inUp ? 'held' : 'paid', 'note' => $note );
 		usort( $pays, function ( $a, $b ) { return strcmp( (string) ( $b['date'] ?? '' ), (string) ( $a['date'] ?? '' ) ); } );
 		update_post_meta( $id, '_dwdc_payments', $pays );
 		$field = array( 'Stripe' => 'stripe', 'PayPal' => 'paypal', 'Upwork' => 'billed' )[ $method ] ?? 'manual';
@@ -1524,9 +1530,9 @@ add_action( 'rest_api_init', function () {
 		}
 		$bal = (float) preg_replace( '/[^\d.]/', '', (string) get_post_meta( $id, '_dwdc_balance', true ) );
 		if ( $bal > 0 ) {
-			update_post_meta( $id, '_dwdc_balance', (string) max( 0, round( $bal - $amt, 2 ) ) );
+			update_post_meta( $id, '_dwdc_balance', (string) max( 0, round( $bal - $gross, 2 ) ) );
 		}
-		if ( $bal - $amt <= 0 ) {
+		if ( $bal - $gross <= 0 ) {
 			update_post_meta( $id, '_dwdc_pending', '' ); // fully paid: no longer pending
 		}
 		// A hosting renewal moves the renewal date a year on (from the old date, or the payment date if that's later).
@@ -2136,3 +2142,37 @@ function dwdc_dedupe_tasks() {
 		}
 	}
 }
+
+/** One-time fix (Dec 28): Upwork payments that were logged at the milestone amount get the 10% Upwork fee taken off. */
+add_action( 'init', function () {
+	if ( get_option( 'dwdc_upfee_fix1' ) ) {
+		return;
+	}
+	update_option( 'dwdc_upfee_fix1', 1 );
+	$fix = array( 6773 => array( '2026-12-28', '2026-12-08', '2026-11-28', '2026-11-27' ), 7200 => array( '2026-12-28' ), 7073 => array( '2026-12-28' ), 7115 => array( '2026-12-27' ), 6089 => array( '2026-12-19', '2026-11-28' ) );
+	foreach ( $fix as $id => $dates ) {
+		$pays = get_post_meta( $id, '_dwdc_payments', true );
+		if ( ! is_array( $pays ) ) {
+			continue;
+		}
+		$fee = 0;
+		foreach ( $pays as $i => $x ) {
+			if ( 'Upwork' !== ( $x['source'] ?? '' ) || ! in_array( (string) ( $x['date'] ?? '' ), $dates, true ) || ! empty( $x['gross'] ) ) {
+				continue;
+			}
+			$g                    = (float) $x['amount'];
+			$pays[ $i ]['gross']  = (string) $g;
+			$pays[ $i ]['amount'] = (string) round( $g * 0.9, 2 );
+			if ( 'paid' === ( $x['status'] ?? 'paid' ) ) {
+				$fee += round( $g * 0.1, 2 );
+			}
+		}
+		if ( $fee > 0 ) {
+			update_post_meta( $id, '_dwdc_payments', $pays );
+			update_post_meta( $id, '_dwdc_billed', (string) max( 0, round( (float) get_post_meta( $id, '_dwdc_billed', true ) - $fee, 2 ) ) );
+			$notes   = (array) get_post_meta( $id, '_dwdc_notes', true );
+			$notes[] = array( 'date' => current_time( 'mysql', true ), 'text' => 'Upwork payments now shown after the 10% Upwork fee ($' . number_format( $fee, 2 ) . ' in fees taken off). What is owed is unchanged.' );
+			update_post_meta( $id, '_dwdc_notes', array_values( array_filter( $notes, 'is_array' ) ) );
+		}
+	}
+}, 31 );
