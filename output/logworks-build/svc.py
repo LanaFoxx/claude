@@ -156,3 +156,42 @@ def finish(page,title,path):
     if left: print('WARN painting refs',left)
     json.dump({'elements':page,'settings':{'template':'elementor_header_footer','post_title':title}},open(path,'w'))
     print('wrote',path,len(json.dumps(page))//1024,'KB')
+
+# ---- correction packet additions ----
+def focal(settings,y=50,x=50,prefix='background'):
+    settings[prefix+'_position']='initial'
+    settings[prefix+'_xpos']={'unit':'%','size':x,'sizes':[]}
+    settings[prefix+'_ypos']={'unit':'%','size':y,'sizes':[]}
+    for bp in ('_tablet','_mobile'):
+        settings[prefix+'_position'+bp]='initial'
+        settings[prefix+'_xpos'+bp]={'unit':'%','size':x,'sizes':[]}
+        settings[prefix+'_ypos'+bp]={'unit':'%','size':y,'sizes':[]}
+def hero_focal(h,y=50,x=50):
+    focal(find(h,'7d737290')['settings'],y,x)
+    return h
+def beforeafter(title,note,before,after):
+    s=S(4)
+    find(s,'6bb31254')['settings']['title']=title
+    find(s,'798f60dc')['settings']['editor']='<p>%s</p>'%note
+    find(s,'35138c5a')['settings']['image']=before
+    find(s,'c097297')['settings']['image']=after
+    return s
+def photoband(sec,img,overlay=0.72,y=50):
+    st=sec['settings']
+    st['background_background']='classic'; st['background_image']=img; st['background_size']='cover'
+    focal(st,y)
+    st['background_overlay_background']='classic'; st['background_overlay_color']='#14110E'
+    st['background_overlay_opacity']={'unit':'px','size':overlay,'sizes':[]}
+    return sec
+def strip(img,h=(460,380,300,220)):
+    st={'_title':'Photo Strip (full width)','content_width':'full','background_background':'classic','background_image':img,'background_size':'cover','background_color':'#14110E',
+        'padding':{'unit':'px','top':'0','right':'0','bottom':'0','left':'0','isLinked':True}}
+    focal(st,50)
+    for k,v in zip(['min_height','min_height_laptop','min_height_tablet','min_height_mobile'],h): st[k]={'unit':'px','size':v,'sizes':[]}
+    return {'id':newid(),'elType':'container','isInner':False,'isLocked':False,'settings':st,'elements':[]}
+def tile_links(sec,links):
+    """links: list of url or None, one per tile; makes the tile title a link"""
+    g=[x for x in walk(sec) if x['settings'].get('_title')=='What We Do / Grid'][0]
+    for c,u in zip(g['elements'],links):
+        if u: first(c,'heading')[0]['settings']['link']=link(u)
+    return sec

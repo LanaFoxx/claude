@@ -23,16 +23,16 @@ def photocards(title,items,dark=False,button=None):
 SVC=[ # title, home sentence, services-page sentence, url, photo
  ('Timber Framing','About half of our projects are timber, from structural timber frames to timber appliqu\u00e9 homes.',"Although our name is Top Notch Logworks, approximately 50% of our projects are actually done with timbers.",'/our_services/timber-framing/',M('inner_timber.jpg','Timber frame home with a stone chimney')),
  ('Log Railing','Hand-peeled lodgepole and red cedar railing, built in volume at competitive prices.','Top Notch Logworks produces and installs thousands of lineal feet of log railing each year.','/our_services/log-railing/',M('rail-w-metal.jpg','Log rail with decorative metal panels')),
- ('Log Chinking','Certified Perma-Chink and Sashco chinking and sealing for new and older homes.','Certified Perma-Chink and Sashco chinking and sealing for new and older log homes.','/our_services/chinking-and-sealing/',M('AUT_0010.jpg','Round log ends on a chinked log wall')),
+ ('Log Chinking','Certified Perma-Chink and Sashco chinking and sealing for new and older homes.','Certified Perma-Chink and Sashco chinking and sealing for new and older log homes.','/our_services/chinking-and-sealing/',M('tn-chinking-log-wall.jpg','Fresh chinking on a log wall')),
  ('Log Restoration','Cleaning, media blasting, preservatives, chinking and log replacement.','Inspections, cleaning, media blasting, preservatives, chinking, sealing and log replacement.','/our_services/log-home-restoration/',M('inner_restoration.jpg','Crew member media blasting a log wall')),
  ('Log Homes','Handcrafted log shells, from small cabins to resort estates, built in our Gypsum yard.','Let us build your dream, from small cabins to elaborate resort estates, each log shell handcrafted in our Gypsum yard.','/our_services/log-homes/',M('inner_homes.jpg','Handcrafted log home exterior')),
  ('Log &amp; Timber Accents','Trusses, mantels, entries, gates and other handcrafted details.','Top Notch Logworks specializes in handcrafting all types of log and timber accents for your home.','/our_services/log-timber-accents/',M('inner_accents.jpg','Log home with log balconies and railing')),
- ('Log Stairs','Log and timber stair systems, inside or out.','Top Notch Logworks has built log and timber stair systems, along with framed stairs, for more than 20 years. We can build any type of log stair, inside or outside. Let us design and build your dream log stairs.','/our_services/log-stairs/',M('about-small.jpg','Log stairs with log railing')),
+ ('Log Stairs','Log and timber stair systems, inside or out.','Top Notch Logworks has built log and timber stair systems, along with framed stairs, for more than 20 years. We can build any type of log stair, inside or outside. Let us design and build your dream log stairs.','/our_services/log-stairs/',M('tn-log-stair-interior.jpg','Log staircase inside a log home')),
  ('Log Rot Mitigation','Ways to extend the life of your logs and reduce rot repairs.','Ways to extend the life of your logs and reduce rot repairs.','/log-rot-repair/',M('image0000002.jpg','Copper cap protecting a log beam end')),
 ]
-REV_LEE=("As promised, the work done on our house not only met and exceeded our expectations in quality and appearance but it was completed within the time-frame that was proposed. We could not be happier with the end result.","<strong>Lee Froman</strong> \u00b7 Gypsum, CO<br>Log home blasting and refinishing")
-REV_DAVE=("Top Notch was the vendor of choice to replace structural and decorative logwork on this project and they have performed in an expedient manner and have produced an exceptional product at a fair price.","<strong>David Miller</strong>, Project Manager, Aspen Construction \u00b7 Snowmass Village, CO<br>Structural and decorative logwork")
-REV_ERIN=("Your men have been very professional and a pleasure to work with. I will be sure to recommend you all to any neighbors in need of maintenance or restoration.","<strong>Erin Young</strong><br>Log maintenance and restoration")
+REV_LEE=("As promised, the work done on our house not only met and exceeded our expectations in quality and appearance but it was completed within the time-frame that was proposed. We could not be happier with the end result.","<strong>Lee F.</strong> \u00b7 Gypsum, CO<br>Log home blasting and refinishing")
+REV_DAVE=("Top Notch was the vendor of choice to replace structural and decorative logwork on this project and they have performed in an expedient manner and have produced an exceptional product at a fair price.","<strong>David M.</strong>, project manager \u00b7 Aspen Construction<br>Structural and decorative logwork")
+REV_ERIN=("Your men have been very professional and a pleasure to work with. I will be sure to recommend you all to any neighbors in need of maintenance or restoration.","<strong>Erin Y.</strong><br>Log maintenance and restoration")
 FIELD_CSS=None
 def form_section(kind):
     s=copy.deepcopy(H[8] if kind=='home' else C[0])
@@ -76,7 +76,9 @@ def form_section(kind):
         note=find(s,'78159354')
         note['settings']['editor']='<p>Restoration, chinking and staining estimates are handled by our sister company, <a href="https://www.topnotch-painting.com/request-an-estimate/">Top Notch Painting</a>.</p>'
         js='''<div id="tn-redirect-note" style="display:none;margin-top:12px;padding:14px 18px;background:#F2ECE3;border-left:3px solid #C68B4E;color:#14110E;font:500 15px/1.5 Manrope,sans-serif">Chinking, staining and restoration estimates are handled by our sister company, Top Notch Painting. Taking you to their estimate form now.</div>
-<script>(function(){var P=['Exterior log home restoration','Exterior painting/staining','Interior painting/staining','Chinking and sealing'];function init(){var f=document.querySelector('form[name="Contact - Logworks contact page"]');if(!f)return;var n=document.getElementById('tn-redirect-note');f.querySelector('.e-form__buttons').parentNode.appendChild(n);f.addEventListener('change',function(e){if(e.target.name!=='form_fields[interest][]'||!e.target.checked)return;if(P.indexOf(e.target.value)<0)return;var all=[].slice.call(f.querySelectorAll('input[name="form_fields[interest][]"]:checked')).map(function(x){return x.value});if(all.some(function(v){return P.indexOf(v)<0}))return;n.style.display='block';setTimeout(function(){window.open('https://www.topnotch-painting.com/request-an-estimate/','_blank');},1800);});var u=new URLSearchParams(location.search).get('interest');if(u==='log-railing'){var c=f.querySelector('input[value="Log railing"]');if(c)c.checked=true;}}if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})();</script>'''
+<script>(function(){var P=['Exterior log home restoration','Exterior painting/staining','Interior painting/staining','Chinking and sealing'];var go=false;
+document.addEventListener('submit',function(e){var f=e.target;if(!f||f.getAttribute('name')!=='Contact - Logworks contact page'||go)return;var all=[].slice.call(f.querySelectorAll('input[name="form_fields[interest][]"]:checked')).map(function(x){return x.value});if(!all.length||all.some(function(v){return P.indexOf(v)<0}))return;e.preventDefault();e.stopImmediatePropagation();go=true;var n=document.getElementById('tn-redirect-note');var w=f.querySelector('.e-form__buttons');if(n&&w){w.parentNode.appendChild(n);n.style.display='block';}setTimeout(function(){location.href='https://www.topnotch-painting.com/request-an-estimate/';},2200);},true);
+function init(){var f=document.querySelector('form[name="Contact - Logworks contact page"]');if(!f)return;var u=new URLSearchParams(location.search).get('interest');if(u==='log-railing'){var c=f.querySelector('input[value="Log railing"]');if(c)c.checked=true;}}if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})();</script>'''
         find(s,'44d2df27')['elements'].append({'id':newid(),'elType':'widget','widgetType':'html','isInner':False,'isLocked':False,'settings':{'html':js,'_title':'Contact / Painting choice redirect'},'elements':[]})
         call=find(s,'4f9600b4'); 
     s['settings']['_element_id']='send-your-plans' if kind!='home' else 'contact'
@@ -92,7 +94,7 @@ def mapsec():
 # ---------- HOME ----------
 hh=reid(copy.deepcopy(H[0])); hs=hh['settings']
 U='https://www.topnotch-logworks.com/wp-content/uploads/'
-hs['background_slideshow_gallery']=[{'id':MED[f]['id'],'url':MED[f]['url']} for f in ['TOM-Ext.jpg','slider_1.jpg','slider_2.jpg']]
+hs['background_slideshow_gallery']=[{'id':MED[f]['id'],'url':MED[f]['url']} for f in ['IMG_3344.jpg','Fire-Tower-071.JPG','142-Blue-Flax-2.jpeg']]
 hs['background_slideshow_slide_duration']=7000
 t=[x for x in walk(hh) if x['settings'].get('_title')=='Hero / Title (H1)'][0]
 t['settings']['title']='Handcrafted <b>log and timber homes</b>, built in Gypsum, Colorado.'
@@ -118,7 +120,7 @@ logos['elements']=[bbb]
 
 welcome=textphoto('<b>Welcome</b> to Top Notch Logworks',["Top Notch Logworks is a custom log and timber company, and everything we build is handcrafted. We build log homes in Swedish cope, dovetail and round notch styles, along with post and beam structures, decks, roof systems, stairs and railing.","We also craft the details that make a log home stand out, including log entries and gates, mantels and protective copper. When a home needs care, our crews handle media blasting, chinking, staining, rot mitigation and full restoration.","Our framing division lets us handle your project from the ground up, and our restoration division can preserve, chink and seal a new log home or bring a tired one back to like-new condition.","With a fully equipped construction yard and crews who have been doing this since 1999, we can partner with your architect and contractor or design the project with you using our consultation and computer design services. We believe your success is our success."],M('abt_1.jpg','Log home with a covered log porch'))
 ph=[c for c in walk(welcome) if c['elType']=='container' and 'background_image' in c['settings']][0]
-p2=copy.deepcopy(ph); p2['id']=newid(); p2['settings']['background_image']=M('abt_2.jpg','Chinked log wall with a log corner')
+p2=copy.deepcopy(ph); p2['id']=newid(); p2['settings']['background_image']=M('nice-deck-and-rail-done-pic.jpg','Finished deck with handcrafted log railing')
 p1=copy.deepcopy(ph); p1['id']=newid()
 for p in (p1,p2):
     for k in ['min_height','min_height_laptop','min_height_tablet','min_height_mobile']: p['settings'][k]={'unit':'px','size':[260,240,240,200][['min_height','min_height_laptop','min_height_tablet','min_height_mobile'].index(k)],'sizes':[]}
@@ -128,8 +130,8 @@ ph['elements']=[p1,p2]
 paths=reid(copy.deepcopy(H[1]))
 cols2=[x for x in walk(paths) if x['settings'].get('_title') in ('What We Do / Painting','What We Do / Staining')]
 for col,(word,title,text,photo,items) in zip(cols2,[
- ('Build','Log &amp; Timber Building','Log homes, timber frames, railing, stairs and accents, handcrafted and test-fit in our Gypsum yard before they ship.',M('142-Blue-Flax-2.jpeg','Handcrafted log home exterior'),[('Log Homes','/our_services/log-homes/'),('Timber Framing','/our_services/timber-framing/'),('Log Railing','/our_services/log-railing/'),('Log Stairs','/our_services/log-stairs/'),('Log &amp; Timber Accents','/our_services/log-timber-accents/')]),
- ('Restore','Restoration &amp; Care','Restoration, rot mitigation, chinking and sealing from the crew that builds log homes in the first place.',M('IMG_2335.JPG','Crew restoring a log home exterior'),[('Log Restoration &amp; Maintenance Program','/our_services/log-home-restoration/'),('Log Rot Mitigation','/log-rot-repair/'),('Chinking and Sealing','/our_services/chinking-and-sealing/')])]):
+ ('Build','Log &amp; Timber Building','Log homes, timber frames, railing, stairs and accents, handcrafted and test-fit in our Gypsum yard before they ship.',M('Meyer48.JPG','Log and stone home with a log railing balcony'),[('Log Homes','/our_services/log-homes/'),('Timber Framing','/our_services/timber-framing/'),('Log Railing','/our_services/log-railing/'),('Log Stairs','/our_services/log-stairs/'),('Log &amp; Timber Accents','/our_services/log-timber-accents/')]),
+ ('Restore','Restoration &amp; Care','Restoration, rot mitigation, chinking and sealing from the crew that builds log homes in the first place.',M('tn-blasting-two-crew.jpg','Two crew members media blasting a log home'),[('Log Restoration &amp; Maintenance Program','/our_services/log-home-restoration/'),('Log Rot Mitigation','/log-rot-repair/'),('Chinking and Sealing','/our_services/chinking-and-sealing/')])]):
     bg=[c for c in walk(col) if c['elType']=='container' and 'background_image' in c['settings']][0]; bg['settings']['background_image']=photo
     hd=first(col,'heading'); hd[0]['settings']['title']='<b>%s</b>'%word; hd[1]['settings']['title']=title
     first(col,'text-editor')[0]['settings']['editor']='<p>%s</p>'%text
@@ -138,19 +140,21 @@ for col,(word,title,text,photo,items) in zip(cols2,[
     il['icon_list']=[dict(copy.deepcopy(t0),_id=newid(),text=a,link=link(b)) for a,b in items]
 proven=band('<b>Proven</b> on the biggest projects. Priced right for the small ones.',["We've completed some of the largest private and commercial log projects in the Vail and Aspen areas. Because we fabricate in our own yard and reassemble on site, we stay competitive on even the smallest job."])
 badge={'id':newid(),'elType':'widget','widgetType':'html','isInner':False,'isLocked':False,'settings':{'html':'<div style="display:inline-block;padding:18px 26px;border:1px solid rgba(217,166,107,.45);border-radius:4px"><div style="font:600 13px/1.3 Manrope,sans-serif;color:#D9A66B;margin-bottom:6px">In business for over</div><div style="font:400 40px/1.05 \'Young Serif\',serif;color:#F2ECE3">'+YEARS+' years</div></div>','_title':'Proven / Years badge'},'elements':[]}
+photoband(proven,M('slider_1.jpg','Timber and stone facade'),0.78)
 pcol=[x for x in walk(proven) if x['elType']=='container' and x['isInner'] and any(e.get('widgetType')=='text-editor' for e in x['elements'])][0]; pcol['elements'].append(badge)
 services=photocards('<b>Our</b> services',[(ph_,t_,d_,u_) for t_,d_,_,u_,ph_ in SVC],button=('All Services','/services/',True))
-gallery=photos('<b>Gallery</b>',[(M('gal_1.jpg','Log pergola'),'Log pergola'),(M('gal_2.jpg','Log great room with a timber ceiling'),'Log great room'),(M('gal_3.jpg','Log deck and stairs'),'Log deck and stairs'),(M('gal_4.jpg','Dovetail log corner'),'Log corner detail')],dark=False)
+gallery=photos('<b>Gallery</b>',[(M('inner_contact.jpg','Log pergola'),'Log pergola'),(M('Meyer-Int.-Breakfast-2.jpg','Octagon timber ceiling over a breakfast nook'),'Timber ceiling'),(M('lakota-d.jpg','Log entry porch'),'Log entry porch'),(M('AUT_0010.jpg','Round log ends on a log wall'),'Log corner detail')],dark=False)
 gallery['elements'].append(btnrow(('View Full Gallery','/gallery/',False)))
 process=sec(LH,'Process')
-feat=photos('<b>Featured</b> work',[(M('f1.jpg','Timber and stone home exterior'),'Timber and stone home'),(M('IMG_1822.JPG','Timber pavilion with a stone base'),'Timber pavilion')])
+feat=photos('<b>Featured</b> work',[(M('Meyer1.JPG','Log and timber home with a stone chimney'),'Log and timber home'),(M('IMG_1822.JPG','Timber pavilion with a stone base'),'Timber pavilion')])
 ft=[x for x in walk(feat) if x['settings'].get('_title')=='Photo Strip / Title (H2)' or (x.get('widgetType')=='heading')][0]
 fintro=reid(find(SRC[0],'4d9fa95b')); fintro['settings']['editor']='<p>Every log and timber we use is selected for its beauty and strength, so the work holds up to Colorado sun, snow and wind for generations.</p>'; fintro['settings']['text_color']='#5B5046'
 hdr=[x for x in walk(feat) if x['elType']=='container' and ft in x['elements']][0]; hdr['elements'].append(fintro)
 why=tiles('<b>Why</b> choose Top Notch',[('fas fa-warehouse','Built in our own yard','Every log shell is fabricated and test-fit in Gypsum before it ships.'),('fas fa-truck','Our own trucks and crane','We handle hauling and lifting ourselves.'),('fas fa-ruler-combined','Built to ILBA standards',"Every home meets International Log Builders' Association standards."),('fas fa-certificate','Certified applicators','Trained and certified in Perma-Chink and Sashco products.'),('fas fa-clipboard-check','Care after every project','Free 15-point inspection the year after we work on your home, whatever the project.'),('fas fa-users','Employee owned','The crew building your home shares in its success.')])
 rv=reviews([REV_LEE,REV_DAVE,REV_ERIN]); g=[x for x in walk(rv) if x['settings'].get('_title')=='Reviews / Grid'][0]; cols(g,3,1)
 rv['elements'].append(btnrow(('Read More Testimonials','/testimonials/',True)))
-emp=textphoto('<b>Employee</b> owned',['Top Notch is employee owned, so the people building your project share in its success.','<a href="/about-us/" style="color:#C68B4E">About Us</a> \u00b7 <a href="/about-us/core-values/" style="color:#C68B4E">Core Values</a> \u00b7 <a href="/career-opportunities/" style="color:#C68B4E">Career Opportunities</a>'],M('1092.jpg','Top Notch crew member shaping a log'),photo_left=True)
+emp=textphoto('<b>Employee</b> owned',['Top Notch is employee owned, so the people building your project share in its success.','<a href="/about-us/" style="color:#C68B4E">About Us</a> \u00b7 <a href="/about-us/core-values/" style="color:#C68B4E">Core Values</a> \u00b7 <a href="/career-opportunities/" style="color:#C68B4E">Career Opportunities</a>'],M('1092.jpg','Top Notch crew member shaping a log with a hand tool'),photo_left=True)
+focal([c for c in walk(emp) if c['elType']=='container' and 'background_image' in c['settings']][0]['settings'],80)
 sister=band('<b>Need painting</b> or staining?',['Our sister company, Top Notch Painting, handles fine interior and exterior painting and log and timber staining.'],dark=False,link_text='Visit Top Notch Painting',link_url='https://www.topnotch-painting.com/')
 home=[hh,welcome,paths,proven,services,gallery,process,feat,why,rv,emp,sister,cta('building'),form_section('home')]
 for e in walk(home):
@@ -158,9 +162,9 @@ for e in walk(home):
 finish(home,'Home (new design draft)','home.json')
 
 # ---------- SERVICES ----------
-svcpage=[hero('Services','<b>Our</b> services','Log and timber building, restoration and care, all from our yard in Gypsum, Colorado.',M('services_header.jpg','Log home under a mountain sky')),
+svcpage=[hero('Services','<b>Our</b> services','Log and timber building, restoration and care, all from our yard in Gypsum, Colorado.',M('tn-log-home-winter.jpg','Large log home in winter')),
  intro('<b>From the ground up</b>',["Our framing division lets us handle your project from the ground up, and our restoration division can preserve, chink and seal a new log home or bring a tired one back to like-new condition. With a fully equipped construction yard and crews who have been doing this since 1999, we can partner with your architect and contractor or design the project with you using our consultation and computer design services. We believe your success is our success.","Choose a service below to see how we work."]),
- photocards('<b>All</b> services',[(SVC[i][4],SVC[i][0].replace('Log Chinking','Chinking and Sealing').replace('Log Restoration','Log Restoration &amp; Maintenance Program'),SVC[i][2],SVC[i][3]) for i in (4,5,0,1,3,2,6,7)]),
+ photocards('<b>All</b> services',[(SVC[i][4],SVC[i][0].replace('Log Chinking','Chinking and Sealing').replace('Log Restoration','Log Restoration &amp; Maintenance Program'),SVC[i][1],SVC[i][3]) for i in (4,5,0,1,6,3,7,2)]),
  cta('building')]
 finish(svcpage,'Services (new design draft)','services_page.json')
 
@@ -173,7 +177,7 @@ gp=photos('<b>Our</b> work',[(M(f,a),a) for f,a in GAL],dark=False)
 for x in walk(gp):
     if x.get('widgetType')=='image': x['settings'].update(link_to='file',open_lightbox='yes')
 gg=[x for x in walk(gp) if x['settings'].get('_title')=='Photo Strip / Grid'][0]; cols(gg,3,2,1)
-galpage=[hero('Our Work','<b>Gallery</b>','Log and timber work across Colorado.',M('IMG_3344.jpg','Log home exterior')),gp,cta('building')]
+galpage=[hero('Our Work','<b>Gallery</b>','Log and timber work across Colorado.',M('tn-log-home-stained-windows.jpg','Stained log home with tall windows')),gp,cta('building')]
 # hero photo should differ from first grid photo: use 142? keep IMG_3344 for hero and it's also in gallery (allowed twice)
 finish(galpage,'Gallery (new design draft)','gallery.json')
 
@@ -188,11 +192,11 @@ DAR=["I wanted to say thanks again for the \u201cTop Notch\u201d service you and
 "Finally, as we wrapped up the project Mike was careful about informing me of some lurking issues that need to be addressed in the future as well as requirements for maintenance to keep the 20 year old place looking literally brand new. Thanks for a job well done, and an ongoing association built on trust and confidence in you and your team. As a customer, I couldn\u2019t ask for more."]
 def card_long(paras,n=1): return '\u201c'+paras[0]+'\u201d</p><details class="tn-more"><summary>Read full review</summary>'+''.join('<p>%s</p>'%p for p in paras[n:])+'</details><p hidden>'
 T=reviews([
- (card_long(LEE),"<strong>Lee Froman</strong> \u00b7 Gypsum, CO<br>Log home blasting and refinishing"),
- ("It was such a pleasure working with Dave and Top Notch Logworks for the deck restoration and rot abatement at our Treehouse in Grand Lake. On top of being reliable, honest, resourceful, and efficient, the total project came in $1,300 under their original estimate!</p><p>They took an old, rotting deck and restored it so beautifully that we will be able to enjoy it for decades to come \u2013 we can\u2019t thank them enough, and highly recommend them to everyone for their log restoration needs.","<strong>Hervey R. Lavoie, Architect</strong> \u00b7 Grand Lake, CO<br>Deck restoration and rot abatement"),
- ("I have had the pleasure of working with Top Notch Logworks on our current project located in Snowmass Village Colorado.</p><p>Top Notch was the vendor of choice to replace structural and decorative logwork on this project and they have performed in an expedient manner and have produced an exceptional product at a fair price.</p><p>I highly recommend Top Notch Logworks for all manners of log construction.","<strong>David Miller</strong>, Project Manager, Aspen Construction \u00b7 Snowmass Village, CO<br>Structural and decorative logwork"),
+ (card_long(LEE),"<strong>Lee F.</strong> \u00b7 Gypsum, CO<br>Log home blasting and refinishing"),
+ ("It was such a pleasure working with Dave and Top Notch Logworks for the deck restoration and rot abatement at our Treehouse in Grand Lake. On top of being reliable, honest, resourceful, and efficient, the total project came in $1,300 under their original estimate!</p><p>They took an old, rotting deck and restored it so beautifully that we will be able to enjoy it for decades to come \u2013 we can\u2019t thank them enough, and highly recommend them to everyone for their log restoration needs.","<strong>Hervey L.</strong>, architect \u00b7 Grand Lake, CO<br>Deck restoration and rot abatement"),
+ ("I have had the pleasure of working with Top Notch Logworks on our current project located in Snowmass Village Colorado.</p><p>Top Notch was the vendor of choice to replace structural and decorative logwork on this project and they have performed in an expedient manner and have produced an exceptional product at a fair price.</p><p>I highly recommend Top Notch Logworks for all manners of log construction.","<strong>David M.</strong>, project manager \u00b7 Aspen Construction<br>Structural and decorative logwork"),
  (REV_ERIN[0],REV_ERIN[1]),
- (card_long(DAR),"<strong>Darrell Watters</strong> \u00b7 Sweetwater<br>Log home overhaul")],title='<b>What our</b> clients say')
+ (card_long(DAR),"<strong>Darrell W.</strong> \u00b7 Sweetwater<br>Log home overhaul")],title='<b>What our</b> clients say')
 # fix quote wrapping: reviews() wraps with curly quotes around full html; clean for long ones
 for x in walk(T):
     if x.get('widgetType')=='text-editor' and 'Read full review' in x['settings'].get('editor',''):
@@ -201,7 +205,7 @@ for x in walk(T):
     if x.get('widgetType')=='text-editor':
         x['settings']['custom_css']=x['settings'].get('custom_css','')+'selector details.tn-more summary{cursor:pointer;color:#D9A66B;font-weight:600;margin:10px 0;list-style:none;}selector details.tn-more summary::-webkit-details-marker{display:none;}selector details.tn-more summary::after{content:" \u2193";}selector details.tn-more[open] summary::after{content:" \u2191";}selector details.tn-more p{margin-top:12px;}'
 tg=[x for x in walk(T) if x['settings'].get('_title')=='Reviews / Grid'][0]; tg['settings']['grid_align_items']='start'
-testi=[texthero('Client Reviews','<b>Testimonials</b>','We believe clients should be informed and involved in their log or timber project from start to finish. Many thanks to the past clients who have shared reviews to help others find a team they can trust.'),T,cta('building')]
+testi=[hero('Client Reviews','<b>Testimonials</b>','We believe clients should be informed and involved in their log or timber project from start to finish. Many thanks to the past clients who have shared reviews to help others find a team they can trust.',M('Thunderbowl-Web.jpg','Log and timber home lit up at dusk in the snow')),T,cta('building')]
 finish(testi,'Testimonials (new design draft)','testimonials.json')
 
 # ---------- CONTACT ----------

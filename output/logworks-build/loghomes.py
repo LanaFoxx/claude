@@ -42,6 +42,8 @@ for k in ['typography_font_size','typography_font_size_laptop','typography_font_
 ts['_title']='Log Home Kits / Text'; ts['custom_css']='selector p:last-child{margin-block-end:0;}selector{max-width:640px !important;}'
 lay['elements'].append(txt)
 lay['settings']['grid_align_items']='center'
+from svc import photoband, M as _M
+photoband(kits,_M('TOM-Ext.jpg','Large log and timber lodge'),0.7)
 # 6 recent work
 rw=S(6)
 find(rw,'4c6a5411')['settings']['title']='<b>Recent</b> log home work'
@@ -61,7 +63,7 @@ for k in list(g['settings']):
 g['settings']['custom_css']=(g['settings'].get('custom_css','')+'selector{max-width:860px;}')
 c=g['elements'][0]
 find(c,'58268f73')['settings']['editor']='<p>\u201cTop Notch was the vendor of choice to replace structural and decorative logwork on this project and they have performed in an expedient manner and have produced an exceptional product at a fair price.\u201d</p>'
-find(c,'510c030e')['settings']['editor']='<p><strong>David Miller</strong>, Project Manager, Aspen Construction \u00b7 Snowmass Village<br>Structural and decorative logwork</p>'
+find(c,'510c030e')['settings']['editor']='<p><strong>David M.</strong>, project manager \u00b7 Aspen Construction<br>Structural and decorative logwork</p>'
 # 8 faq
 fq=S(8)
 qa=[('Do you work with my architect and builder?','Yes. We work closely with your architect and general contractor so every part of the fabrication is covered.'),
