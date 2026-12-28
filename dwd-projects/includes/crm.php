@@ -1880,6 +1880,63 @@ function dwdc_vars( $mode = 'admin' ) {
 }
 
 /**
+ * Mike's rule: Upwork money counts as made once it has been pending in Upwork for 5 days. Any "held" Upwork payment
+ * whose 5 days are up is marked paid, dated the day it cleared (payment date + 5 days), exactly as the
+ * "transferred to the bank" button does, so every total (Made this month, revenue, income) picks it up.
+ */
+function dwdc_upwork_autoclear() {
+	$today = current_time( 'Y-m-d' );
+	$ids   = get_posts( array( 'post_type' => DWDC_CONTACT, 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids', 'meta_key' => '_dwdc_payments' ) );
+	$done  = 0;
+	foreach ( $ids as $id ) {
+		$pays = get_post_meta( $id, '_dwdc_payments', true );
+		if ( ! is_array( $pays ) ) {
+			continue;
+		}
+		$on   = (array) get_post_meta( $id, '_dwdc_upwork_paid_on', true );
+		$bill = (float) get_post_meta( $id, '_dwdc_billed', true );
+		$hit  = array();
+		foreach ( $pays as $i => $x ) {
+			if ( ! is_array( $x ) || 'Upwork' !== ( $x['source'] ?? '' ) || 'held' !== ( $x['status'] ?? '' ) || ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) ( $x['date'] ?? '' ) ) ) {
+				continue;
+			}
+			$free = gmdate( 'Y-m-d', strtotime( $x['date'] . ' +5 days' ) );
+			if ( $free > $today ) {
+				continue;
+			}
+			$amt                  = (float) preg_replace( '/[^\d.]/', '', (string) ( $x['amount'] ?? 0 ) );
+			$pays[ $i ]['status'] = 'paid';
+			$pays[ $i ]['earned'] = (string) $x['date'];
+			$pays[ $i ]['date']   = $free;
+			if ( '' !== (string) ( $x['ref'] ?? '' ) ) {
+				$on[ (string) $x['ref'] ] = $free;
+			}
+			$bill += $amt;
+			$hit[] = '$' . number_format( $amt, $amt == (int) $amt ? 0 : 2 );
+		}
+		if ( ! $hit ) {
+			continue;
+		}
+		usort( $pays, function ( $a, $b ) { return strcmp( (string) ( $b['date'] ?? '' ), (string) ( $a['date'] ?? '' ) ); } );
+		update_post_meta( $id, '_dwdc_payments', $pays );
+		update_post_meta( $id, '_dwdc_upwork_paid_on', $on );
+		update_post_meta( $id, '_dwdc_billed', (string) round( $bill, 2 ) );
+		$notes   = (array) get_post_meta( $id, '_dwdc_notes', true );
+		$notes[] = array( 'date' => current_time( 'mysql', true ), 'text' => 'Upwork payment' . ( count( $hit ) > 1 ? 's' : '' ) . ' of ' . implode( ', ', $hit ) . ' cleared the 5-day Upwork pending period and now count' . ( count( $hit ) > 1 ? '' : 's' ) . ' as paid.' );
+		update_post_meta( $id, '_dwdc_notes', array_values( array_filter( $notes, 'is_array' ) ) );
+		$done += count( $hit );
+	}
+	return $done;
+}
+add_action( 'init', function () {
+	if ( get_transient( 'dwdc_upwork_autoclear' ) ) {
+		return;
+	}
+	set_transient( 'dwdc_upwork_autoclear', 1, HOUR_IN_SECONDS );
+	dwdc_upwork_autoclear();
+}, 30 );
+
+/**
  * Upwork money stages for one project (Mike moves each payment by hand; nothing here changes money):
  * a payment with status "held" is client-paid money still in Upwork. It's "pending" until 5 days after the
  * payment date, then "available" (ready to withdraw). "paid" means Mike marked it transferred to the bank.
