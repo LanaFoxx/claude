@@ -311,3 +311,117 @@ function dwdpt_setup() {
 		'before'  => 'step_timeline',
 	) );
 }
+
+
+/**
+ * Elementor V4 & Claude setup onboarding (built for Magna Technology Group, works for any client on that job):
+ * access, the current build, the V4 brand system, CSS, plugins, templates, Claude's access, backups and launch.
+ */
+const DWDEC_FORM    = 'Elementor & Claude Setup Onboarding';
+const DWDEC_SLUG    = 'magna-onboarding';
+const DWDEC_PROJECT = 7231; // Magna Technology Group in Dream Desk: logins from the secure form file onto this project
+
+function dwdec_fields() {
+	if ( ! defined( 'DWDEC_ACCESS_LINK' ) ) {
+		define( 'DWDEC_ACCESS_LINK', function_exists( 'dwdac_link' ) && get_post( DWDEC_PROJECT ) ? dwdac_link( DWDEC_PROJECT ) : '' );
+	}
+	$box = function ( $t ) { return '<div class="dwo-must dwo-v2" style="margin:0 0 18px;padding:14px 16px;border-radius:10px;background:#EEF4FF;border:1px solid #C9D8F5;color:#0F2447;font-size:15px;line-height:1.55">' . $t . '</div>'; };
+	$p   = function ( $t ) { return '<p style="margin:0 0 14px;color:#4B5563;font-size:15px;line-height:1.55">' . $t . '</p>'; };
+	return array(
+		array( 'step_you', 'step', 'You' ),
+		array( 'ec_intro', 'html', '', false, $box( '<strong>Thanks for choosing Dream Web Digital!</strong> This form covers everything I need to set up your staging site, your Elementor V4 brand system and Claude’s access, and to plan the launch. Questions marked with * are the ones I need to start. Your answers save as you go, so you can come back and finish later. If you don’t know an answer, just say so and we’ll figure it out together.' ) ),
+		array( 'full_name', 'text', 'Your full name', true, '' ),
+		array( 'email', 'email', 'Your email address', true, '' ),
+		array( 'phone', 'tel', 'Your phone number', false, '' ),
+		array( 'company', 'text', 'Company name', true, '' ),
+		array( 'existing_url', 'text', 'Live website address', true, 'https://' ),
+		array( 'approver', 'textarea', 'Who else should I be in touch with? (names, roles, emails, and who gives the final approval)', false, '' ),
+		array( 'contact_pref', 'select', 'Best way to reach you with quick questions', true, "Upwork messages\nEmail\nText or phone\nSlack (I’ll invite you)" ),
+
+		array( 'step_access', 'step', 'Logins & URLs' ),
+		array( 'access_intro', 'html', '', false, $box( '<strong>I need access to three things:</strong> your WordPress admin, your hosting account (to build the staging site and push it live), and, at launch, wherever your domain’s DNS is managed. '
+			. 'There are two ways to give it to me. Use whichever is easier for each one.' ) ),
+		array( 'secure_logins', 'html', '', false, DWDEC_ACCESS_LINK
+			? '<div class="dwo-must dwo-v2" style="margin:0 0 18px;padding:16px 18px;border-radius:10px;background:#ECFDF3;border:1px solid #B7E4C7;color:#0F2447;font-size:15px;line-height:1.6"><strong>Option 1: share logins securely.</strong> Please don’t type passwords into this form or send them by email. Use your private, encrypted login form instead. Only I can see what you enter there:<br><br>'
+				. '<a href="' . esc_url( DWDEC_ACCESS_LINK ) . '" target="_blank" rel="noopener" style="display:inline-block;padding:10px 18px;border-radius:999px;background:#2EA36B;color:#fff;font-weight:600;text-decoration:none">Open the secure login form</a><br><br>'
+				. 'Fill it in once for each login: pick <strong>WordPress admin</strong>, <strong>Web hosting</strong> or <strong>Domain</strong>, then come back here.</div>'
+			: '' ),
+		array( 'site_access_help', 'html', '', false, function_exists( 'dwdko_access_html' ) ? str_replace( 'Please don’t type any passwords into this form.</strong> Instead, add me as a user.', 'Option 2: add me as a user.</strong>', dwdko_access_html() ) : '' ),
+		array( 'existing_login', 'text', 'WordPress login address (if it isn’t /wp-admin, for example a custom or hidden login page)', false, 'https://yoursite.com/wp-admin' ),
+		array( 'site_access', 'select', 'WordPress admin access', true, "Shared it in the secure login form\nAdded you as an Administrator\nI’ll do it today or tomorrow\nI need help with this" ),
+		array( 'host', 'text', 'Who hosts the website? (WP Engine, Kinsta, SiteGround, Flywheel, Cloudways, GoDaddy…)', true, '' ),
+		array( 'host_login_url', 'text', 'Hosting login address', false, 'https://my.wpengine.com' ),
+		array( 'host_access', 'select', 'Hosting access', true, "Shared it in the secure login form\nInvited you as a user\nI’ll do it soon\nSomeone else controls hosting (I’ll list them below)\nNot sure" ),
+		array( 'staging_now', 'select', 'Do you already have a staging site?', true, "No, please set one up\nYes, through our host\nYes, a separate install\nNot sure" ),
+		array( 'staging_url', 'text', 'Staging address and its login page, if you have one', false, 'https://staging.yoursite.com/wp-admin' ),
+		array( 'staging_lock', 'text', 'Is staging password-protected (a pop-up login before the site loads)? If so, add it to the secure login form', false, '' ),
+		array( 'dns_access', 'text', 'Where is the domain and DNS managed (GoDaddy, Cloudflare, Namecheap…), and who can log in? (needed at launch)', false, 'Cloudflare, managed by our IT team' ),
+		array( 'other_logins', 'textarea', 'Other accounts and their addresses I may need: Google Tag Manager, Analytics, Search Console, Salesforce or form tools, CDN, email sending (SMTP), Elementor Pro license account', false, '' ),
+		array( 'twofa', 'text', 'Do any of these use 2-step verification? Who should I contact for codes, and how?', false, 'Text Leah at …' ),
+		array( 'access_notes', 'textarea', 'Anything you can’t find, or that someone else controls (and who to ask)', false, '' ),
+
+		array( 'step_build', 'step', 'Current site' ),
+		array( 'versions', 'textarea', 'Current versions, if you know them: WordPress, PHP, Elementor, Elementor Pro, and your theme and child theme', false, 'WordPress 6.x, Elementor 3.x, Hello Elementor + child theme…' ),
+		array( 'plugins_keep', 'textarea', 'Plugins you know you need to keep (forms, CRM or Salesforce connectors, analytics, SEO, caching, security…)', true, '' ),
+		array( 'plugins_unsure', 'textarea', 'Plugins or code from the old agency you’re unsure about, or want gone', false, '' ),
+		array( 'ext_plugin', 'textarea', 'Your custom “elementor-extension” plugin: what does it do, who built it, and do you have its source code or the developer’s contact?', false, '' ),
+		array( 'ea_widgets', 'textarea', 'Essential Addons widgets: which ones matter most to you, and are there pages where they must look exactly the same?', false, '' ),
+		array( 'integrations', 'textarea', 'Anything the site connects to that must keep working (Salesforce or HubSpot forms, Google Tag Manager, chat, scheduling, email marketing…)', true, '' ),
+		array( 'known_issues', 'textarea', 'What’s broken, slow or frustrating about the current build today?', false, '' ),
+
+		array( 'step_design', 'step', 'Design & brand' ),
+		array( 'design_status', 'select', 'Where are the new designs?', true, "Done, ready to hand over\nIn progress in Claude\nSome pages done, others not yet\nNot started" ),
+		array( 'design_link', 'textarea', 'Links to the designs (Claude artifacts, Figma, screenshots or a shared folder)', false, '' ),
+		array( 'brand_colors', 'textarea', 'Brand colors with hex codes, and what each is for (primary, secondary, text, backgrounds, buttons, borders)', true, '#0B1F3A primary, #00A3FF accent…' ),
+		array( 'fonts', 'textarea', 'Fonts: confirm Geist (headings and body?) and Geist Mono (where?), plus sizes or a type scale if you have one', true, 'Geist for headings and body, Geist Mono for labels and code' ),
+		array( 'brand_files', 'upload', 'Upload a brand guide, logos (SVG if possible) and anything else for the brand system (you can pick several files)', false, '' ),
+		array( 'templates_scope', 'checkbox', 'Which templates should I build, and which do you want me to show you how to do? (pick the ones I should build)', true, "Header\nFooter\nMobile menu\nBlog archive\nSingle blog post\n404 page\nSearch results\nShow me how to do all of them" ),
+		array( 'pages', 'textarea', 'Pages on the new site, and which ones you or Claude will build vs. which you want me to build', false, '' ),
+
+		array( 'step_css', 'step', 'Custom CSS' ),
+		array( 'css_intro', 'html', '', false, $p( 'You mentioned about 85 KB of custom CSS in the child theme and Additional CSS. I’ll go through it, keep what’s still needed as V4 classes, and remove the rest.' ) ),
+		array( 'css_must_keep', 'textarea', 'Any styles you know must stay (animations, special layouts, third-party embeds, print styles…)?', false, '' ),
+		array( 'css_preference', 'select', 'For the CSS cleanup, would you like me to:', true, "Do all of it\nDo most of it and show you how, so you can finish\nShow you how, and you’ll do it" ),
+
+		array( 'step_claude', 'step', 'Claude' ),
+		array( 'claude_intro', 'html', '', false, $p( 'Claude will get its own restricted WordPress account and an application password, so it never uses yours and you can switch it off any time.' ) ),
+		array( 'claude_plan', 'select', 'Which Claude plan will you use to build the site?', true, "Claude Pro\nClaude Max\nClaude Team\nClaude Enterprise\nNot sure" ),
+		array( 'claude_users', 'textarea', 'Who on your team will use Claude on the site? (names and emails)', true, '' ),
+		array( 'claude_mcp', 'select', 'Is the Elementor MCP connector already set up in Claude?', true, "No, please set it up with us\nYes, connected to the live site\nYes, connected to staging\nNot sure" ),
+		array( 'claude_limits', 'checkbox', 'What should Claude be allowed to do? (pick all that apply)', true, "Build and edit pages\nEdit global styles, variables and classes\nEdit templates (header, footer, blog)\nWrite and edit blog posts\nUpload media\nEdit SEO settings\nInstall or change plugins (not recommended)" ),
+		array( 'claude_notes', 'textarea', 'Anything Claude has already struggled with or broken, or anything you want it kept away from?', false, '' ),
+
+		array( 'step_launch', 'step', 'Backups & launch' ),
+		array( 'backups_now', 'textarea', 'How is the site backed up today? (host backups, a plugin like UpdraftPlus, nothing, not sure)', true, '' ),
+		array( 'launch_target', 'text', 'Target launch date, and is it firm?', false, 'Late January, flexible' ),
+		array( 'launch_window', 'text', 'Best time to launch, when traffic is lowest (day and time, your time zone)', false, 'A weekday after 7 pm ET' ),
+		array( 'urls_changing', 'select', 'Will any page addresses (URLs) change on the new site?', true, "Yes, some pages are being renamed, moved or removed\nNo, the same URLs\nNot sure yet" ),
+		array( 'redirects', 'textarea', 'Old pages that need to point to new ones, if you know them (old URL → new URL), and any pages that get the most traffic or leads', false, '' ),
+		array( 'launch_checks', 'textarea', 'What must work perfectly on launch day? (forms reaching the right inbox or Salesforce, tracking, specific pages…)', false, '' ),
+
+		array( 'step_wrap', 'step', 'Anything else' ),
+		array( 'walkthrough', 'textarea', 'Who should be on the walkthrough call, and what do you most want to learn?', false, '' ),
+		array( 'shared_folder', 'text', 'Link to a shared folder with anything else that helps (Google Drive, Dropbox…)', false, 'Paste the folder link' ),
+		array( 'files_upload', 'upload', 'Upload anything else that helps (you can pick several files)', false, '' ),
+		array( 'anything_else', 'textarea', 'Anything else I should know before getting started?', false, '' ),
+	);
+}
+
+function dwdec_setup() {
+	if ( ! function_exists( 'dwdko_setup' ) ) {
+		return new WP_Error( 'dwdec', 'The form builder is missing.', array( 'status' => 500 ) );
+	}
+	return dwdko_setup( array(
+		'fields'  => 'dwdec_fields',
+		'form'    => DWDEC_FORM,
+		'slug'    => DWDEC_SLUG,
+		'title'   => 'Elementor & Claude Setup Onboarding',
+		'button'  => 'Submit Onboarding form',
+		'subject' => 'New Elementor & Claude Setup Onboarding form from [field id="full_name"]',
+		'half'    => array( 'full_name', 'email', 'phone', 'company', 'existing_url', 'contact_pref', 'host', 'host_access', 'staging_now', 'staging_url', 'design_status', 'claude_plan', 'claude_mcp', 'launch_target', 'launch_window' ),
+	) );
+}
+
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'dwd/v1', '/crm/elementor-claude-setup', array( 'methods' => 'POST', 'permission_callback' => function () { return current_user_can( 'manage_options' ); }, 'callback' => function () { return dwdec_setup(); } ) );
+} );
