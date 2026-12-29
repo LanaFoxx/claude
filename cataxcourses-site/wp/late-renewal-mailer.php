@@ -331,3 +331,20 @@ add_action( 'admin_init', function () {
 	$after = ctc_lr_mc( 'PATCH', 'lists/' . $c['list'] . '/members/' . $hash, array( 'status' => 'unsubscribed' ) );
 	wp_send_json( array( 'email' => $email, 'before' => $before['status'] ?? '', 'after' => $after['status'] ?? '', 'error' => $after['error'] ?? null ) );
 } );
+
+// Find contacts in the Mailchimp audience by name or email (site admins, read-only): /wp-admin/?ctc_lr=find&q=…
+// Used to unsubscribe people who reply "unsubscribe" from an address we don't have.
+add_action( 'admin_init', function () {
+	if ( 'find' !== ( $_GET['ctc_lr'] ?? '' ) || ! current_user_can( 'manage_options' ) ) return;
+	$q = sanitize_text_field( wp_unslash( $_GET['q'] ?? '' ) );
+	$c = ctc_lr_mc_conn();
+	if ( strlen( $q ) < 3 || ! $c ) wp_send_json( array( 'error' => 'query too short or no Mailchimp connection' ) );
+	$r = ctc_lr_mc( 'GET', 'search-members?list_id=' . rawurlencode( $c['list'] ) . '&query=' . rawurlencode( $q ) . '&fields=exact_matches.members.email_address,exact_matches.members.status,exact_matches.members.merge_fields,full_search.members.email_address,full_search.members.status,full_search.members.merge_fields' );
+	$out = array();
+	foreach ( array( 'exact_matches', 'full_search' ) as $k ) {
+		foreach ( (array) ( $r[ $k ]['members'] ?? array() ) as $m ) {
+			$out[ $m['email_address'] ] = array( 'name' => trim( ( $m['merge_fields']['FNAME'] ?? '' ) . ' ' . ( $m['merge_fields']['LNAME'] ?? '' ) ), 'status' => $m['status'] );
+		}
+	}
+	wp_send_json( array( 'query' => $q, 'matches' => $out, 'error' => $r['error'] ?? null ) );
+} );
