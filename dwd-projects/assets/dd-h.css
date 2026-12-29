@@ -151,6 +151,15 @@
 .dwdc.dd .dd-mtg-join:hover { opacity: .92; }
 .dwdc.dd .dd-mtg-x { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin-left: -12px; border: 0; border-radius: 999px; background: rgba(255,255,255,.16); color: #fff; cursor: pointer; flex: none; }
 .dwdc.dd .dd-mtg-x:hover { background: rgba(255,255,255,.3); }
+/* "Log your meditation" pop-up after ticking Meditate */
+.dwdc .dd-mindlog { max-width: 460px; }
+.dwdc .dd-mindlog h2 { margin: 4px 0 16px; }
+.dwdc .dd-mindlog-f { display: flex; flex-direction: column; gap: 12px; }
+.dwdc .dd-mindlog-f label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px; }
+.dwdc .dd-mindlog-f input, .dwdc .dd-mindlog-f textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line, #DFE3EC); border-radius: 10px; font: inherit; font-weight: 400; }
+.dwdc .dd-mindlog-q { display: flex; flex-wrap: wrap; gap: 6px; margin-top: -4px; }
+.dwdc .dd-mindlog-q .dd-btn { min-width: 44px; justify-content: center; }
+.dwdc .dd-mindlog-b { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
 .dwdc.dd .dd-mtg-js { display: none; }
 
 /* other pages: toasts, modals and tables pick up the rounder shapes */
