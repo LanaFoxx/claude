@@ -211,4 +211,103 @@ function dwdws_setup() {
 
 add_action( 'rest_api_init', function () {
 	register_rest_route( 'dwd/v1', '/crm/website-seo-setup', array( 'methods' => 'POST', 'permission_callback' => function () { return current_user_can( 'manage_options' ); }, 'callback' => function () { return dwdws_setup(); } ) );
+	register_rest_route( 'dwd/v1', '/crm/pt-onboarding-setup', array( 'methods' => 'POST', 'permission_callback' => function () { return current_user_can( 'manage_options' ); }, 'callback' => function () { return dwdpt_setup(); } ) );
 } );
+
+
+/**
+ * Physical Therapy Website + SEO onboarding: the Website & SEO form with a "Your practice" step of PT questions
+ * (insurance, services, referrals, booking, providers, HIPAA) and PT examples in place of the generic ones.
+ */
+const DWDPT_FORM = 'Physical Therapy Website & SEO Onboarding';
+const DWDPT_SLUG = 'pt-website-seo-onboarding';
+
+function dwdpt_fields() {
+	$p     = function ( $t ) { return '<p style="margin:0 0 14px;color:#4B5563;font-size:15px;line-height:1.55">' . $t . '</p>'; };
+	$intro = '<div class="dwo-must dwo-v2" style="margin:0 0 18px;padding:14px 16px;border-radius:10px;background:#EEF4FF;border:1px solid #C9D8F5;color:#0F2447;font-size:15px;line-height:1.55">'
+		. '<strong>These questions are about your physical therapy practice</strong>: the care you offer, the insurance you take, and how new patients reach you. '
+		. 'Patients choose a PT clinic based on these details, and Google uses them to decide who shows up for searches like “physical therapy near me”. Please don’t include any patient health information.</div>';
+	$pt = array(
+		array( 'pt_step_practice', 'step', 'Your practice' ),
+		array( 'pt_intro', 'html', '', false, $intro ),
+		array( 'pt_practice_type', 'select', 'What kind of practice are you?', true, "Outpatient private practice\nMultiple clinic locations\nCash-based or concierge practice\nMobile or in-home therapy\nHospital or health-system clinic\nSports performance and rehab\nTelehealth only\nOther" ),
+		array( 'pt_locations', 'textarea', 'How many locations do you have? List each one with its address, phone and hours if they differ', true, "Main clinic: 123 Main St, Charlotte, NC, (555) 123-4567, Mon–Fri 7am–7pm\n…" ),
+		array( 'pt_services', 'checkbox', 'Which physical therapy services do you offer? (pick all that apply)', true, "Orthopedic physical therapy\nSports injury rehab\nPost-surgical rehab (knee, hip, shoulder, spine)\nBack and neck pain\nVestibular, dizziness and balance\nFall prevention and senior care\nNeurological rehab (stroke, Parkinson’s, MS)\nPelvic floor and women’s health\nPrenatal and postpartum\nPediatric therapy\nConcussion management\nTMJ and jaw pain\nDry needling\nManual therapy\nBlood flow restriction (BFR) training\nAquatic therapy\nLymphedema therapy\nWorkers’ comp, work conditioning and FCEs\nRunning and gait analysis\nSports performance and injury prevention\nWellness or gym memberships\nTelehealth visits\nIn-home visits\nOther" ),
+		array( 'pt_services_other', 'text', 'If you ticked Other, or offer something special, describe it', false, '' ),
+		array( 'pt_conditions', 'textarea', 'The conditions you treat most, and the ones you want more of (each can get its own page on Google)', true, "Low back pain and sciatica\nACL and meniscus rehab\nRotator cuff and frozen shoulder\nVertigo (BPPV)\n…" ),
+		array( 'pt_specialties', 'textarea', 'Anything you are known for or specially trained in? (board certifications like OCS or SCS, manual therapy certifications, sports teams you work with)', false, '' ),
+
+		array( 'pt_insurance_intro', 'html', '', false, $p( '<strong>Insurance and payment.</strong> “Do you take my insurance?” is the first question most patients ask, so the website should answer it clearly.' ) ),
+		array( 'pt_payment_model', 'select', 'How do patients pay?', true, "In-network with insurance\nOut-of-network (we give patients a superbill)\nCash-based only, no insurance\nA mix of in-network and self-pay" ),
+		array( 'pt_insurance', 'textarea', 'Which insurance plans do you accept or are in-network with? List every one you want shown on the website', true, "Medicare\nBlue Cross Blue Shield\nAetna\nCigna\nUnitedHealthcare\nTricare\n…" ),
+		array( 'pt_insurance_special', 'checkbox', 'Do you also accept any of these? (pick all that apply)', false, "Medicare\nMedicaid\nMedicare Advantage plans\nWorkers’ compensation\nAuto accident and personal injury (PIP / letters of protection)\nVA Community Care\nTricare\nHSA and FSA cards\nNone of these" ),
+		array( 'pt_self_pay', 'textarea', 'Self-pay rates: what do you charge per visit, and should prices be shown on the website? (evaluation, follow-up visits, packages, dry needling, wellness)', false, 'Evaluation $150, follow-up $120, package of 10 visits $1,000' ),
+		array( 'pt_verify', 'select', 'Do you check a patient’s insurance benefits for them before the first visit?', false, "Yes, we verify benefits for every new patient\nYes, if they ask\nNo, patients check with their insurance" ),
+
+		array( 'pt_patients_intro', 'html', '', false, $p( '<strong>New patients and referrals.</strong>' ) ),
+		array( 'pt_direct_access', 'select', 'Can patients book without a doctor’s referral (direct access)?', true, "Yes, no referral needed\nYes, with limits (for example, a set number of visits or days)\nNo, a referral or prescription is required\nIt depends on their insurance\nNot sure" ),
+		array( 'pt_booking', 'checkbox', 'How should new patients book? (pick all that apply)', true, "Call the clinic\nRequest an appointment form on the website\nOnline self-scheduling\nText us\nFree phone consultation or discovery call\nWalk-ins welcome" ),
+		array( 'pt_software', 'text', 'Which scheduling or EMR software do you use? (WebPT, Prompt, Raintree, Jane, Clinicient, Net Health, SimplePractice…) Does it have an online booking link?', false, 'WebPT, online booking link: https://…' ),
+		array( 'pt_first_visit', 'textarea', 'What happens at the first visit? (how long it lasts, what to wear or bring, intake forms to fill out before)', false, '' ),
+		array( 'pt_wait_time', 'text', 'How soon can a new patient usually be seen?', false, 'Within 48 hours' ),
+		array( 'pt_free_offer', 'textarea', 'Do you offer a free screen, injury consultation, discovery visit or new-patient special?', false, '' ),
+		array( 'pt_referrals', 'textarea', 'Who refers patients to you? (orthopedic surgeons, primary care doctors, chiropractors, gyms, schools, sports teams) Would you like a page or form for doctors to send referrals?', false, '' ),
+		array( 'pt_visit_details', 'textarea', 'Parking, accessibility, languages your staff speak, early-morning, evening or weekend hours: anything patients should know before coming in', false, '' ),
+
+		array( 'pt_team_intro', 'html', '', false, $p( '<strong>Your team.</strong> Patients like to know who will treat them, and provider pages help you show up on Google.' ) ),
+		array( 'pt_providers', 'textarea', 'Your therapists and staff: name, credentials (PT, DPT, PTA, OCS, SCS, ATC, CSCS…), specialties, and whether to feature each one with a photo and bio', true, "Dr. Jane Smith, PT, DPT, OCS: clinic owner, sports and spine\n…" ),
+		array( 'pt_team_photos', 'select', 'Do you have professional photos of your team and clinic?', false, "Yes, I’ll upload them\nSome, but they’re not great\nNo, I’d like to set up a photo shoot\nNo, please use stock photos for now" ),
+
+		array( 'pt_compliance_intro', 'html', '', false, $p( '<strong>Healthcare rules.</strong> Medical websites have a few extra rules, so I want to get these right.' ) ),
+		array( 'pt_testimonial_consent', 'select', 'Do you have written permission from patients to use their reviews, names, photos or stories on the website?', false, "Yes, we collect written consent\nSome patients, not all\nNo, only show public Google reviews\nNot sure" ),
+		array( 'pt_forms_hipaa', 'select', 'Should the website’s forms ask patients about their condition or injury? (if yes, the form needs to be HIPAA-secure)', false, "No, just name, phone, email and a short message\nYes, we need intake or injury details online\nWe already use a HIPAA-secure intake form (link below)\nNot sure, please advise" ),
+		array( 'pt_forms_link', 'text', 'Link to your current intake forms or patient portal, if you have them', false, 'https://' ),
+		array( 'pt_competitors', 'textarea', 'Other physical therapy clinics near you that patients compare you to, including big chains (ATI, Select, Benchmark, Upstream, PT Solutions, Ivy Rehab…). What do you do better?', true, "ABC Physical Therapy, abcpt.com: they rank #1 for back pain, we offer longer one-on-one visits\n…" ),
+	);
+
+	// PT examples in place of the generic ones, and labels that fit a clinic.
+	$swap = array(
+		'business_about'    => array( null, 'Example: Outpatient physical therapy clinic helping active adults and athletes recover from injuries and surgery without pain pills.' ),
+		'money_services'    => array( 'Which services, conditions or patient types bring in the most revenue, or are the patients you want more of?', 'Post-surgical knee and shoulder rehab, pelvic floor therapy, cash-pay dry needling…' ),
+		'customer_value'    => array( 'Roughly what is a new patient worth to you? (average visits per plan of care × average payment per visit)', 'About 10 visits × $110 = $1,100' ),
+		'seasonality'       => array( 'Are there busy or slow seasons, or times of year you want more patients?', 'Slower in December, busy in January when deductibles reset…' ),
+		'customer_problems' => array( 'What problems or questions do patients usually come to you with?', 'Back pain that won’t go away, getting back to running after knee surgery, dizziness…' ),
+		'how_found'         => array( 'How do your best patients find you today? (doctor referrals, Google, friends and family, insurance directories, social media…)', null ),
+		'listings'          => array( 'Other places your practice is listed (Healthgrades, Zocdoc, APTA “Find a PT”, insurance directories, Yelp, Facebook, chamber of commerce…)', null ),
+		'compliance'        => array( 'Any healthcare rules I need to follow? (license numbers to show, required disclaimers, state rules about advertising, HIPAA policies)', null ),
+		'priority_rankings' => array( null, "physical therapy [your town]\nback pain treatment near me\nsports physical therapy [your town]\npelvic floor therapy near me" ),
+	);
+	$seo = array();
+	foreach ( dwdws_fields() as $q ) {
+		if ( 'audience_type' === $q[0] ) {
+			continue; // every PT patient is a consumer
+		}
+		if ( isset( $swap[ $q[0] ] ) ) {
+			list( $label, $ph ) = $swap[ $q[0] ];
+			if ( null !== $label ) {
+				$q[2] = $label;
+			}
+			if ( null !== $ph ) {
+				$q[4] = $ph;
+			}
+		}
+		$seo[] = $q;
+	}
+	return array_merge( $pt, $seo );
+}
+
+function dwdpt_setup() {
+	if ( ! function_exists( 'dwdko_setup' ) ) {
+		return new WP_Error( 'dwdpt', 'The form builder is missing.', array( 'status' => 500 ) );
+	}
+	return dwdko_setup( array(
+		'fields'  => 'dwdpt_fields',
+		'form'    => DWDPT_FORM,
+		'slug'    => DWDPT_SLUG,
+		'title'   => 'Physical Therapy Website & SEO Onboarding',
+		'button'  => 'Submit Onboarding form',
+		'subject' => 'New Physical Therapy Onboarding form from [field id="full_name"]',
+		'half'    => array( 'full_name', 'email', 'phone', 'company', 'existing_url', 'target_date', 'deadline_type', 'gbp_status', 'gbp_link', 'pt_practice_type', 'pt_payment_model', 'pt_wait_time', 'pt_team_photos' ),
+		'before'  => 'step_timeline',
+	) );
+}
