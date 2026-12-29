@@ -1587,9 +1587,12 @@
 				: '<button type="button" class="dd-ghostadd" data-schedadd>' + lu('plus') + 'Add a to-do for ' + dObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + '</button>') + '</div>'
 			+ (items.length > 5 ? '<button type="button" class="dd-mbmore" data-mball>' + (S.mbAll ? 'Show less' : 'Show more') + '</button>' : '') + '</section>';
 		// "Meeting today" banner: one per meeting with a Join link, in start-time order, gone once it has ended.
-		var banners = items.filter(function (it) { return it.link && !it.todo && !it.ended; }).map(function (it) {
+		// Ticking the meeting off (on the schedule or with the banner's Done button) hides it, so a meeting that ended early can go.
+		var mtgKey = function (it) { return T + '|' + (it.id || (it.title + '|' + it.time)); };
+		var banners = items.filter(function (it) { return it.link && !it.todo && !it.ended && !evDone()[mtgKey(it)]; }).map(function (it) {
 			return '<div class="dd-mtg"><div class="dd-mtg-tm">' + esc(it.time) + '</div><div class="dd-mtg-b"><small>Meeting today</small><b>' + esc(it.title) + '</b><span>' + esc(it.sub) + '</span></div>'
-				+ '<a class="dd-mtg-cal" href="#personal/calendar">Open calendar</a><a class="dd-mtg-join" href="' + esc(it.link) + '" target="_blank" rel="noopener"><span class="dd-mtg-jl">Join meeting</span><span class="dd-mtg-js">Join</span></a></div>';
+				+ '<a class="dd-mtg-cal" href="#personal/calendar">Open calendar</a><a class="dd-mtg-join" href="' + esc(it.link) + '" target="_blank" rel="noopener"><span class="dd-mtg-jl">Join meeting</span><span class="dd-mtg-js">Join</span></a>'
+				+ '<button type="button" class="dd-mtg-x" data-evdone="' + esc(mtgKey(it)) + '"' + (it.id ? ' data-evpid="' + esc(it.id) + '"' : '') + ' title="Meeting’s over: hide this" aria-label="Meeting done, hide this banner">' + lu('x', 18) + '</button></div>';
 		}).join('');
 		// Active projects: every active project, in your order (drag to arrange) or a chosen sort.
 		var apG = sortMine('active') ? actSegs() : null;

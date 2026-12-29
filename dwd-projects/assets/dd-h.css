@@ -149,6 +149,8 @@
 .dwdc.dd .dd-mtg-cal { color: #fff !important; font-weight: 600; text-decoration: underline !important; text-underline-offset: 3px; white-space: nowrap; }
 .dwdc.dd .dd-mtg-join { display: inline-flex; align-items: center; height: 44px; padding: 0 26px; border-radius: 999px; background: #fff; color: #2A3FB8 !important; font-weight: 600; white-space: nowrap; text-decoration: none !important; }
 .dwdc.dd .dd-mtg-join:hover { opacity: .92; }
+.dwdc.dd .dd-mtg-x { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin-left: -12px; border: 0; border-radius: 999px; background: rgba(255,255,255,.16); color: #fff; cursor: pointer; flex: none; }
+.dwdc.dd .dd-mtg-x:hover { background: rgba(255,255,255,.3); }
 .dwdc.dd .dd-mtg-js { display: none; }
 
 /* other pages: toasts, modals and tables pick up the rounder shapes */
