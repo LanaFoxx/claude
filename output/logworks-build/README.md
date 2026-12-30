@@ -36,3 +36,7 @@ Generators: `services.py` (service pages, helpers in `svc.py`), `about.py` (Abou
 | Contact | 521 | /contact/ |
 
 `preview-snippet.php` is Code Snippet 6. It swaps the theme to Hello Elementor only for these draft IDs and adds the amber "New design preview" bar with a link to the same page on the current site. It also rewrites links so the new menu stays inside the new-design previews. Remove it at launch.
+
+## Review notes tool (Code Snippet 7)
+
+`review-notes-snippet.php` adds a "Leave a note" button to the preview bar on the new-design draft pages. Reviewers click a spot and type a note, with no login. Notes are saved as private "Review notes" in wp-admin (Review notes menu), with the page, the clicked text or photo, the screen width and an "Open on page" link. Requests need a per-page token printed only on preview pages, and are rate limited. Remove the snippet at launch.
