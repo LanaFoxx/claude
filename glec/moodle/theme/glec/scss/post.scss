@@ -78,6 +78,7 @@ a.gc-row__link:hover { background: $glec-mist; .gc-row__title { color: $glec-blu
 .gc-card__small { font-size: 15px; color: $glec-slate; margin: 14px 0 0; }
 .gc-card__name { font-size: 15px; color: $glec-slate; margin: 16px 0 0; padding-top: 14px; border-top: 1px solid $glec-line; b { color: $glec-ink; } }
 .gc-locked { display: flex; gap: 14px; align-items: flex-start; background: $glec-mist; border-radius: 10px; padding: 16px 18px; b { display: block; font-size: 17px; color: $glec-navy; } span { font-size: 15px; color: $glec-slate; } }
+.gc-person { display: flex; gap: 14px; align-items: center; margin: 0 0 12px; img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; } b { display: block; font-size: 17px; color: $glec-navy; } span { font-size: 15px; color: $glec-slate; } }
 .gc-contact { list-style: none; margin: 0; padding: 0; a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 600; } }
 @media (max-width: 991.98px) {
   .gc-head__row { flex-direction: column; align-items: stretch; }

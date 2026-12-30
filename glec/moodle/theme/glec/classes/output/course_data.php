@@ -59,7 +59,7 @@ class course_data {
                 }
                 $item = [
                     'cmid' => (int) $cm->id,
-                    'name' => $cm->get_formatted_name(),
+                    'name' => $iscert ? 'Certificate of Completion' : $cm->get_formatted_name(),
                     'url' => $cm->url ? $cm->url->out(false) : '',
                     'modname' => $cm->modname,
                     'islesson' => $islesson,
@@ -91,7 +91,7 @@ class course_data {
             $sections[] = [
                 'id' => (int) $section->id,
                 'number' => (int) $section->section,
-                'name' => trim(strip_tags(get_section_name($course, $section))) !== '' ? get_section_name($course, $section) : 'Section ' . $section->section,
+                'name' => self::section_label($course, $section),
                 'summary' => format_text(file_rewrite_pluginfile_urls($section->summary, 'pluginfile.php', \context_course::instance($course->id)->id, 'course', 'section', $section->id), $section->summaryformat, ['noclean' => false, 'context' => \context_course::instance($course->id)]),
                 'hassummary' => trim(strip_tags((string) $section->summary)) !== '',
                 'items' => $items,
@@ -163,7 +163,7 @@ class course_data {
             'fullname' => format_string($course->fullname, true, ['context' => \context_course::instance($course->id)]),
             'code' => $code,
             'isceu' => $isceu,
-            'typelabel' => $isceu ? 'Board-approved CEU class' : 'License class',
+            'typelabel' => $isceu ? 'Board-approved CEU class' : 'Design class',
             'unit' => 'lessons',
             'sections' => $sections,
             'tracked' => $tracked,
@@ -181,11 +181,24 @@ class course_data {
             'legalname' => fullname($USER),
             'editprofileurl' => (new \moodle_url('/user/edit.php'))->out(false),
             'mycoursesurl' => (new \moodle_url('/my/'))->out(false),
+            'claireimg' => (new \moodle_url('/theme/glec/pix/claire.webp'))->out(false),
             'prev' => $prev,
             'nextitem' => $nextitem,
             'currentitem' => $currentitem,
             'position' => $currentitem && $currentitem['number'] ? $currentitem['number'] : null,
             'lessontotal' => $index,
         ];
+    }
+
+    /** Section heading; any "... Class Certificate" section reads "Certificate of Completion" (MarkUp #155, #162). */
+    protected static function section_label($course, $section) {
+        $name = get_section_name($course, $section);
+        if (trim(strip_tags($name)) === '') {
+            return 'Section ' . $section->section;
+        }
+        if (preg_match('/\bclass\s+certificate\b/i', strip_tags($name))) {
+            return 'Certificate of Completion';
+        }
+        return $name;
     }
 }
