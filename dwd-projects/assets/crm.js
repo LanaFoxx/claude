@@ -4988,6 +4988,20 @@
 			lines.push('', '=== ' + (e.form || 'Form') + ' (' + fmt(e.date, true) + ') ===', '');
 			(e.fields || []).forEach(function (x) { lines.push(x.label + ':', String(x.value).trim(), ''); });
 		});
+		// Instructions for Claude: watch for this client's emails every morning and do what they ask.
+		var obEm = '';
+		list.some(function (e) { return (e.fields || []).some(function (x) { var v = String(x.value || '').trim(); if (/e-?mail/i.test(x.label) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { obEm = v; return true; } return false; }); });
+		obEm = obEm || c.email || '';
+		var who = c.person || c.name;
+		lines.push('', '=== Instructions for Claude ===', '',
+			'Set up a scheduled task that runs every day at 4:00 AM Eastern (America/New_York) for this client.',
+			'Each morning:',
+			'1. Search my work Gmail for new emails from ' + (obEm || 'this client (use the email address in the onboarding answers above)') + ' (and anyone else at their domain) received since the last check.',
+			'2. Read each one and do any work, changes or requests ' + who + ' asked for on their project (' + c.name + (site(c) ? ', ' + site(c) : '') + '), using the onboarding answers above as the project details.',
+			'3. If something needs my decision, access I don’t have yet, a payment or a price change, don’t do it: add it to my Dream Desk to-do list and include it in my morning brief.',
+			'4. Log what you did as a note on the project in Dream Desk, and draft a short reply to the client saying what was done (save it as a draft for me to review; don’t send it).',
+			'5. If there are no new emails, do nothing.',
+			'Keep running this every day until I tell you to stop or the project is marked completed.');
 		return lines.join('\n').trim();
 	}
 	// Where the project came from, and (unless it came through Upwork) how they pay.
