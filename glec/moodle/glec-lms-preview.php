@@ -2,7 +2,7 @@
 /*
 Plugin Name: GLEC course area preview
 Description: Static click-through preview of the redesigned Moodle course area, served at /lms-preview/. Remove once a staging Moodle exists.
-Version: 1.2.2
+Version: 1.3.0
 Author: Dream Web Digital
 */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
