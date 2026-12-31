@@ -121,8 +121,9 @@
 .dwdc.dd .dd-ap.tab-wait .dd-aplist > .dd-divrow ~ .dd-ap-r { display: flex !important; }
 .dwdc.dd .dd-apmv { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 30px; margin-right: 14px; padding: 0 12px; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--text-2); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
 .dwdc.dd .dd-ap .dd-ap-r > .dd-ap-m { flex: none; min-width: 104px; text-align: right; }
+.dwdc.dd .dd-apmv { width: 32px; height: 32px; padding: 0; gap: 0; justify-content: center; margin: 0 0 0 16px; }
 .dwdc.dd .dd-apmv:hover { color: var(--text); border-color: var(--text-3); background: var(--hover); }
-@media (max-width: 767px) { .dwdc.dd .dd-apmv { padding: 0 9px; margin-right: 8px; } }
+@media (max-width: 767px) { .dwdc.dd .dd-apmv { margin-left: 10px; } }
 /* Overdue to-dos: Reset pill with an X pill beside it (delete for good) */
 .dwdc.dd .dd-tresetw { display: inline-flex; align-items: center; gap: 6px; flex: none; }
 .dwdc.dd .dd-tkill { width: 34px; padding: 0 !important; justify-content: center; border-radius: 999px; }
