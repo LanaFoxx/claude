@@ -802,6 +802,7 @@
 	}
 	/* ================= Dream Desk 1c shell (design handoff): tokens, sidebar, top bar, Home ================= */
 	var LU = {
+		snooze: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/>',
 		lock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
 		dumbbell: '<path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/>',
 		'arrow-down': '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
@@ -1873,19 +1874,23 @@
 	function lateSub(s) { s = String(s || ''); return s.indexOf('Overdue') === 0 ? '<em class="dd-latew">Overdue</em>' + esc(s.slice(7)) : esc(s); }
 	function resetBtn(key, size) {
 		var w = key.slice(0, 1) === 'w', id = key.slice(2);
-		return '<span class="dd-tresetw"><button type="button" class="dd-btn secondary ' + (size || '') + ' dd-treset" data-treset="' + esc(key) + '" title="New due date: ' + esc(fmt(resetDate())) + '">' + lu('repeat', 13) + 'Reset</button>'
+		var dIn = function (n) { var d = new Date(DWDC.today + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+		var menu = S.rMenu === key ? '<div class="dd-rmenu" role="menu">' + [[1, 'Tomorrow'], [2, 'In 2 days'], [3, 'In 3 days']].map(function (o) { return '<button type="button" role="menuitem" data-tresetd="' + esc(key) + '|' + dIn(o[0]) + '"><span>' + o[1] + '</span><small>' + esc(fmt(dIn(o[0]))) + '</small></button>'; }).join('')
+			+ '<label class="dd-rpick"><span>Pick a day</span><input type="date" min="' + dIn(1) + '" data-tresetpick="' + esc(key) + '"></label></div>' : '';
+		return '<span class="dd-tresetw' + (menu ? ' open' : '') + '"><button type="button" class="dd-btn secondary ' + (size || '') + ' dd-tsnooze" data-tresetd="' + esc(key) + '|' + dIn(1) + '" title="Snooze: show it again tomorrow (' + esc(fmt(dIn(1))) + ')">' + lu('snooze', 14) + 'Snooze</button><button type="button" class="dd-btn secondary ' + (size || '') + ' dd-treset" data-treset="' + esc(key) + '" aria-expanded="' + !!menu + '" title="Pick a new day for this reminder">' + lu('repeat', 13) + 'Reset' + lu('chevron-down', 13) + '</button>' + menu
 			+ '<button type="button" class="dd-btn secondary ' + (size || '') + ' dd-tkill" ' + (w ? 'data-del-task="' + esc(id) + '"' : 'data-pdel="todos:' + esc(id) + '"') + ' title="Delete this reminder for good" aria-label="Delete this reminder for good">' + lu('x', 14) + '</button></span>';
 	}
-	function resetDue(key) {
-		var w = key.slice(0, 1) === 'w', id = key.slice(2), ds = resetDate();
+	function resetDue(key, day) {
+		var w = key.slice(0, 1) === 'w', id = key.slice(2), ds = day || resetDate();
+		S.rMenu = null;
 		if (w) {
 			var t = S.tasks.find(function (x) { return String(x.id) === id; }); if (!t) { return; }
 			t.due = ds; t.due_set = true; render();
-			api('/task/' + t.id, 'POST', { due: ds }).then(function () { toast('Reset · now due ' + fmt(ds)); }).catch(fail);
+			api('/task/' + t.id, 'POST', { due: ds }).then(function () { toast((ds === resetDate() ? 'Reset' : 'Moved') + ' · now due ' + fmt(ds)); }).catch(fail);
 			return;
 		}
 		var P = pData(), it = P && P.todos.find(function (x) { return String(x.id) === id; }); if (!it) { return; }
-		it.due = ds; render(); pSave('todos', it, 'Reset · now due ' + fmt(ds));
+		it.due = ds; render(); pSave('todos', it, 'Moved · now due ' + fmt(ds));
 	}
 	function calSetView(v, ds) { S.calView = v; ddSet('dreamdesk-cal-view', v); if (ds) { S.pSel = ds; S.pCal = ds.slice(0, 7); } S.calMore = ''; render(); }
 	function calMove(key, ds) {
@@ -3261,6 +3266,7 @@
 	document.addEventListener('submit', function (e) { var f = e.target; if (!f.matches || !f.matches('[data-fitbody]')) { return; } e.preventDefault(); e.stopPropagation(); var d = f.querySelector('[name=d]').value, wt = f.querySelector('[name=wt]').value, ws = f.querySelector('[name=ws]').value; if (!d || (wt === '' && ws === '')) { return; } fitPost({ body: d, wt: wt, ws: ws }).then(function (ok) { if (ok) { toast('Weigh-in saved'); } }); }, true);
 	document.addEventListener('change', function (e) { var ck = e.target && e.target.getAttribute && e.target.getAttribute('data-fitchk'); if (ck) { fitPost({ chk: ck, on: e.target.checked ? 1 : 0 }); } });
 	document.addEventListener('change', function (e) { var gk = e.target && e.target.getAttribute && e.target.getAttribute('data-fitgroc'); if (gk) { if (S.fit) { S.fit.state.groc[gk] = e.target.checked ? 1 : undefined; if (!e.target.checked) { delete S.fit.state.groc[gk]; } } e.target.closest('label').classList.toggle('on', e.target.checked); fitPost({ groc: gk, on: e.target.checked ? 1 : 0 }); return; } });
+	document.addEventListener('change', function (e) { var rp = e.target && e.target.getAttribute && e.target.getAttribute('data-tresetpick'); if (rp && e.target.value) { S.modal = null; resetDue(rp, e.target.value); } });
 	document.addEventListener('change', function (e) { var d = e.target; if (d && d.matches && d.matches('.dd-tr-add input[type=date]')) { d.classList.toggle('has', !!d.value); d.title = d.value ? 'Due ' + d.value : 'Pick a due date'; } });
 	/* Floating "Ask" launcher, bottom-left on every Dream Desk page. */
 	(function askFab() {
@@ -6509,7 +6515,11 @@
 		if ((el = t.closest('[data-stgclear]'))) { var sgc = +el.getAttribute('data-stgclear'); el.disabled = true; api('/contact/' + sgc, 'POST', { staging: '' }).then(function (x) { upsert(x); S.full[sgc] = x; S.stgEdit = 0; render(); toast('Staging URL removed'); }).catch(function (e) { el.disabled = false; fail(e); }); return; }
 		if ((el = t.closest('[data-stgmk]'))) { var mu = app.querySelector('[data-mkurl]'); if (mu) { mu.scrollIntoView({ behavior: 'smooth', block: 'center' }); mu.focus(); } return; }
 		if ((el = t.closest('[data-schedtask]')) && !t.closest('a')) { S.modal = { type: 'schedtask', key: el.getAttribute('data-schedtask') }; render(); return; }
-		if ((el = t.closest('[data-treset]'))) { e.preventDefault(); e.stopPropagation(); S.modal = null; resetDue(el.getAttribute('data-treset')); return; }
+		// Reset opens a small menu: Tomorrow, In 2 days, In 3 days, or pick a day.
+		if ((el = t.closest('[data-tresetd]'))) { e.preventDefault(); e.stopPropagation(); var rd = el.getAttribute('data-tresetd').split('|'); S.modal = null; resetDue(rd[0], rd[1]); return; }
+		if (t.closest('.dd-rmenu')) { e.stopPropagation(); return; }
+		if ((el = t.closest('[data-treset]'))) { e.preventDefault(); e.stopPropagation(); var rk = el.getAttribute('data-treset'); S.rMenu = S.rMenu === rk ? null : rk; render(); return; }
+		if (S.rMenu) { S.rMenu = null; render(); }
 		if ((el = t.closest('[data-pcverify]'))) {
 			var pv = +el.getAttribute('data-pcverify'); S.pcv = S.pcv || {}; S.pcvBusy = pv; render();
 			api('/paycheck/verify', 'POST', { task: pv }).then(function (x) { S.pcv[pv] = x; S.pcvBusy = 0; if (x.done) { var tk = S.tasks.find(function (y) { return y.id === pv; }); if (tk) { tk.done = true; } toast('Both payments are real. Ticked off.'); } render(); }).catch(function (e) { S.pcvBusy = 0; render(); fail(e); });
