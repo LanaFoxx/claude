@@ -1607,6 +1607,7 @@
 				if (c.div) { return '<div class="dd-divrow dd-agh dd-aphd" data-sid="' + DIVID + '" title="Drag to move projects between Working on now and Waiting"><i></i>Waiting<em>' + (apG ? apG.wait.length : 0) + '</em></div>'; }
 				var k = clientOf(c), ow = num(c.balance), late = c.deadline && c.deadline < DWDC.today;
 				return '<a class="dd-ap-r" href="#client/' + c.id + '" data-sid="' + c.id + '">' + '<span class="dd-grip dd-apg" aria-hidden="true">' + (sortMine('active') ? lu('grip', 16) : '') + '</span><span class="dd-act-n"><b>' + esc(projTitle(c)) + (c.markup ? '<span class="dd-mtag" role="link" data-ext="' + esc(url(c.markup)) + '">Markup</span>' : '') + mailPill(c.client || c.id) + newPill(c) + waitPill(c) + '</b>' + (projPerson(c) || projSite(c) ? '<small>' + esc(projPerson(c)) + (projPerson(c) && projSite(c) ? '<i class="dd-apsep"> · </i>' : '') + (projSite(c) ? '<span class="dd-dom" role="link" data-ext="' + esc(url(c.website)) + '">' + esc(projSite(c)) + '</span>' : '') + '</small>' : '') + '</span>'
+					+ (apG ? (apG.now.indexOf(c) >= 0 ? '<button type="button" class="dd-apmv" data-actmove="' + c.id + ':wait" title="Move to On hold">' + lu('pause', 13) + 'On hold</button>' : '<button type="button" class="dd-apmv" data-actmove="' + c.id + ':now" title="Move to Active">' + lu('play', 13) + 'Make active</button>') : '')
 					+ '<span class="dd-ap-m"><b class="' + (ow ? 'owe' : '') + '">' + (ow ? money(ow) : paidWord(c)) + '</b><small class="' + (late ? 'late' : '') + '">' + (c.deadline ? 'Due ' + fmt(c.deadline) : 'No due date') + '</small></span></a>';
 			}).join('') : '<p class="dd-empty-l">No active projects right now.</p>') + '</div></section>';
 		var statsOpen = ddGet('dreamdesk-stats-open', '') === '1';
@@ -2073,7 +2074,7 @@
 		var c = contact(id); if (!c) { return; }
 		var now = g.now.filter(function (x) { return x.id !== id; }), wait = g.wait.filter(function (x) { return x.id !== id; });
 		if (to === 'wait') { wait.unshift(c); } else { now.push(c); }
-		actSave(now, wait, 'Moved to ' + (to === 'wait' ? 'Waiting' : 'Working on now'), function () { S.order.active = prev; render(); api('/home-order', 'POST', { key: 'active', ids: prev }).catch(fail); });
+		actSave(now, wait, projTitle(c) + ' moved to ' + (to === 'wait' ? 'On hold' : 'Active'), function () { S.order.active = prev; render(); api('/home-order', 'POST', { key: 'active', ids: prev }).catch(fail); });
 	}
 	function actRow(c, seg, mine) {
 		var k = clientOf(c), ow = num(c.balance), dd = c.deadline, dn = dd ? daysTo(dd) : null;
