@@ -107,8 +107,25 @@
 .dwdc.dd .dd-npill { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; background: var(--danger-bg); color: var(--danger-text); font-size: 12px; font-weight: 600; white-space: nowrap; flex: none; }
 
 /* schedule: date tile becomes a solid accent square */
+/* Home, Active projects: Active / On hold toggle; only that list shows (the divider row splits them) */
+.dwdc.dd .dd-aptabs { display: flex; gap: 4px; margin: 0 20px 12px; padding: 4px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); width: max-content; }
+.dwdc.dd .dd-aptabs button { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: var(--text-2); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.dwdc.dd .dd-aptabs button.on { background: var(--surface-2, var(--surface)); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.dwdc.dd .dd-aptabs i { width: 6px; height: 6px; border-radius: 50%; background: #f5b301; }
+.dwdc.dd .dd-aptabs i.now { background: #22c55e; }
+.dwdc.dd .dd-aptabs em { font-style: normal; font-weight: 500; color: var(--text-3); }
+.dwdc.dd .dd-ap.coll .dd-aptabs { display: none; }
+.dwdc.dd .dd-ap.tab-now .dd-aplist > .dd-divrow, .dwdc.dd .dd-ap.tab-now .dd-aplist > .dd-divrow ~ .dd-ap-r { display: none !important; }
+.dwdc.dd .dd-ap.tab-wait .dd-aplist > .dd-ap-r { display: none !important; }
+.dwdc.dd .dd-ap.tab-wait .dd-aplist > .dd-divrow { display: none !important; }
+.dwdc.dd .dd-ap.tab-wait .dd-aplist > .dd-divrow ~ .dd-ap-r { display: flex !important; }
+/* Overdue to-dos: Reset pill with an X pill beside it (delete for good) */
+.dwdc.dd .dd-tresetw { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.dwdc.dd .dd-tkill { width: 34px; padding: 0 !important; justify-content: center; border-radius: 999px; }
+.dwdc.dd .dd-tkill:hover { color: var(--danger-text, #f87171) !important; border-color: currentColor; }
 /* Home: the Today's schedule title bar and the Bank balance strip sit on a darker grey than the card */
 .dwdc.dd .dd-sched > header.dd-ch, .dwdc.dd .dd-bank { background: color-mix(in srgb, var(--surface) 40%, var(--bg)) !important; }
+.dwdc.dd .dd-sched > header.dd-ch, .dwdc.dd .dd-bank { box-sizing: border-box; min-height: 90px; align-items: center; }
 .dwdc.dd .dd-sched > header.dd-ch { border-radius: inherit; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .dwdc.dd .dd-sched .dd-dtile { width: 46px; height: 46px; border-radius: 14px; background: var(--accent); border: 0; }
 .dwdc.dd .dd-sched .dd-dtile small { color: #fff; opacity: .9; }

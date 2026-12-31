@@ -1600,8 +1600,9 @@
 		var apG = sortMine('active') ? actSegs() : null;
 		var ap = apG ? apG.now.concat([{ div: true, id: DIVID }], apG.wait) : lsorted('active', by('active'));
 		var apColl = ddGet('dreamdesk-ap-collapsed', '0') === '1';
-		var act = '<section class="dd-card dd-ap' + (apColl ? ' coll' : '') + '"><header class="dd-ch"><div class="dd-ch-t dd-apt" data-apcoll role="button" tabindex="0" aria-expanded="' + !apColl + '"><h2>Active projects' + lu('chevron-down', 16) + '</h2><span>' + by('active').length + ' project' + (by('active').length === 1 ? '' : 's') + ' · ' + money(owed(by('active'))) + ' owed</span></div>' + (apColl ? '' : sortSel('active')) + '<a href="#projects/active">View all</a></header>'
-			+ (apG ? '<div class="dd-agh dd-aphd"><i class="now"></i>Working on now<em>' + apG.now.length + '</em></div>' : '')
+		var apTab = ddGet('dreamdesk-ap-tab', 'now') === 'wait' ? 'wait' : 'now'; // Active / On hold toggle: one list at a time
+		var act = '<section class="dd-card dd-ap' + (apColl ? ' coll' : '') + (apG ? ' tab-' + apTab : '') + '"><header class="dd-ch"><div class="dd-ch-t dd-apt" data-apcoll role="button" tabindex="0" aria-expanded="' + !apColl + '"><h2>Active projects' + lu('chevron-down', 16) + '</h2><span>' + by('active').length + ' project' + (by('active').length === 1 ? '' : 's') + ' · ' + money(owed(by('active'))) + ' owed</span></div>' + (apColl ? '' : sortSel('active')) + '<a href="#projects/active">View all</a></header>'
+			+ (apG ? '<div class="dd-aptabs" role="tablist">' + [['now', 'Active', apG.now.length], ['wait', 'On hold', apG.wait.length]].map(function (b) { return '<button type="button" role="tab" aria-selected="' + (apTab === b[0]) + '" class="' + (apTab === b[0] ? 'on' : '') + '" data-aptab="' + b[0] + '"><i class="' + (b[0] === 'now' ? 'now' : '') + '"></i>' + b[1] + '<em>' + b[2] + '</em></button>'; }).join('') + '</div>' : '')
 			+ '<div class="dd-aplist"' + sortAttr('active') + '>' + (ap.length ? ap.map(function (c) {
 				if (c.div) { return '<div class="dd-divrow dd-agh dd-aphd" data-sid="' + DIVID + '" title="Drag to move projects between Working on now and Waiting"><i></i>Waiting<em>' + (apG ? apG.wait.length : 0) + '</em></div>'; }
 				var k = clientOf(c), ow = num(c.balance), late = c.deadline && c.deadline < DWDC.today;
@@ -1873,7 +1874,12 @@
 	// Reset an overdue to-do: new due date 4 days from today. key: "w:<task id>" (work) or "p:<id>" (personal).
 	var RESET_DAYS = 4;
 	function resetDate() { var d = new Date(DWDC.today + 'T12:00:00'); d.setDate(d.getDate() + RESET_DAYS); return d.toISOString().slice(0, 10); }
-	function resetBtn(key, size) { return '<button type="button" class="dd-btn secondary ' + (size || '') + ' dd-treset" data-treset="' + esc(key) + '" title="New due date: ' + esc(fmt(resetDate())) + '">' + lu('repeat', 13) + 'Reset</button>'; }
+	// Overdue to-dos: Reset (push the due date) plus an X that deletes it for good (Google Tasks too), with Undo.
+	function resetBtn(key, size) {
+		var w = key.slice(0, 1) === 'w', id = key.slice(2);
+		return '<span class="dd-tresetw"><button type="button" class="dd-btn secondary ' + (size || '') + ' dd-treset" data-treset="' + esc(key) + '" title="New due date: ' + esc(fmt(resetDate())) + '">' + lu('repeat', 13) + 'Reset</button>'
+			+ '<button type="button" class="dd-btn secondary ' + (size || '') + ' dd-tkill" ' + (w ? 'data-del-task="' + esc(id) + '"' : 'data-pdel="todos:' + esc(id) + '"') + ' title="Delete this reminder for good" aria-label="Delete this reminder for good">' + lu('x', 14) + '</button></span>';
+	}
 	function resetDue(key) {
 		var w = key.slice(0, 1) === 'w', id = key.slice(2), ds = resetDate();
 		if (w) {
@@ -6305,6 +6311,7 @@
 		if ((el = t.closest('[data-tfilt]'))) { ddSet('dreamdesk-todos-filter', el.getAttribute('data-tfilt')); render(); return; }
 		if (t.closest('[data-wlinkcopy]')) { var wl = app.querySelector('[data-wlinkval]'); if (wl) { (navigator.clipboard ? navigator.clipboard.writeText(wl.value) : Promise.reject()).then(function () { toast('Link copied'); }, function () { wl.select(); document.execCommand('copy'); toast('Link copied'); }); } return; }
 		if (t.closest('[data-wlinknew]')) { if (confirm('Make a new widget link? The old link stops working, so you will paste the new one into the app.')) { api('/widget-link', 'POST', {}).then(function (x) { S.wlink = x; render(); toast('New link made. Copy it into the app.'); }).catch(fail); } return; }
+		if ((el = t.closest('[data-aptab]'))) { ddSet('dreamdesk-ap-tab', el.getAttribute('data-aptab')); render(); return; }
 		if (t.closest('[data-apcoll]')) { ddSet('dreamdesk-ap-collapsed', ddGet('dreamdesk-ap-collapsed', '0') === '1' ? '0' : '1'); render(); return; }
 		if ((el = t.closest('[data-trvgo]'))) { S.trFocus = el.getAttribute('data-trvgo'); S.modal = null; if (location.hash === '#travel') { render(); } else { location.hash = 'travel'; } return; }
 		if (t.closest('[data-lpast]')) { S.lPastOpen = !S.lPastOpen; render(); return; }
