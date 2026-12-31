@@ -138,8 +138,8 @@
 .dwdc.dd .dd-ap-page .dd-aplist { padding-top: 0; }
 .dwdc.dd .dd-ap-page .dd-aplist > .dd-aphd { height: 40px; min-height: 40px; margin: 0 -10px; padding: 0 30px !important; font-size: 13px; color: var(--text); border-top: 0; }
 .dwdc.dd .dd-ap-page .dd-aplist > .dd-divrow { border-top: 1px solid var(--border); margin-top: 6px; }
-.dwdc.dd .dd-ap-page .dd-aplist > .dd-divrow ~ .dd-ap-r { background: color-mix(in srgb, var(--surface) 70%, var(--bg)); }
-.dwdc.dd .dd-ap-page .dd-aplist > .dd-divrow ~ .dd-ap-r:hover { background: var(--hover); }
+.dwdc.dd .dd-ap-page .dd-aplist > .dd-divrow { margin-bottom: 8px; }
+.dwdc.dd .dd-ap-page .dd-aplist > .dd-aphd-now { margin-bottom: 8px; }
 .dwdc.dd .dd-ap-page .dd-aplist > .dd-divrow ~ .dd-ap-r .dd-act-n b { color: var(--text-2); }
 .dwdc.dd .dd-apnote { margin: 0 0 10px; }
 .dwdc.dd .dd-ap .dd-ap-m .dd-sbar { width: 104px; margin: 6px 0 0 auto; }
