@@ -1111,12 +1111,14 @@
 	function textsBox(c) {
 		var k = clientOf(c) || {}, ph = c.phone || k.phone || '', who = (c.person || k.name || c.name || '').split(' ')[0];
 		var hd = function (sum, btn) { return '<header><h2>' + lu('smartphone', 16) + 'Texts</h2><span class="sum">' + sum + '</span><span class="dd-sp"></span>' + (btn || '') + '</header>'; };
-		if (!ph) { return '<section class="dd-card dd-pc2 k-txt">' + hd('No phone number') + '<p class="dd-pempty">Add a phone number to this project or its client to text them from here.</p></section>'; }
+		if (!ph) { return '<section class="dd-card dd-pc2 k-txt dd-boxempty" title="Add a phone number to this project or its client to text them from here.">' + hd('No phone number') + '</section>'; }
 		var T = txtData(c, ph);
 		if (!T) { return '<section class="dd-card dd-pc2 k-txt">' + hd('Loading…') + '</section>'; }
 		if (T.connected === false) { return '<section class="dd-card dd-pc2 k-txt">' + hd('Not connected') + '<p class="dd-pempty">Connect Quo under <a href="#connections">Settings → Connections</a> to text clients from here.</p></section>'; }
 		var L = T.list || [], dr = (S.txtDraft || {})[c.id] || '', busy = (S.txtBusy || {})[c.id];
 		var when = function (d) { var t = new Date(d); return isNaN(t) ? '' : t.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ', ' + t.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); };
+		// No texts yet: just the title bar with a "New text" button that opens the send box.
+		if (!L.length && !T.error && !(S.txtOpen || {})[c.id]) { return '<section class="dd-card dd-pc2 k-txt dd-boxempty">' + hd(esc(ph) + ' · none yet', '<button type="button" class="dd-hlink" data-txtopen="' + c.id + '">New text</button>') + '</section>'; }
 		return '<section class="dd-card dd-pc2 k-txt">' + hd(esc(ph) + (L.length ? ' · ' + L.length + (L.length >= 50 ? ' latest' : '') : ''), '<button type="button" class="dd-hlink" data-txtfresh="' + c.id + '">Refresh</button>')
 			+ (T.error ? '<p class="dd-pempty">' + esc(T.error) + '</p>' : '')
 			+ (L.length ? '<div class="dd-txl" data-txl>' + L.slice(-30).reverse().map(function (m) { return '<div class="dd-tx ' + (m.in ? 'in' : 'out') + '"><p>' + esc(m.text).replace(/\n/g, '<br>') + '</p><small>' + (m.in ? esc(who || 'Client') : 'You') + ' · ' + when(m.at) + (!m.in && m.status && m.status !== 'delivered' && m.status !== 'sent' ? ' · ' + esc(m.status) : '') + '</small></div>'; }).join('') + '</div>' : (T.error ? '' : '<p class="dd-pempty">No texts with this number yet.</p>'))
@@ -1153,7 +1155,7 @@
 		var tog = nRest ? '<button type="button" class="dd-mmore" data-mtog="' + key + '" aria-expanded="' + !!showAll + '">' + lu('chevron-down', 14) + (showAll ? 'Hide previous emails' : 'Show all ' + nRest + ' previous email' + (nRest === 1 ? '' : 's')) + '</button>' : '';
 		var prev = showAll ? (M.list && M.list.length ? '<div class="dd-mprev">' + rest.map(row).join('') + '</div>' : '<p class="dd-help dd-mempty">Loading…</p>') : '';
 		var mbOpen = !!(S.mailBoxOpen || {})[key];
-		return '<section class="dd-card dd-pc2 k-mail' + (mbOpen ? ' mopen' : '') + '"><header><h2 data-mbtog="' + key + '" role="button" tabindex="0" aria-expanded="' + mbOpen + '">' + lu('mail', 16) + 'Emails<span class="dd-atogi">' + lu('chevron-down', 14) + '</span></h2><span class="sum" data-mbtog="' + key + '">' + (nNew ? '<b class="dd-mnew">' + nNew + ' new</b> · ' : '') + (M.total ? M.total + ' total' : 'None yet') + '</span><span class="dd-sp"></span><button type="button" class="dd-hlink" ' + (pid ? 'data-emailc="' + pid + '"' : 'data-emailto="' + esc(em || '') + '"') + '>New email</button></header>'
+		return '<section class="dd-card dd-pc2 k-mail' + (mbOpen ? ' mopen' : '') + (M.total ? '' : ' dd-boxempty') + '"><header><h2 data-mbtog="' + key + '" role="button" tabindex="0" aria-expanded="' + mbOpen + '">' + lu('mail', 16) + 'Emails<span class="dd-atogi">' + lu('chevron-down', 14) + '</span></h2><span class="sum" data-mbtog="' + key + '">' + (nNew ? '<b class="dd-mnew">' + nNew + ' new</b> · ' : '') + (M.total ? M.total + ' total' : 'None yet') + '</span><span class="dd-sp"></span><button type="button" class="dd-hlink" ' + (pid ? 'data-emailc="' + pid + '"' : 'data-emailto="' + esc(em || '') + '"') + '>New email</button></header>'
 			+ '<div class="dd-mlist">' + top + tog + prev + '</div></section>';
 	}
 	// Assets: files kept with the project (photos, logos, fonts, zips). Drop files on the box or use Upload.
@@ -5802,6 +5804,7 @@
 		if ((el = t.closest('[data-rvhide]'))) { S.revHideDone = !S.revHideDone; render(); return; }
 		if ((el = t.closest('[data-rvdone]'))) { var rc = S.contacts.filter(function (x) { return String(x.id) === el.getAttribute('data-rvdone'); })[0]; if (rc) { var on = !revDone(rc), was = rc.review_done; rc.review_done = on ? DWDC.today : 'no'; render(); api('/contact/' + rc.id + '/review-done', 'POST', { done: on ? 1 : 0 }).then(function (x) { rc.review_done = x.review_done; render(); }).catch(function (er) { rc.review_done = was; render(); fail(er); }); } return; }
 		if ((el = t.closest('[data-mindrvedit]'))) { S.mindRvEdit = el.getAttribute('data-mindrvedit') !== '0'; render(); return; }
+		if ((el = t.closest('[data-txtopen]'))) { S.txtOpen = S.txtOpen || {}; S.txtOpen[el.getAttribute('data-txtopen')] = 1; render(); setTimeout(function () { var ti = document.querySelector('[data-txtin="' + el.getAttribute('data-txtopen') + '"]'); if (ti) { ti.focus(); } }, 50); return; }
 		if ((el = t.closest('[data-mindq]'))) { var mqi = el.closest('form').querySelector('[name=min]'); mqi.value = el.getAttribute('data-mindq'); [].forEach.call(el.parentNode.children, function (b) { b.classList.toggle('primary', b === el); b.classList.toggle('secondary', b !== el); }); return; }
 		if ((el = t.closest('[data-mindrm]'))) { if (confirm('Remove this session and its note?')) { api('/mindfulness', 'POST', { date: el.getAttribute('data-mindrm'), remove: 1 }).then(function (x) { S.mind = x; S.mindAt = Date.now(); render(); api('/personal').then(function (d) { S.pers = d; render(); }).catch(function () {}); toast('Session removed'); }).catch(fail); } return; }
 		if ((el = t.closest('[data-fitusew]'))) { var ubox = el.closest('.dd-fit-log'); [].forEach.call(ubox.querySelectorAll('[name=w]'), function (i) { if (i.value === '') { i.value = el.getAttribute('data-fitusew'); } }); fitSave(ubox, true); return; }
