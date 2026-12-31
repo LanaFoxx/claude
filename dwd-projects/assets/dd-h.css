@@ -124,8 +124,23 @@
 .dwdc.dd .dd-apmv { width: 32px; height: 32px; padding: 0; gap: 0; justify-content: center; margin: 0 0 0 16px; }
 .dwdc.dd .dd-apmv:hover { color: var(--text); border-color: var(--text-3); background: var(--hover); }
 @media (max-width: 767px) { .dwdc.dd .dd-apmv { margin-left: 10px; } }
+/* Home: Income overview sits in the right column under the money box on desktop, in the left list on phones */
+.dwdc.dd .dd-hinc-m, .dwdc.dd .dd-hinc-d { display: contents; }
+@media (min-width: 768px) { .dwdc.dd .dd-hinc-m { display: none; } }
+@media (max-width: 767px) { .dwdc.dd .dd-hinc-d { display: none; } }
+.dwdc.dd .dd-home-r .dd-hinc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.dwdc.dd .dd-home-r .dd-hinc-s { border-left: 0 !important; border-top: 1px solid var(--border); }
+.dwdc.dd .dd-home-r .dd-hinc-s:first-child { grid-column: 1 / -1; border-top: 0; }
+.dwdc.dd .dd-home-r .dd-hinc-s:nth-child(odd):not(:first-child) { border-left: 1px solid var(--border) !important; }
 /* Active projects page: same card as Home */
-.dwdc.dd .dd-ap-page > header.dd-ch > .dd-aptabs { margin-right: 0; }
+/* Home (toggle) hides the Active heading row; the Active page shows one list: Active heading, rows, On hold heading, rows */
+.dwdc.dd .dd-ap.tab-now .dd-aphd-now, .dwdc.dd .dd-ap.tab-wait .dd-aphd-now { display: none !important; }
+.dwdc.dd .dd-ap-page .dd-aplist { padding-top: 0; }
+.dwdc.dd .dd-ap-page .dd-aplist > .dd-aphd { height: 40px; min-height: 40px; margin: 0 -10px; padding: 0 30px !important; font-size: 13px; color: var(--text); border-top: 0; }
+.dwdc.dd .dd-ap-page .dd-aplist > .dd-divrow { border-top: 1px solid var(--border); margin-top: 6px; }
+.dwdc.dd .dd-ap-page .dd-aplist > .dd-divrow ~ .dd-ap-r { background: color-mix(in srgb, var(--surface) 70%, var(--bg)); }
+.dwdc.dd .dd-ap-page .dd-aplist > .dd-divrow ~ .dd-ap-r:hover { background: var(--hover); }
+.dwdc.dd .dd-ap-page .dd-aplist > .dd-divrow ~ .dd-ap-r .dd-act-n b { color: var(--text-2); }
 .dwdc.dd .dd-apnote { margin: 0 0 10px; }
 .dwdc.dd .dd-ap .dd-ap-m .dd-sbar { width: 104px; margin: 6px 0 0 auto; }
 .dwdc.dd .dd-ap .dd-ap-m .dd-swords { font-size: 11px; }
@@ -133,6 +148,7 @@
 .dwdc.dd .dd-ap.tab-wait .dd-aplist > .dd-apempty:not(.dd-divrow ~ .dd-apempty) { display: none; }
 /* Calendar month: today's square uses the same dark grey as the box headers on Home */
 .dwdc.dd .dd-mc.today { background: color-mix(in srgb, var(--surface) 40%, var(--bg)) !important; }
+.dwdc.dd .dd-latew { font-style: normal; font-weight: 600; color: var(--danger-text, #f87171); }
 /* Overdue to-dos: Reset pill with an X pill beside it (delete for good) */
 .dwdc.dd .dd-tresetw { display: inline-flex; align-items: center; gap: 6px; flex: none; }
 .dwdc.dd .dd-tkill { width: 34px; padding: 0 !important; justify-content: center; border-radius: 999px; }

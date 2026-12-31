@@ -1577,10 +1577,10 @@
 							return '<div class="dd-tl-r td kid"><span class="dd-tl-t">' + (t.time ? esc(t.time) : '') + '</span><button type="button" class="dd-tl-chk" ' + (gw ? 'data-toggle' : 'data-ptoggle') + '="' + t.id + '" aria-label="Mark done"></button><div class="dd-tl-c" data-schedtask="' + gk + ':' + t.id + '" role="button" tabindex="0"><b>' + esc(gw ? t.text : ptx(t.text)) + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</div></div>';
 						}).join('') + '<a class="dd-tl-go" href="#' + (gw ? 'todos' : 'personal') + '">' + (gw ? 'All business to-dos' : 'Personal to-do list') + ' ' + lu('chevron-right', 12) + '</a></div>' : '');
 				}
-				if (it.todo) { var nt = it.time === 'To-do'; return '<div class="dd-tl-r td' + (nt ? ' nt' : '') + '">' + (nt ? '' : '<span class="dd-tl-t">' + esc(it.time) + '</span>') + '<button type="button" class="dd-tl-chk" ' + (it.todo === 'w' ? 'data-toggle' : 'data-ptoggle') + '="' + it.tid + '" aria-label="Mark done"></button><div class="dd-tl-c" data-schedtask="' + it.todo + ':' + it.tid + '" role="button" tabindex="0"><b>' + esc(it.title) + '</b><small>' + esc(it.sub) + '</small></div>' + (it.late ? resetBtn(it.todo + ':' + it.tid, 'sm') : '') + '</div>'; }
+				if (it.todo) { var nt = it.time === 'To-do'; return '<div class="dd-tl-r td' + (nt ? ' nt' : '') + '">' + (nt ? '' : '<span class="dd-tl-t">' + esc(it.time) + '</span>') + '<button type="button" class="dd-tl-chk" ' + (it.todo === 'w' ? 'data-toggle' : 'data-ptoggle') + '="' + it.tid + '" aria-label="Mark done"></button><div class="dd-tl-c" data-schedtask="' + it.todo + ':' + it.tid + '" role="button" tabindex="0"><b>' + esc(it.title) + '</b><small>' + lateSub(it.sub) + '</small></div>' + (it.late ? resetBtn(it.todo + ':' + it.tid, 'sm') : '') + '</div>'; }
 				var evK = T + '|' + (it.id || (it.title + '|' + it.time)), evD = !!evDone()[evK];
 				if (evD) { return ''; } // ticked off: gone from the schedule (Undo is in the toast)
-				return '<div class="dd-tl-r ev' + (it.ended || evD ? ' past' : '') + (evD ? ' evdone' : '') + '"><span class="dd-tl-t">' + esc(it.time) + '</span><button type="button" class="dd-tl-chk dd-evchk ' + (it.biz ? 'biz' : 'pers') + (evD ? ' on' : '') + '" data-evdone="' + esc(evK) + '"' + (it.id ? ' data-evpid="' + esc(it.id) + '"' : '') + ' aria-label="' + (evD ? 'Mark not done' : 'Mark done') + '" aria-pressed="' + evD + '">' + (evD ? lu('check', 12) : '') + '</button><div class="dd-tl-c"' + (it.id ? ' data-ptask="' + it.id + '" role="button" tabindex="0"' : '') + '>' + (it.link ? '<a href="' + esc(it.link) + '" target="_blank" rel="noopener">' + esc(it.title) + '</a>' : '<b>' + esc(it.title) + '</b>') + '<small>' + esc(it.sub) + '</small></div>'
+				return '<div class="dd-tl-r ev' + (it.ended || evD ? ' past' : '') + (evD ? ' evdone' : '') + '"><span class="dd-tl-t">' + esc(it.time) + '</span><button type="button" class="dd-tl-chk dd-evchk ' + (it.biz ? 'biz' : 'pers') + (evD ? ' on' : '') + '" data-evdone="' + esc(evK) + '"' + (it.id ? ' data-evpid="' + esc(it.id) + '"' : '') + ' aria-label="' + (evD ? 'Mark not done' : 'Mark done') + '" aria-pressed="' + evD + '">' + (evD ? lu('check', 12) : '') + '</button><div class="dd-tl-c"' + (it.id ? ' data-ptask="' + it.id + '" role="button" tabindex="0"' : '') + '>' + (it.link ? '<a href="' + esc(it.link) + '" target="_blank" rel="noopener">' + esc(it.title) + '</a>' : '<b>' + esc(it.title) + '</b>') + '<small>' + lateSub(it.sub) + '</small></div>'
 					+ (it.link && !it.ended ? '<a class="dd-btn primary sm dd-join" href="' + esc(it.link) + '" target="_blank" rel="noopener">Join</a>' : '') + '</div>';
 			}).join('') : '<p class="dd-empty-l">Nothing scheduled today.</p>')
 			+ (S.schedAdd ? '<form class="dd-tl-add" data-pform="pdayadd"><input type="hidden" name="due" value="' + T + '"><input name="text" placeholder="Add a to-do for ' + dObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + '…" autocomplete="off" required>'
@@ -1648,7 +1648,7 @@
 		};
 		var todos = '<section class="dd-card"><header class="dd-ch"><div class="dd-ch-t"><h2>To-dos</h2></div><div class="dd-ch-a"><button type="button" class="dd-hadd-btn" data-haddtog>' + lu('plus', 14) + 'Add</button><a href="#todos">All ' + all.length + '</a></div></header>'
 			+ (S.homeAdd ? '<form class="dd-hadd"><input name="text" placeholder="New to-do… e.g. Call Shane next Thursday at 4" autocomplete="off" required data-lpignore="true" data-1p-ignore><button class="dd-btn primary">Add</button></form>' : '') + (rows.length ? rows.map(trow).join('') : '<p class="dd-empty-l">Nothing overdue or due today.</p>') + '</section>';
-		return (banners ? '<div class="dd-mtgs">' + banners + '</div>' : '') + wellStrip() + '<div class="dd-home"><div class="dd-home-l">' + waitBox() + sched + act + homeIncomeBox() + '</div><div class="dd-home-r">' + (S.health && S.health.ok && !S.health.setup ? '' : healthStrip()) + stats + homeMailBox() + '</div></div>';
+		return (banners ? '<div class="dd-mtgs">' + banners + '</div>' : '') + wellStrip() + '<div class="dd-home"><div class="dd-home-l">' + waitBox() + sched + act + '<div class="dd-hinc-m">' + homeIncomeBox() + '</div></div><div class="dd-home-r">' + (S.health && S.health.ok && !S.health.setup ? '' : healthStrip()) + stats + '<div class="dd-hinc-d">' + homeIncomeBox() + '</div>' + homeMailBox() + '</div></div>';
 	}
 	// All clients (design 4.2): toolbar, chips, grouped table; rows stack on phones.
 	var DD_TONE = { Project: 'info', Hosting: 'success', Lead: 'warning', 'Past client': 'neutral' };
@@ -1869,6 +1869,8 @@
 	var RESET_DAYS = 4;
 	function resetDate() { var d = new Date(DWDC.today + 'T12:00:00'); d.setDate(d.getDate() + RESET_DAYS); return d.toISOString().slice(0, 10); }
 	// Overdue to-dos: Reset (push the due date) plus an X that deletes it for good (Google Tasks too), with Undo.
+	// Schedule row subtitle: a leading "Overdue" shows in red.
+	function lateSub(s) { s = String(s || ''); return s.indexOf('Overdue') === 0 ? '<em class="dd-latew">Overdue</em>' + esc(s.slice(7)) : esc(s); }
 	function resetBtn(key, size) {
 		var w = key.slice(0, 1) === 'w', id = key.slice(2);
 		return '<span class="dd-tresetw"><button type="button" class="dd-btn secondary ' + (size || '') + ' dd-treset" data-treset="' + esc(key) + '" title="New due date: ' + esc(fmt(resetDate())) + '">' + lu('repeat', 13) + 'Reset</button>'
@@ -2085,7 +2087,7 @@
 		};
 		var tabs = split && !noTabs ? apTabsHtml(now, wait) : '';
 		var empty = function (t) { return '<p class="dd-empty-l dd-apempty">' + t + '</p>'; };
-		var body = split ? now.map(function (c) { return row(c, 'now'); }).join('') + (now.length ? '' : empty('Nothing active right now.'))
+		var body = split ? '<div class="dd-agh dd-aphd dd-aphd-now"><i class="now"></i>Active<em>' + now.length + '</em></div>' + now.map(function (c) { return row(c, 'now'); }).join('') + (now.length ? '' : empty('Nothing active right now.'))
 			+ '<div class="dd-divrow dd-agh dd-aphd" data-sid="' + DIVID + '"><i></i>On hold<em>' + wait.length + '</em></div>'
 			+ wait.map(function (c) { return row(c, 'wait'); }).join('') + (wait.length ? '' : empty('Nothing on hold.'))
 			: (now.length ? now.map(function (c) { return row(c, ''); }).join('') : empty('No active projects right now.'));
@@ -2145,7 +2147,7 @@
 		var apTab = ddGet('dreamdesk-ap-tab', 'now') === 'wait' ? 'wait' : 'now';
 		if (apTab) {
 			return head + (mine ? '' : '<p class="dd-sortnote dd-apnote">' + (q || chip !== 'all' ? 'Filtered · drag is off.' : 'Sorted · drag is off. <button type="button" class="dd-lnk" data-lsortmine="active">Back to My order</button>') + '</p>')
-				+ '<section class="dd-card dd-ap dd-ap-page tab-' + apTab + '"><header class="dd-ch"><div class="dd-ch-t"><h2>Active projects</h2><span>' + (now.length + wait.length) + ' project' + (now.length + wait.length === 1 ? '' : 's') + ' · ' + money(owed(now.concat(wait))) + ' owed</span></div>' + apTabsHtml(now, wait) + '</header>' + apListHtml(now, wait, mine, true) + '</section>';
+				+ '<section class="dd-card dd-ap dd-ap-page"><header class="dd-ch"><div class="dd-ch-t"><h2>Active projects</h2><span>' + now.length + ' active · ' + wait.length + ' on hold · ' + money(owed(now.concat(wait))) + ' owed</span></div></header>' + apListHtml(now, wait, mine, true) + '</section>';
 		}
 		var cols ='<div class="dd-prow head"><span></span><span>Project</span><span>Client</span><span class="num">' + phead('active', 'Price') + '</span><span class="num">Owed</span><span>Due</span><span>Status</span><span>Next step</span><span>Reply</span><span></span></div>';
 		return head + '<div class="dd-asegs' + (mine ? '' : ' sorted') + '"><section class="dd-card dd-aseg">' + cols + '<div class="dd-agh"><i class="now"></i>Working on now<em>' + now.length + '</em><span class="dd-sp"></span>' + sortNote + '</div><div class="dd-arows"' + (mine ? ' data-sort="active" data-sortx' : '') + '>' + now.map(function (c) { return actRow(c, 'now', mine); }).join('') + drop('Nothing in focus — drag a project up here') + '</div></section>'
