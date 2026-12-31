@@ -124,6 +124,16 @@
 .dwdc.dd .dd-apmv { width: 32px; height: 32px; padding: 0; gap: 0; justify-content: center; margin: 0 0 0 16px; }
 .dwdc.dd .dd-apmv:hover { color: var(--text); border-color: var(--text-3); background: var(--hover); }
 @media (max-width: 767px) { .dwdc.dd .dd-apmv { margin-left: 10px; } }
+/* Active projects page: same card as Home */
+.dwdc.dd .dd-ap-page { padding-top: 16px; }
+.dwdc.dd .dd-ap-page .dd-aptabs { margin-left: 20px; }
+.dwdc.dd .dd-apnote { margin: 0 0 10px; }
+.dwdc.dd .dd-ap .dd-ap-m .dd-sbar { width: 104px; margin: 6px 0 0 auto; }
+.dwdc.dd .dd-ap .dd-ap-m .dd-swords { font-size: 11px; }
+.dwdc.dd .dd-ap.tab-now .dd-aplist > .dd-divrow ~ .dd-apempty { display: none; }
+.dwdc.dd .dd-ap.tab-wait .dd-aplist > .dd-apempty:not(.dd-divrow ~ .dd-apempty) { display: none; }
+/* Calendar month: today's square uses the same dark grey as the box headers on Home */
+.dwdc.dd .dd-mc.today { background: color-mix(in srgb, var(--surface) 40%, var(--bg)) !important; }
 /* Overdue to-dos: Reset pill with an X pill beside it (delete for good) */
 .dwdc.dd .dd-tresetw { display: inline-flex; align-items: center; gap: 6px; flex: none; }
 .dwdc.dd .dd-tkill { width: 34px; padding: 0 !important; justify-content: center; border-radius: 999px; }
