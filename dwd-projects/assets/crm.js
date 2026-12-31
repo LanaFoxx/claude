@@ -1601,8 +1601,8 @@
 		var ap = apG ? apG.now.concat([{ div: true, id: DIVID }], apG.wait) : lsorted('active', by('active'));
 		var apColl = ddGet('dreamdesk-ap-collapsed', '0') === '1';
 		var apTab = ddGet('dreamdesk-ap-tab', 'now') === 'wait' ? 'wait' : 'now'; // Active / On hold toggle: one list at a time
-		var act = '<section class="dd-card dd-ap' + (apColl ? ' coll' : '') + (apG ? ' tab-' + apTab : '') + '"><header class="dd-ch"><div class="dd-ch-t dd-apt" data-apcoll role="button" tabindex="0" aria-expanded="' + !apColl + '"><h2>Active projects' + lu('chevron-down', 16) + '</h2><span>' + by('active').length + ' project' + (by('active').length === 1 ? '' : 's') + ' · ' + money(owed(by('active'))) + ' owed</span></div>' + (apColl ? '' : sortSel('active')) + '<a href="#projects/active">View all</a></header>'
-			+ (apG ? apListHtml(apG.now, apG.wait, true) : apListHtml(ap, null, false)) + '</section>';
+		var act = '<section class="dd-card dd-ap' + (apColl ? ' coll' : '') + (apG ? ' tab-' + apTab : '') + '"><header class="dd-ch"><div class="dd-ch-t dd-apt" data-apcoll role="button" tabindex="0" aria-expanded="' + !apColl + '"><h2>Active projects' + lu('chevron-down', 16) + '</h2><span>' + by('active').length + ' project' + (by('active').length === 1 ? '' : 's') + ' · ' + money(owed(by('active'))) + ' owed</span></div>' + (apColl ? '' : sortSel('active')) + (apG && !apColl ? apTabsHtml(apG.now, apG.wait) : '') + '<a href="#projects/active">View all</a></header>'
+			+ (apG ? apListHtml(apG.now, apG.wait, true, true) : apListHtml(ap, null, false)) + '</section>';
 		var statsOpen = ddGet('dreamdesk-stats-open', '') === '1';
 		var moreRows = '';
 		var stats = '<section class="dd-card dd-stats' + (statsOpen ? ' open' : '') + (mbOpen('money') ? ' mopen' : '') + '">'
@@ -2071,15 +2071,19 @@
 	}
 	// The Active projects list used on Home and on the Active projects page: an Active / On hold toggle
 	// (wait given) and one row per project with a pause or play button at the end. drag: rows can be dragged.
-	function apListHtml(now, wait, drag) {
+	function apTabsHtml(now, wait) {
+		var tab = ddGet('dreamdesk-ap-tab', 'now') === 'wait' ? 'wait' : 'now';
+		return '<div class="dd-aptabs" role="tablist">' + [['now', 'Active', now.length], ['wait', 'On hold', wait.length]].map(function (b) { return '<button type="button" role="tab" aria-selected="' + (tab === b[0]) + '" class="' + (tab === b[0] ? 'on' : '') + '" data-aptab="' + b[0] + '"><i class="' + (b[0] === 'now' ? 'now' : '') + '"></i>' + b[1] + '<em>' + b[2] + '</em></button>'; }).join('') + '</div>';
+	}
+	function apListHtml(now, wait, drag, noTabs) {
 		var tab = ddGet('dreamdesk-ap-tab', 'now') === 'wait' ? 'wait' : 'now', split = !!wait;
 		var row = function (c, seg) {
 			var ow = num(c.balance), late = c.deadline && c.deadline < DWDC.today;
 			return '<a class="dd-ap-r" href="#client/' + c.id + '" data-sid="' + c.id + '">' + '<span class="dd-grip dd-apg" aria-hidden="true">' + (drag ? lu('grip', 16) : '') + '</span><span class="dd-act-n"><b>' + esc(projTitle(c)) + (c.markup ? '<span class="dd-mtag" role="link" data-ext="' + esc(url(c.markup)) + '">Markup</span>' : '') + mailPill(c.client || c.id) + newPill(c) + waitPill(c) + '</b>' + (projPerson(c) || projSite(c) ? '<small>' + esc(projPerson(c)) + (projPerson(c) && projSite(c) ? '<i class="dd-apsep"> · </i>' : '') + (projSite(c) ? '<span class="dd-dom" role="link" data-ext="' + esc(url(c.website)) + '">' + esc(projSite(c)) + '</span>' : '') + '</small>' : '') + '</span>'
-				+ '<span class="dd-ap-m"><b class="' + (ow ? 'owe' : '') + '">' + (ow ? money(ow) : paidWord(c)) + '</b><small class="' + (late ? 'late' : '') + '">' + (c.deadline ? 'Due ' + fmt(c.deadline) : 'No due date') + '</small>' + stageBar(c) + '</span>'
+				+ '<span class="dd-ap-m"><b class="' + (ow ? 'owe' : '') + '">' + (ow ? money(ow) : paidWord(c)) + '</b><small class="' + (late ? 'late' : '') + '">' + (c.deadline ? (late ? 'Overdue · ' + fmt(c.deadline) : 'Due ' + fmt(c.deadline)) : 'No due date') + '</small>' + stageBar(c) + '</span>'
 				+ (seg === 'now' ? '<button type="button" class="dd-apmv" data-actmove="' + c.id + ':wait" title="Put on hold" aria-label="Put on hold">' + lu('pause', 15) + '</button>' : seg === 'wait' ? '<button type="button" class="dd-apmv" data-actmove="' + c.id + ':now" title="Make active" aria-label="Make active">' + lu('play', 15) + '</button>' : '') + '</a>';
 		};
-		var tabs = split ? '<div class="dd-aptabs" role="tablist">' + [['now', 'Active', now.length], ['wait', 'On hold', wait.length]].map(function (b) { return '<button type="button" role="tab" aria-selected="' + (tab === b[0]) + '" class="' + (tab === b[0] ? 'on' : '') + '" data-aptab="' + b[0] + '"><i class="' + (b[0] === 'now' ? 'now' : '') + '"></i>' + b[1] + '<em>' + b[2] + '</em></button>'; }).join('') + '</div>' : '';
+		var tabs = split && !noTabs ? apTabsHtml(now, wait) : '';
 		var empty = function (t) { return '<p class="dd-empty-l dd-apempty">' + t + '</p>'; };
 		var body = split ? now.map(function (c) { return row(c, 'now'); }).join('') + (now.length ? '' : empty('Nothing active right now.'))
 			+ '<div class="dd-divrow dd-agh dd-aphd" data-sid="' + DIVID + '"><i></i>On hold<em>' + wait.length + '</em></div>'
@@ -2141,7 +2145,7 @@
 		var apTab = ddGet('dreamdesk-ap-tab', 'now') === 'wait' ? 'wait' : 'now';
 		if (apTab) {
 			return head + (mine ? '' : '<p class="dd-sortnote dd-apnote">' + (q || chip !== 'all' ? 'Filtered · drag is off.' : 'Sorted · drag is off. <button type="button" class="dd-lnk" data-lsortmine="active">Back to My order</button>') + '</p>')
-				+ '<section class="dd-card dd-ap dd-ap-page tab-' + apTab + '">' + apListHtml(now, wait, mine) + '</section>';
+				+ '<section class="dd-card dd-ap dd-ap-page tab-' + apTab + '"><header class="dd-ch"><div class="dd-ch-t"><h2>Active projects</h2><span>' + (now.length + wait.length) + ' project' + (now.length + wait.length === 1 ? '' : 's') + ' · ' + money(owed(now.concat(wait))) + ' owed</span></div>' + apTabsHtml(now, wait) + '</header>' + apListHtml(now, wait, mine, true) + '</section>';
 		}
 		var cols ='<div class="dd-prow head"><span></span><span>Project</span><span>Client</span><span class="num">' + phead('active', 'Price') + '</span><span class="num">Owed</span><span>Due</span><span>Status</span><span>Next step</span><span>Reply</span><span></span></div>';
 		return head + '<div class="dd-asegs' + (mine ? '' : ' sorted') + '"><section class="dd-card dd-aseg">' + cols + '<div class="dd-agh"><i class="now"></i>Working on now<em>' + now.length + '</em><span class="dd-sp"></span>' + sortNote + '</div><div class="dd-arows"' + (mine ? ' data-sort="active" data-sortx' : '') + '>' + now.map(function (c) { return actRow(c, 'now', mine); }).join('') + drop('Nothing in focus — drag a project up here') + '</div></section>'

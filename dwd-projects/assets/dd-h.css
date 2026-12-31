@@ -125,8 +125,7 @@
 .dwdc.dd .dd-apmv:hover { color: var(--text); border-color: var(--text-3); background: var(--hover); }
 @media (max-width: 767px) { .dwdc.dd .dd-apmv { margin-left: 10px; } }
 /* Active projects page: same card as Home */
-.dwdc.dd .dd-ap-page { padding-top: 16px; }
-.dwdc.dd .dd-ap-page .dd-aptabs { margin-left: 20px; }
+.dwdc.dd .dd-ap-page > header.dd-ch > .dd-aptabs { margin-right: 0; }
 .dwdc.dd .dd-apnote { margin: 0 0 10px; }
 .dwdc.dd .dd-ap .dd-ap-m .dd-sbar { width: 104px; margin: 6px 0 0 auto; }
 .dwdc.dd .dd-ap .dd-ap-m .dd-swords { font-size: 11px; }
@@ -143,7 +142,15 @@
 .dwdc.dd .dd-sched > header.dd-ch, .dwdc.dd .dd-bank { box-sizing: border-box; min-height: 90px; align-items: center; }
 .dwdc.dd .dd-hinc > header.dd-ch, .dwdc.dd .dd-ap > header.dd-ch { background: color-mix(in srgb, var(--surface) 40%, var(--bg)) !important; border-radius: inherit; border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom: 1px solid var(--border); }
 .dwdc.dd .dd-ap.coll > header.dd-ch { border-radius: inherit; border-bottom: 0; }
-.dwdc.dd .dd-ap > header.dd-ch + .dd-aptabs { margin-top: 14px; }
+/* Home Active projects: the Active / On hold toggle sits inside the header, before View all */
+.dwdc.dd .dd-ap > header.dd-ch > .dd-aptabs { display: flex !important; margin: 0 16px 0 auto; flex: none; }
+.dwdc.dd .dd-ap > header.dd-ch > .dd-aptabs + a { margin-left: 0; }
+.dwdc.dd .dd-ap > header.dd-ch + .dd-aplist { padding-top: 0; }
+@media (max-width: 767px) {
+	.dwdc.dd .dd-ap > header.dd-ch { flex-wrap: wrap !important; }
+	.dwdc.dd .dd-ap > header.dd-ch > .dd-aptabs { order: 3; flex: 1 0 100%; width: 100%; margin: 4px 0 0; box-sizing: border-box; }
+	.dwdc.dd .dd-ap > header.dd-ch > .dd-aptabs button { flex: 1; justify-content: center; }
+}
 .dwdc.dd .dd-sched > header.dd-ch { border-radius: inherit; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .dwdc.dd .dd-sched .dd-dtile { width: 46px; height: 46px; border-radius: 14px; background: var(--accent); border: 0; }
 .dwdc.dd .dd-sched .dd-dtile small { color: #fff; opacity: .9; }
