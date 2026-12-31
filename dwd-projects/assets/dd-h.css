@@ -141,6 +141,9 @@
 /* Home: the Today's schedule title bar and the Bank balance strip sit on a darker grey than the card */
 .dwdc.dd .dd-sched > header.dd-ch, .dwdc.dd .dd-bank { background: color-mix(in srgb, var(--surface) 40%, var(--bg)) !important; }
 .dwdc.dd .dd-sched > header.dd-ch, .dwdc.dd .dd-bank { box-sizing: border-box; min-height: 90px; align-items: center; }
+.dwdc.dd .dd-hinc > header.dd-ch, .dwdc.dd .dd-ap > header.dd-ch { background: color-mix(in srgb, var(--surface) 40%, var(--bg)) !important; border-radius: inherit; border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom: 1px solid var(--border); }
+.dwdc.dd .dd-ap.coll > header.dd-ch { border-radius: inherit; border-bottom: 0; }
+.dwdc.dd .dd-ap > header.dd-ch + .dd-aptabs { margin-top: 14px; }
 .dwdc.dd .dd-sched > header.dd-ch { border-radius: inherit; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .dwdc.dd .dd-sched .dd-dtile { width: 46px; height: 46px; border-radius: 14px; background: var(--accent); border: 0; }
 .dwdc.dd .dd-sched .dd-dtile small { color: #fff; opacity: .9; }
