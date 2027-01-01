@@ -894,8 +894,9 @@
 	// Project page boxes, open or closed per project, kept in this browser until changed (survives refresh).
 	// { projectId: { boxKey: 1 = closed, 0 = open } }. null = never touched, so the box uses its usual default.
 	function pboxAll() { try { return JSON.parse(ddGet('dreamdesk-pbox', '{}')) || {}; } catch (e) { return {}; } }
-	function pboxGet(pid, key) { var a = pboxAll()[pid]; return a && a[key] != null ? !!a[key] : null; }
-	function pboxSet(pid, key, closed) { var a = pboxAll(); a[pid] = a[pid] || {}; a[pid][key] = closed ? 1 : 0; ddSet('dreamdesk-pbox', JSON.stringify(a)); }
+	// One layout for every project: opening or closing a box is saved and every project page opens the same way next time.
+	function pboxGet(pid, key) { var a = pboxAll()['*']; return a && a[key] != null ? !!a[key] : null; }
+	function pboxSet(pid, key, closed) { var a = pboxAll(); a['*'] = a['*'] || {}; a['*'][key] = closed ? 1 : 0; ddSet('dreamdesk-pbox', JSON.stringify(a)); }
 	// Every project box without its own open/close heading gets a close button; closed boxes show just their heading.
 	function pboxDecorate(pid) {
 		[].forEach.call(app.querySelectorAll('.dwdc-screen section.dd-card'), function (sec) {
@@ -906,7 +907,7 @@
 			// Summary, emails and website logins start closed; every other box starts open. Opening one by hand is remembered.
 			var shut = ['sum', 'mail', 'acc', 'txt'].indexOf(key) > -1 ? pboxGet(pid, key) !== false : pboxGet(pid, key) === true;
 			// Meetings: closed unless a meeting with this client is coming up (opening it by hand lasts until you leave the page).
-			if (key === 'meet') { var pc = contact(+pid) || S.full[pid]; shut = !(nextMeetingFor(pc) || (S.meetBoxOpen || {})[pid]); }
+			if (key === 'meet' && pboxGet(pid, 'meet') === null) { var pc = contact(+pid) || S.full[pid]; shut = !nextMeetingFor(pc); }
 			sec.classList.toggle('dd-boxshut', shut);
 			hd.insertAdjacentHTML('beforeend', '<button type="button" class="dd-boxtog" data-boxtog="' + key + '" aria-expanded="' + !shut + '" aria-label="' + (shut ? 'Open' : 'Close') + ' this box" title="' + (shut ? 'Open' : 'Close') + '">' + lu('chevron-down', 16) + '</button>');
 		});
@@ -5032,7 +5033,7 @@
 		var I = R.items, miss = I.filter(function (x) { return x.state === 'missing'; }), have = I.length - miss.length;
 		var Q = (R.questions && R.questions.list) || [], busy = (S.rdyBusy || {})[c.id];
 		var op = (S.rdyOpen || {})[c.id]; if (op == null && pboxGet(c.id, 'ready') !== null) { op = !pboxGet(c.id, 'ready'); }
-		var open =op == null ? !!(miss.length || Q.length) : op;
+		var open = op == null ? false : op; // closed until opened (then remembered)
 		var icon = { ok: lu('check', 14), missing: lu('alert-circle', 14), you: lu('user', 14) };
 		var sum = miss.length ? '<b class="late">' + miss.length + ' missing</b>' : Q.length ? Q.length + ' question' + (Q.length === 1 ? '' : 's') : 'Everything’s in';
 		return '<section class="dd-card dd-pc2 k-ready' + (open ? ' open' : ' shut') + '"><header class="dd-ntog" data-rdytog="' + c.id + '" role="button" tabindex="0" aria-expanded="' + open + '"><h2 class="dd-rdyh">' + (miss.length || Q.length ? '<i class="no">' + lu('x', 13) + '</i>Not ready to build' : '<i class="ok">' + lu('check', 13) + '</i>Ready to build') + '</h2><span class="sum">' + (miss.length || Q.length ? sum : 'Everything’s in') + '</span><span class="dd-sp"></span><span class="dd-tchev">' + lu('chevron-down', 16) + '</span></header>'
@@ -5939,7 +5940,7 @@
 		if ((el = t.closest('[data-ptodotog]')) && !t.closest('a')) { var ptid = el.getAttribute('data-ptodotog'); S.ptodoOpen = S.ptodoOpen || {}; S.ptodoOpen[ptid] = el.getAttribute('aria-expanded') !== 'true'; pboxSet(ptid, 'todos', !S.ptodoOpen[ptid]); render(); return; }
 		if ((el = t.closest('[data-boxtog]'))) {
 			var bsec = el.closest('section'), bshut = !bsec.classList.contains('dd-boxshut');
-			if (el.getAttribute('data-boxtog') === 'meet') { (S.meetBoxOpen = S.meetBoxOpen || {})[route().id] = !bshut; } else { pboxSet(route().id, el.getAttribute('data-boxtog'), bshut); }
+			pboxSet(route().id, el.getAttribute('data-boxtog'), bshut);
 			bsec.classList.toggle('dd-boxshut', bshut); el.setAttribute('aria-expanded', String(!bshut)); el.setAttribute('aria-label', (bshut ? 'Open' : 'Close') + ' this box'); el.title = bshut ? 'Open' : 'Close';
 			return;
 		}
