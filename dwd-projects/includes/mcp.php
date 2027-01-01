@@ -13,7 +13,7 @@
  * Changes reuse the Ask assistant's actions too (dwdc_ai_run_tool): rename or update a project or lead, add a
  * note, add / check off / reschedule a work to-do, create a lead, log a payment, log a Connects purchase.
  * Personal to-dos can be added, checked off and changed (add_personal_todo / update_personal_todo).
- * To-dos and calendar items can be deleted (delete_todo); projects, notes and payments cannot, and no email can be sent.
+ * Projects can be created; to-dos, calendar items, projects/leads (to the trash), notes and payments can be deleted. No email can be sent.
  * Every project change made this way is written to that project's notes, so it can be seen and put back.
  */
 defined( 'ABSPATH' ) || exit;
@@ -342,7 +342,189 @@ function dwdmcp_tools() {
 		) ),
 		'annotations' => array( 'title' => 'Delete a to-do or calendar item', 'readOnlyHint' => false, 'destructiveHint' => true, 'idempotentHint' => true, 'openWorldHint' => true ),
 	);
+	$tools[] = array(
+		'name'        => 'create_project',
+		'title'       => 'Create a project',
+		'description' => 'Create a new active project (a hired job, not a lead: use create_lead for leads). Name it after the company or website. An existing client with the same email is reused, otherwise a new client is made. Check with search_desk first that the project is not there already.',
+		'inputSchema' => array( 'type' => 'object', 'properties' => array(
+			'name'        => $s( 'Project name: the company or website, e.g. "Terminus PT"' ),
+			'client_name' => $s( 'Client (person or business) name' ),
+			'email'       => $s( 'Client email (optional)' ),
+			'phone'       => $s( 'Client phone (optional)' ),
+			'job'         => $s( 'What the job is, e.g. "5-page website"' ),
+			'price'       => $s( 'Project total, e.g. 1500' ),
+			'deadline'    => $s( 'Deadline YYYY-MM-DD (optional)' ),
+			'next'        => $s( 'Next step (optional)' ),
+			'website'     => $s( 'Website (optional)' ),
+		), 'required' => array( 'name', 'client_name' ) ),
+		'annotations' => array( 'title' => 'Create a project', 'readOnlyHint' => false, 'destructiveHint' => false, 'idempotentHint' => false, 'openWorldHint' => false ),
+	);
+	$tools[] = array(
+		'name'        => 'delete_project',
+		'title'       => 'Delete a project or lead',
+		'description' => 'Delete a project or lead (moved to the WordPress trash, where it can be restored for 30 days). Only when Michael clearly asks to delete that one: first find it with search_desk, tell him its name and ask him to confirm, then call with confirm true.',
+		'inputSchema' => array( 'type' => 'object', 'properties' => array(
+			'project_id' => array( 'type' => 'integer', 'description' => 'Project or lead id from search_desk' ),
+			'confirm'    => array( 'type' => 'boolean', 'description' => 'true only after Michael confirmed this exact project' ),
+		), 'required' => array( 'project_id', 'confirm' ) ),
+		'annotations' => array( 'title' => 'Delete a project or lead', 'readOnlyHint' => false, 'destructiveHint' => true, 'idempotentHint' => true, 'openWorldHint' => false ),
+	);
+	$tools[] = array(
+		'name'        => 'delete_note',
+		'title'       => 'Delete a note from a project',
+		'description' => 'Delete one note from a project or lead. Give match (words from the note) and optionally date (YYYY-MM-DD); if several notes match you get the list with their note_index to ask which. Or give note_index from an earlier list.',
+		'inputSchema' => array( 'type' => 'object', 'properties' => array(
+			'project_id' => array( 'type' => 'integer', 'description' => 'Project id' ),
+			'match'      => $s( 'Words from the note' ),
+			'date'       => $s( 'Date of the note YYYY-MM-DD (optional)' ),
+			'note_index' => array( 'type' => 'integer', 'description' => 'note_index from a previous delete_note answer' ),
+		), 'required' => array( 'project_id' ) ),
+		'annotations' => array( 'title' => 'Delete a note from a project', 'readOnlyHint' => false, 'destructiveHint' => true, 'idempotentHint' => false, 'openWorldHint' => false ),
+	);
+	$tools[] = array(
+		'name'        => 'delete_payment',
+		'title'       => 'Delete a payment',
+		'description' => 'Remove a logged payment from a project. Give amount and/or date to pick it; if several match you get the list with payment_index to ask which. duplicate true = it was logged twice, so what the client owes stays the same; otherwise the money goes back into what is owed. Confirm with Michael which payment before deleting.',
+		'inputSchema' => array( 'type' => 'object', 'properties' => array(
+			'project_id'    => array( 'type' => 'integer', 'description' => 'Project id' ),
+			'amount'        => $s( 'Payment amount, e.g. 750' ),
+			'date'          => $s( 'Payment date YYYY-MM-DD (optional)' ),
+			'payment_index' => array( 'type' => 'integer', 'description' => 'payment_index from a previous delete_payment answer' ),
+			'duplicate'     => array( 'type' => 'boolean', 'description' => 'true if it was a duplicate entry (owed stays the same)' ),
+		), 'required' => array( 'project_id' ) ),
+		'annotations' => array( 'title' => 'Delete a payment', 'readOnlyHint' => false, 'destructiveHint' => true, 'idempotentHint' => false, 'openWorldHint' => false ),
+	);
 	return $tools;
+}
+
+/** Run one of Dream Desk's own routes as the site owner. Returns the WP_REST_Response. */
+function dwdmcp_as_owner( $method, $route, $body = null, $query = array() ) {
+	$owner = get_users( array( 'role' => 'administrator', 'number' => 1, 'orderby' => 'ID', 'order' => 'ASC', 'fields' => 'ID' ) );
+	$prev  = get_current_user_id();
+	wp_set_current_user( $owner ? (int) $owner[0] : 0 );
+	try {
+		$req = new WP_REST_Request( $method, $route );
+		if ( null !== $body ) {
+			$req->set_header( 'content-type', 'application/json' );
+			$req->set_body( wp_json_encode( $body ) );
+		}
+		foreach ( $query as $k => $v ) {
+			$req->set_query_params( array_merge( $req->get_query_params(), array( $k => $v ) ) );
+		}
+		return rest_do_request( $req );
+	} finally {
+		wp_set_current_user( $prev );
+	}
+}
+
+/** Create a project; delete a project/lead, a note or a payment. Returns [ text, is_error ]. */
+function dwdmcp_more( $name, $in ) {
+	$pid   = (int) ( $in['project_id'] ?? 0 );
+	$title = function ( $id ) { return html_entity_decode( (string) get_the_title( $id ), ENT_QUOTES, 'UTF-8' ); };
+	$fail  = function ( $res ) { return array( $res->as_error()->get_error_message(), true ); };
+	if ( 'create_project' === $name ) {
+		$b = array();
+		foreach ( array( 'name', 'client_name', 'email', 'phone', 'price', 'deadline', 'next', 'website' ) as $k ) {
+			if ( isset( $in[ $k ] ) ) {
+				$b[ $k ] = sanitize_text_field( (string) $in[ $k ] );
+			}
+		}
+		if ( empty( $b['name'] ) || empty( $b['client_name'] ) ) {
+			return array( 'Give the project name and the client name.', true );
+		}
+		$b['title'] = sanitize_text_field( (string) ( $in['job'] ?? '' ) );
+		if ( isset( $b['price'] ) && ! isset( $b['balance'] ) ) {
+			$b['balance'] = $b['price'];
+		}
+		$res = dwdmcp_as_owner( 'POST', '/dwd/v1/crm/job', $b );
+		if ( $res->is_error() ) {
+			return $fail( $res );
+		}
+		$d = (array) $res->get_data();
+		return array( 'Created active project "' . $title( (int) $d['id'] ) . '" (project_id ' . (int) $d['id'] . ')' . ( ! empty( $b['price'] ) ? ', price ' . $b['price'] : '' ) . '.', false );
+	}
+	if ( ! $pid || ! defined( 'DWDC_CONTACT' ) || DWDC_CONTACT !== get_post_type( $pid ) ) {
+		return array( 'No project with that id. Use search_desk to find it.', true );
+	}
+	if ( 'delete_project' === $name ) {
+		if ( true !== ( $in['confirm'] ?? null ) && 'true' !== (string) ( $in['confirm'] ?? '' ) ) {
+			return array( 'Not deleted. Ask Michael to confirm "' . $title( $pid ) . '" first, then call again with confirm true.', true );
+		}
+		$t   = $title( $pid );
+		$res = dwdmcp_as_owner( 'DELETE', '/dwd/v1/crm/contact/' . $pid );
+		return $res->is_error() ? $fail( $res ) : array( 'Deleted "' . $t . '" (moved to the trash; it can be restored from WordPress → Trash for 30 days).', false );
+	}
+	$plain = function ( $t ) { return strtolower( trim( (string) preg_replace( '/[^\p{L}\p{N}.]+/u', ' ', html_entity_decode( (string) $t, ENT_QUOTES, 'UTF-8' ) ) ) ); };
+	if ( 'delete_note' === $name ) {
+		$notes = get_post_meta( $pid, '_dwdc_notes', true );
+		$notes = is_array( $notes ) ? $notes : array();
+		$hits  = array();
+		if ( isset( $in['note_index'] ) && '' !== (string) $in['note_index'] ) {
+			$i = (int) $in['note_index'];
+			if ( isset( $notes[ $i ] ) ) {
+				$hits[] = $i;
+			}
+		} else {
+			$words = array_filter( explode( ' ', $plain( $in['match'] ?? '' ) ) );
+			$date  = (string) ( $in['date'] ?? '' );
+			if ( ! $words && ! $date ) {
+				return array( 'Give words from the note (match) or its date.', true );
+			}
+			foreach ( $notes as $i => $n ) {
+				$nt = ' ' . $plain( $n['text'] ?? '' ) . ' ';
+				$ok = true;
+				foreach ( $words as $w ) {
+					$ok = $ok && false !== strpos( $nt, $w );
+				}
+				$nd = isset( $n['date'] ) ? wp_date( 'Y-m-d', strtotime( $n['date'] . ' UTC' ), new DateTimeZone( 'America/New_York' ) ) : '';
+				if ( $ok && ( ! $date || $nd === $date ) ) {
+					$hits[] = $i;
+				}
+			}
+		}
+		if ( ! $hits ) {
+			return array( 'No note on "' . $title( $pid ) . '" matches that.', true );
+		}
+		if ( count( $hits ) > 1 ) {
+			$l = array_map( function ( $i ) use ( $notes ) { return '- note_index ' . $i . ' (' . substr( (string) ( $notes[ $i ]['date'] ?? '' ), 0, 10 ) . '): ' . mb_substr( (string) $notes[ $i ]['text'], 0, 120 ); }, array_slice( $hits, -15 ) );
+			return array( count( $hits ) . " notes match, nothing was deleted. Ask which one, then call again with its note_index:\n" . implode( "\n", $l ), true );
+		}
+		$gone = $notes[ $hits[0] ];
+		array_splice( $notes, $hits[0], 1 );
+		update_post_meta( $pid, '_dwdc_notes', array_values( $notes ) );
+		return array( 'Deleted the note on "' . $title( $pid ) . '": ' . mb_substr( (string) $gone['text'], 0, 160 ), false );
+	}
+	if ( 'delete_payment' === $name ) {
+		$pays = get_post_meta( $pid, '_dwdc_payments', true );
+		$pays = is_array( $pays ) ? $pays : array();
+		$num  = function ( $v ) { return (float) preg_replace( '/[^\d.]/', '', (string) $v ); };
+		$hits = array();
+		if ( isset( $in['payment_index'] ) && '' !== (string) $in['payment_index'] ) {
+			if ( isset( $pays[ (int) $in['payment_index'] ] ) ) {
+				$hits[] = (int) $in['payment_index'];
+			}
+		} else {
+			$amt  = isset( $in['amount'] ) && '' !== (string) $in['amount'] ? $num( $in['amount'] ) : null;
+			$date = (string) ( $in['date'] ?? '' );
+			foreach ( $pays as $i => $p ) {
+				if ( ( null === $amt || abs( $num( $p['amount'] ?? 0 ) - $amt ) < 0.01 ) && ( ! $date || (string) ( $p['date'] ?? '' ) === $date ) ) {
+					$hits[] = $i;
+				}
+			}
+		}
+		if ( ! $hits ) {
+			return array( 'No payment on "' . $title( $pid ) . '" matches that.' . ( $pays ? ' Its payments: ' . implode( '; ', array_map( function ( $p ) { return '$' . $p['amount'] . ' ' . ( $p['date'] ?? '' ) . ' ' . ( $p['source'] ?? '' ); }, $pays ) ) : ' It has no payments.' ), true );
+		}
+		if ( count( $hits ) > 1 ) {
+			$l = array_map( function ( $i ) use ( $pays ) { return '- payment_index ' . $i . ': $' . $pays[ $i ]['amount'] . ' on ' . ( $pays[ $i ]['date'] ?? '' ) . ' (' . ( $pays[ $i ]['source'] ?? '' ) . ')'; }, $hits );
+			return array( count( $hits ) . " payments match, nothing was deleted. Ask which one, then call again with its payment_index:\n" . implode( "\n", $l ), true );
+		}
+		$p   = $pays[ $hits[0] ];
+		$dup = ! empty( $in['duplicate'] ) && 'false' !== (string) $in['duplicate'];
+		$res = dwdmcp_as_owner( 'DELETE', '/dwd/v1/crm/contact/' . $pid . '/payment/' . $hits[0], null, $dup ? array( 'dup' => 1 ) : array() );
+		return $res->is_error() ? $fail( $res ) : array( 'Deleted the $' . $p['amount'] . ' payment (' . ( $p['source'] ?? '' ) . ', ' . ( $p['date'] ?? '' ) . ') from "' . $title( $pid ) . '"' . ( $dup ? '; owed stays the same (duplicate).' : '; it went back into what the client owes.' ), false );
+	}
+	return null;
 }
 
 /** Delete one work to-do, personal to-do or calendar item. Returns [ text, is_error ]. */
@@ -675,6 +857,11 @@ function dwdmcp_call( $name, $in ) {
 			return 0 === strpos( $raw, 'DATA: ' ) ? array( substr( $raw, 6 ), false ) : array( trim( (string) preg_replace( '/^Error:\s*/', '', $raw ) ), true );
 		case 'delete_todo':
 			return dwdmcp_delete( $in );
+		case 'create_project':
+		case 'delete_project':
+		case 'delete_note':
+		case 'delete_payment':
+			return dwdmcp_more( $name, $in );
 		case 'add_personal_todo':
 		case 'update_personal_todo':
 			return dwdmcp_personal( $name, $in );
@@ -711,7 +898,7 @@ function dwdmcp_rpc( $m ) {
 				'protocolVersion' => in_array( $ask, $known, true ) ? $ask : '2025-06-18',
 				'capabilities'    => array( 'tools' => array( 'listChanged' => false ) ),
 				'serverInfo'      => array( 'name' => 'dream-desk', 'title' => 'Dream Desk', 'version' => defined( 'DWDP_VERSION' ) ? DWDP_VERSION : '1.0.0' ),
-				'instructions'    => 'Dream Desk is Michael Tarr\'s CRM, to-do list and calendar for Dream Web Digital, inside his WordPress site. When he asks what he has to do today or what is on his Dream Desk, call get_today and tell him the overdue and due-today to-dos first, then today\'s meetings and events, then anything else worth knowing. For one client or project, call search_desk to find its id, then get_project_details. You can also make changes when he asks for one: update_project (rename it, move it to another list, set the next step, deadline, price and so on), add_note, add_todo and update_todo (work to-dos), add_personal_todo and update_personal_todo (his personal to-do list and reminders: errands, appointments, calls; anything not for a client project goes there), create_lead, log_payment and add_connects_purchase, and delete_todo (deletes a to-do, reminder or calendar item; only when he says delete or remove, and if several match, ask which). Change only what he asked for, find the id first, ask if it is unclear which project he means or an amount is missing, and afterwards tell him in a line exactly what changed; say it was done only when the tool did not return an error. A project is named after the company or its website, never something generic like "Website redesign". Projects, leads, notes and payments cannot be deleted and no email can be sent from here. He often talks to you by voice from his phone, so the start of a message may be cut off: if a request is unclear, ask one short question. Keep answers short. Dates are YYYY-MM-DD and times are US Eastern.',
+				'instructions'    => 'Dream Desk is Michael Tarr\'s CRM, to-do list and calendar for Dream Web Digital, inside his WordPress site. When he asks what he has to do today or what is on his Dream Desk, call get_today and tell him the overdue and due-today to-dos first, then today\'s meetings and events, then anything else worth knowing. For one client or project, call search_desk to find its id, then get_project_details. You can also make changes when he asks for one: update_project (rename it, move it to another list, set the next step, deadline, price and so on), add_note, add_todo and update_todo (work to-dos), add_personal_todo and update_personal_todo (his personal to-do list and reminders: errands, appointments, calls; anything not for a client project goes there), create_lead, log_payment and add_connects_purchase, create_project (a hired job; create_lead is for leads), delete_todo (a to-do, reminder or calendar item), delete_project (a project or lead, to the trash), delete_note and delete_payment. Delete only when he says delete or remove; if several match, ask which; for a project or payment, confirm which one with him before deleting. Change only what he asked for, find the id first, ask if it is unclear which project he means or an amount is missing, and afterwards tell him in a line exactly what changed; say it was done only when the tool did not return an error. A project is named after the company or its website, never something generic like "Website redesign". No email can be sent from here. He often talks to you by voice from his phone, so the start of a message may be cut off: if a request is unclear, ask one short question. Keep answers short. Dates are YYYY-MM-DD and times are US Eastern.',
 			) );
 		case 'ping':
 			return $ok( (object) array() );
