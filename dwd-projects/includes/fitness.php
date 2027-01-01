@@ -245,7 +245,7 @@ function dwdfit_sync_todos( $force = false ) {
 		array( 'qtw', 1, 'Show up for yourself this week', '“I’m curious to see what happens when I consistently show up for myself for an entire year.”', 'health', '2027-12-31' ),
 		array( 'mwr', 7, 'Fill out your meditation review', 'Every other Sunday, on the Mindfulness page: a few words on where you are with the last two weeks of sessions, how they went, and anything you want to share.', 'health', '', '2027-01-03' ), // every 2 weeks, counted from Sun Jan 3, 2027
 		array( 'flw', 3, 'Check the weather and schedule flight training', 'Look at the forecast for the coming days and book your next flight lesson.', 'important', '' ),
-		array( 'jck', 5, 'Journal Checkin', 'Friday morning: journal, plus your Radical Acceptance check-in (reading progress and what you’ve learned).', 'health', '' ),
+		array( 'jck', 5, 'Journey Check-In', 'Friday morning: journal, plus your Radical Acceptance check-in (reading progress and what you’ve learned).', 'health', '' ),
 		array( 'dpk', 7, 'Take the dogs to the dog park', 'Once a week, any day this week. Due Sunday.', 'home', '' ), // lands Monday, due Sunday: a full week before it's overdue
 	);
 	foreach ( $weekly as $wk ) {
