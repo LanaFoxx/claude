@@ -342,6 +342,9 @@ function dwdmcp_tools() {
 		) ),
 		'annotations' => array( 'title' => 'Delete a to-do or calendar item', 'readOnlyHint' => false, 'destructiveHint' => true, 'idempotentHint' => true, 'openWorldHint' => true ),
 	);
+	foreach ( function_exists( 'dwdmi_tools' ) ? dwdmi_tools() : array() as $t ) {
+		$tools[] = $t;
+	}
 	$tools[] = array(
 		'name'        => 'create_project',
 		'title'       => 'Create a project',
@@ -450,7 +453,11 @@ function dwdmcp_more( $name, $in ) {
 		if ( true !== ( $in['confirm'] ?? null ) && 'true' !== (string) ( $in['confirm'] ?? '' ) ) {
 			return array( 'Not deleted. Ask Michael to confirm "' . $title( $pid ) . '" first, then call again with confirm true.', true );
 		}
-		$t   = $title( $pid );
+		$t = $title( $pid );
+		if ( function_exists( 'dwdmi_delete' ) ) {
+			$r = dwdmi_owner_run( function () use ( $pid ) { return dwdmi_delete( 'project', (string) $pid, 0 ); } );
+			return is_wp_error( $r ) ? array( $r->get_error_message(), true ) : array( $r, false );
+		}
 		$res = dwdmcp_as_owner( 'DELETE', '/dwd/v1/crm/contact/' . $pid );
 		return $res->is_error() ? $fail( $res ) : array( 'Deleted "' . $t . '" (moved to the trash; it can be restored from WordPress → Trash for 30 days).', false );
 	}
@@ -490,6 +497,10 @@ function dwdmcp_more( $name, $in ) {
 			return array( count( $hits ) . " notes match, nothing was deleted. Ask which one, then call again with its note_index:\n" . implode( "\n", $l ), true );
 		}
 		$gone = $notes[ $hits[0] ];
+		if ( function_exists( 'dwdmi_delete' ) ) {
+			$r = dwdmi_owner_run( function () use ( $gone, $pid ) { return dwdmi_delete( 'note', dwdmi_hid( $gone ), $pid ); } );
+			return is_wp_error( $r ) ? array( $r->get_error_message(), true ) : array( $r, false );
+		}
 		array_splice( $notes, $hits[0], 1 );
 		update_post_meta( $pid, '_dwdc_notes', array_values( $notes ) );
 		return array( 'Deleted the note on "' . $title( $pid ) . '": ' . mb_substr( (string) $gone['text'], 0, 160 ), false );
@@ -521,6 +532,10 @@ function dwdmcp_more( $name, $in ) {
 		}
 		$p   = $pays[ $hits[0] ];
 		$dup = ! empty( $in['duplicate'] ) && 'false' !== (string) $in['duplicate'];
+		if ( function_exists( 'dwdmi_delete' ) ) {
+			$r = dwdmi_owner_run( function () use ( $p, $pid, $dup ) { return dwdmi_delete( 'payment', dwdmi_hid( $p ), $pid, $dup ); } );
+			return is_wp_error( $r ) ? array( $r->get_error_message(), true ) : array( $r, false );
+		}
 		$res = dwdmcp_as_owner( 'DELETE', '/dwd/v1/crm/contact/' . $pid . '/payment/' . $hits[0], null, $dup ? array( 'dup' => 1 ) : array() );
 		return $res->is_error() ? $fail( $res ) : array( 'Deleted the $' . $p['amount'] . ' payment (' . ( $p['source'] ?? '' ) . ', ' . ( $p['date'] ?? '' ) . ') from "' . $title( $pid ) . '"' . ( $dup ? '; owed stays the same (duplicate).' : '; it went back into what the client owes.' ), false );
 	}
@@ -576,7 +591,11 @@ function dwdmcp_delete( $in ) {
 	} else {
 		return array( 'Say which item: todo_id, personal_id or match.', true );
 	}
-	$h     = $hits[0];
+	$h = $hits[0];
+	if ( function_exists( 'dwdmi_delete' ) ) { // through the trash, so it can be restored
+		$r = dwdmi_owner_run( function () use ( $h ) { return dwdmi_delete( 'w' === $h[0] ? 'work_todo' : 'personal_todo', (string) $h[1], 0 ); } );
+		return is_wp_error( $r ) ? array( $r->get_error_message(), true ) : array( $r, false );
+	}
 	$owner = get_users( array( 'role' => 'administrator', 'number' => 1, 'orderby' => 'ID', 'order' => 'ASC', 'fields' => 'ID' ) );
 	if ( ! $owner ) {
 		return array( 'Dream Desk could not find the site owner account.', true );
@@ -855,6 +874,13 @@ function dwdmcp_call( $name, $in ) {
 			}
 			$raw = (string) dwdc_ai_read( $name, $in );
 			return 0 === strpos( $raw, 'DATA: ' ) ? array( substr( $raw, 6 ), false ) : array( trim( (string) preg_replace( '/^Error:\s*/', '', $raw ) ), true );
+		case 'list_items':
+		case 'add_item':
+		case 'edit_item':
+		case 'delete_item':
+		case 'list_trash':
+		case 'restore_item':
+			return dwdmi_call( $name, $in );
 		case 'delete_todo':
 			return dwdmcp_delete( $in );
 		case 'create_project':
@@ -898,7 +924,7 @@ function dwdmcp_rpc( $m ) {
 				'protocolVersion' => in_array( $ask, $known, true ) ? $ask : '2025-06-18',
 				'capabilities'    => array( 'tools' => array( 'listChanged' => false ) ),
 				'serverInfo'      => array( 'name' => 'dream-desk', 'title' => 'Dream Desk', 'version' => defined( 'DWDP_VERSION' ) ? DWDP_VERSION : '1.0.0' ),
-				'instructions'    => 'Dream Desk is Michael Tarr\'s CRM, to-do list and calendar for Dream Web Digital, inside his WordPress site. When he asks what he has to do today or what is on his Dream Desk, call get_today and tell him the overdue and due-today to-dos first, then today\'s meetings and events, then anything else worth knowing. For one client or project, call search_desk to find its id, then get_project_details. You can also make changes when he asks for one: update_project (rename it, move it to another list, set the next step, deadline, price and so on), add_note, add_todo and update_todo (work to-dos), add_personal_todo and update_personal_todo (his personal to-do list and reminders: errands, appointments, calls; anything not for a client project goes there), create_lead, log_payment and add_connects_purchase, create_project (a hired job; create_lead is for leads), delete_todo (a to-do, reminder or calendar item), delete_project (a project or lead, to the trash), delete_note and delete_payment. Delete only when he says delete or remove; if several match, ask which; for a project or payment, confirm which one with him before deleting. Change only what he asked for, find the id first, ask if it is unclear which project he means or an amount is missing, and afterwards tell him in a line exactly what changed; say it was done only when the tool did not return an error. A project is named after the company or its website, never something generic like "Website redesign". No email can be sent from here. He often talks to you by voice from his phone, so the start of a message may be cut off: if a request is unclear, ask one short question. Keep answers short. Dates are YYYY-MM-DD and times are US Eastern.',
+				'instructions'    => 'Dream Desk is Michael Tarr\'s CRM, to-do list and calendar for Dream Web Digital, inside his WordPress site. When he asks what he has to do today or what is on his Dream Desk, call get_today and tell him the overdue and due-today to-dos first, then today\'s meetings and events, then anything else worth knowing. For one client or project, call search_desk to find its id, then get_project_details. You can also make changes when he asks for one: update_project (rename it, move it to another list, set the next step, deadline, price and so on), add_note, add_todo and update_todo (work to-dos), add_personal_todo and update_personal_todo (his personal to-do list and reminders: errands, appointments, calls; anything not for a client project goes there), create_lead, log_payment and add_connects_purchase, For anything else (clients, notes, payments, bills and subscriptions, the personal money log, Connects, project files, hosting, staging and Markup links, workouts, meditation, goals, trips) use list_items / add_item / edit_item / delete_item with a kind; every delete goes to the Dream Desk trash (list_trash, restore_item). create_project (a hired job; create_lead is for leads), delete_todo (a to-do, reminder or calendar item), delete_project (a project or lead, to the trash), delete_note and delete_payment. Delete only when he says delete or remove; if several match, ask which; for a project or payment, confirm which one with him before deleting. Change only what he asked for, find the id first, ask if it is unclear which project he means or an amount is missing, and afterwards tell him in a line exactly what changed; say it was done only when the tool did not return an error. A project is named after the company or its website, never something generic like "Website redesign". No email can be sent from here. He often talks to you by voice from his phone, so the start of a message may be cut off: if a request is unclear, ask one short question. Keep answers short. Dates are YYYY-MM-DD and times are US Eastern.',
 			) );
 		case 'ping':
 			return $ok( (object) array() );
