@@ -5016,9 +5016,21 @@
 		}).join('') + '</div>' : '';
 		var pOpen = !!((S.payOpen || {})[c.id] || S.plog === c.id);
 		var paysBox = card('k-pay' + (pOpen ? ' popen' : ''), '<span data-ptog="' + c.id + '" role="button" tabindex="0" aria-expanded="' + pOpen + '">Payments<span class="dd-atogi">' + lu('chevron-down', 14) + '</span></span>', pays.length ? String(pays.length) : '','<button type="button" class="dd-hlink" data-invnew="' + c.id + '">+ Invoice</button><button type="button" class="dd-hlink" data-plog="' + c.id + '">+ Log payment</button>',
-			logf + invBox + (!full ? '<p class="dd-pempty">Loading…</p>' : pays.length ? pays.map(function (x, i) {
-				return '<div class="dd-py"><span class="dt">' + (x.date ? fmt(String(x.date).slice(0, 10)) : '—') + '</span><span class="mt">' + esc(x.source || '') + (x.status && ['paid', 'held'].indexOf(x.status) < 0 ? ' · ' + esc(x.status) : '') + '<span class="dd-schips">' + upChip(x) + '</span>' + (x.note ? '<small>' + esc(x.note) + '</small>' : '') + bankChk(c.id, i, x) + '</span><b>' + money2(x.amount).replace('.00', '') + '</b><button type="button" class="dd-ibtn sm dd-ptx" data-payrm="' + i + '" title="Remove payment" aria-label="Remove payment">' + lu('x', 14) + '</button></div>';
-			}).join('') + (foot ? '<p class="dd-pfoot">' + foot + '</p>' : '') : '<div class="dd-payempty"><span>' + lu('credit-card', 18) + '</span><b>No payments logged yet</b>' + (foot ? '<small>' + foot + '</small>' : '') + '</div>'));
+			logf + invBox + (!full ? '<p class="dd-pempty">Loading…</p>' : pays.length ? (function () {
+				// One-row timeline: a stamp per payment, oldest first, then what's still owed.
+				var idx = pays.map(function (x, i) { return i; }).sort(function (a, b) { return String(pays[a].date || '') < String(pays[b].date || '') ? -1 : 1; }), bankEdit = '';
+				var stamps = idx.map(function (i) {
+					var x = pays[i], held = x.status === 'held', free = held ? new Date(Date.parse(String(x.date).slice(0, 10) + 'T12:00:00') + 5 * 864e5).toISOString().slice(0, 10) : '';
+					var cls = held ? (free > DWDC.today ? 'pend' : 'ready') : (x.status && ['paid', 'held'].indexOf(x.status) < 0 ? 'other' : 'bank');
+					var lab = cls === 'pend' ? 'Upwork · ' + fmt(free) : cls === 'ready' ? 'Ready to withdraw' : cls === 'other' ? esc(x.status) : 'In bank';
+					if (S.pbank === c.id + ':' + i) { bankEdit = '<div class="dd-ptl-bf">' + bankChk(c.id, i, x) + '</div>'; }
+					var tick = held ? '<label class="dd-ptl-bk" title="Tick when it reaches your bank"><input type="checkbox" data-pbank="' + c.id + ':' + i + '">In bank</label>' : '';
+					return '<div class="dd-ptl-s ' + cls + '" title="' + esc([x.source, x.note].filter(Boolean).join(' · ')) + '"><i></i><b>' + money2(x.amount).replace('.00', '') + '</b><small>' + (x.date ? fmt(String(x.date).slice(0, 10)) : '—') + '</small><span>' + lab + '</span>' + tick + '<button type="button" class="dd-ptl-x" data-payrm="' + i + '" title="Remove payment" aria-label="Remove payment">' + lu('x', 12) + '</button></div>';
+				}).join('');
+				if (ow > 0) { stamps += '<div class="dd-ptl-s owed"><i></i><b>' + money(ow) + '</b><small>' + (c.deadline ? 'Due ' + fmt(c.deadline) : 'Still owed') + '</small><span>Owed</span></div>'; }
+				else if (paid) { stamps += '<div class="dd-ptl-s done"><i></i><b>Paid</b><small>In full</small><span>Done</span></div>'; }
+				return '<div class="dd-ptl">' + stamps + '</div>' + bankEdit;
+			})() : '<div class="dd-payempty"><span>' + lu('credit-card', 18) + '</span><b>No payments logged yet</b>' + (foot ? '<small>' + foot + '</small>' : '') + '</div>'));
 		var hosting = num(c.hosting) ? hostCard(c) : '';
 		return '<div class="dd-pp">' + head + strip
 			+ (S.edit ? '<div class="dd-pp-edit" id="pv3-edit">' + details + peopleCard(c) + '</div>' : '')
