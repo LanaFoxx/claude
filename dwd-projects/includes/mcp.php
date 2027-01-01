@@ -1,15 +1,19 @@
 <?php
 /**
  * Dream Desk · Claude connector. Lets the Claude app read Dream Desk directly (no browser, no computer left on):
- * today's to-dos and calendar, projects and leads, clients, client emails, meetings and the money pages.
+ * today's to-dos and calendar, projects and leads, clients, client emails, meetings and the money pages,
+ * and make the same changes the Ask assistant inside Dream Desk can make.
  *
  * It is a small MCP server (Model Context Protocol, "Streamable HTTP", JSON answers) on one private link:
  *   /wp-json/dwd/v1/mcp/TOKEN
  * In Claude: Customize → Connectors → Add custom connector → paste the link (no sign-in). The link is the key, so
  * it is shown only in Dream Desk → Connections, and "make a new link" there turns the old one off at once.
  *
- * Read-only: every tool here looks things up. Nothing in Dream Desk can be changed through this link.
- * It reuses the Ask assistant's lookups (ask.php), so passwords, keys and tokens are left out the same way.
+ * Lookups reuse the Ask assistant's (ask.php), so passwords, keys and tokens are left out the same way.
+ * Changes reuse the Ask assistant's actions too (dwdc_ai_run_tool): rename or update a project or lead, add a
+ * note, add / check off / reschedule a work to-do, create a lead, log a payment, log a Connects purchase.
+ * Nothing can be deleted and no email can be sent through this link. Personal to-dos (Google Tasks) stay read-only.
+ * Every project change made this way is written to that project's notes, so it can be seen and put back.
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -235,7 +239,7 @@ function dwdmcp_projects( $list ) {
 	);
 }
 
-/** The tools Claude sees. All of them only read. */
+/** The tools Claude sees: the lookups first (read-only), then the changes. */
 function dwdmcp_tools() {
 	$s     = function ( $d ) { return array( 'type' => 'string', 'description' => $d ); };
 	$none  = array( 'type' => 'object', 'properties' => (object) array() );
@@ -281,7 +285,120 @@ function dwdmcp_tools() {
 	foreach ( $tools as $i => $t ) {
 		$tools[ $i ]['annotations'] = array( 'title' => $t['title'], 'readOnlyHint' => true, 'destructiveHint' => false, 'idempotentHint' => true, 'openWorldHint' => false );
 	}
+	// The changes. "destructive" here means it overwrites a value or moves money totals (nothing is ever deleted).
+	$writes = dwdmcp_write_tools();
+	foreach ( function_exists( 'dwdc_ai_tools' ) ? dwdc_ai_tools() : array() as $t ) {
+		$w = $writes[ $t['name'] ] ?? null;
+		if ( ! $w ) {
+			continue;
+		}
+		$tools[] = array(
+			'name'        => (string) $t['name'],
+			'title'       => $w[0],
+			'description' => (string) $t['description'] . ' ' . $w[3],
+			'inputSchema' => (array) $t['input_schema'],
+			'annotations' => array( 'title' => $w[0], 'readOnlyHint' => false, 'destructiveHint' => $w[1], 'idempotentHint' => $w[2], 'openWorldHint' => false ),
+		);
+	}
 	return $tools;
+}
+
+/** The changes Claude can make: name => [ title, overwrites something, safe to repeat, extra guidance ]. */
+function dwdmcp_write_tools() {
+	$find = 'Find the id with search_desk or list_projects first.';
+	return array(
+		'update_project'        => array( 'Change a project or lead', true, true, 'To rename a project set ptitle (what the project lists show), and name as well when the name is generic. ' . $find . ' The change is logged in the project\'s notes.' ),
+		'add_note'              => array( 'Add a note to a project', false, false, $find ),
+		'add_todo'              => array( 'Add a work to-do', false, true, 'Work to-dos only: personal to-dos and Google Tasks cannot be added here.' ),
+		'update_todo'           => array( 'Check off or change a work to-do', true, true, 'todo_id comes from get_todos or get_today (work to-dos only; personal ones have no id and cannot be changed here).' ),
+		'create_lead'           => array( 'Create a lead', false, false, 'Check with search_desk that the lead is not there already.' ),
+		'log_payment'           => array( 'Log a payment', true, false, 'Only when Michael gives the project, the amount and how it was paid. It cannot be removed through Claude, so never log the same payment twice. ' . $find ),
+		'add_connects_purchase' => array( 'Log an Upwork Connects purchase', false, false, 'Only when Michael gives the amount.' ),
+	);
+}
+
+/**
+ * Make one change. Returns [ text, is_error ].
+ * The private link is the sign-in here, and Dream Desk's own save routes only answer the site owner, so the
+ * change is saved as the site's first administrator and the request steps straight back afterwards.
+ */
+function dwdmcp_write( $name, $in ) {
+	if ( ! function_exists( 'dwdc_ai_run_tool' ) ) {
+		return array( 'That part of Dream Desk is not available.', true );
+	}
+	// Plain text only, whatever was sent (a note keeps its line breaks).
+	$clean = function ( $v, $k = '' ) use ( &$clean, $name ) {
+		if ( is_array( $v ) ) {
+			$o = array();
+			foreach ( $v as $kk => $x ) {
+				$o[ $kk ] = $clean( $x, (string) $kk );
+			}
+			return $o;
+		}
+		if ( ! is_string( $v ) ) {
+			return is_scalar( $v ) || null === $v ? $v : '';
+		}
+		return 'add_note' === $name && 'text' === $k ? sanitize_textarea_field( $v ) : sanitize_text_field( $v );
+	};
+	$in = $clean( $in );
+	if ( isset( $in['done'] ) && ! is_bool( $in['done'] ) ) {
+		$in['done'] = in_array( strtolower( (string) $in['done'] ), array( '1', 'true', 'yes', 'done' ), true );
+	}
+
+	$labels = array( 'name' => 'project name', 'ptitle' => 'project title', 'list' => 'list', 'stage' => 'lead stage', 'followup' => 'follow-up date', 'deadline' => 'deadline', 'next' => 'next step', 'price' => 'price', 'balance' => 'owed', 'pending' => 'pending in Upwork', 'person' => 'contact person', 'email' => 'email', 'phone' => 'phone', 'company' => 'company', 'website' => 'website', 'lead_source' => 'lead source', 'pay_method' => 'pay method', 'job' => 'job', 'hosting' => 'hosting fee', 'renewal' => 'hosting renewal' );
+	$pid    = 0;
+	$before = array();
+	if ( 'update_project' === $name ) {
+		$pid = (int) ( $in['project_id'] ?? 0 );
+		if ( ! $pid || ! defined( 'DWDC_CONTACT' ) || DWDC_CONTACT !== get_post_type( $pid ) ) {
+			return array( 'No project with that id. Use search_desk to find it.', true );
+		}
+		$in['fields'] = is_array( $in['fields'] ?? null ) ? array_intersect_key( $in['fields'], $labels ) : array();
+		if ( ! $in['fields'] ) {
+			return array( 'Nothing to change: give at least one field.', true );
+		}
+		if ( isset( $in['fields']['name'] ) && '' === trim( (string) $in['fields']['name'] ) ) {
+			return array( 'A project needs a name, so the name cannot be cleared.', true );
+		}
+		foreach ( array_keys( $in['fields'] ) as $f ) {
+			$before[ $f ] = 'name' === $f ? html_entity_decode( (string) get_post_field( 'post_title', $pid ), ENT_QUOTES, 'UTF-8' ) : (string) get_post_meta( $pid, '_dwdc_' . $f, true );
+		}
+	}
+
+	$prev  = get_current_user_id();
+	$owner = get_users( array( 'role' => 'administrator', 'number' => 1, 'orderby' => 'ID', 'order' => 'ASC', 'fields' => 'ID' ) );
+	if ( ! $owner ) {
+		return array( 'Dream Desk could not find the site owner account to save this under.', true );
+	}
+	wp_set_current_user( (int) $owner[0] );
+	try {
+		$out = (string) dwdc_ai_run_tool( $name, $in );
+	} finally {
+		wp_set_current_user( $prev );
+	}
+	if ( 0 !== strpos( $out, 'OK' ) ) {
+		return array( trim( (string) preg_replace( '/^Error:\s*/', '', $out ) ), true );
+	}
+
+	// A project change is written to its notes (what it was, what it is now), so it can be seen and put back.
+	if ( $pid ) {
+		$parts = array();
+		foreach ( $before as $f => $was ) {
+			$now = 'name' === $f ? html_entity_decode( (string) get_post_field( 'post_title', $pid ), ENT_QUOTES, 'UTF-8' ) : (string) get_post_meta( $pid, '_dwdc_' . $f, true );
+			if ( $now !== $was ) {
+				$parts[] = $labels[ $f ] . ' "' . $was . '" → "' . $now . '"';
+			}
+		}
+		if ( $parts ) {
+			$notes   = get_post_meta( $pid, '_dwdc_notes', true );
+			$notes   = is_array( $notes ) ? $notes : array();
+			$notes[] = array( 'date' => current_time( 'mysql', true ), 'text' => 'Changed through Claude: ' . implode( '; ', $parts ) . '.' );
+			update_post_meta( $pid, '_dwdc_notes', $notes );
+		} else {
+			return array( 'Nothing changed: it already says that.', false );
+		}
+	}
+	return array( trim( (string) preg_replace( '/^OK:\s*/', '', $out ) ), false );
 }
 
 /** Run one tool. Returns [ text, is_error ]. */
@@ -333,7 +450,7 @@ function dwdmcp_call( $name, $in ) {
 			$raw = (string) dwdc_ai_read( $name, $in );
 			return 0 === strpos( $raw, 'DATA: ' ) ? array( substr( $raw, 6 ), false ) : array( trim( (string) preg_replace( '/^Error:\s*/', '', $raw ) ), true );
 		default:
-			return null;
+			return isset( dwdmcp_write_tools()[ $name ] ) ? dwdmcp_write( $name, $in ) : null;
 	}
 	if ( ! empty( $d['error'] ) ) {
 		return array( (string) $d['error'], true );
@@ -365,7 +482,7 @@ function dwdmcp_rpc( $m ) {
 				'protocolVersion' => in_array( $ask, $known, true ) ? $ask : '2025-06-18',
 				'capabilities'    => array( 'tools' => array( 'listChanged' => false ) ),
 				'serverInfo'      => array( 'name' => 'dream-desk', 'title' => 'Dream Desk', 'version' => defined( 'DWDP_VERSION' ) ? DWDP_VERSION : '1.0.0' ),
-				'instructions'    => 'Dream Desk is Michael Tarr\'s CRM, to-do list and calendar for Dream Web Digital, inside his WordPress site. When he asks what he has to do today or what is on his Dream Desk, call get_today and tell him the overdue and due-today to-dos first, then today\'s meetings and events, then anything else worth knowing. For one client or project, call search_desk to find its id, then get_project_details. Everything here is read-only. Dates are YYYY-MM-DD and times are US Eastern.',
+				'instructions'    => 'Dream Desk is Michael Tarr\'s CRM, to-do list and calendar for Dream Web Digital, inside his WordPress site. When he asks what he has to do today or what is on his Dream Desk, call get_today and tell him the overdue and due-today to-dos first, then today\'s meetings and events, then anything else worth knowing. For one client or project, call search_desk to find its id, then get_project_details. You can also make changes when he asks for one: update_project (rename it, move it to another list, set the next step, deadline, price and so on), add_note, add_todo and update_todo (work to-dos), create_lead, log_payment and add_connects_purchase. Change only what he asked for, find the id first, ask if it is unclear which project he means or an amount is missing, and afterwards tell him in a line exactly what changed; say it was done only when the tool did not return an error. A project is named after the company or its website, never something generic like "Website redesign". Nothing can be deleted and no email can be sent from here, and personal to-dos (Google Tasks) cannot be changed: tell him to do those in Dream Desk. Dates are YYYY-MM-DD and times are US Eastern.',
 			) );
 		case 'ping':
 			return $ok( (object) array() );
@@ -382,7 +499,7 @@ function dwdmcp_rpc( $m ) {
 			try {
 				$res = dwdmcp_call( $name, $p['arguments'] ?? array() );
 			} catch ( \Throwable $e ) {
-				$res = array( 'Dream Desk could not read that (' . $e->getMessage() . ').', true );
+				$res = array( 'Dream Desk could not do that (' . $e->getMessage() . ').', true );
 			}
 			if ( null === $res ) {
 				return $err( $id, -32602, 'Unknown tool: ' . $name );
