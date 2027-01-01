@@ -87,7 +87,7 @@ function dwdmind_sync_todo() {
 	$wk  = dwdmind_week( $today );
 	$rid = 'mindrv' . str_replace( '-', '', $wk );
 	$rv  = dwdmind_reviews();
-	if ( '7' === wp_date( 'N', null, new DateTimeZone( 'America/New_York' ) ) && empty( $rv[ $wk ] ) ) {
+	if ( false && '7' === wp_date( 'N', null, new DateTimeZone( 'America/New_York' ) ) && empty( $rv[ $wk ] ) ) { // off: the every-2-weeks "Fill out your meditation review" reminder (fitness.php) replaces it
 		$hasr = false;
 		foreach ( $todos as $t ) {
 			if ( ( $t['id'] ?? '' ) === $rid ) {

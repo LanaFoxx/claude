@@ -379,3 +379,6 @@
 	.dwdc.dd .dd-ap-r .dd-act-n small .dd-dom { display: block; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 .dwdc.dd .dd-ap-r .dd-act-n small .dd-apsep { font-style: normal; }
+/* Clickable red "Overdue": one click takes the to-do out of overdue (clears its due date). */
+button.dd-nodue{appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;font-style:normal;color:#e5484d;font-weight:600;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px}
+button.dd-nodue:hover{text-decoration:underline solid}

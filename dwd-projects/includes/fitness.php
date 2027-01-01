@@ -182,10 +182,10 @@ function dwdfit_sync_todos( $force = false ) {
 		return;
 	}
 	$today = wp_date( 'Y-m-d', null, new DateTimeZone( 'America/New_York' ) );
-	if ( ! $force && get_option( 'dwdfit_gen12' ) === $today ) {
+	if ( ! $force && get_option( 'dwdfit_gen14' ) === $today ) {
 		return;
 	}
-	update_option( 'dwdfit_gen12', $today, false );
+	update_option( 'dwdfit_gen14', $today, false );
 	$P    = dwdfit_plan();
 	$made = (array) get_option( 'dwdfit_made', array() );
 	$all  = get_option( 'dwdpe_data', array() );
@@ -240,17 +240,18 @@ function dwdfit_sync_todos( $force = false ) {
 		$made[]  = $id;
 		$changed = true;
 	}
-	// Weekly reminders: [ id prefix, ISO weekday (1 = Mon), title, note, tag, last date ('' = forever) ]. Each lands a few days ahead.
+	// Weekly reminders: [ id prefix, ISO weekday (1 = Mon), title, note, tag, last date ('' = forever), optional anchor date = every 2 weeks from it ]. Each lands a few days ahead.
 	$weekly = array(
 		array( 'qtw', 1, 'Show up for yourself this week', '“I’m curious to see what happens when I consistently show up for myself for an entire year.”', 'health', '2027-12-31' ),
-		array( 'mwr', 7, 'Fill out your weekly meditation review', 'On the Mindfulness page: a few words on where you are with this week’s sessions, how they went, and anything you want to share.', 'health', '' ),
+		array( 'mwr', 7, 'Fill out your meditation review', 'Every other Sunday, on the Mindfulness page: a few words on where you are with the last two weeks of sessions, how they went, and anything you want to share.', 'health', '', '2027-01-03' ), // every 2 weeks, counted from Sun Jan 3, 2027
 		array( 'flw', 3, 'Check the weather and schedule flight training', 'Look at the forecast for the coming days and book your next flight lesson.', 'important', '' ),
+		array( 'jck', 5, 'Journal Checkin', 'Friday morning: journal, plus your Radical Acceptance check-in (reading progress and what you’ve learned).', 'health', '' ),
 		array( 'dpk', 7, 'Take the dogs to the dog park', 'Once a week, any day this week. Due Sunday.', 'home', '' ), // lands Monday, due Sunday: a full week before it's overdue
 	);
 	foreach ( $weekly as $wk ) {
 		for ( $i = 0; $i < 7; $i++ ) {
 			$d = gmdate( 'Y-m-d', strtotime( $today . ' +' . $i . ' days' ) );
-			if ( (string) $wk[1] !== gmdate( 'N', strtotime( $d ) ) || ( $wk[5] && $d > $wk[5] ) ) {
+			if ( (string) $wk[1] !== gmdate( 'N', strtotime( $d ) ) || ( $wk[5] && $d > $wk[5] ) || ( ! empty( $wk[6] ) && 0 !== ( (int) round( ( strtotime( $d ) - strtotime( $wk[6] ) ) / WEEK_IN_SECONDS ) ) % 2 ) ) {
 				continue;
 			}
 			$id = $wk[0] . str_replace( '-', '', $d );

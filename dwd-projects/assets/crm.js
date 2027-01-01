@@ -1578,7 +1578,7 @@
 							return '<div class="dd-tl-r td kid"><span class="dd-tl-t">' + (t.time ? esc(t.time) : '') + '</span><button type="button" class="dd-tl-chk" ' + (gw ? 'data-toggle' : 'data-ptoggle') + '="' + t.id + '" aria-label="Mark done"></button><div class="dd-tl-c" data-schedtask="' + gk + ':' + t.id + '" role="button" tabindex="0"><b>' + esc(gw ? t.text : ptx(t.text)) + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</div></div>';
 						}).join('') + '<a class="dd-tl-go" href="#' + (gw ? 'todos' : 'personal') + '">' + (gw ? 'All business to-dos' : 'Personal to-do list') + ' ' + lu('chevron-right', 12) + '</a></div>' : '');
 				}
-				if (it.todo) { var nt = it.time === 'To-do'; return '<div class="dd-tl-r td' + (nt ? ' nt' : '') + '">' + (nt ? '' : '<span class="dd-tl-t">' + esc(it.time) + '</span>') + '<button type="button" class="dd-tl-chk" ' + (it.todo === 'w' ? 'data-toggle' : 'data-ptoggle') + '="' + it.tid + '" aria-label="Mark done"></button><div class="dd-tl-c" data-schedtask="' + it.todo + ':' + it.tid + '" role="button" tabindex="0"><b>' + esc(it.title) + '</b><small>' + lateSub(it.sub) + '</small></div>' + (it.late ? resetBtn(it.todo + ':' + it.tid, 'sm') : '') + '</div>'; }
+				if (it.todo) { var nt = it.time === 'To-do'; return '<div class="dd-tl-r td' + (nt ? ' nt' : '') + '">' + (nt ? '' : '<span class="dd-tl-t">' + esc(it.time) + '</span>') + '<button type="button" class="dd-tl-chk" ' + (it.todo === 'w' ? 'data-toggle' : 'data-ptoggle') + '="' + it.tid + '" aria-label="Mark done"></button><div class="dd-tl-c" data-schedtask="' + it.todo + ':' + it.tid + '" role="button" tabindex="0"><b>' + esc(it.title) + '</b><small>' + lateSub(it.sub, it.late ? it.todo + ':' + it.tid : '') + '</small></div>' + (it.late ? resetBtn(it.todo + ':' + it.tid, 'sm') : '') + '</div>'; }
 				var evK = T + '|' + (it.id || (it.title + '|' + it.time)), evD = !!evDone()[evK];
 				if (evD) { return ''; } // ticked off: gone from the schedule (Undo is in the toast)
 				return '<div class="dd-tl-r ev' + (it.ended || evD ? ' past' : '') + (evD ? ' evdone' : '') + '"><span class="dd-tl-t">' + esc(it.time) + '</span><button type="button" class="dd-tl-chk dd-evchk ' + (it.biz ? 'biz' : 'pers') + (evD ? ' on' : '') + '" data-evdone="' + esc(evK) + '"' + (it.id ? ' data-evpid="' + esc(it.id) + '"' : '') + ' aria-label="' + (evD ? 'Mark not done' : 'Mark done') + '" aria-pressed="' + evD + '">' + (evD ? lu('check', 12) : '') + '</button><div class="dd-tl-c"' + (it.id ? ' data-ptask="' + it.id + '" role="button" tabindex="0"' : '') + '>' + (it.link ? '<a href="' + esc(it.link) + '" target="_blank" rel="noopener">' + esc(it.title) + '</a>' : '<b>' + esc(it.title) + '</b>') + '<small>' + lateSub(it.sub) + '</small></div>'
@@ -1874,7 +1874,21 @@
 	function resetDate() { var d = new Date(DWDC.today + 'T12:00:00'); d.setDate(d.getDate() + RESET_DAYS); return d.toISOString().slice(0, 10); }
 	// Overdue to-dos: Reset (push the due date) plus an X that deletes it for good (Google Tasks too), with Undo.
 	// Schedule row subtitle: a leading "Overdue" shows in red.
-	function lateSub(s) { s = String(s || ''); return s.indexOf('Overdue') === 0 ? '<em class="dd-latew">Overdue</em>' + esc(s.slice(7)) : esc(s); }
+	// Overdue label: with a to-do key it's a button. Clicking it takes the item out of overdue (clears its due date).
+	function lateSub(s, key) { s = String(s || ''); return s.indexOf('Overdue') === 0 ? (key ? noDueBtn(key, 'Overdue') : '<em class="dd-latew">Overdue</em>') + esc(s.slice(7)) : esc(s); }
+	function noDueBtn(key, label) { return '<button type="button" class="dd-latew dd-nodue" data-tnodue="' + esc(key) + '" title="Click to take it out of overdue (removes the due date)">' + esc(label) + '</button>'; }
+	function clearDue(key) {
+		var w = key.slice(0, 1) === 'w', id = key.slice(2);
+		S.rMenu = null;
+		if (w) {
+			var t = S.tasks.find(function (x) { return String(x.id) === id; }); if (!t) { return; }
+			t.due = ''; t.due_set = false; render();
+			api('/task/' + t.id, 'POST', { due: '' }).then(function () { toast('No longer overdue · due date removed'); }).catch(fail);
+			return;
+		}
+		var P = pData(), it = P && P.todos.find(function (x) { return String(x.id) === id; }); if (!it) { return; }
+		it.due = ''; render(); pSave('todos', it, 'No longer overdue · due date removed');
+	}
 	function resetBtn(key, size) {
 		var w = key.slice(0, 1) === 'w', id = key.slice(2);
 		var dIn = function (n) { var d = new Date(DWDC.today + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
@@ -5571,7 +5585,7 @@
 				+ '<label class="dwdc-tel">To-do</label><textarea name="text" rows="2" required>' + esc(tk.text) + '</textarea>'
 				+ '<div class="dwdc-terow"><div><label class="dwdc-tel">Due date</label><input type="date" name="due" value="' + esc(tk.due || '') + '"></div>'
 				+ '<div><label class="dwdc-tel">Project</label><select name="contact"><option value="0">No project</option>' + S.contacts.filter(function (c) { return c && (['leads', 'active', 'hold', 'limbo'].indexOf(c.list) > -1 || c.id === tk.contact); }).sort(function (a, b) { return a.name.localeCompare(b.name); }).map(function (c) { return '<option value="' + c.id + '"' + (c.id === tk.contact ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('') + '</select></div></div>'
-				+ (!tk.done && tk.due && tk.due < DWDC.today ? '<div class="dd-treset-row"><span>Overdue since ' + esc(fmt(tk.due)) + '</span>' + resetBtn('w:' + tk.id, 'sm') + '</div>' : '')
+				+ (!tk.done && tk.due && tk.due < DWDC.today ? '<div class="dd-treset-row"><span>' + noDueBtn('w:' + tk.id, 'Overdue') + ' since ' + esc(fmt(tk.due)) + '</span>' + resetBtn('w:' + tk.id, 'sm') + '</div>' : '')
 				+ '<div class="dwdc-tequick"><button type="button" data-tdue="0">Today</button><button type="button" data-tdue="1">Tomorrow</button><button type="button" data-tdue="7">Next week</button><button type="button" data-tdue="">No date</button></div>'
 				+ '<div class="dwdc-farow end"><button class="dwdc-btn">Save changes</button></div></form>'
 				+ '<dl class="dwdc-taskm-d">'
@@ -5621,7 +5635,7 @@
 				+ (pt.gevent ? '<label><span>Time</span><input name="time" value="' + esc(pt.time || '') + '" placeholder="All day, or e.g. 7:00 PM"></label>' : '')
 				+ (pt.gevent ? '' : '<div class="wide dwdc-tagpick"><span>Category</span><input type="hidden" name="tag" value="' + esc(pt.tag || '') + '"><div>' + Object.keys(PTAGS).map(function (k) { return '<button type="button" class="t-' + k + (pt.tag === k ? ' on' : '') + '" data-tagpick="' + k + '">' + PTAGS[k] + '</button>'; }).join('') + '</div></div>')
 				+ '<label class="wide"><span>Notes</span><textarea name="note" rows="4" placeholder="Anything to remember…">' + esc(pt.note || '') + '</textarea></label>'
-				+ (!pt.done && !pt.gevent && pt.due && pt.due < DWDC.today ? '<div class="wide dd-treset-row"><span>Overdue since ' + esc(fmt(pt.due)) + '</span>' + resetBtn('p:' + pt.id, 'sm') + '</div>' : '')
+				+ (!pt.done && !pt.gevent && pt.due && pt.due < DWDC.today ? '<div class="wide dd-treset-row"><span>' + noDueBtn('p:' + pt.id, 'Overdue') + ' since ' + esc(fmt(pt.due)) + '</span>' + resetBtn('p:' + pt.id, 'sm') + '</div>' : '')
 				+ '<div class="dwdc-farow end wide"><button type="button" class="dwdc-btn2 danger" data-pdel="todos:' + pt.id + '">Delete</button><button type="button" class="dwdc-btn2" data-ptoggle="' + pt.id + '">' + (pt.done ? 'Mark not done' : 'Mark done') + '</button><button class="dwdc-btn">Save</button></div></form></div>';
 		}
 		if (m.type === 'csvremind') {
@@ -6517,6 +6531,7 @@
 		if ((el = t.closest('[data-drvfresh]'))) { var dfi = +el.getAttribute('data-drvfresh'); if ((S.drvBusy = S.drvBusy || {})[dfi]) { return; } S.drvBusy[dfi] = 1; render(); api('/contact/' + dfi + '/drive-files?fresh=1').then(function (x) { (S.drvF = S.drvF || {})[dfi] = x; S.drvBusy[dfi] = 0; render(); }).catch(function (e) { S.drvBusy[dfi] = 0; render(); fail(e); }); return; }
 		if ((el = t.closest('[data-stgclear]'))) { var sgc = +el.getAttribute('data-stgclear'); el.disabled = true; api('/contact/' + sgc, 'POST', { staging: '' }).then(function (x) { upsert(x); S.full[sgc] = x; S.stgEdit = 0; render(); toast('Staging URL removed'); }).catch(function (e) { el.disabled = false; fail(e); }); return; }
 		if ((el = t.closest('[data-stgmk]'))) { var mu = app.querySelector('[data-mkurl]'); if (mu) { mu.scrollIntoView({ behavior: 'smooth', block: 'center' }); mu.focus(); } return; }
+		if ((el = t.closest('[data-tnodue]'))) { e.preventDefault(); e.stopPropagation(); S.modal = null; clearDue(el.getAttribute('data-tnodue')); return; } // red "Overdue": take it out of overdue
 		if ((el = t.closest('[data-schedtask]')) && !t.closest('a')) { S.modal = { type: 'schedtask', key: el.getAttribute('data-schedtask') }; render(); return; }
 		// Reset opens a small menu: Tomorrow, In 2 days, In 3 days, or pick a day.
 		if ((el = t.closest('[data-tresetd]'))) { e.preventDefault(); e.stopPropagation(); var rd = el.getAttribute('data-tresetd').split('|'); S.modal = null; resetDue(rd[0], rd[1]); return; }
