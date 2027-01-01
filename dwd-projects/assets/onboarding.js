@@ -152,7 +152,7 @@
 	// Check each picked file straight away (the form itself only checks at the very end, with a vague error):
 	// wrong type, too big for the box, or too much in total. Bad files are taken out and the client is pointed
 	// to the shared-folder link box (Google Drive / Dropbox / WeTransfer) instead.
-	var TYPES = 'jpg,jpeg,png,gif,webp,heic,svg,ai,eps,psd,pdf,doc,docx,txt,rtf,pages,odt,xls,xlsx,csv,ppt,pptx,key,ttf,otf,woff,woff2,zip,mp4,mov,webm,m4v'.split(','),
+	var TYPES = 'jpg,jpeg,jfif,png,gif,webp,avif,heic,heif,tif,tiff,bmp,svg,ai,eps,psd,pdf,indd,cdr,sketch,fig,xd,afdesign,doc,docx,txt,rtf,pages,odt,xls,xlsx,csv,ppt,pptx,key,ttf,otf,woff,woff2,zip,rar,7z,mp4,mov,webm,m4v'.split(','),
 		TOTAL_MB = 200;
 	var mb = function (b) { return (b / 1048576).toFixed(b < 10485760 ? 1 : 0) + ' MB'; };
 	var uploads = function () { return [].slice.call(form.querySelectorAll('input[type="file"]')); };
@@ -165,6 +165,34 @@
 		if (!m) { m = document.createElement('div'); m.className = 'dw-upmsg'; m.setAttribute('role', 'alert'); g.appendChild(m); }
 		m.innerHTML = html + (linkField() ? ' <button type="button" class="dw-uplink">Paste a link instead</button>' : '');
 	}
+	// Every upload box gets a "Remove files" button once something is picked, so a file can always be taken out.
+	function clearBar(inp) {
+		var g = inp.closest('.elementor-field-group'), bar = g && g.querySelector('.dw-upclear');
+		if (!g) { return; }
+		var n = (inp.files || []).length;
+		if (!n) { if (bar) { bar.remove(); } return; }
+		if (!bar) {
+			bar = document.createElement('button'); bar.type = 'button'; bar.className = 'dw-upclear';
+			bar.style.cssText = 'display:inline-flex;align-items:center;gap:6px;margin:8px 0 2px;padding:8px 14px;border-radius:999px;border:1px solid #F5C9B8;background:#FFF4EF;color:#7A2E14;font:600 14px/1.2 inherit;cursor:pointer';
+			inp.insertAdjacentElement('afterend', bar);
+		}
+		bar.textContent = 'Remove ' + (n === 1 ? 'this file' : 'these ' + n + ' files');
+	}
+	function clearFiles(inp) {
+		try { inp.value = ''; } catch (er) { /* ignore */ }
+		try { inp.files = new DataTransfer().files; } catch (er2) { /* older browsers: value = '' is enough */ }
+		var g = inp.closest('.elementor-field-group');
+		if (g) { g.classList.remove('elementor-error'); g.querySelectorAll('.elementor-form-help-inline').forEach(function (x) { x.remove(); }); }
+		inp.removeAttribute('aria-invalid');
+		clearBar(inp);
+	}
+	form.addEventListener('click', function (e) {
+		var c = e.target.closest && e.target.closest('.dw-upclear');
+		if (!c) { return; }
+		e.preventDefault();
+		var g = c.closest('.elementor-field-group'), inp = g && g.querySelector('input[type="file"]');
+		if (inp) { clearFiles(inp); upMsg(inp, ''); }
+	});
 	form.addEventListener('click', function (e) {
 		var b = e.target.closest && e.target.closest('.dw-uplink');
 		if (!b) { return; }
@@ -199,6 +227,7 @@
 		} else {
 			upMsg(inp, '');
 		}
+		clearBar(inp);
 	});
 
 	/* ---------- submit ---------- */
@@ -245,7 +274,8 @@
 			if (!r || r.success || !r.data || !r.data.errors) { return; }
 			Object.keys(r.data.errors).forEach(function (k) {
 				var fi = form.querySelector('input[type="file"][name="form_fields[' + k + '][]"]');
-				if (fi) { upMsg(fi, '<b>' + r.data.errors[k] + '</b> Remove that file, or share it with a Google Drive, Dropbox or WeTransfer link on the Content step.'); }
+				// A file the server turned down: take it out right away, so pressing Send again goes through.
+				if (fi) { clearFiles(fi); upMsg(fi, '<b>' + r.data.errors[k] + '</b> I took that file out so you can send the form now. Please share it with a Google Drive, Dropbox or WeTransfer link instead, or email it to me.'); }
 			});
 			var ids = Object.keys(r.data.errors), s = steps();
 			for (var i = 0; i < s.length; i++) {

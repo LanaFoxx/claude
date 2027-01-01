@@ -34,7 +34,7 @@ function dwdob_walk( &$els, $fn ) {
 }
 /** File types every onboarding upload box accepts (also checked in the browser by assets/onboarding.js). */
 function dwdob_upload_types() {
-	return 'jpg,jpeg,png,gif,webp,heic,svg,ai,eps,psd,pdf,doc,docx,txt,rtf,pages,odt,xls,xlsx,csv,ppt,pptx,key,ttf,otf,woff,woff2,zip,mp4,mov,webm,m4v';
+	return 'jpg,jpeg,jfif,png,gif,webp,avif,heic,heif,tif,tiff,bmp,svg,ai,eps,psd,pdf,indd,cdr,sketch,fig,xd,afdesign,doc,docx,txt,rtf,pages,odt,xls,xlsx,csv,ppt,pptx,key,ttf,otf,woff,woff2,zip,rar,7z,mp4,mov,webm,m4v';
 }
 /** Make every answer field required (uploads stay optional), add the intro note, and sharpen the inspiration question. */
 function dwdob_apply() {
@@ -201,3 +201,44 @@ add_action( 'rest_api_init', function () {
 		return $res;
 	} ) );
 } );
+
+/**
+ * Upload boxes only: bring every onboarding form's file types and size limits up to dwdob_upload_types()
+ * without touching anything else (dwdob_apply also changes which questions are required). Runs once per list change.
+ */
+function dwdob_fix_uploads() {
+	$done = array();
+	foreach ( dwdob_pages() as $pg ) {
+		list( $id, $data ) = $pg;
+		$hit = false;
+		dwdob_walk( $data, function ( &$st ) use ( &$hit ) {
+			foreach ( $st['form_fields'] as &$x ) {
+				if ( 'upload' !== ( $x['field_type'] ?? '' ) ) {
+					continue;
+				}
+				$size = 'media_upload' === ( $x['custom_id'] ?? '' ) ? '100' : '50';
+				if ( ( $x['file_types'] ?? '' ) !== dwdob_upload_types() || (string) ( $x['file_sizes'] ?? '' ) !== $size ) {
+					$x['file_types'] = dwdob_upload_types();
+					$x['file_sizes'] = $size;
+					$hit             = true;
+				}
+			}
+			unset( $x );
+		} );
+		if ( $hit ) {
+			update_post_meta( $id, '_elementor_data', wp_slash( wp_json_encode( $data ) ) );
+			if ( class_exists( '\Elementor\Plugin' ) ) {
+				\Elementor\Plugin::$instance->files_manager->clear_cache();
+			}
+			$done[] = $id;
+		}
+	}
+	return $done;
+}
+add_action( 'init', function () {
+	$v = md5( dwdob_upload_types() );
+	if ( get_option( 'dwdob_types_v' ) !== $v ) {
+		update_option( 'dwdob_types_v', $v, false );
+		dwdob_fix_uploads();
+	}
+}, 50 );
