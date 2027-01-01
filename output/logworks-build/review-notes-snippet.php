@@ -12,6 +12,11 @@ add_action( 'init', function () {
 	foreach ( get_posts( array( 'post_type' => 'tn_review_note', 'post_status' => 'trash', 'numberposts' => 50 ) ) as $p ) { wp_delete_post( $p->ID, true ); }
 	update_option( 'tn_notes_counter', 0, false ); update_option( 'tn_notes_reset_2', '1', false );
 }, 20 );
+add_action( 'init', function () {
+	if ( get_option( 'tn_notes_done_batch1' ) === '1' ) { return; }
+	foreach ( get_posts( array( 'post_type' => 'tn_review_note', 'post_status' => 'private', 'numberposts' => 200, 'date_query' => array( array( 'before' => '2027-01-01 00:00:00' ) ) ) ) as $p ) { update_post_meta( $p->ID, 'tn_done', '1' ); }
+	update_option( 'tn_notes_done_batch1', '1', false );
+}, 21 );
 function tn_notes_token( $page_id ) { return substr( wp_hash( 'tn-review-notes|' . (int) $page_id ), 0, 20 ); }
 function tn_notes_pages() { return function_exists( 'tn_new_design_map' ) ? array_values( tn_new_design_map() ) : array(); }
 function tn_notes_check( $req ) {
@@ -124,7 +129,7 @@ function render(){document.querySelectorAll('.tn-pin').forEach(function(p){p.rem
 function closePop(){if(pop){pop.remove();pop=null}}
 function place(el,x,y){document.body.appendChild(el);var w=el.offsetWidth,vw=document.documentElement.clientWidth;el.style.left=Math.max(12+scrollX,Math.min(x+18,scrollX+vw-w-12))+'px';el.style.top=(y+18)+'px'}
 function show(n,p){closePop();pop=document.createElement('div');pop.className='tn-pop';pop.addEventListener('click',function(e){e.stopPropagation()});
- pop.innerHTML='<b>Note '+n.n+'</b>'+(n.name?' <small>from '+esc(n.name)+'</small>':'')+' <small>· '+esc(n.date)+'</small>'+(n.done?' <small>· done</small>':'')+'<div style="margin-top:8px;white-space:pre-wrap">'+esc(n.text)+'</div><div class="row">'+(keys[n.id]?'<button class="no del" type="button">Delete note</button>':'')+'<button class="ok" type="button">Close</button></div>';
+ pop.innerHTML='<b>Note '+n.n+'</b>'+(n.name?' <small>from '+esc(n.name)+'</small>':'')+' <small>· '+esc(n.date)+'</small>'+(n.done?' <small>· done ✓</small>':'')+'<div style="margin-top:8px;white-space:pre-wrap">'+esc(n.text)+'</div><div class="row">'+(keys[n.id]?'<button class="no del" type="button">Delete note</button>':'')+'<button class="ok" type="button">Close</button></div>';
  pop.querySelector('.ok').onclick=closePop;var d=pop.querySelector('.del');if(d)d.onclick=function(){if(!confirm('Delete note '+n.n+'?'))return;fetch(q('/'+n.id+'?key='+encodeURIComponent(keys[n.id])),{method:'DELETE'}).then(function(r){if(r.ok){notes=notes.filter(function(x){return x.id!==n.id});delete keys[n.id];localStorage.setItem(LS,JSON.stringify(keys));closePop();render()}})};
  var r=p.getBoundingClientRect();place(pop,r.left+scrollX,r.top+scrollY)}
 function start(){noting=true;document.body.classList.add('tn-noting');closePop();hint=document.createElement('div');hint.className='tn-nhint';hint.innerHTML='<span>Click the spot you want changed.</span><button type="button">Cancel</button>';hint.querySelector('button').onclick=function(e){e.stopPropagation();stop()};document.body.appendChild(hint)}

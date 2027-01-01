@@ -43,6 +43,6 @@ rowc={'id':newid(),'elType':'container','isInner':True,'isLocked':False,'setting
 k=root['elements'].index(fp); root['elements'].insert(k,rowc)
 # mobile bar
 mb=bar['elements']; mb[1]['settings']['text']='Request a Quote'; mb[1]['settings']['link']=link('/contact/'); mb[1]['settings']['_title']='Mobile Bar / Request a Quote'
-els=json.loads(json.dumps(els).replace('Top Notch Painting on','Top Notch Logworks on'))
+els=json.loads(json.dumps(els).replace('Top Notch Painting on','Top Notch Logworks on').replace('7:30am','8:00am'))
 print('painting refs left:',check_left(els))
 json.dump({'elements':els,'settings':{'post_title':'LW Footer (new design)'}},open('footer.json','w'))

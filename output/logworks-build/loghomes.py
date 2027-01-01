@@ -23,10 +23,10 @@ find(intro,'3a92ac0f')['settings']['editor']='<ul><li>Hand-peeled logs, 12" to 1
 # 3 process
 proc=S(3)
 steps=[('Send your plans','Floor plans or blueprints, or we help you design your home.'),
-       ('Free, accurate quote','We price your home from your plans, at no cost to you.'),
+       ('Free, accurate quote','Inside our service area, we price your home from your plans, at no cost to you.'),
        ('Handcrafted in Gypsum','Every log shell is built by hand and test-fit in our Gypsum yard.'),
-       ('Delivered to your site','Hauled on our own trucks and lifted into place with our own crane.'),
-       ('Reassembled on site','By our crew, or by a Top Notch supervisor out of area.')]
+       ('Delivered to your site','Hauled on our own trucks and lifted into place with the right equipment for the job.'),
+       ('Reassembled on site','Our skilled staff install your custom structure.')]
 grid=find(proc,'13af0d36')
 for st,(t,d) in zip(grid['elements'],steps):
     hs=[e for e in st['elements'] if e.get('widgetType')=='heading']; hs[1]['settings']['title']=t

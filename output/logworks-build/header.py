@@ -3,8 +3,10 @@ h=load(797); els=copy.deepcopy(h['elements'])
 root=els[0]
 fix_icons(els)
 # top bar: facebook only
-soc=find(root,'6f1fafe4'); soc['elements']=[soc['elements'][0]]
-fb=soc['elements'][0]['settings']; fb['link']=link('https://www.facebook.com/topnotchlogworks','aria-label|Top Notch Logworks on Facebook'); fb['link']['is_external']='on'
+soc=find(root,'6f1fafe4'); fbw=soc['elements'][0]
+util=find(root,'252fc837'); util['elements'].append(fbw); util['settings']['align_items']='center'
+top=find(root,'416b1e20'); top['elements']=[e for e in top['elements'] if e['id']!='6f1fafe4']; top['settings']['justify_content']='flex-end'
+fb=fbw['settings']; fb['link']=link('https://www.facebook.com/topnotchlogworks','aria-label|Top Notch Logworks on Facebook'); fb['link']['is_external']='on'
 il=find(root,'c2013ad')['settings']['icon_list']
 il[0].update(text='Painting &amp; Staining',link=link('https://www.topnotch-painting.com/'))
 il[1].update(text='Career Opportunities',link=link('/career-opportunities/'))

@@ -45,7 +45,7 @@ def valuetiles(title,link_url=None):
     return s
 # About Us
 about=[
- hero_focal(hero('Top Notch Logworks','<b>About</b> Us','An employee-owned log and timber company, building from our yard in Gypsum, Colorado since 1999.',M('1090.jpg','Double rainbow over the Top Notch yard and crane in Gypsum')),45,40),
+ hero_focal(hero('Top Notch Logworks','<b>About</b> Us','An employee-owned custom log structure company, building from our Yard in Gypsum, Colorado since 1999.',M('1090.jpg','Double rainbow over the Top Notch yard and crane in Gypsum')),45,40),
  textphoto('<b>Our</b> story',["Top Notch Logworks\u2019 office and production yard are in Gypsum, Colorado. With a fully equipped construction yard and expert craftsmen, we have the resources to bring success to your project and deliver a premium product. Whether you\u2019re building a new structure or looking to upgrade your current home, Top Notch can provide the skills needed to make it a reality.","Experience and ingenuity let us do your job well and for the right price. Our management team brings more than 100 years of combined experience in the log and timber industry. Our goal is to transform the experience of everyone who works with our company, including clients, employees and vendors. We firmly believe ethical practice and strong partnerships are as vital as quality work for a company\u2019s long-term success.","Those core values shape everything we do, from supporting each other on installs in the field to helping clients choose the right products and designs for their homes. As an employee-owned company, these values also help us keep skilled workers with the expert knowledge it takes to build log structures with lasting strength and beauty."],M('Meyer-Ext.-11-GR-6.jpg','Log walls and timber trusses with tall windows')),
  textphoto('<b>Employee</b> owned',["Because Top Notch is employee owned, the crew working on your home isn\u2019t just doing a job. They\u2019re building the company\u2019s reputation, and their own, one project at a time.",'<a href="/about-us/core-values/" style="color:#C68B4E">Core Values</a> \u00b7 <a href="/about-us/charitable-giving-policy/" style="color:#C68B4E">Charitable Giving</a> \u00b7 <a href="/career-opportunities/" style="color:#C68B4E">Career Opportunities</a>'],M('1093.jpg','Top Notch crew member cutting a log'),photo_left=True),
  valuetiles('<b>Our</b> values','/about-us/core-values/'),
@@ -54,8 +54,8 @@ about=[
 finish(about,'About Us (new design draft)','about.json')
 # Value statement
 img={'id':newid(),'elType':'widget','widgetType':'image','isInner':False,'isLocked':False,'settings':{'image':VS_IMG,'image_size':'full','link_to':'file','open_lightbox':'yes','align':'center','custom_css':'selector img{width:100%;max-width:960px;border-radius:4px;display:block;margin:0 auto;}','_title':'Value Statement / Image'},'elements':[]}
-imgsec=intro('<b>We transform</b> others\u2019 experience by building something better',['Click the image to enlarge it.'])
-lay=[x for x in walk(imgsec) if x['settings'].get('_title')=='About / Text column'][0]; lay['elements']=[lay['elements'][0],img]
+imgsec=tiles('<b>We transform</b> others\u2019 experience by building something better',[('fas fa-home','Our customers','Customers should have a more enjoyable structure or home.'),('fas fa-hard-hat','Our workers','Workers should leave us in a better position than they arrived.'),('fas fa-mountain','Our community','Our community should have an improved view of our industry because of our standards.')])
+cols(find(imgsec,'33456d'),3,3,1)
 st=tiles('<b>Our</b> six values',[('fas fa-check',n,'<strong>%s</strong>'%p) for n,p in STMT])
 for c in walk(st):
     if c.get('widgetType')=='icon': pass
