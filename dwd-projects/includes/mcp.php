@@ -13,7 +13,7 @@
  * Changes reuse the Ask assistant's actions too (dwdc_ai_run_tool): rename or update a project or lead, add a
  * note, add / check off / reschedule a work to-do, create a lead, log a payment, log a Connects purchase.
  * Personal to-dos can be added, checked off and changed (add_personal_todo / update_personal_todo).
- * Nothing can be deleted and no email can be sent through this link.
+ * To-dos and calendar items can be deleted (delete_todo); projects, notes and payments cannot, and no email can be sent.
  * Every project change made this way is written to that project's notes, so it can be seen and put back.
  */
 defined( 'ABSPATH' ) || exit;
@@ -330,7 +330,99 @@ function dwdmcp_tools() {
 		), 'required' => array( 'personal_id' ) ),
 		'annotations' => array( 'title' => 'Check off or change a personal to-do', 'readOnlyHint' => false, 'destructiveHint' => true, 'idempotentHint' => true, 'openWorldHint' => false ),
 	);
+	$tools[] = array(
+		'name'        => 'delete_todo',
+		'title'       => 'Delete a to-do or calendar item',
+		'description' => 'Delete a to-do, reminder or calendar item for good, when Michael asks to delete or remove one (not when it is just done: check those off instead). Works on work to-dos (todo_id), personal to-dos (personal_id) and calendar events that show on his Dream Desk. Without an id, give match (words from its title) and optionally date: if exactly one open item matches it is deleted, if several match you get the list back to ask which. A calendar event is also deleted from his Google Calendar on the next sync (about 15 minutes), a Google Task from Google Tasks.',
+		'inputSchema' => array( 'type' => 'object', 'properties' => array(
+			'todo_id'     => array( 'type' => 'integer', 'description' => 'Work to-do id from get_todos / get_today' ),
+			'personal_id' => $s( 'Personal to-do id from get_todos / get_today' ),
+			'match'       => $s( 'Words from the title, when there is no id, e.g. "dog grooming"' ),
+			'date'        => $s( 'Its date YYYY-MM-DD, to narrow down match (optional)' ),
+		) ),
+		'annotations' => array( 'title' => 'Delete a to-do or calendar item', 'readOnlyHint' => false, 'destructiveHint' => true, 'idempotentHint' => true, 'openWorldHint' => true ),
+	);
 	return $tools;
+}
+
+/** Delete one work to-do, personal to-do or calendar item. Returns [ text, is_error ]. */
+function dwdmcp_delete( $in ) {
+	$wid  = (int) ( $in['todo_id'] ?? 0 );
+	$pid  = preg_replace( '/[^a-z0-9]/', '', (string) ( $in['personal_id'] ?? '' ) );
+	$q    = strtolower( trim( sanitize_text_field( (string) ( $in['match'] ?? '' ) ) ) );
+	$date = preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) ( $in['date'] ?? '' ) ) ? (string) $in['date'] : '';
+	$plain = function ( $t ) { return strtolower( trim( (string) preg_replace( '/[^\p{L}\p{N}]+/u', ' ', html_entity_decode( (string) $t, ENT_QUOTES, 'UTF-8' ) ) ) ); };
+	$hits  = array(); // [ kind w|p, id, text, due, time ]
+	$ptodo = (array) ( dwdpe_get()['todos'] ?? array() );
+	if ( $wid ) {
+		if ( ! defined( 'DWDC_TASK' ) || DWDC_TASK !== get_post_type( $wid ) ) {
+			return array( 'No work to-do with that id.', true );
+		}
+		$hits[] = array( 'w', $wid, html_entity_decode( get_the_title( $wid ), ENT_QUOTES, 'UTF-8' ), (string) get_post_meta( $wid, '_dwdc_due', true ), '' );
+	} elseif ( $pid ) {
+		foreach ( $ptodo as $t ) {
+			if ( ( $t['id'] ?? '' ) === $pid ) {
+				$hits[] = array( 'p', $pid, (string) $t['text'], (string) ( $t['due'] ?? '' ), (string) ( $t['time'] ?? '' ) );
+			}
+		}
+		if ( ! $hits ) {
+			return array( 'No personal to-do with that id.', true );
+		}
+	} elseif ( '' !== $q ) {
+		$words = array_filter( explode( ' ', $plain( $q ) ), function ( $w ) { return strlen( $w ) > 1; } );
+		$ok    = function ( $text ) use ( $words, $plain ) { $t = ' ' . $plain( $text ) . ' '; foreach ( $words as $w ) { if ( false === strpos( $t, $w ) ) { return false; } } return (bool) $words; };
+		foreach ( $ptodo as $t ) {
+			if ( empty( $t['done'] ) && $ok( $t['text'] ?? '' ) && ( ! $date || ( $t['due'] ?? '' ) === $date ) ) {
+				$hits[] = array( 'p', (string) $t['id'], (string) $t['text'], (string) ( $t['due'] ?? '' ), (string) ( $t['time'] ?? '' ) );
+			}
+		}
+		if ( defined( 'DWDC_TASK' ) ) {
+			foreach ( get_posts( array( 'post_type' => DWDC_TASK, 'post_status' => 'private', 'posts_per_page' => -1, 'meta_query' => array( array( 'key' => '_dwdc_done', 'value' => '1', 'compare' => '!=' ) ) ) ) as $p ) {
+				$due = (string) get_post_meta( $p->ID, '_dwdc_due', true );
+				if ( $ok( $p->post_title ) && ( ! $date || $due === $date ) ) {
+					$hits[] = array( 'w', $p->ID, html_entity_decode( $p->post_title, ENT_QUOTES, 'UTF-8' ), $due, (string) get_post_meta( $p->ID, '_dwdc_time', true ) );
+				}
+			}
+		}
+		if ( ! $hits ) {
+			return array( 'Nothing open matches "' . $q . '"' . ( $date ? ' on ' . $date : '' ) . '.', true );
+		}
+		if ( count( $hits ) > 1 ) {
+			$l = array_map( function ( $h ) { return '- "' . $h[2] . '"' . ( $h[3] ? ' (' . $h[3] . ( $h[4] ? ' ' . $h[4] : '' ) . ')' : '' ) . ' → ' . ( 'w' === $h[0] ? 'todo_id ' . $h[1] : 'personal_id ' . $h[1] ); }, array_slice( $hits, 0, 15 ) );
+			return array( count( $hits ) . " items match, nothing was deleted. Ask which one (or all), then call delete_todo with its id:\n" . implode( "\n", $l ), true );
+		}
+	} else {
+		return array( 'Say which item: todo_id, personal_id or match.', true );
+	}
+	$h     = $hits[0];
+	$owner = get_users( array( 'role' => 'administrator', 'number' => 1, 'orderby' => 'ID', 'order' => 'ASC', 'fields' => 'ID' ) );
+	if ( ! $owner ) {
+		return array( 'Dream Desk could not find the site owner account.', true );
+	}
+	$prev = get_current_user_id();
+	wp_set_current_user( (int) $owner[0] );
+	$cal = false;
+	try {
+		if ( 'w' === $h[0] ) {
+			$res = rest_do_request( new WP_REST_Request( 'DELETE', '/dwd/v1/crm/task/' . (int) $h[1] ) );
+		} else {
+			foreach ( $ptodo as $t ) {
+				if ( ( $t['id'] ?? '' ) === $h[1] ) {
+					$cal = ! empty( $t['gevent'] ) ? 'calendar' : ( ! empty( $t['gtask'] ) ? 'tasks' : false );
+				}
+			}
+			$req = new WP_REST_Request( 'POST', '/dwd/v1/crm/personal' );
+			$req->set_header( 'content-type', 'application/json' );
+			$req->set_body( wp_json_encode( array( 'kind' => 'todos', 'delete' => $h[1] ) ) );
+			$res = rest_do_request( $req );
+		}
+	} finally {
+		wp_set_current_user( $prev );
+	}
+	if ( $res->is_error() ) {
+		return array( $res->as_error()->get_error_message(), true );
+	}
+	return array( 'Deleted "' . $h[2] . '"' . ( $h[3] ? ' (' . $h[3] . ( $h[4] ? ' ' . $h[4] : '' ) . ')' : '' ) . ' from Dream Desk' . ( 'calendar' === $cal ? '; it comes off Google Calendar on the next sync (within about 15 minutes)' : ( 'tasks' === $cal ? '; it comes off Google Tasks on the next sync' : '' ) ) . '.', false );
 }
 
 /**
@@ -581,6 +673,8 @@ function dwdmcp_call( $name, $in ) {
 			}
 			$raw = (string) dwdc_ai_read( $name, $in );
 			return 0 === strpos( $raw, 'DATA: ' ) ? array( substr( $raw, 6 ), false ) : array( trim( (string) preg_replace( '/^Error:\s*/', '', $raw ) ), true );
+		case 'delete_todo':
+			return dwdmcp_delete( $in );
 		case 'add_personal_todo':
 		case 'update_personal_todo':
 			return dwdmcp_personal( $name, $in );
@@ -617,7 +711,7 @@ function dwdmcp_rpc( $m ) {
 				'protocolVersion' => in_array( $ask, $known, true ) ? $ask : '2025-06-18',
 				'capabilities'    => array( 'tools' => array( 'listChanged' => false ) ),
 				'serverInfo'      => array( 'name' => 'dream-desk', 'title' => 'Dream Desk', 'version' => defined( 'DWDP_VERSION' ) ? DWDP_VERSION : '1.0.0' ),
-				'instructions'    => 'Dream Desk is Michael Tarr\'s CRM, to-do list and calendar for Dream Web Digital, inside his WordPress site. When he asks what he has to do today or what is on his Dream Desk, call get_today and tell him the overdue and due-today to-dos first, then today\'s meetings and events, then anything else worth knowing. For one client or project, call search_desk to find its id, then get_project_details. You can also make changes when he asks for one: update_project (rename it, move it to another list, set the next step, deadline, price and so on), add_note, add_todo and update_todo (work to-dos), add_personal_todo and update_personal_todo (his personal to-do list and reminders: errands, appointments, calls; anything not for a client project goes there), create_lead, log_payment and add_connects_purchase. Change only what he asked for, find the id first, ask if it is unclear which project he means or an amount is missing, and afterwards tell him in a line exactly what changed; say it was done only when the tool did not return an error. A project is named after the company or its website, never something generic like "Website redesign". Nothing can be deleted and no email can be sent from here. He often talks to you by voice from his phone, so the start of a message may be cut off: if a request is unclear, ask one short question. Keep answers short. Dates are YYYY-MM-DD and times are US Eastern.',
+				'instructions'    => 'Dream Desk is Michael Tarr\'s CRM, to-do list and calendar for Dream Web Digital, inside his WordPress site. When he asks what he has to do today or what is on his Dream Desk, call get_today and tell him the overdue and due-today to-dos first, then today\'s meetings and events, then anything else worth knowing. For one client or project, call search_desk to find its id, then get_project_details. You can also make changes when he asks for one: update_project (rename it, move it to another list, set the next step, deadline, price and so on), add_note, add_todo and update_todo (work to-dos), add_personal_todo and update_personal_todo (his personal to-do list and reminders: errands, appointments, calls; anything not for a client project goes there), create_lead, log_payment and add_connects_purchase, and delete_todo (deletes a to-do, reminder or calendar item; only when he says delete or remove, and if several match, ask which). Change only what he asked for, find the id first, ask if it is unclear which project he means or an amount is missing, and afterwards tell him in a line exactly what changed; say it was done only when the tool did not return an error. A project is named after the company or its website, never something generic like "Website redesign". Projects, leads, notes and payments cannot be deleted and no email can be sent from here. He often talks to you by voice from his phone, so the start of a message may be cut off: if a request is unclear, ask one short question. Keep answers short. Dates are YYYY-MM-DD and times are US Eastern.',
 			) );
 		case 'ping':
 			return $ok( (object) array() );
