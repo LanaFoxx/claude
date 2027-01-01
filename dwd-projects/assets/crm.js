@@ -904,6 +904,8 @@
 			var km = String(sec.className).match(/\bk-([a-z0-9]+)/), key = km ? km[1] : sec.classList.contains('dd-ptoday') ? 'today' : sec.classList.contains('dd-zoom') ? 'zoom' : '';
 			if (!key) { return; }
 			var shut = pboxGet(pid, key) === true;
+			// Meetings: closed unless a meeting with this client is coming up (opening it by hand lasts until you leave the page).
+			if (key === 'meet') { var pc = contact(+pid) || S.full[pid]; shut = !(nextMeetingFor(pc) || (S.meetBoxOpen || {})[pid]); }
 			sec.classList.toggle('dd-boxshut', shut);
 			hd.insertAdjacentHTML('beforeend', '<button type="button" class="dd-boxtog" data-boxtog="' + key + '" aria-expanded="' + !shut + '" aria-label="' + (shut ? 'Open' : 'Close') + ' this box" title="' + (shut ? 'Open' : 'Close') + '">' + lu('chevron-down', 16) + '</button>');
 		});
@@ -5918,7 +5920,7 @@
 		if ((el = t.closest('[data-ptodotog]')) && !t.closest('a')) { var ptid = el.getAttribute('data-ptodotog'); S.ptodoOpen = S.ptodoOpen || {}; S.ptodoOpen[ptid] = el.getAttribute('aria-expanded') !== 'true'; pboxSet(ptid, 'todos', !S.ptodoOpen[ptid]); render(); return; }
 		if ((el = t.closest('[data-boxtog]'))) {
 			var bsec = el.closest('section'), bshut = !bsec.classList.contains('dd-boxshut');
-			pboxSet(route().id, el.getAttribute('data-boxtog'), bshut);
+			if (el.getAttribute('data-boxtog') === 'meet') { (S.meetBoxOpen = S.meetBoxOpen || {})[route().id] = !bshut; } else { pboxSet(route().id, el.getAttribute('data-boxtog'), bshut); }
 			bsec.classList.toggle('dd-boxshut', bshut); el.setAttribute('aria-expanded', String(!bshut)); el.setAttribute('aria-label', (bshut ? 'Open' : 'Close') + ' this box'); el.title = bshut ? 'Open' : 'Close';
 			return;
 		}
@@ -6584,11 +6586,13 @@
 		if ((el = t.closest('[data-attign]'))) { var ig = {}; try { ig = JSON.parse(ddGet('dreamdesk-att-ignored', '{}')) || {}; } catch (e2) { ig = {}; } var fv = !!el.getAttribute('data-forever'); ig[el.getAttribute('data-attign')] = fv ? -1 : Date.now() + 864e5; ddSet('dreamdesk-att-ignored', JSON.stringify(ig)); render(); toast(fv ? 'Dismissed for good' : 'Hidden for 24 hours'); return; }
 		if ((el = t.closest('[data-azip]'))) {
 			var zid = +el.getAttribute('data-azip'); S.azBusy = S.azBusy || {}; if (S.azBusy[zid]) { return; }
-			S.azBusy[zid] = 1; render(); toast('Putting every file into one zip…');
+			S.azBusy[zid] = 1; render(); toast('Zipping every file…');
 			api('/contact/' + zid + '/assets-zip', 'POST', el.getAttribute('data-new') ? { new: 1 } : {}).then(function (x) {
 				S.azBusy[zid] = 0; if (S.full[zid]) { S.full[zid].new_assets = []; S.full[zid].new_assets_n = 0; } var zc = contact(zid); if (zc) { zc.new_assets_n = 0; } render();
-				var a = document.createElement('a'); a.href = x.url; a.download = x.name; document.body.appendChild(a); a.click(); a.remove();
-				toast(x.files + ' file' + (x.files === 1 ? '' : 's') + ' in the zip' + (x.skipped ? '. ' + x.skipped + ' could not be added and are listed inside as links' : ''));
+				var zp = x.parts && x.parts.length ? x.parts : [{ url: x.url, name: x.name }];
+				// One download per zip (each under 25 MB so it can go straight into Claude), a moment apart so the browser allows them all.
+				zp.forEach(function (p, i) { setTimeout(function () { var a = document.createElement('a'); a.href = p.url; a.download = p.name; document.body.appendChild(a); a.click(); a.remove(); }, i * 900); });
+				toast(x.files + ' file' + (x.files === 1 ? '' : 's') + (zp.length > 1 ? ' in ' + zp.length + ' zips (each under 25 MB, for Claude). If your browser asks, allow multiple downloads' : ' in the zip') + (x.skipped ? '. ' + x.skipped + ' could not be added and are listed inside as links' : ''));
 			}).catch(function (e) { S.azBusy[zid] = 0; render(); fail(e); });
 			return;
 		}

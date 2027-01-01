@@ -2477,6 +2477,9 @@ add_action( 'rest_api_init', function () {
 /* ---------------------------------------------------------------- Download all assets of a project as one zip
  * Files uploaded in Dream Desk plus the files in the client's Google Drive folder. Kept for an hour.
  */
+if ( ! defined( 'DWDX_PART' ) ) {
+	define( 'DWDX_PART', 25 * 1024 * 1024 ); // each Download all zip stays under Claude's 30 MB upload limit
+}
 function dwdx_assets_zip( $pid, $only_new = false ) {
 	if ( ! class_exists( 'ZipArchive' ) ) {
 		return new WP_Error( 'dwdx', 'This server cannot make zip files (ZipArchive is missing).', array( 'status' => 500 ) );
@@ -2501,12 +2504,11 @@ function dwdx_assets_zip( $pid, $only_new = false ) {
 	}
 	$only = $only_new ? dwdx_new_files( $pid, true ) : null;
 	$name = dwdx_slug( html_entity_decode( get_the_title( $pid ), ENT_QUOTES ) ) . ( $only_new ? '-new-files-' . current_time( 'Y-m-d' ) : '-assets' );
-	$file = $name . '-' . wp_generate_password( 20, false ) . '.zip';
-	$zip  = new ZipArchive();
-	if ( true !== $zip->open( $dir . '/' . $file, ZipArchive::CREATE | ZipArchive::OVERWRITE ) ) {
-		return new WP_Error( 'dwdx', 'Could not create the zip file on the server.', array( 'status' => 500 ) );
-	}
-	$R     = $name . '/';
+	// Files are collected first, then packed into zips of at most DWDX_PART bytes each, so every zip can be
+	// uploaded to Claude (its limit is 30 MB a file). A single file bigger than that gets a zip of its own.
+	$R     = '';
+	$ents  = array(); // [ source file, path inside the zip, size ]
+	$strs  = array(); // [ path, text ] notes, put in the first zip
 	$tmp   = array();
 	$used  = array();
 	$total = 0;
@@ -2526,7 +2528,7 @@ function dwdx_assets_zip( $pid, $only_new = false ) {
 		}
 		$f = get_attached_file( $a['id'] );
 		if ( $f && file_exists( $f ) && $total + filesize( $f ) < 450 * MB_IN_BYTES ) {
-			$zip->addFile( $f, $R . $uniq( sanitize_file_name( $a['name'] ) ) );
+			$ents[] = array( $f, $uniq( sanitize_file_name( $a['name'] ) ), filesize( $f ) );
 			$total += filesize( $f );
 			$n++;
 		} else {
@@ -2538,7 +2540,7 @@ function dwdx_assets_zip( $pid, $only_new = false ) {
 			continue;
 		}
 		if ( $a['file'] && $total + $a['size'] < 450 * MB_IN_BYTES ) {
-			$zip->addFile( $a['file'], $R . $uniq( 'onboarding-form/' . sanitize_file_name( $a['name'] ) ) );
+			$ents[] = array( $a['file'], $uniq( 'onboarding-form/' . sanitize_file_name( $a['name'] ) ), (int) $a['size'] );
 			$total += $a['size'];
 			$n++;
 		} else {
@@ -2556,7 +2558,7 @@ function dwdx_assets_zip( $pid, $only_new = false ) {
 			$r  = wp_remote_get( $d['dl'], array( 'timeout' => 120, 'redirection' => 5, 'stream' => true, 'filename' => $t ) );
 			$ct = is_wp_error( $r ) ? '' : (string) wp_remote_retrieve_header( $r, 'content-type' );
 			if ( ! is_wp_error( $r ) && 200 === (int) wp_remote_retrieve_response_code( $r ) && 0 !== strpos( $ct, 'text/html' ) && filesize( $t ) ) {
-				$zip->addFile( $t, $R . $uniq( 'drive/' . ( '' !== (string) $d['path'] ? trim( preg_replace( '/[^A-Za-z0-9 _\-\/]/', '', (string) $d['path'] ), '/' ) . '/' : '' ) . sanitize_file_name( $d['name'] ) ) );
+				$ents[] = array( $t, $uniq( 'drive/' . ( '' !== (string) $d['path'] ? trim( preg_replace( '/[^A-Za-z0-9 _\-\/]/', '', (string) $d['path'] ), '/' ) . '/' : '' ) . sanitize_file_name( $d['name'] ) ), filesize( $t ) );
 				$tmp[]  = $t;
 				$total += filesize( $t );
 				$n++;
@@ -2570,24 +2572,63 @@ function dwdx_assets_zip( $pid, $only_new = false ) {
 		}
 	}
 	if ( $skip ) {
-		$zip->addFromString( $R . 'not-included.txt', "These files could not be added automatically. Open each link to download it:\n\n" . implode( "\n", $skip ) . "\n" );
+		$strs[] = array( 'not-included.txt', "These files could not be added automatically. Open each link to download it:\n\n" . implode( "\n", $skip ) . "\n" );
 	}
 	if ( ! $n && ! $skip ) {
-		$zip->addFromString( $R . 'empty.txt', "No files on this project yet.\n" );
+		$strs[] = array( 'empty.txt', "No files on this project yet.\n" );
 	}
 	if ( null !== $only && $only ) {
 		$note = '# New files from the client (' . current_time( 'Y-m-d' ) . ")\n\nThe client added these after the last export. Add them to the project's assets folder and use them in the build where they fit.\n\n";
 		foreach ( $only as $x ) {
 			$note .= '- ' . $x['name'] . ' (' . $x['from'] . ")\n";
 		}
-		$zip->addFromString( $R . 'NEW-FILES.md', $note );
+		$strs[] = array( 'NEW-FILES.md', $note );
 	}
-	$zip->close();
+	// Pack: biggest files first, each into the first zip with room (so the zips come out as few and as even as possible).
+	usort( $ents, function ( $x, $y ) { return $y[2] <=> $x[2]; } );
+	$bins = array();
+	foreach ( $ents as $e ) {
+		$put = false;
+		foreach ( $bins as $k => $bn ) {
+			if ( $bn['size'] + $e[2] <= DWDX_PART ) {
+				$bins[ $k ]['items'][] = $e;
+				$bins[ $k ]['size']   += $e[2];
+				$put                   = true;
+				break;
+			}
+		}
+		if ( ! $put ) {
+			$bins[] = array( 'size' => $e[2], 'items' => array( $e ) );
+		}
+	}
+	if ( ! $bins ) {
+		$bins[] = array( 'size' => 0, 'items' => array() );
+	}
+	$parts = array();
+	$cnt   = count( $bins );
+	foreach ( $bins as $k => $bn ) {
+		$pn   = $cnt > 1 ? $name . '-part-' . ( $k + 1 ) . '-of-' . $cnt : $name;
+		$file = $pn . '-' . wp_generate_password( 20, false ) . '.zip';
+		$zip  = new ZipArchive();
+		if ( true !== $zip->open( $dir . '/' . $file, ZipArchive::CREATE | ZipArchive::OVERWRITE ) ) {
+			return new WP_Error( 'dwdx', 'Could not create the zip file on the server.', array( 'status' => 500 ) );
+		}
+		foreach ( $bn['items'] as $e ) {
+			$zip->addFile( $e[0], $pn . '/' . $e[1] );
+		}
+		if ( 0 === $k ) {
+			foreach ( $strs as $st ) {
+				$zip->addFromString( $pn . '/' . $st[0], $st[1] );
+			}
+		}
+		$zip->close();
+		$parts[] = array( 'url' => trailingslashit( $up['baseurl'] ) . 'dwd-exports/' . $file, 'name' => $pn . '.zip', 'files' => count( $bn['items'] ), 'mb' => round( $bn['size'] / MB_IN_BYTES, 1 ) );
+	}
 	dwdx_mark_exported( $pid );
 	foreach ( $tmp as $t ) {
 		@unlink( $t ); // phpcs:ignore
 	}
-	return array( 'url' => trailingslashit( $up['baseurl'] ) . 'dwd-exports/' . $file, 'name' => $name . '.zip', 'files' => $n, 'skipped' => count( $skip ) );
+	return array( 'url' => $parts[0]['url'], 'name' => $parts[0]['name'], 'parts' => $parts, 'files' => $n, 'skipped' => count( $skip ) );
 }
 add_action( 'rest_api_init', function () {
 	register_rest_route( 'dwd/v1', '/crm/contact/(?P<id>\d+)/assets-zip', array( 'methods' => 'POST', 'permission_callback' => function () { return current_user_can( 'manage_options' ); }, 'callback' => function ( $r ) { return dwdx_assets_zip( (int) $r['id'], (bool) $r->get_param( 'new' ) ); } ) );
