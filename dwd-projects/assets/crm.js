@@ -6742,7 +6742,7 @@
 			if (!/^https?:\/\//i.test(su)) { su = 'https://' + su; }
 			var rid2 = route().id;
 			el.disabled = true; el.textContent = 'Creating…';
-			api('/contact/' + rid2 + '/markup-create', 'POST', { url: su }).then(function (x) { upsert(x); S.full[x.id] = x; render(); toast('PinDrop link created'); })
+			api('/contact/' + rid2 + '/markup-create', 'POST', { url: su }).then(function (x) { upsert(x); S.full[x.id] = x; render(); if (x.markup && navigator.clipboard) { navigator.clipboard.writeText(x.markup).catch(function () {}); } toast('PinDrop link created and copied'); })
 				.catch(function (er) { if (er.data && er.data.needs_key) { DWDC.mkReady = false; render(); } else { el.disabled = false; el.textContent = 'Create PinDrop link'; } fail(er); });
 			return;
 		}
@@ -7094,7 +7094,9 @@
 			if (!num(data.hosting)) { toast('Enter the yearly price', true); return; }
 			save(r.id, { hosting: String(num(data.hosting)), renewal: data.renewal || '' }, 'Hosting price saved: ' + money(data.hosting) + '/yr');
 		} else if (f.classList.contains('dwdc-markupf')) {
-			save(r.id, { markup: (data.markup || '').trim() }, data.markup ? 'PinDrop link saved' : 'PinDrop link removed');
+			var pdl = (data.markup || '').trim();
+			if (pdl && navigator.clipboard) { navigator.clipboard.writeText(pdl).catch(function () {}); } // Save also copies the link, ready to paste to the client
+			save(r.id, { markup: pdl }, pdl ? 'PinDrop link saved and copied' : 'PinDrop link removed');
 		} else if (f.classList.contains('dwdc-nextf')) {
 			save(r.id, { next: data.next }, 'Next step saved');
 		} else if (f.classList.contains('dwdc-editf')) {
