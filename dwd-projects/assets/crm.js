@@ -2105,7 +2105,7 @@
 		var tab = ddGet('dreamdesk-ap-tab', 'now') === 'wait' ? 'wait' : 'now', split = !!wait;
 		var row = function (c, seg) {
 			var ow = num(c.balance), late = c.deadline && c.deadline < DWDC.today;
-			return '<a class="dd-ap-r" href="#client/' + c.id + '" data-sid="' + c.id + '">' + '<span class="dd-grip dd-apg" aria-hidden="true">' + (drag ? lu('grip', 16) : '') + '</span><span class="dd-act-n"><b>' + esc(projTitle(c)) + (c.markup ? '<span class="dd-mtag" role="link" data-ext="' + esc(url(c.markup)) + '">Markup</span>' : '') + mailPill(c.client || c.id) + newPill(c) + waitPill(c) + '</b>' + (projPerson(c) || projSite(c) ? '<small>' + esc(projPerson(c)) + (projPerson(c) && projSite(c) ? '<i class="dd-apsep"> · </i>' : '') + (projSite(c) ? '<span class="dd-dom" role="link" data-ext="' + esc(url(c.website)) + '">' + esc(projSite(c)) + '</span>' : '') + '</small>' : '') + '</span>'
+			return '<a class="dd-ap-r" href="#client/' + c.id + '" data-sid="' + c.id + '">' + '<span class="dd-grip dd-apg" aria-hidden="true">' + (drag ? lu('grip', 16) : '') + '</span><span class="dd-act-n"><b>' + esc(projTitle(c)) + (c.markup ? '<span class="dd-mtag" role="link" data-ext="' + esc(url(c.markup)) + '">PinDrop</span>' : '') + mailPill(c.client || c.id) + newPill(c) + waitPill(c) + '</b>' + (projPerson(c) || projSite(c) ? '<small>' + esc(projPerson(c)) + (projPerson(c) && projSite(c) ? '<i class="dd-apsep"> · </i>' : '') + (projSite(c) ? '<span class="dd-dom" role="link" data-ext="' + esc(url(c.website)) + '">' + esc(projSite(c)) + '</span>' : '') + '</small>' : '') + '</span>'
 				+ '<span class="dd-ap-m"><b class="' + (ow ? 'owe' : '') + '">' + (ow ? money(ow) : paidWord(c)) + '</b><small class="' + (late ? 'late' : '') + '">' + (c.deadline ? (late ? 'Overdue · ' + fmt(c.deadline) : 'Due ' + fmt(c.deadline)) : 'No due date') + '</small>' + stageBar(c) + '</span>'
 				+ (seg === 'now' ? '<button type="button" class="dd-apmv" data-actmove="' + c.id + ':wait" title="Put on hold" aria-label="Put on hold">' + lu('pause', 15) + '</button>' : seg === 'wait' ? '<button type="button" class="dd-apmv" data-actmove="' + c.id + ':now" title="Make active" aria-label="Make active">' + lu('play', 15) + '</button>' : '') + '</a>';
 		};
@@ -2123,7 +2123,7 @@
 		var em = (k && k.email) || c.email;
 		return '<div class="dd-prow" data-go="client/' + c.id + '" data-sid="' + c.id + '">'
 			+ '<span class="dd-pgrip" title="' + (mine ? 'Drag to move' : 'Switch to My order to drag') + '">' + lu('grip', 16) + '</span>'
-			+ '<span class="dd-pc nm">' + flagDot(c) + '<span class="dd-st"><span class="dd-l1"><a href="#client/' + c.id + '"><b>' + esc(projTitle(c)) + '</b></a>' + mailPill(c.client || c.id) + newPill(c) + (c.markup ? '<a class="dd-mtag" href="' + esc(url(c.markup)) + '" target="_blank" rel="noopener">Markup</a>' : '') + '<span class="dd-mob-pill">' + ddPill('Active', 'success') + waitPill(c) + '</span></span>'
+			+ '<span class="dd-pc nm">' + flagDot(c) + '<span class="dd-st"><span class="dd-l1"><a href="#client/' + c.id + '"><b>' + esc(projTitle(c)) + '</b></a>' + mailPill(c.client || c.id) + newPill(c) + (c.markup ? '<a class="dd-mtag" href="' + esc(url(c.markup)) + '" target="_blank" rel="noopener">PinDrop</a>' : '') + '<span class="dd-mob-pill">' + ddPill('Active', 'success') + waitPill(c) + '</span></span>'
 			+ (projPerson(c) || projSite(c) ? '<span class="dd-psub">' + (projPerson(c) ? '<span class="dd-pper">' + esc(projPerson(c)) + '</span>' : '') + (projPerson(c) && projSite(c) ? ' · ' : '') + (projSite(c) ? '<a class="dd-dom" href="' + esc(url(c.website)) + '" target="_blank" rel="noopener">' + esc(projSite(c)) + '</a>' : '') + '</span>' : '')
 			+ '<span class="dd-mob-meta">' + esc([k ? k.name : (c.person || ''), ow ? 'Owed ' + money(ow) : paidWord(c), num(upOf(c).pend) ? money(upOf(c).pend) + ' pending in Upwork' : '', num(upOf(c).avail) ? money(upOf(c).avail) + ' ready to withdraw' : '', dd ? 'Due ' + fmt(dd) : '', c.next ? 'Next: ' + c.next : ''].filter(Boolean).join(' · ')) + '</span></span></span>'
 			+ '<span class="dd-pc cl"><span>' + (k ? '<a href="#cl/' + k.id + '">' + esc(k.name) + '</a>' : esc(c.person || '—')) + '</span><small>' + (em ? '<a href="mailto:' + esc(em) + '" data-emailp="' + c.id + '">' + esc(em) + '</a>' : 'No email on file') + '</small></span>'
@@ -2137,7 +2137,7 @@
 	}
 	function actCard(c) {
 		var k = clientOf(c), ow = num(c.balance);
-		return '<a class="dd-bcard" href="#client/' + c.id + '" data-sid="' + c.id + '"><span class="dd-l1">' + flagDot(c) + '<b>' + esc(c.name) + '</b>' + mailPill(c.client || c.id) + newPill(c) + waitPill(c) +(c.markup ? '<span class="dd-mtag">Markup</span>' : '') + '</span><small>' + esc(k ? k.name : (c.person || '—')) + '</small>'
+		return '<a class="dd-bcard" href="#client/' + c.id + '" data-sid="' + c.id + '"><span class="dd-l1">' + flagDot(c) + '<b>' + esc(c.name) + '</b>' + mailPill(c.client || c.id) + newPill(c) + waitPill(c) +(c.markup ? '<span class="dd-mtag">PinDrop</span>' : '') + '</span><small>' + esc(k ? k.name : (c.person || '—')) + '</small>'
 			+ '<span class="meta">' + (ow ? 'Owed ' + money(ow) : paidWord(c)) + (c.deadline ? ' · Due ' + fmt(c.deadline) : '') + '</span>' + (c.next ? '<span class="nx">' + esc(c.next) + '</span>' : '') + '</a>';
 	}
 	function ddActive() {
@@ -4445,7 +4445,7 @@
 				+ '<div class="dd-rows"' + sortAttr(f) + '>' + rows.slice(0, cap).map(function (c) {
 					if (c.div) { return divRow('grid'); }
 					var k = clientOf(c), ow = num(c.balance), done = c.list === 'complete', dd = done ? doneDate(c) : c.deadline, late = !done && c.deadline && c.deadline < DWDC.today, amt = done ? lifetime(c) : num(c.price);
-					return '<div class="dwdc-grid g-projects row' + (done ? '' : ' nodue') + '" data-go="client/' + c.id + '" data-sid="' + c.id + '"><span class="dwdc-pn">' + flagDot(c) + '<span><b class="dwdc-pname">' + esc(c.name) + '</b><span class="dwdc-subl">' + siteLine(c) + (c.markup ? '<a class="dwdc-mkpill" href="' + esc(url(c.markup)) + '" target="_blank" rel="noopener">Markup</a>' : '') + '</span></span></span>'
+					return '<div class="dwdc-grid g-projects row' + (done ? '' : ' nodue') + '" data-go="client/' + c.id + '" data-sid="' + c.id + '"><span class="dwdc-pn">' + flagDot(c) + '<span><b class="dwdc-pname">' + esc(c.name) + '</b><span class="dwdc-subl">' + siteLine(c) + (c.markup ? '<a class="dwdc-mkpill" href="' + esc(url(c.markup)) + '" target="_blank" rel="noopener">PinDrop</a>' : '') + '</span></span></span>'
 						+ '<span class="dwdc-nm"><span>' + (k ? '<a class="dwdc-clink" href="#cl/' + k.id + '">' + esc(k.name) + '</a>' : '<b>' + esc(c.person || '—') + '</b>') + '<small>' + esc((k && k.email) || c.email || 'No email on file') + '</small></span></span>'
 						+ '<span class="b">' + (amt ? money(amt) : '—') + '</span><span class="b ' + (ow ? 'deep' : 'sec') + '">' + (ow ? money(ow) : 'Paid') + '</span>'
 						+ '<span class="' + (late ? 'deep b' : 'b') + '">' + (dd ? fmt(dd, done) : '—') + '</span><span>' + statusSelect(c) + '</span><span class="sec ell">' + esc(c.next || '—') + '</span></div>';
@@ -4545,8 +4545,8 @@
 			+ '<span><small>Due</small><b class="' + (late ? 'red' : '') + '">' + (c.deadline ? fmt(c.deadline) : '—') + '</b></span></div>'
 			+ '<div class="dwdc-paid"><div><span>Paid</span><b class="' + (p >= 100 ? 'green' : 'orange') + '">' + p + '%</b></div><i><u class="' + (p >= 100 ? 'full' : '') + '" style="width:' + p + '%"></u></i></div>'
 			+ '<p class="dwdc-next"><b>Next</b> ' + esc(c.next || 'No next step set') + '</p>'
-			+ (c.markup ? '<div class="dwdc-mk"><a class="dwdc-mklink" href="' + esc(url(c.markup)) + '" target="_blank" rel="noopener">' + ic('wp', 14) + 'Open Markup</a><button class="dwdc-lnk sm2" data-markup="' + c.id + '">Change</button></div>'
-				: '<div class="dwdc-mk"><button class="dwdc-lnk sm2" data-markup="' + c.id + '">' + ic('plus', 13) + 'Add Markup link</button></div>')
+			+ (c.markup ? '<div class="dwdc-mk"><a class="dwdc-mklink" href="' + esc(url(c.markup)) + '" target="_blank" rel="noopener">' + ic('wp', 14) + 'Open PinDrop</a><button class="dwdc-lnk sm2" data-markup="' + c.id + '">Change</button></div>'
+				: '<div class="dwdc-mk"><button class="dwdc-lnk sm2" data-markup="' + c.id + '">' + ic('plus', 13) + 'Add PinDrop link</button></div>')
 			+ (todos.length ? '<div class="dwdc-todos mini">' + todos.slice(0, 4).map(function (t) { return todoRow(t, true); }).join('') + (todos.length > 4 ? '<a class="dwdc-lnk sm" href="#client/' + c.id + '">+' + (todos.length - 4) + ' more</a>' : '') + '</div>' : '')
 			+ '<footer>' + (S.cardTodo === c.id
 				? '<form class="dwdc-cardtodo" data-contact="' + c.id + '"><input name="text" placeholder="What needs doing? Press Enter" autocomplete="off"></form>'
@@ -4587,7 +4587,7 @@
 			+ '<div class="dwdc-card dwdc-tbl"><div class="dwdc-grid g-jobs head tint-' + (TONE[list] || 'blue') + '"><span>Job</span><span>Client</span><span>' + (done ? 'Billed' : 'Price') + '</span><span>Owed</span><span>' + (done ? 'Completed' : 'Due') + '</span><span>Status</span><span>Next step</span></div>'
 			+ (rows.length ? rows.slice(0, limit).map(function (c) {
 				var ow = num(c.balance), late = !done && c.deadline && c.deadline < DWDC.today, amt = done ? lifetime(c) : num(c.price);
-				return '<div class="dwdc-grid g-jobs row" data-go="client/' + c.id + '"><span class="dwdc-nm"><span><b>' + esc(c.name) + (c.markup ? ' <a class="dwdc-mkpill" href="' + esc(url(c.markup)) + '" target="_blank" rel="noopener">Markup</a>' : '') + '</b>' + (c.job ? '<small>' + esc(c.job) + '</small>' : '') + '</span></span>'
+				return '<div class="dwdc-grid g-jobs row" data-go="client/' + c.id + '"><span class="dwdc-nm"><span><b>' + esc(c.name) + (c.markup ? ' <a class="dwdc-mkpill" href="' + esc(url(c.markup)) + '" target="_blank" rel="noopener">PinDrop</a>' : '') + '</b>' + (c.job ? '<small>' + esc(c.job) + '</small>' : '') + '</span></span>'
 					+ clientCell(c)
 					+ '<span class="b">' + (amt ? money(amt) : '—') + '</span><span class="b ' + (ow ? 'orange' : 'green') + '">' + (ow ? money(ow) : (amt ? 'Paid' : '—')) + '</span>'
 					+ '<span class="' + (late ? 'red b' : '') + '">' + (done ? (doneDate(c) ? fmt(doneDate(c), true) : '—') : (c.deadline ? fmt(c.deadline) : '—')) + '</span><span>' + statusSelect(c) + '</span><span class="sec ell">' + esc(c.next || '—') + '</span></div>';
@@ -4903,7 +4903,7 @@
 				+ (inUp ? '<small class="dd-strip-sub">' + (banked ? money(banked) + ' in your bank · ' : 'Nothing in your bank yet · ') + money(inUp) + ' still in Upwork' + (num(upP.pend) && upP.pnext ? ' (available ' + fmt(upP.pnext) + ')' : '') + '</small>' : '')
 				+ '<span class="dd-prog' + (pct >= 100 ? ' full' : '') + '"><i><s style="width:' + pct + '%"></s></i><small>' + pct + '%</small></span></div></div>';
 		}
-		var cardIc = { 'Staging & Markup': 'globe', Payments: 'dollar-sign', Details: 'file-text', Contacts: 'user', 'Project summary': 'sparkles' };
+		var cardIc = { 'Staging & PinDrop': 'globe', Payments: 'dollar-sign', Details: 'file-text', Contacts: 'user', 'Project summary': 'sparkles' };
 		var card = function (cls, h, sum, right, body) { var hi = cardIc[String(h).replace(/\s*<[\s\S]*$/, '')]; return '<section class="dd-card dd-pc2 ' + cls + '"><header><h2>' + (hi ? lu(hi, 16) : '') + h + '</h2>' + (sum ? '<span class="sum">' + sum + '</span>' : '') + '<span class="dd-sp"></span>' + (right || '') + '</header>' + body + '</section>'; };
 		// to-dos
 		var doneN = tasks.length - openN, dueOf = function (t) {
@@ -4961,12 +4961,12 @@
 			: '<form class="dd-stgf" data-stgform="' + c.id + '"><div class="dd-frow"><input name="staging" type="url" placeholder="Staging URL" value="' + esc(stg) + '" required><button class="dd-btn primary">Save</button>' + (stg ? '<button type="button" class="dd-btn ghost" data-stgcancel>Cancel</button>' : '') + '</div></form>';
 		var smKey = DWDC.mkReady
 			? '<input data-mkurl type="hidden" value="' + esc(stg) + '">'
-			: '<div class="dd-fg"><label>Markup API key</label><div class="dd-frow"><input data-mkkey type="password" placeholder="Paste your API key"><button type="button" class="dd-btn secondary" data-mkkeysave>Connect</button></div><p class="dd-help">Connect Markup once to create review links automatically. In Markup: Workspace settings → Developer settings → create an API key. It’s saved on your server only.</p></div>';
-		var stgBox = card('k-stg', 'Staging & Markup', stg ? '' : '<span class="dd-nomob">No staging URL yet</span>','<a class="dd-hlink" href="' + esc(DWDC.markupHome) + '" target="_blank" rel="noopener">Open Markup</a>',
+			: '<div class="dd-fg"><label>PinDrop API key</label><div class="dd-frow"><input data-mkkey type="password" placeholder="pdp_…"><button type="button" class="dd-btn secondary" data-mkkeysave>Connect</button></div><p class="dd-help">Connect PinDrop once to create review links automatically. In PinDrop: Connections → create an API key (starts with pdp_). It’s saved on your server only.</p></div>';
+		var stgBox = card('k-stg', 'Staging & PinDrop', stg ? '' : '<span class="dd-nomob">No staging URL yet</span>','<a class="dd-hlink" href="' + esc(DWDC.markupHome) + '" target="_blank" rel="noopener">Open PinDrop</a>',
 			'<div class="dd-stgb">' + smStg + '<div class="dd-sm-mk">' + smKey
-			+ '<form class="dwdc-markupf dd-fg"><label class="dd-nomob">Client’s Markup link</label><div class="dd-frow"><input name="markup" type="url" value="' + esc(c.markup) + '" placeholder="Client’s Markup link"><button class="dd-btn secondary">Save</button></div>'
+			+ '<form class="dwdc-markupf dd-fg"><label class="dd-nomob">Client’s PinDrop review link</label><div class="dd-frow"><input name="markup" type="url" value="' + esc(c.markup) + '" placeholder="Client’s PinDrop review link"><button class="dd-btn secondary">Save</button></div>'
 			+ (em ? '' : '<label>Client’s email</label><div class="dd-frow"><input name="email" type="email" placeholder="Needed to send the link"></div>')
-			+ '<div class="dd-pbtns dd-mkbtns">' + (DWDC.mkReady ? '<button type="button" class="dd-btn ghost' + (stg ? '' : ' off') + '" data-mkcreate' + (stg ? '' : ' title="Save the staging URL first"') + '>' + lu('plus', 14) + '<span class="dd-nomob">' + (c.markup ? 'Create new link' : 'Create Markup link') + '</span><span class="dd-mobonly">Create</span></button>' : '')
+			+ '<div class="dd-pbtns dd-mkbtns">' + (DWDC.mkReady ? '<button type="button" class="dd-btn ghost' + (stg ? '' : ' off') + '" data-mkcreate' + (stg ? '' : ' title="Save the staging URL first"') + '>' + lu('plus', 14) + '<span class="dd-nomob">' + (c.markup ? 'Create new link' : 'Create PinDrop link') + '</span><span class="dd-mobonly">Create</span></button>' : '')
 			+ (c.markup ? '<a class="dd-btn ghost" href="' + esc(url(c.markup)) + '" target="_blank" rel="noopener">' + lu('external-link', 14) + '<span class="dd-nomob">Open their link</span><span class="dd-mobonly">Open</span></a>' : '<span class="dd-btn ghost off">' + lu('external-link', 14) + '<span class="dd-nomob">Open their link</span><span class="dd-mobonly">Open</span></span>') + (c.markup ? '<button type="button" class="dd-btn ghost" data-mksend>' + lu('mail', 14) + '<span class="dd-nomob">Email link to client</span><span class="dd-mobonly">Email</span></button>' : '<span class="dd-btn ghost off">' + lu('mail', 14) + '<span class="dd-nomob">Email link to client</span><span class="dd-mobonly">Email</span></span>') + '</div>'
 			+ (c.markup_sent ? '<p class="dd-help ok">' + lu('check', 14) + 'Sent to ' + esc(em || '') + ' on ' + fmt(c.markup_sent, true) + '</p>' : '') + '</form></div></div>');
 		var mkBox = ''; // now part of the Staging & Markup box above
@@ -5107,9 +5107,9 @@
 	// Markup: open the workspace, paste the client's review link, and email it to them.
 	function markupCard(c) {
 		var em = c.email || ((clientOf(c) || {}).email) || '';
-		return '<section class="dwdc-card pad dwdc-mkcard"><div class="dwdc-cardh"><h2>Markup review</h2><a class="dwdc-mklink" href="' + esc(DWDC.markupHome) + '" target="_blank" rel="noopener">' + ic('wp', 14) + 'Open Markup</a></div>'
-			+ '<p class="dwdc-mutp">1. Open Markup and add the staging link. 2. Paste the review link Markup gives you below. 3. Email it to the client.</p>'
-			+ '<form class="dwdc-markupf"><label><span>Client’s Markup link</span><input name="markup" type="url" value="' + esc(c.markup) + '" placeholder="https://app.markup.io/…"></label>'
+		return '<section class="dwdc-card pad dwdc-mkcard"><div class="dwdc-cardh"><h2>PinDrop review</h2><a class="dwdc-mklink" href="' + esc(DWDC.markupHome) + '" target="_blank" rel="noopener">' + ic('wp', 14) + 'Open PinDrop</a></div>'
+			+ '<p class="dwdc-mutp">1. Open PinDrop and add the staging link. 2. Paste the review link PinDrop gives you below. 3. Email it to the client.</p>'
+			+ '<form class="dwdc-markupf"><label><span>Client’s PinDrop review link</span><input name="markup" type="url" value="' + esc(c.markup) + '" placeholder="https://www.pindrop.page/s/…"></label>'
 			+ (em ? '' : '<label><span>Client’s email</span><input name="email" type="email" placeholder="Needed to send the link"></label>')
 			+ '<div class="dwdc-mkacts"><button class="dwdc-btn2">Save link</button>'
 			+ (c.markup ? '<a class="dwdc-btn2" href="' + esc(url(c.markup)) + '" target="_blank" rel="noopener">Open their link</a>' : '')
@@ -5223,7 +5223,7 @@
 			+ (clientOf(c) ? '<label><span>Client name</span><input name="client_name" value="' + esc(clientOf(c).name) + '" placeholder="The client this project belongs to"></label>' : '')
 			+ f('name', 'Project / business name') + f('person', 'Contact person') + f('email', 'Email', 'email') + f('phone', 'Phone') + f('company', 'Company') + f('website', 'Website')
 			+ '<label class="wide"><span>Project (current job)</span><input name="job" value="' + esc(c.job) + '" placeholder="e.g. Booking site redesign"></label>'
-			+ '<label class="wide"><span>Markup link</span><input name="markup" value="' + esc(c.markup) + '" placeholder="Paste the markup.io link"></label>'
+			+ '<label class="wide"><span>PinDrop review link</span><input name="markup" value="' + esc(c.markup) + '" placeholder="Paste the PinDrop review link"></label>'
 			+ '<label class="wide"><span>Next step (shows on the job card)</span><input name="next" value="' + esc(c.next) + '" placeholder="e.g. Send wireframes Friday"></label>'
 			+ f('price', 'Price ($)') + f('balance', 'Still owed ($)') + f('deadline', 'Due date', 'date') + f('source', 'Source', 'text', 'e.g. Referral, Upwork')
 			+ f('hosting', 'Hosting ($/yr)') + f('renewal', 'Hosting renews', 'date') + f('billed', 'Paid on Upwork, lifetime ($)') + f('stripe', 'Paid by Stripe ($)') + f('paypal', 'Paid by PayPal ($)')
@@ -5665,7 +5665,7 @@
 		}
 		if (m.type === 'review') {
 			var its = S.pending || [], off = m.off || {}, nOn = its.filter(function (x) { return !off[x.id]; }).length;
-			var KIND = { new_project: ['New project', 'blue'], update: ['Update', 'deep'], completed: ['Completed', 'navy'], note: ['Check', 'steel'], email: ['Client email', 'deep'], markup: ['Markup link', 'deep'] };
+			var KIND = { new_project: ['New project', 'blue'], update: ['Update', 'deep'], completed: ['Completed', 'navy'], note: ['Check', 'steel'], email: ['Client email', 'deep'], markup: ['PinDrop link', 'deep'] };
 			return '<div class="dwdc-overlay" data-close-modal></div><div class="dwdc-modal wide dwdc-revm">' + head('Found in your email', 'Review', 'updates')
 				+ '<p class="dwdc-mutp">Nothing is added until you approve it. Untick anything you don’t want.</p>'
 				+ (its.length ? '<div class="dwdc-revlist">' + its.map(function (x) {
@@ -6402,9 +6402,9 @@
 		if ((el = t.closest('[data-revgo]'))) { reviewSend(el.getAttribute('data-revgo')); return; }
 		if ((el = t.closest('[data-markup]'))) {
 			e.stopPropagation();
-			var mid = +el.getAttribute('data-markup'), mc = contact(mid), v = prompt('Paste the Markup link for ' + (mc ? mc.name : 'this job') + ':', mc && mc.markup || '');
+			var mid = +el.getAttribute('data-markup'), mc = contact(mid), v = prompt('Paste the PinDrop review link for ' + (mc ? mc.name : 'this job') + ':', mc && mc.markup || '');
 			if (v === null) { return; }
-			save(mid, { markup: v.trim() }, v.trim() ? 'Markup link saved' : 'Markup link removed');
+			save(mid, { markup: v.trim() }, v.trim() ? 'PinDrop link saved' : 'PinDrop link removed');
 			return;
 		}
 		if ((el = t.closest('[data-cardtodo]'))) { e.stopPropagation(); S.cardTodo = +el.getAttribute('data-cardtodo'); render(); return; }
@@ -6731,9 +6731,9 @@
 		}
 		if ((el = t.closest('[data-mkkeysave]'))) {
 			var kv = (document.querySelector('[data-mkkey]') || {}).value || '';
-			if (!kv.trim()) { toast('Paste your Markup API key first', true); return; }
+			if (!kv.trim()) { toast('Paste your PinDrop API key first', true); return; }
 			el.disabled = true;
-			api('/markup-key', 'POST', { key: kv.trim() }).then(function () { DWDC.mkReady = true; render(); toast('Markup connected'); }).catch(function (er) { el.disabled = false; fail(er); });
+			api('/markup-key', 'POST', { key: kv.trim() }).then(function () { DWDC.mkReady = true; render(); toast('PinDrop connected'); }).catch(function (er) { el.disabled = false; fail(er); });
 			return;
 		}
 		if ((el = t.closest('[data-mkcreate]'))) {
@@ -6742,8 +6742,8 @@
 			if (!/^https?:\/\//i.test(su)) { su = 'https://' + su; }
 			var rid2 = route().id;
 			el.disabled = true; el.textContent = 'Creating…';
-			api('/contact/' + rid2 + '/markup-create', 'POST', { url: su }).then(function (x) { upsert(x); S.full[x.id] = x; render(); toast('Markup link created'); })
-				.catch(function (er) { if (er.data && er.data.needs_key) { DWDC.mkReady = false; render(); } else { el.disabled = false; el.textContent = 'Create markup link'; } fail(er); });
+			api('/contact/' + rid2 + '/markup-create', 'POST', { url: su }).then(function (x) { upsert(x); S.full[x.id] = x; render(); toast('PinDrop link created'); })
+				.catch(function (er) { if (er.data && er.data.needs_key) { DWDC.mkReady = false; render(); } else { el.disabled = false; el.textContent = 'Create PinDrop link'; } fail(er); });
 			return;
 		}
 		if ((el = t.closest('[data-accshow]'))) { var pw = el.parentNode.querySelector('[data-accpw]'); if (pw) { pw.hidden = !pw.hidden; pw.nextSibling.hidden = !pw.hidden; el.textContent = pw.hidden ? 'Hide' : 'Show'; } return; }
@@ -6773,12 +6773,12 @@
 		}
 		if ((el = t.closest('[data-mksend]'))) {
 			var mf = el.closest('form'), md = {}; new FormData(mf).forEach(function (v, k) { md[k] = String(v).trim(); });
-			if (!md.markup) { toast('Paste the client’s Markup link first', true); return; }
+			if (!md.markup) { toast('Paste the client’s PinDrop review link first', true); return; }
 			if (mf.querySelector('[name=email]') && !md.email) { toast('Add the client’s email first', true); return; }
 			var rid = route().id, c0 = S.full[rid] || contact(rid);
-			if (!confirm('Email the Markup link to ' + (md.email || c0.email || (clientOf(c0) || {}).email) + '?')) { return; }
+			if (!confirm('Email the PinDrop review link to ' + (md.email || c0.email || (clientOf(c0) || {}).email) + '?')) { return; }
 			el.disabled = true;
-			api('/contact/' + rid + '/markup-email', 'POST', md).then(function (x) { upsert(x); S.full[x.id] = x; render(); toast('Markup link emailed'); }).catch(function (er) { el.disabled = false; fail(er); });
+			api('/contact/' + rid + '/markup-email', 'POST', md).then(function (x) { upsert(x); S.full[x.id] = x; render(); toast('PinDrop link emailed'); }).catch(function (er) { el.disabled = false; fail(er); });
 			return;
 		}
 		if (t.closest('[data-viewob]')) { S.modal = { type: 'answers', project: route().id, vals: {} }; render(); return; }
@@ -7094,7 +7094,7 @@
 			if (!num(data.hosting)) { toast('Enter the yearly price', true); return; }
 			save(r.id, { hosting: String(num(data.hosting)), renewal: data.renewal || '' }, 'Hosting price saved: ' + money(data.hosting) + '/yr');
 		} else if (f.classList.contains('dwdc-markupf')) {
-			save(r.id, { markup: (data.markup || '').trim() }, data.markup ? 'Markup link saved' : 'Markup link removed');
+			save(r.id, { markup: (data.markup || '').trim() }, data.markup ? 'PinDrop link saved' : 'PinDrop link removed');
 		} else if (f.classList.contains('dwdc-nextf')) {
 			save(r.id, { next: data.next }, 'Next step saved');
 		} else if (f.classList.contains('dwdc-editf')) {

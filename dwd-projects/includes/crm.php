@@ -197,7 +197,52 @@ function dwdc_find_by_email( $email ) {
 	return $ids ? (int) $ids[0] : 0;
 }
 
-/** The Markup review email: first draft is up (staging URL on its own), leave notes right on the site in Markup. */
+/** Call the PinDrop REST API (base URL from PinDrop → Connections). */
+function dwdc_pindrop( $method, $path, $body = null, $key = '' ) {
+	$key = $key ?: (string) get_option( 'dwdc_pindrop_key', '' );
+	$res = wp_remote_request( 'https://brave-blackbird-310.convex.site/api/v1' . $path, array(
+		'method'  => $method,
+		'timeout' => 45,
+		'headers' => array( 'Authorization' => 'Bearer ' . $key, 'Content-Type' => 'application/json' ),
+		'body'    => null === $body ? null : wp_json_encode( $body ),
+	) );
+	if ( is_wp_error( $res ) ) {
+		return new WP_Error( 'dwdc_pd', 'Couldn’t reach PinDrop: ' . $res->get_error_message(), array( 'status' => 502 ) );
+	}
+	$code = wp_remote_retrieve_response_code( $res );
+	$json = json_decode( wp_remote_retrieve_body( $res ), true );
+	if ( 401 === $code || 403 === $code ) {
+		return new WP_Error( 'dwdc_pd', 'PinDrop rejected the API key. Make a new one in PinDrop → Connections and paste it.', array( 'status' => 400, 'needs_key' => true ) );
+	}
+	if ( $code < 200 || $code >= 300 ) {
+		$msg = is_array( $json ) ? ( $json['error']['message'] ?? ( $json['message'] ?? '' ) ) : '';
+		return new WP_Error( 'dwdc_pd', 'PinDrop error (' . $code . ')' . ( $msg ? ': ' . ( is_string( $msg ) ? $msg : wp_json_encode( $msg ) ) : '' ), array( 'status' => 502 ) );
+	}
+	return is_array( $json ) ? $json : array();
+}
+/** The client review link in a PinDrop project answer: its share URL, or one built from the share id. */
+function dwdc_pindrop_link( $j ) {
+	$found = '';
+	$id    = '';
+	$walk  = function ( $x ) use ( &$walk, &$found, &$id ) {
+		foreach ( (array) $x as $k => $v ) {
+			if ( is_array( $v ) ) {
+				$walk( $v );
+			} elseif ( is_string( $v ) ) {
+				if ( ! $found && preg_match( '#^https://(www\.)?pindrop\.page/s/#', $v ) ) {
+					$found = $v;
+				}
+				if ( ! $id && in_array( $k, array( 'shareId', 'share_id' ), true ) ) {
+					$id = $v;
+				}
+			}
+		}
+	};
+	$walk( $j );
+	return $found ?: ( $id ? 'https://www.pindrop.page/s/' . rawurlencode( $id ) : '' );
+}
+
+/** The PinDrop review email: first draft is up (staging URL on its own), leave notes right on the site in PinDrop. */
 function dwdc_markup_email_html( $first, $project, $link, $staging = '' ) {
 	$staging = $staging ? esc_url( $staging ) : '';
 	$html    = dwdp_email_html( array(
@@ -206,9 +251,9 @@ function dwdc_markup_email_html( $first, $project, $link, $staging = '' ) {
 		'intro'   => 'Hi ' . esc_html( $first ?: 'there' ) . ',<br><br>'
 			. 'Good news: the first draft of <strong>' . esc_html( $project ) . '</strong> is up and ready for you to look through.<br><br>'
 			. ( $staging ? '<strong>Your draft website:</strong><br><a href="' . $staging . '" style="color:#2563eb;font-weight:600;word-break:break-all">' . esc_html( preg_replace( '#^https?://|/$#', '', $staging ) ) . '</a><br>Feel free to click around and look through it any time.<br><br>' : '' )
-			. '<strong>When you’re ready to leave notes or revisions, please use your Markup link</strong> (the button below). It opens the same site, and you can click any spot on the page and type what you’d like changed. Each note is pinned to that exact spot.<br><br>'
-			. 'I get a notification every time you leave a new note or revision in Markup, so I see it right away and can get started on it. That makes it the best way for us to get work done together. Nothing gets lost in email threads, and we get your site launched sooner.',
-		'buttons' => array( array( 'Leave notes in Markup', $link ) ),
+			. '<strong>When you’re ready to leave notes or revisions, please use your review link</strong> (the button below). It opens the same site with no sign-up: click any spot on the page and type (or say) what you’d like changed. Each note is pinned to that exact spot.<br><br>'
+			. 'I get a notification every time you leave a new note or revision, so I see it right away and can get started on it. That makes it the best way for us to get work done together. Nothing gets lost in email threads, and we get your site launched sooner.',
+		'buttons' => array( array( 'Leave notes on your site', $link ) ),
 		'outro'   => '<div style="margin:0 0 18px;padding:14px 16px;border-radius:10px;background:#f4f6fb;font-size:14px;line-height:1.55"><strong>A quick reminder on next steps:</strong> please send your consolidated feedback within seven calendar days. The remaining 50% balance is due within seven calendar days of this delivery, even if revisions are still in progress, and your unlimited revisions continue as agreed within the original scope after final payment. Projects with no feedback for 30 days may be paused and rescheduled based on availability.</div>Questions? Just reply to this email.<br>Michael Tarr, Dream Web Digital',
 		'footer'  => 'Dream Web Digital ·',
 	) );
@@ -221,7 +266,7 @@ add_action( 'rest_api_init', function () {
 		$cid = $id ? (int) get_post_meta( $id, '_dwdc_client', true ) : 0;
 		$who = $id ? ( ( $cid ? get_post_field( 'post_title', $cid ) : '' ) ?: get_post_meta( $id, '_dwdc_person', true ) ) : 'Nick Ponte';
 		header( 'Content-Type: text/html; charset=UTF-8' );
-		echo dwdc_markup_email_html( trim( strtok( (string) $who, ' ' ) ), $id ? get_post_field( 'post_title', $id ) : 'Nick Ponte Realty', $id && get_post_meta( $id, '_dwdc_markup', true ) ? get_post_meta( $id, '_dwdc_markup', true ) : 'https://app.markup.io/', $id ? (string) get_post_meta( $id, '_dwdc_staging', true ) : 'https://staging.example.com/' ); // phpcs:ignore
+		echo dwdc_markup_email_html( trim( strtok( (string) $who, ' ' ) ), $id ? get_post_field( 'post_title', $id ) : 'Nick Ponte Realty', $id && get_post_meta( $id, '_dwdc_markup', true ) ? get_post_meta( $id, '_dwdc_markup', true ) : 'https://www.pindrop.page/', $id ? (string) get_post_meta( $id, '_dwdc_staging', true ) : 'https://staging.example.com/' ); // phpcs:ignore
 		exit;
 	} ) );
 } );
@@ -1653,61 +1698,43 @@ add_action( 'rest_api_init', function () {
 
 	// Email the client their Markup review link, in the site's branded email.
 	// Markup.io API: save the workspace API key, and create a review markup from a staging URL.
+	// PinDrop (pindrop.page) replaced Markup in Jan 2027: save the pdp_ API key, and make a review link from a staging URL.
+	// The project field is still called "markup" (the client's review link) so old links and history keep working.
 	register_rest_route( $ns, '/crm/markup-key', array( 'methods' => 'POST', 'permission_callback' => $can, 'callback' => function ( $r ) {
 		$key = trim( (string) $r->get_param( 'key' ) );
-		if ( strlen( $key ) < 20 || preg_match( '/\s/', $key ) ) {
-			return new WP_Error( 'dwdc_key', 'That doesn’t look like a Markup API key.', array( 'status' => 400 ) );
+		if ( ! preg_match( '/^pdp_[A-Za-z0-9_\-]{10,}$/', $key ) ) {
+			return new WP_Error( 'dwdc_key', 'That doesn’t look like a PinDrop API key (it starts with pdp_).', array( 'status' => 400 ) );
 		}
-		update_option( 'dwdc_markup_key', $key, false );
+		$t = dwdc_pindrop( 'GET', '/projects', null, $key );
+		if ( is_wp_error( $t ) ) {
+			return $t;
+		}
+		update_option( 'dwdc_pindrop_key', $key, false );
 		return array( 'ok' => true );
 	} ) );
 	register_rest_route( $ns, '/crm/contact/(?P<id>\d+)/markup-create', array( 'methods' => 'POST', 'permission_callback' => $can, 'callback' => function ( $r ) {
-		$id  = (int) $r['id'];
-		$key = (string) get_option( 'dwdc_markup_key', '' );
-		if ( ! $key ) {
-			return new WP_Error( 'dwdc_nokey', 'Add your Markup API key first.', array( 'status' => 400, 'needs_key' => true ) );
+		$id = (int) $r['id'];
+		if ( '' === (string) get_option( 'dwdc_pindrop_key', '' ) ) {
+			return new WP_Error( 'dwdc_nokey', 'Add your PinDrop API key first.', array( 'status' => 400, 'needs_key' => true ) );
 		}
 		$site = esc_url_raw( trim( (string) $r->get_param( 'url' ) ) );
 		if ( ! $site || ! preg_match( '#^https?://#i', $site ) ) {
 			return new WP_Error( 'dwdc_url', 'Paste the full staging URL (starting with https://).', array( 'status' => 400 ) );
 		}
-		update_post_meta( (int) $r['id'], '_dwdc_staging', $site ); // the staging site used for Markup is this project's staging URL
-		$call = function ( $method, $path, $body = null ) use ( $key ) {
-			$res = wp_remote_request( 'https://api.markup.io/api/v2' . $path, array(
-				'method'  => $method,
-				'timeout' => 45,
-				'headers' => array( 'Authorization' => 'Bearer ' . $key, 'Markup-API-Version' => '2023-02-22', 'Content-Type' => 'application/json' ),
-				'body'    => null === $body ? null : wp_json_encode( $body ),
-			) );
-			if ( is_wp_error( $res ) ) {
-				return new WP_Error( 'dwdc_mk', 'Couldn’t reach Markup: ' . $res->get_error_message(), array( 'status' => 502 ) );
-			}
-			$code = wp_remote_retrieve_response_code( $res );
-			$json = json_decode( wp_remote_retrieve_body( $res ), true );
-			if ( 401 === $code || 403 === $code ) {
-				return new WP_Error( 'dwdc_mk', 'Markup rejected the API key. Paste a new one.', array( 'status' => 400, 'needs_key' => true ) );
-			}
-			if ( $code < 200 || $code >= 300 ) {
-				$msg = is_array( $json ) ? ( $json['message'] ?? ( $json['error']['message'] ?? '' ) ) : '';
-				return new WP_Error( 'dwdc_mk', 'Markup error (' . $code . ')' . ( $msg ? ': ' . ( is_string( $msg ) ? $msg : wp_json_encode( $msg ) ) : '' ), array( 'status' => 502 ) );
-			}
-			return is_array( $json ) ? ( $json['data'] ?? $json ) : array();
-		};
-		$mk = $call( 'POST', '/markups/url', array( 'url' => $site, 'name' => get_post_field( 'post_title', $id ) ) );
-		if ( is_wp_error( $mk ) ) {
-			return $mk;
+		update_post_meta( $id, '_dwdc_staging', $site ); // the staging site reviewed in PinDrop is this project's staging URL
+		$pj = dwdc_pindrop( 'POST', '/projects', array( 'targetUrl' => $site, 'title' => html_entity_decode( get_post_field( 'post_title', $id ), ENT_QUOTES ) ) );
+		if ( is_wp_error( $pj ) ) {
+			return $pj;
 		}
-		$share = ! empty( $mk['id'] ) ? $call( 'GET', '/markups/' . rawurlencode( $mk['id'] ) . '/share-link' ) : null;
-		$link  = ( is_array( $share ) && ! empty( $share['url'] ) ) ? $share['url'] : (string) ( $mk['markupUrl'] ?? '' );
+		$link = dwdc_pindrop_link( $pj );
 		if ( ! $link ) {
-			return new WP_Error( 'dwdc_mk', 'Markup created it but didn’t return a link. Open Markup to copy it.', array( 'status' => 502 ) );
+			return new WP_Error( 'dwdc_pd', 'PinDrop made the project but didn’t return a review link. Open PinDrop to copy it.', array( 'status' => 502 ) );
 		}
 		update_post_meta( $id, '_dwdc_markup', esc_url_raw( $link ) );
-		update_post_meta( $id, '_dwdc_markup_app', esc_url_raw( (string) ( $mk['markupUrl'] ?? '' ) ) );
 		update_post_meta( $id, '_dwdc_markup_sent', '' );
 		$notes   = get_post_meta( $id, '_dwdc_notes', true );
 		$notes   = is_array( $notes ) ? $notes : array();
-		$notes[] = array( 'date' => current_time( 'mysql', true ), 'text' => 'Markup review created for ' . $site . '.' );
+		$notes[] = array( 'date' => current_time( 'mysql', true ), 'text' => 'PinDrop review link created for ' . $site . ': ' . $link );
 		update_post_meta( $id, '_dwdc_notes', $notes );
 		wp_update_post( array( 'ID' => $id ) );
 		return dwdc_contact( $id, true );
@@ -1716,7 +1743,7 @@ add_action( 'rest_api_init', function () {
 		$id   = (int) $r['id'];
 		$link = esc_url_raw( trim( (string) ( $r->get_param( 'markup' ) ?: get_post_meta( $id, '_dwdc_markup', true ) ) ) );
 		if ( ! $link ) {
-			return new WP_Error( 'dwdc_link', 'Add the client’s Markup link first.', array( 'status' => 400 ) );
+			return new WP_Error( 'dwdc_link', 'Add the client’s PinDrop review link first.', array( 'status' => 400 ) );
 		}
 		update_post_meta( $id, '_dwdc_markup', $link );
 		$cid   = (int) get_post_meta( $id, '_dwdc_client', true );
@@ -1738,7 +1765,7 @@ add_action( 'rest_api_init', function () {
 		update_post_meta( $id, '_dwdc_markup_sent', current_time( 'Y-m-d' ) );
 		$notes   = get_post_meta( $id, '_dwdc_notes', true );
 		$notes   = is_array( $notes ) ? $notes : array();
-		$notes[] = array( 'date' => current_time( 'mysql', true ), 'text' => 'Markup review link emailed to ' . $email . '.' );
+		$notes[] = array( 'date' => current_time( 'mysql', true ), 'text' => 'PinDrop review link emailed to ' . $email . '.' );
 		update_post_meta( $id, '_dwdc_notes', $notes );
 		wp_update_post( array( 'ID' => $id ) );
 		return dwdc_contact( $id, true );
@@ -1859,7 +1886,7 @@ function dwdc_vars( $mode = 'admin' ) {
 		'gmail' => array( 'work' => (string) wp_get_current_user()->user_email, 'personal' => (string) ( array_values( (array) get_option( 'dwdpe_extra_cals', array( 'mptarr33@gmail.com' ) ) )[0] ?? '' ) ),
 		'orders' => admin_url( class_exists( '\\Automattic\\WooCommerce\\Utilities\\OrderUtil' ) && \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled() ? 'admin.php?page=wc-orders&s=' : 'edit.php?post_type=shop_order&s=' ),
 		'pay'   => home_url( '/checkout/?dwd-order=hosting' ),
-		'markupHome' => 'https://app.markup.io/w/o7nvlGWC',
+		'markupHome' => 'https://www.pindrop.page/projects',
 		'mark'       => DWDP_URL . 'assets/db-mark.png',
 		'fav'        => ( wp_get_attachment_image_url( 5206, 'thumbnail' ) ?: get_site_icon_url( 100 ) ) ?: DWDP_URL . 'assets/db-mark.png', // site favicon (db-on-navy-512), shown next to "Dream Desk"
 		'logout' => html_entity_decode( wp_logout_url( admin_url( 'admin.php?page=client-desk' ) ) ),
@@ -1875,7 +1902,7 @@ function dwdc_vars( $mode = 'admin' ) {
 	$v['mode']    = $mode;
 	$v['ver']     = DWDP_VERSION;
 	$v['aiReady'] = function_exists( 'dwdc_ai_key' ) && '' !== dwdc_ai_key();
-	$v['mkReady'] = '' !== (string) get_option( 'dwdc_markup_key', '' );
+	$v['mkReady'] = '' !== (string) get_option( 'dwdc_pindrop_key', '' ); // PinDrop
 	$v['driveReady'] = function_exists( 'dwddr_ready' ) && dwddr_ready();
 	$v['zoomReady']  = function_exists( 'dwdz_ready' ) && dwdz_ready();
 	$v['zoomLink']   = function_exists( 'dwdz_personal_link' ) && dwdz_ready() ? dwdz_personal_link() : ''; // empty until made on the first Copy click

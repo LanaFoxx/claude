@@ -2330,7 +2330,7 @@ function dwdx_build( $pid ) {
 	$row   = function ( $k, $v ) { return '' !== trim( (string) $v ) ? '- **' . $k . ':** ' . trim( (string) $v ) . "\n" : ''; };
 	$brief = '# ' . $c['name'] . "\n\n"
 		. $row( 'Client', $person ) . $row( 'Company', (string) ( $client['company'] ?? '' ) ) . $row( 'Email', $email ) . $row( 'Phone', $phone )
-		. $row( 'Current website', (string) ( $c['website'] ?? '' ) ) . $row( 'Staging site', (string) ( $c['staging'] ?? '' ) ) . $row( 'Markup review link', (string) ( $c['markup'] ?? '' ) )
+		. $row( 'Current website', (string) ( $c['website'] ?? '' ) ) . $row( 'Staging site', (string) ( $c['staging'] ?? '' ) ) . $row( 'PinDrop review link', (string) ( $c['markup'] ?? '' ) )
 		. $row( 'Deadline', (string) ( $c['deadline'] ?? '' ) ) . $row( 'Next step', (string) ( $c['next'] ?? '' ) ) . $row( 'Google Drive folder', (string) get_post_meta( $pid, '_dwdc_drive', true ) )
 		. ( '' !== trim( $summary ) ? "\n## What they want (summary)\n\n" . trim( wp_strip_all_tags( $summary ) ) . "\n" : '' )
 		. ( '' !== $insp ? "\n## Websites they like\n\n" . $insp : '' )

@@ -171,7 +171,7 @@ function dwdc_ai_desk_context() {
 		'workflow' => array(
 			'Dream Desk is Michael\'s CRM inside his WordPress site. Every job is a "project" record with a list: leads, active, hold (on hold), limbo (waiting on client), complete, archive.',
 			'Leads have a stage: new, contacted, active (won), lost. From a lead he can send the onboarding form; when the client submits it the answers attach to the project and it shows as onboarded.',
-			'Active projects go: onboarding form → build → Markup review (a markup.io link emailed to the client for feedback, markup_sent is when) → Mark complete. Completed clients can be sent a Google review request from Get Reviews.',
+			'Active projects go: onboarding form → build → PinDrop review (a pindrop.page review link, stored as markup, emailed to the client for feedback; markup_sent is when) → Mark complete. Completed clients can be sent a Google review request from Get Reviews.',
 			'Money: price is the project total, owed is the remaining balance. "Pending" on the Owed list means the client paid in Upwork but it has not been deposited yet (Upwork keeps a 10% fee). Clicking Paid logs a payment and clears owed. Payments come from Upwork, Stripe, PayPal or hand-logged (Zelle, check).',
 			'Hosting clients pay a yearly hosting fee (hosting_yr) with a renewal date. To-dos can belong to a project or stand alone, with optional due dates.',
 			'recent_notes_and_actions are the newest notes on each project, including automatic logs of actions taken (emails sent, payments logged or removed, forms sent). Use them to answer "what did I last do / say" questions.',
