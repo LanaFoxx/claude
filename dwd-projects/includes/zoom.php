@@ -6,6 +6,10 @@
  * Two ways to connect (Connections → Zoom):
  * 1. A Zoom "Server-to-Server OAuth" app (Account ID, Client ID, Client Secret): a new meeting is created each time.
  * 2. Just your personal meeting link (zoom.us/j/…): that link is sent each time.
+ *
+ * Since Jan 2027 meetings use Google Meet (Mike cancelled Zoom): the Google Drive web app (Connections →
+ * Google Drive, script version 5+) makes a Google Calendar event with a Meet link and the client as a guest.
+ * Zoom is used only if it's chosen again (option dwdz_provider = 'zoom').
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -13,8 +17,28 @@ function dwdz_cfg() {
 	$c = (array) get_option( 'dwdz_cfg', array() );
 	return array( 'account' => (string) ( $c['account'] ?? '' ), 'client' => (string) ( $c['client'] ?? '' ), 'secret' => (string) ( $c['secret'] ?? '' ), 'pmi' => (string) ( $c['pmi'] ?? '' ) );
 }
-function dwdz_api_ready() { $c = dwdz_cfg(); return $c['account'] && $c['client'] && $c['secret']; }
-function dwdz_ready() { $c = dwdz_cfg(); return dwdz_api_ready() || '' !== $c['pmi']; }
+function dwdz_meet() { return 'zoom' !== get_option( 'dwdz_provider', 'meet' ); }
+function dwdz_zoom_api_ready() { $c = dwdz_cfg(); return $c['account'] && $c['client'] && $c['secret']; }
+function dwdz_api_ready() { return dwdz_meet() ? function_exists( 'dwddr_ready' ) && dwddr_ready() : dwdz_zoom_api_ready(); }
+function dwdz_ready() { $c = dwdz_cfg(); return dwdz_api_ready() || ( ! dwdz_meet() && '' !== $c['pmi'] ); }
+function dwdz_label() { return dwdz_meet() ? 'Google Meet' : 'Zoom'; }
+
+/** A Google Calendar event with a Meet link. $when = 'YYYY-MM-DDTHH:MM' New York time, '' = now. */
+function dwdz_meet_create( $title, $when = '', $minutes = 30, $email = '' ) {
+	$tz    = new DateTimeZone( 'America/New_York' );
+	$start = $when ? new DateTime( $when, $tz ) : new DateTime( 'now', $tz );
+	$end   = clone $start;
+	$end->modify( '+' . (int) $minutes . ' minutes' );
+	$j = dwddr_call( array( 'ping' => 1, 'meet' => array( 'title' => mb_substr( $title, 0, 190 ), 'start' => $start->format( 'Y-m-d\TH:i' ), 'end' => $end->format( 'Y-m-d\TH:i' ), 'email' => is_email( $email ) ? $email : '', 'note' => 'Made in Dream Desk.' ) ) );
+	if ( is_wp_error( $j ) ) {
+		return new WP_Error( 'dwdz_meet', str_replace( 'Google Drive: ', '', $j->get_error_message() ) );
+	}
+	if ( empty( $j['link'] ) ) {
+		return new WP_Error( 'dwdz_meet', 'Google Meet needs the updated Google script: Connections → Google Drive → copy the script into Apps Script, run “setup” once (allow Calendar), then Deploy → Manage deployments → edit → New version.' );
+	}
+	update_option( 'dwddr_ver', max( 5, (int) get_option( 'dwddr_ver', 0 ) ), false );
+	return array( 'join' => esc_url_raw( $j['link'] ), 'start' => esc_url_raw( $j['link'] ), 'id' => (string) ( $j['id'] ?? '' ), 'password' => '' );
+}
 
 function dwdz_token( $force = false ) {
 	$t = get_transient( 'dwdz_token' );
@@ -50,6 +74,18 @@ function dwdz_token( $force = false ) {
  * (a "no fixed time" meeting, so the link never expires), made once and kept.
  */
 function dwdz_personal_link( $make = false ) {
+	if ( dwdz_meet() ) {
+		$saved = (string) get_option( 'dwdz_meet_room', '' );
+		if ( '' !== $saved || ! $make || ! dwdz_api_ready() ) {
+			return $saved;
+		}
+		$m = dwdz_meet_create( 'Dream Web Digital meeting room', '', 30 );
+		if ( is_wp_error( $m ) ) {
+			return $m;
+		}
+		update_option( 'dwdz_meet_room', $m['join'], false );
+		return $m['join'];
+	}
 	$c = dwdz_cfg();
 	if ( '' !== $c['pmi'] ) {
 		return $c['pmi'];
@@ -105,7 +141,7 @@ function dwdz_note( $pid, $text ) {
 /** Make the meeting (or use the personal link) and email the invite. */
 function dwdz_invite( $pid, $when = '', $send = true ) {
 	if ( ! dwdz_ready() ) {
-		return new WP_Error( 'dwdz_off', 'Zoom isn’t connected yet. Add it in Connections → Zoom.' );
+		return new WP_Error( 'dwdz_off', dwdz_meet() ? 'Google Meet needs the Google Drive connection (Connections → Google Drive).' : 'Zoom isn’t connected yet. Add it in Connections → Zoom.' );
 	}
 	$name   = html_entity_decode( get_the_title( $pid ), ENT_QUOTES );
 	$person = trim( (string) get_post_meta( $pid, '_dwdc_person', true ) );
@@ -118,7 +154,12 @@ function dwdz_invite( $pid, $when = '', $send = true ) {
 		}
 	}
 	$when = preg_match( '/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/', (string) $when ) ? substr( $when, 0, 16 ) : '';
-	if ( dwdz_api_ready() ) {
+	if ( dwdz_meet() ) {
+		$m = dwdz_meet_create( 'Dream Web Digital × ' . ( $person ? $person : $name ), $when, 30, $email );
+		if ( is_wp_error( $m ) ) {
+			return $m;
+		}
+	} elseif ( dwdz_api_ready() ) {
 		$m = dwdz_create( 'Dream Web Digital × ' . ( $person ? $person : $name ), $when );
 		if ( is_wp_error( $m ) ) {
 			return $m;
@@ -129,25 +170,26 @@ function dwdz_invite( $pid, $when = '', $send = true ) {
 	}
 	$whenTxt = $when ? wp_date( 'l, F j \a\t g:i A', strtotime( $when . ':00 America/New_York' ), new DateTimeZone( 'America/New_York' ) ) . ' Eastern' : 'right now';
 	$sent    = '';
+	$L       = dwdz_label();
 	if ( $send && is_email( $email ) ) {
 		$first = $person ? strtok( $person, ' ' ) : '';
 		$html  = dwdp_email_html( array(
-			'eyebrow' => 'Zoom meeting',
-			'title'   => $when ? 'Let’s meet on Zoom' : 'Join me on Zoom now',
-			'intro'   => 'Hi' . ( $first ? ' ' . esc_html( $first ) : ' there' ) . ',<br><br>' . ( $when ? 'Here’s the Zoom link for our meeting on <strong>' . esc_html( $whenTxt ) . '</strong>.' : 'I’m ready on Zoom now. Click the button below to join.' )
+			'eyebrow' => $L . ' meeting',
+			'title'   => $when ? 'Let’s meet on ' . $L : 'Join me on ' . $L . ' now',
+			'intro'   => 'Hi' . ( $first ? ' ' . esc_html( $first ) : ' there' ) . ',<br><br>' . ( $when ? 'Here’s the ' . $L . ' link for our meeting on <strong>' . esc_html( $whenTxt ) . '</strong>.' : 'I’m ready on ' . $L . ' now. Click the button below to join.' )
 				. '<br><br>Meeting link: <a href="' . esc_url( $m['join'] ) . '">' . esc_html( $m['join'] ) . '</a>' . ( $m['password'] ? '<br>Passcode: ' . esc_html( $m['password'] ) : '' ),
-			'buttons' => array( array( 'Join the Zoom meeting', $m['join'] ) ),
+			'buttons' => array( array( 'Join the ' . $L . ' meeting', $m['join'] ) ),
 			'outro'   => 'Talk soon,<br>Michael Tarr, Dream Web Digital',
 			'footer'  => 'Dream Web Digital ·',
 		) );
 		$html = str_replace( 'padding:14px 26px;border-radius:8px;font-size:13px', 'padding:20px 44px;border-radius:10px;font-size:16px', $html );
-		if ( wp_mail( $email, $when ? 'Zoom meeting with Dream Web Digital · ' . $whenTxt : 'Join me on Zoom now · Dream Web Digital', $html, array( 'Content-Type: text/html; charset=UTF-8', 'Reply-To: Michael Tarr <mike@dreamwebdigital.com>', 'X-DWD-Own: 1' ) ) ) {
+		if ( wp_mail( $email, $when ? $L . ' meeting with Dream Web Digital · ' . $whenTxt : 'Join me on ' . $L . ' now · Dream Web Digital', $html, array( 'Content-Type: text/html; charset=UTF-8', 'Reply-To: Michael Tarr <mike@dreamwebdigital.com>', 'X-DWD-Own: 1' ) ) ) {
 			$sent = $email;
 		}
 	}
-	dwdz_note( $pid, 'Zoom meeting ' . ( $when ? 'for ' . $whenTxt : 'started now' ) . ': ' . $m['join'] . ( $sent ? ' (invite emailed to ' . $sent . ')' : ( $send ? ' (no email on file, invite not sent)' : '' ) ) );
+	dwdz_note( $pid, $L . ' meeting ' . ( $when ? 'for ' . $whenTxt : 'started now' ) . ': ' . $m['join'] . ( $sent ? ' (invite emailed to ' . $sent . ')' : ( $send ? ' (no email on file, invite not sent)' : '' ) ) );
 	update_post_meta( $pid, '_dwdc_zoom', $m['join'] );
-	return array( 'join' => $m['join'], 'start' => $m['start'], 'sent' => $sent, 'email' => $email, 'when' => $when ? $whenTxt : '', 'project' => function_exists( 'dwdc_contact' ) ? dwdc_contact( $pid, true ) : null );
+	return array( 'label' => $L, 'join' => $m['join'], 'start' => $m['start'], 'sent' => $sent, 'email' => $email, 'when' => $when ? $whenTxt : '', 'project' => function_exists( 'dwdc_contact' ) ? dwdc_contact( $pid, true ) : null );
 }
 
 add_action( 'rest_api_init', function () {
@@ -155,10 +197,14 @@ add_action( 'rest_api_init', function () {
 	register_rest_route( 'dwd/v1', '/crm/zoom', array(
 		array( 'methods' => 'GET', 'permission_callback' => $can, 'callback' => function () {
 			$c = dwdz_cfg();
-			return array( 'ready' => dwdz_ready(), 'api' => dwdz_api_ready(), 'account' => $c['account'], 'client' => $c['client'], 'has_secret' => '' !== $c['secret'], 'pmi' => $c['pmi'] );
+			return array( 'provider' => dwdz_meet() ? 'meet' : 'zoom', 'label' => dwdz_label(), 'room' => (string) get_option( 'dwdz_meet_room', '' ), 'ready' => dwdz_ready(), 'api' => dwdz_api_ready(), 'account' => $c['account'], 'client' => $c['client'], 'has_secret' => '' !== $c['secret'], 'pmi' => $c['pmi'] );
 		} ),
 		array( 'methods' => 'POST', 'permission_callback' => $can, 'callback' => function ( $r ) {
 			$p = (array) $r->get_json_params();
+			if ( isset( $p['provider'] ) ) {
+				update_option( 'dwdz_provider', 'zoom' === $p['provider'] ? 'zoom' : 'meet', false );
+				return array( 'provider' => dwdz_meet() ? 'meet' : 'zoom', 'ready' => dwdz_ready(), 'api' => dwdz_api_ready() );
+			}
 			$c = dwdz_cfg();
 			foreach ( array( 'account', 'client', 'secret' ) as $k ) {
 				if ( isset( $p[ $k ] ) && ( 'secret' !== $k || '' !== trim( (string) $p[ $k ] ) ) ) {
@@ -177,7 +223,7 @@ add_action( 'rest_api_init', function () {
 			}
 			update_option( 'dwdz_cfg', $c, false );
 			delete_transient( 'dwdz_token' );
-			if ( dwdz_api_ready() ) {
+			if ( dwdz_zoom_api_ready() && ! dwdz_meet() ) {
 				$t = dwdz_token( true );
 				if ( is_wp_error( $t ) ) {
 					return new WP_Error( 'dwdz_test', $t->get_error_message(), array( 'status' => 400 ) );

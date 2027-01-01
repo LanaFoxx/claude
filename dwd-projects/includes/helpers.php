@@ -370,7 +370,7 @@ function dwdh_items() {
 		$add( 'Quo texts', get_option( 'dwdw_txt_last', '' ), 4, 'hourly', 'The hourly text check has not run. It runs on the site’s scheduler, so a visit to Dream Desk usually starts it again.' );
 	}
 	// Setup still to finish.
-	$z = get_option( 'dwdh_zoom', array() );
+	$z = function_exists( 'dwdz_meet' ) && dwdz_meet() ? array() : get_option( 'dwdh_zoom', array() );
 	if ( ! empty( $z['error'] ) ) {
 		$out[] = array( 'name' => 'Zoom', 'state' => 'setup', 'at' => '', 'every' => '', 'note' => 'New meetings can’t be created: ' . $z['error'] . ' Fix the login under Settings → Connections → Zoom.' );
 	}
@@ -393,7 +393,7 @@ add_filter( 'dwdc_crm_payload', function ( $p ) {
 
 /** Daily: test the Zoom login, then email a short list if a feed has stopped. */
 function dwdh_daily() {
-	if ( function_exists( 'dwdz_api_ready' ) && dwdz_api_ready() && function_exists( 'dwdz_token' ) ) {
+	if ( function_exists( 'dwdz_meet' ) && ! dwdz_meet() && dwdz_zoom_api_ready() && function_exists( 'dwdz_token' ) ) {
 		$t = dwdz_token( true );
 		update_option( 'dwdh_zoom', is_wp_error( $t ) ? array( 'error' => $t->get_error_message(), 'at' => current_time( 'mysql' ) ) : array( 'at' => current_time( 'mysql' ) ), false );
 	}
@@ -425,7 +425,7 @@ add_action( 'init', function () {
 
 add_action( 'rest_api_init', function () {
 	register_rest_route( 'dwd/v1', '/crm/health', array( 'methods' => 'GET', 'permission_callback' => function () { return current_user_can( 'manage_options' ); }, 'callback' => function ( $r ) {
-		if ( $r->get_param( 'zoom' ) && function_exists( 'dwdz_api_ready' ) && dwdz_api_ready() ) {
+		if ( $r->get_param( 'zoom' ) && function_exists( 'dwdz_meet' ) && ! dwdz_meet() && dwdz_zoom_api_ready() ) {
 			$t = dwdz_token( true );
 			update_option( 'dwdh_zoom', is_wp_error( $t ) ? array( 'error' => $t->get_error_message(), 'at' => current_time( 'mysql' ) ) : array( 'at' => current_time( 'mysql' ) ), false );
 		}

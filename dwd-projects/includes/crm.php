@@ -1880,6 +1880,7 @@ function dwdc_vars( $mode = 'admin' ) {
 	$v['zoomReady']  = function_exists( 'dwdz_ready' ) && dwdz_ready();
 	$v['zoomLink']   = function_exists( 'dwdz_personal_link' ) && dwdz_ready() ? dwdz_personal_link() : ''; // empty until made on the first Copy click
 	$v['zoomApi']    = function_exists( 'dwdz_api_ready' ) && dwdz_api_ready(); // copy-to-send links in the Zoom box
+	$v['meetName']   = function_exists( 'dwdz_label' ) ? dwdz_label() : 'Zoom'; // 'Google Meet' since Jan 2027
 	$v['obLink']     = get_permalink( 2993 ) ?: home_url( '/onboarding/' ); // the onboarding form, for Copy onboarding link
 	$v['koLink']     = function_exists( 'dwdko_url' ) ? dwdko_url() : home_url( '/kickoff/' ); // the Project Kickoff form (kickoff.php)
 	$v['seoLink']    = function_exists( 'dwdseo_url' ) ? dwdseo_url() : home_url( '/seo-onboarding/' ); // the SEO Onboarding form (seo-onboard.php)

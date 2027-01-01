@@ -36,6 +36,7 @@ function doPost(e) {
   var b = {};
   try { b = JSON.parse(e.postData.contents || '{}'); } catch (err) { return out({ error: 'Bad request' }); }
   if (b.token !== TOKEN) { return out({ error: 'Wrong token' }); }
+  if (b.meet) { return out(meet_(b.meet)); }
   if (b.ga) { return out(ga_(String(b.ga))); }
   if (b.list) { return out(list_(String(b.list))); }
   if (b.get) { return out(get_(String(b.get))); }
@@ -109,8 +110,33 @@ function ga_(id) {
     leads30: evs.generate_lead || 0, calls30: evs.phone_call_click || 0
   };
 }
-/** Run once from the editor so Google asks for Drive access. */
-function setup() { Logger.log(parent_().getUrl()); }
+/**
+ * Google Meet (version 5): makes an event on your Google Calendar with a Meet link and the client as a guest
+ * (guests join without waiting to be let in). Google sends no email: Dream Desk emails the client itself.
+ */
+function meet_(m) {
+  var tz = 'America/New_York', body = {
+    summary: String(m.title || 'Meeting with Michael Tarr · Dream Web Digital'),
+    description: String(m.note || ''),
+    start: { dateTime: String(m.start) + ':00', timeZone: tz },
+    end: { dateTime: String(m.end) + ':00', timeZone: tz },
+    attendees: m.email ? [{ email: String(m.email) }] : [],
+    guestsCanModify: false,
+    conferenceData: { createRequest: { requestId: Utilities.getUuid(), conferenceSolutionKey: { type: 'hangoutsMeet' } } }
+  };
+  var r = UrlFetchApp.fetch('https://www.googleapis.com/calendar/v3/calendars/primary/events?conferenceDataVersion=1&sendUpdates=none', {
+    method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+    headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }, payload: JSON.stringify(body)
+  });
+  var j = JSON.parse(r.getContentText() || '{}');
+  if (j.error) { return { error: 'Google Calendar: ' + (j.error.message || 'could not make the event'), version: 5 }; }
+  var link = j.hangoutLink || '';
+  ((j.conferenceData || {}).entryPoints || []).forEach(function (p) { if (!link && p.entryPointType === 'video') { link = p.uri; } });
+  if (!link) { return { error: 'Google made the calendar event but no Meet link', version: 5 }; }
+  return { version: 5, link: link, id: j.id, event: j.htmlLink };
+}
+/** Run once from the editor so Google asks for Drive and Calendar access. */
+function setup() { Logger.log(parent_().getUrl()); Logger.log(CalendarApp.getDefaultCalendar().getName()); }
 JS;
 }
 

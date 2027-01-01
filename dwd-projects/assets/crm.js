@@ -945,7 +945,7 @@
 			+ '<label class="dd-search dwdc-ssearch">' + lu('search') + '<input type="search" name="dwdc-find" placeholder="Search" aria-label="Search" value="" autocomplete="off" readonly data-lpignore="true" data-1p-ignore data-form-type="other"><kbd>⌘K</kbd></label>'
 			+ '<div class="dd-new dwdc-ph-menu' + (open ? ' open' : '') + '"><button type="button" class="dd-btn primary" data-newmenu aria-haspopup="menu" aria-expanded="' + open + '">' + lu('plus') + '<span>New</span>' + lu('chevron-down', 14) + '</button>'
 			+ '<ul role="menu" class="dd-menu"><li class="dd-menu-top"><b>Add new</b><button type="button" class="dd-ibtn" data-newmenu aria-label="Close">' + lu('x', 20) + '</button></li>'
-			+ '<li class="dd-menu-sec">Work</li><li><button role="menuitem" type="button" data-act="job">' + lu('play') + 'Project</button></li><li><button role="menuitem" type="button" data-act="lead">' + lu('user-plus') + 'Lead</button></li><li><button role="menuitem" type="button" data-act="newclient">' + lu('users') + 'Client</button></li><li><button role="menuitem" type="button" data-act="hosting">' + lu('cloud') + 'Website hosting</button></li><li class="dd-mob"><button role="menuitem" type="button" data-act="pay">' + lu('credit-card') + 'Log payment</button></li><li><button role="menuitem" type="button" data-zoommodal>' + lu('video') + 'Zoom meeting</button></li>'
+			+ '<li class="dd-menu-sec">Work</li><li><button role="menuitem" type="button" data-act="job">' + lu('play') + 'Project</button></li><li><button role="menuitem" type="button" data-act="lead">' + lu('user-plus') + 'Lead</button></li><li><button role="menuitem" type="button" data-act="newclient">' + lu('users') + 'Client</button></li><li><button role="menuitem" type="button" data-act="hosting">' + lu('cloud') + 'Website hosting</button></li><li class="dd-mob"><button role="menuitem" type="button" data-act="pay">' + lu('credit-card') + 'Log payment</button></li><li><button role="menuitem" type="button" data-zoommodal>' + lu('video') + esc(DWDC.meetName || 'Zoom') + ' meeting</button></li>'
 			+ '<li class="dd-menu-sec">Personal</li><li><button role="menuitem" type="button" data-addtask="smart">' + lu('mic') + 'To-do or reminder</button></li><li><a role="menuitem" href="#mindfulness">' + lu('leaf') + 'Meditation session</a></li><li><a role="menuitem" href="#fitness/' + (S.fit && fitDay(S.fit.plan, DWDC.today).kind === 'lift' ? DWDC.today : '') + '">' + lu('dumbbell') + 'Log a workout</a></li><li><a role="menuitem" href="#fitness/progress">' + lu('scale') + 'Weigh-in</a></li></ul></div>'
 			+ '<button type="button" class="dd-btn secondary dd-logpay" data-act="pay">' + lu('credit-card') + 'Log payment</button>'
 			+ '<span class="dd-div"></span>'
@@ -2457,11 +2457,12 @@
 			+ '<button type="button" class="dd-btn secondary sm" data-leadinvite="' + c.id + '" data-form="seo">' + lu('mail', 14) + 'Send SEO form</button>' + copy(DWDC.seoLink, 'Copy link') + '</div></div>' : '') + '</div>';
 	}
 	function zoomBox(key, ids) {
-		var title = '<header class="dd-ch2"><span class="dd-lt z">' + lu('video', 16) + '</span><div><h2>Zoom meeting</h2></div></header>'
+		var MN = DWDC.meetName || 'Zoom', MS = MN === 'Google Meet' ? 'Meet' : MN;
+		var title = '<header class="dd-ch2"><span class="dd-lt z">' + lu('video', 16) + '</span><div><h2>' + esc(MN) + ' meeting</h2></div></header>'
 			// Quick links to paste into a message: your Zoom room and your Calendly booking page.
-			+ '<div class="dd-zcopy">' + (DWDC.zoomLink ? '<button type="button" class="dd-btn secondary sm" data-copy="' + esc(DWDC.zoomLink) + '" title="' + esc(DWDC.zoomLink) + '">' + lu('copy', 14) + 'Copy Zoom link</button>' : DWDC.zoomApi ? '<button type="button" class="dd-btn secondary sm" data-zoomlink>' + lu('copy', 14) + 'Copy Zoom link</button>' : '')
+			+ '<div class="dd-zcopy">' + (DWDC.zoomLink ? '<button type="button" class="dd-btn secondary sm" data-copy="' + esc(DWDC.zoomLink) + '" title="' + esc(DWDC.zoomLink) + '">' + lu('copy', 14) + 'Copy ' + MS + ' link</button>' : DWDC.zoomApi ? '<button type="button" class="dd-btn secondary sm" data-zoomlink>' + lu('copy', 14) + 'Copy ' + MS + ' link</button>' : '')
 			+ (DWDC.calendly ? '<button type="button" class="dd-btn secondary sm" data-copy="' + esc(DWDC.calendly) + '" title="' + esc(DWDC.calendly) + '">' + lu('calendar', 14) + 'Copy Calendly link</button>' : '') + '</div>';
-		if (!DWDC.zoomReady) { return '<section class="dd-card dd-zoom">' + title + '<div class="dd-zb"><p class="dd-zhelp">Connect Zoom once and you can send invites from here.</p><a class="dd-btn secondary" href="#connections">Set up Zoom</a></div></section>'; }
+		if (!DWDC.zoomReady) { return '<section class="dd-card dd-zoom">' + title + '<div class="dd-zb"><p class="dd-zhelp">Connect ' + esc(MN) + ' once and you can send invites from here.</p><a class="dd-btn secondary" href="#connections">Set up ' + esc(MN) + '</a></div></section>'; }
 		var pool = ids ? ids.map(contact).filter(Boolean) : null;
 		var leads = pool ? [] : leadList(), act = pool ? [] : by('active').concat(by('hold'), by('limbo'));
 		var who = function (c) { var k = clientOf(c); return esc(c.name + (k && k.name !== c.name ? ' · ' + k.name : c.person && c.person !== c.name ? ' · ' + c.person : '')); };
@@ -2476,7 +2477,7 @@
 			+ '<div class="dd-pbtns"><a class="dd-btn primary dd-zjoin" href="' + esc(R.join) + '" target="_blank" rel="noopener" title="Right-click to copy the link">' + lu('play', 14) + 'Join meeting</a><button type="button" class="dd-btn secondary" data-copy="' + esc(R.join) + '">' + lu('link', 14) + 'Copy link</button></div></div>' : '';
 		return '<section class="dd-card dd-zoom">' + title + '<form class="dd-zb dd-zform" data-zkey="' + key + '">' + pick
 			+ '<label class="dd-zf"><span>When <i>(leave empty to start now)</i></span><span class="dd-isel dd-dtw"><input type="datetime-local" name="when">' + lu('chevron-down', 14) + '</span></label>'
-			+ '<button class="dd-btn primary dd-zgo">' + lu('mail', 14) + 'Send Zoom invite</button></form>' + res + '</section>';
+			+ '<button class="dd-btn primary dd-zgo">' + lu('mail', 14) + 'Send ' + MS + ' invite</button></form>' + res + '</section>';
 	}
 
 	/* ================= Get reviews (design 8a) ================= */
@@ -3499,7 +3500,7 @@
 			+ '<h2 class="dwdc-sech">Google Drive · client upload folders</h2>' + driveConn()
 			+ '<h2 class="dwdc-sech">AI Instructions · your house rules</h2>' + rulesConn()
 			+ '<h2 class="dwdc-sech">Taxes · set-aside and CPA export</h2>' + taxConn()
-			+ '<h2 class="dwdc-sech">Zoom · meeting invites</h2>' + zoomConn()
+			+ '<h2 class="dwdc-sech">' + esc(DWDC.meetName || 'Zoom') + ' · meeting invites</h2>' + zoomConn()
 			+ '<h2 class="dwdc-sech">Payments &amp; Upwork</h2><section class="dwdc-card pad dwdc-mcard wide">' + connCard() + '</section>';
 	}
 	// Claude connector: the private, read-only link the Claude app uses to read Dream Desk directly (no browser needed).
@@ -4255,6 +4256,10 @@
 	function zoomConn() {
 		if (!S.zm && !S.zmLoading) { S.zmLoading = true; api('/zoom').then(function (x) { S.zm = x; S.zmLoading = false; render(); }).catch(function () { S.zmLoading = false; }); }
 		var Z = S.zm || {}, ok = Z.api ? 'New meeting each time' : Z.pmi ? 'Personal link' : '';
+		if (Z.provider === 'meet' || (!S.zm && DWDC.meetName === 'Google Meet')) {
+			return '<section class="dd-card dd-drvc"><div class="dd-drvh">' + ddPill(Z.api || DWDC.zoomApi ? 'Connected · Google Meet' : 'Needs Google Drive', Z.api || DWDC.zoomApi ? 'success' : 'neutral') + '<span>Invites now use <b>Google Meet</b>: each one makes an event on your Google Calendar with a Meet link and the client as a guest, then emails them a Join button. It runs through the Google Drive connection below (script version 5 or newer).</span></div>'
+				+ '<div class="dd-frow dd-drvrow"><button type="button" class="dd-btn secondary" data-zprov="zoom">Switch back to Zoom</button></div></section>';
+		}
 		return '<section class="dd-card dd-drvc"><div class="dd-drvh">' + ddPill(ok ? 'Connected · ' + ok : 'Not connected', ok ? 'success' : 'neutral') + '<span>Send a Zoom invite to a lead or client from Home, a project or a client page. They get an email with a Join button, and you get a Join meeting button.</span></div>'
 			+ '<p class="dd-zhelp"><b>Option 1 — a new meeting each time (recommended).</b></p><ol><li>Open <a href="https://marketplace.zoom.us/develop/create" target="_blank" rel="noopener"><b>marketplace.zoom.us → Develop → Build App</b></a> and pick <b>Server-to-Server OAuth</b>. Name it “Dream Desk”.</li>'
 			+ '<li>On <b>App Credentials</b>, copy the <b>Account ID</b>, <b>Client ID</b> and <b>Client Secret</b> into the boxes below.</li><li>On <b>Scopes</b>, click <b>Add Scopes</b> → <b>Meeting</b> → check <b>Create a meeting for a user</b> (meeting:write:meeting). Fill in the short Information page, then click <b>Activate</b>.</li></ol>'
@@ -6513,6 +6518,12 @@
 			api('/contact/' + did + '/drive', 'POST', { email: dmail ? 1 : 0 }).then(function (x) { if (x.project) { upsert(x.project); S.full[did] = x.project; } render(); toast(x.warn ? x.warn : x.sent ? 'Drive folder ready · emailed to ' + x.sent : 'Drive folder ready', !!x.warn); }).catch(function (er) { render(); fail(er); });
 			return;
 		}
+		if ((el = t.closest('[data-zprov]'))) {
+			var zpv = el.getAttribute('data-zprov');
+			if (!confirm(zpv === 'zoom' ? 'Switch meeting invites back to Zoom?' : 'Use Google Meet for meeting invites?')) { return; }
+			api('/zoom', 'POST', { provider: zpv }).then(function () { location.reload(); }).catch(fail);
+			return;
+		}
 		if ((el = t.closest('[data-zsave]'))) {
 			var zv = function (a) { var x = app.querySelector('[' + a + ']'); return x ? x.value.trim() : ''; };
 			el.disabled = true; el.textContent = 'Testing…';
@@ -6939,13 +6950,14 @@
 		if (f.classList.contains('dd-zform')) {
 			var zk = f.getAttribute('data-zkey'), zb = f.querySelector('.dd-zgo'), zp = contact(+data.project);
 			if (!zp) { toast('Pick a lead or client first', true); return; }
-			if (!confirm('Create a Zoom meeting ' + (data.when ? 'for ' + new Date(data.when).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : 'now') + ' and email the invite to ' + zp.name + '?')) { return; }
+			var MN = DWDC.meetName || 'Zoom';
+			if (!confirm('Create a ' + MN + ' meeting ' + (data.when ? 'for ' + new Date(data.when).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : 'now') + ' and email the invite to ' + zp.name + '?')) { return; }
 			zb.disabled = true; zb.textContent = 'Sending…';
 			api('/zoom/invite', 'POST', { project: zp.id, when: data.when || '' }).then(function (x) {
 				S.zoomRes = S.zoomRes || {}; S.zoomRes[zk] = { join: x.join, sent: x.sent, when: x.when, noEmail: !x.email };
 				if (x.project) { upsert(x.project); S.full[x.project.id] = x.project; }
-				render(); toast(x.sent ? 'Zoom invite sent to ' + x.sent : 'Zoom meeting ready');
-			}).catch(function (er) { zb.disabled = false; zb.textContent = 'Send Zoom invite'; fail(er); });
+				render(); toast(x.sent ? MN + ' invite sent to ' + x.sent : MN + ' meeting ready');
+			}).catch(function (er) { zb.disabled = false; zb.textContent = 'Send ' + (MN === 'Google Meet' ? 'Meet' : MN) + ' invite'; fail(er); });
 			return;
 		}
 		if (f.classList.contains('dd-tadd')) { S.tdDate = S.tdDate || {}; S.tdDate[f.getAttribute('data-lane')] = ''; }
