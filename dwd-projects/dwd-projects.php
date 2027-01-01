@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DWDP_VERSION', '5.4.112' );
+define( 'DWDP_VERSION', '5.4.113' );
 define( 'DWDP_FILE', __FILE__ );
 define( 'DWDP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DWDP_URL', plugin_dir_url( __FILE__ ) );
@@ -72,6 +72,7 @@ require_once DWDP_DIR . 'includes/assets.php';
 require_once DWDP_DIR . 'includes/upfeed.php';
 require_once DWDP_DIR . 'includes/mcp.php';
 require_once DWDP_DIR . 'includes/mcp-items.php';
+require_once DWDP_DIR . 'includes/pindrop.php';
 add_action( 'plugins_loaded', function () {
 	if ( class_exists( 'WooCommerce' ) ) {
 		require_once DWDP_DIR . 'includes/woo.php';

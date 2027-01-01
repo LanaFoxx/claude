@@ -1714,19 +1714,29 @@ add_action( 'rest_api_init', function () {
 	} ) );
 	register_rest_route( $ns, '/crm/contact/(?P<id>\d+)/markup-create', array( 'methods' => 'POST', 'permission_callback' => $can, 'callback' => function ( $r ) {
 		$id = (int) $r['id'];
-		if ( '' === (string) get_option( 'dwdc_pindrop_key', '' ) ) {
-			return new WP_Error( 'dwdc_nokey', 'Add your PinDrop API key first.', array( 'status' => 400, 'needs_key' => true ) );
+		$oauth = function_exists( 'dwdpd_ready' ) && dwdpd_ready();
+		if ( '' === (string) get_option( 'dwdc_pindrop_key', '' ) && ! $oauth ) {
+			return new WP_Error( 'dwdc_nokey', 'Connect PinDrop first.', array( 'status' => 400, 'needs_key' => true ) );
 		}
 		$site = esc_url_raw( trim( (string) $r->get_param( 'url' ) ) );
 		if ( ! $site || ! preg_match( '#^https?://#i', $site ) ) {
 			return new WP_Error( 'dwdc_url', 'Paste the full staging URL (starting with https://).', array( 'status' => 400 ) );
 		}
 		update_post_meta( $id, '_dwdc_staging', $site ); // the staging site reviewed in PinDrop is this project's staging URL
-		$pj = dwdc_pindrop( 'POST', '/projects', array( 'targetUrl' => $site, 'title' => html_entity_decode( get_post_field( 'post_title', $id ), ENT_QUOTES ) ) );
-		if ( is_wp_error( $pj ) ) {
-			return $pj;
+		$ttl = html_entity_decode( get_post_field( 'post_title', $id ), ENT_QUOTES );
+		if ( $oauth ) { // signed in with PinDrop (Connect PinDrop)
+			$link = dwdpd_create( $site, $ttl );
+			if ( is_wp_error( $link ) ) {
+				$d = (array) $link->get_error_data();
+				return new WP_Error( 'dwdc_pd', $link->get_error_message(), array( 'status' => 502, 'needs_key' => ! empty( $d['needs_key'] ) ) );
+			}
+		} else {
+			$pj = dwdc_pindrop( 'POST', '/projects', array( 'targetUrl' => $site, 'title' => $ttl ) );
+			if ( is_wp_error( $pj ) ) {
+				return $pj;
+			}
+			$link = dwdc_pindrop_link( $pj );
 		}
-		$link = dwdc_pindrop_link( $pj );
 		if ( ! $link ) {
 			return new WP_Error( 'dwdc_pd', 'PinDrop made the project but didn’t return a review link. Open PinDrop to copy it.', array( 'status' => 502 ) );
 		}
@@ -1902,7 +1912,7 @@ function dwdc_vars( $mode = 'admin' ) {
 	$v['mode']    = $mode;
 	$v['ver']     = DWDP_VERSION;
 	$v['aiReady'] = function_exists( 'dwdc_ai_key' ) && '' !== dwdc_ai_key();
-	$v['mkReady'] = '' !== (string) get_option( 'dwdc_pindrop_key', '' ); // PinDrop
+	$v['mkReady'] = '' !== (string) get_option( 'dwdc_pindrop_key', '' ) || ( function_exists( 'dwdpd_ready' ) && dwdpd_ready() ); // PinDrop
 	$v['driveReady'] = function_exists( 'dwddr_ready' ) && dwddr_ready();
 	$v['zoomReady']  = function_exists( 'dwdz_ready' ) && dwdz_ready();
 	$v['zoomLink']   = function_exists( 'dwdz_personal_link' ) && dwdz_ready() ? dwdz_personal_link() : ''; // empty until made on the first Copy click
