@@ -904,7 +904,7 @@
 			var km = String(sec.className).match(/\bk-([a-z0-9]+)/), key = km ? km[1] : sec.classList.contains('dd-ptoday') ? 'today' : sec.classList.contains('dd-zoom') ? 'zoom' : '';
 			if (!key) { return; }
 			// Summary, emails and website logins start closed; every other box starts open. Opening one by hand is remembered.
-			var shut = ['sum', 'mail', 'acc'].indexOf(key) > -1 ? pboxGet(pid, key) !== false : pboxGet(pid, key) === true;
+			var shut = ['sum', 'mail', 'acc', 'txt'].indexOf(key) > -1 ? pboxGet(pid, key) !== false : pboxGet(pid, key) === true;
 			// Meetings: closed unless a meeting with this client is coming up (opening it by hand lasts until you leave the page).
 			if (key === 'meet') { var pc = contact(+pid) || S.full[pid]; shut = !(nextMeetingFor(pc) || (S.meetBoxOpen || {})[pid]); }
 			sec.classList.toggle('dd-boxshut', shut);
