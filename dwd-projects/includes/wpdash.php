@@ -323,7 +323,7 @@ function dwdmm_made_month() {
 			}
 			$st  = strtolower( (string) ( $x['status'] ?? 'paid' ) );
 			$amt = (float) preg_replace( '/[^\d.]/', '', (string) ( $x['amount'] ?? 0 ) );
-			if ( in_array( $st, array( 'open', 'void', 'draft', 'failed', 'uncollectible', 'held' ), true ) || $amt <= 0 || 0 !== strpos( (string) ( $x['date'] ?? '' ), $month ) ) {
+			if ( in_array( $st, array( 'open', 'void', 'draft', 'failed', 'uncollectible' ), true ) || $amt <= 0 || 0 !== strpos( dwdc_income_date( $x ), $month ) ) {
 				continue;
 			}
 			$amt *= 'refunded' === $st ? -1 : 1;
@@ -332,7 +332,7 @@ function dwdmm_made_month() {
 			$src  = $src ?: 'Other';
 			$out['total'] += $amt;
 			$out['count']++;
-			$out['items'][] = array( 'id' => (int) $id, 'name' => html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ), 'date' => (string) $x['date'], 'earned' => (string) ( $x['earned'] ?? '' ), 'amount' => $amt, 'source' => $src, 'note' => trim( preg_replace( '/^From Upwork · |\s*\(Pending\)$/', '', (string) ( $x['note'] ?? '' ) ) ) ); // the note without the old "pending" label
+			$out['items'][] = array( 'id' => (int) $id, 'name' => html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ), 'date' => dwdc_income_date( $x ), 'held' => 'held' === $st, 'earned' => (string) ( $x['earned'] ?? '' ), 'amount' => $amt, 'source' => $src, 'note' => trim( preg_replace( '/^From Upwork · |\s*\(Pending\)$/', '', (string) ( $x['note'] ?? '' ) ) ) ); // the note without the old "pending" label
 		}
 	}
 	usort( $out['items'], function ( $a, $b ) { return strcmp( $b['date'], $a['date'] ); } );

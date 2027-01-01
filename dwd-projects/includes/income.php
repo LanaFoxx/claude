@@ -36,10 +36,10 @@ function dwdio_overview( $year ) {
 				continue;
 			}
 			$st = strtolower( (string) ( $p['status'] ?? 'paid' ) );
-			if ( in_array( $st, array( 'open', 'void', 'draft', 'failed', 'uncollectible', 'held' ), true ) ) {
+			if ( in_array( $st, array( 'open', 'void', 'draft', 'failed', 'uncollectible' ), true ) ) {
 				continue;
 			}
-			$d   = (string) ( $p['date'] ?? '' );
+			$d   = dwdc_income_date( $p );
 			$amt = (float) preg_replace( '/[^\d.]/', '', (string) ( $p['amount'] ?? 0 ) );
 			if ( ! preg_match( '/^(\d{4})-(\d{2})/', $d, $dm ) || $amt <= 0 ) {
 				continue;

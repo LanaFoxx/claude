@@ -34,10 +34,10 @@ function dwdc_ai_context() {
 		$byYear = array();
 		foreach ( is_array( $pays ) ? $pays : array() as $x ) {
 			$st = strtolower( (string) ( $x['status'] ?? 'paid' ) );
-			if ( in_array( $st, array( 'open', 'void', 'draft', 'failed', 'uncollectible', 'held' ), true ) ) {
+			if ( in_array( $st, array( 'open', 'void', 'draft', 'failed', 'uncollectible' ), true ) ) {
 				continue;
 			}
-			$d = (string) ( $x['date'] ?? '' );
+			$d = dwdc_income_date( $x );
 			$a = abs( $num( $x['amount'] ?? 0 ) ) * ( 'refunded' === $st ? -1 : 1 );
 			if ( ! preg_match( '/^\d{4}-\d{2}/', $d ) ) {
 				continue;

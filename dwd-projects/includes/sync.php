@@ -1031,12 +1031,12 @@ add_action( 'rest_api_init', function () {
 			$cid = (int) get_post_meta( $pid, '_dwdc_client', true );
 			foreach ( $pays as $x ) {
 				$st = strtolower( (string) ( $x['status'] ?? 'paid' ) );
-				if ( 0 !== strpos( (string) ( $x['date'] ?? '' ), $ym ) || in_array( $st, array( 'open', 'void', 'draft', 'failed', 'uncollectible', 'held' ), true ) ) {
+				if ( 0 !== strpos( dwdc_income_date( $x ), $ym ) || in_array( $st, array( 'open', 'void', 'draft', 'failed', 'uncollectible' ), true ) ) {
 					continue;
 				}
 				$src    = in_array( $x['source'] ?? '', array( 'Upwork', 'Stripe', 'PayPal' ), true ) ? $x['source'] : 'Other';
 				$rows[] = array(
-					'date'    => $x['date'],
+					'date'    => dwdc_income_date( $x ),
 					'amount'  => round( ( 'refunded' === $st ? -1 : 1 ) * (float) preg_replace( '/[^\d.]/', '', (string) $x['amount'] ), 2 ),
 					'source'  => $src,
 					'method'  => 'Other' === $src ? (string) ( $x['source'] ?? '' ) : $src,

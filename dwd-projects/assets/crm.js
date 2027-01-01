@@ -1469,7 +1469,7 @@
 		var pid = +key.split(':')[0], i = +key.split(':')[1];
 		api('/contact/' + pid + '/payment/' + i + '/bank', 'POST', { bank: bank ? 1 : 0, date: date || DWDC.today })
 			.then(function (x) { upsert(x); S.full[x.id] = x; S.pbank = null; if (bank && S.upPendKey) { S.upDone = S.upDone || {}; S.upDone[S.upPendKey] = 1; } S.upPendKey = null; return reload(); })
-			.then(function () { render(); toast(bank ? 'Marked in bank' + (date && date !== DWDC.today ? ' on ' + fmt(date) : '') + ' · counts in Made in ' + new Date((date || DWDC.today) + 'T12:00:00').toLocaleDateString('en-US', { month: 'long' }) : 'Moved back to “in Upwork”'); })
+			.then(function () { render(); toast(bank ? 'Marked in bank' + (date && date !== DWDC.today ? ' on ' + fmt(date) : '') + ' · income stays in the month the client paid' : 'Moved back to “in Upwork”'); })
 			.catch(function (er) { S.pbank = null; render(); fail(er); });
 	}
 	function uploadAssets(pid, fl) {

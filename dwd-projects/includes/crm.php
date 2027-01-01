@@ -15,6 +15,18 @@
  */
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Income date for a payment. Upwork money counts as income the day the client paid, even while it's still pending
+ * in Upwork (status "held"); once it clears, the original pay date is kept in "earned" and used here.
+ */
+function dwdc_income_date( $p ) {
+	$st = strtolower( (string) ( $p['status'] ?? 'paid' ) );
+	if ( 'Upwork' === ( $p['source'] ?? '' ) && 'paid' === $st && preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) ( $p['earned'] ?? '' ) ) ) {
+		return (string) $p['earned'];
+	}
+	return (string) ( $p['date'] ?? '' );
+}
+
 const DWDC_CONTACT = 'dwd_contact';
 const DWDC_TASK    = 'dwd_task';
 const DWDC_CLIENT  = 'dwd_client';
@@ -1986,11 +1998,11 @@ function dwdc_money_by_year() {
 		}
 		foreach ( $pays as $p ) {
 			$st = strtolower( (string) ( $p['status'] ?? 'paid' ) );
-			if ( in_array( $st, array( 'open', 'void', 'draft', 'failed', 'uncollectible', 'held' ), true ) ) {
+			if ( in_array( $st, array( 'open', 'void', 'draft', 'failed', 'uncollectible' ), true ) ) {
 				continue;
 			}
 			$sign = 'refunded' === $st ? -1 : 1; // money sent back to a client comes off that year
-			$y   = substr( (string) ( $p['date'] ?? '' ), 0, 4 );
+			$y   = substr( dwdc_income_date( $p ), 0, 4 );
 			$amt = (float) preg_replace( '/[^\d.]/', '', (string) ( $p['amount'] ?? 0 ) );
 			if ( ! preg_match( '/^\d{4}$/', $y ) || $amt <= 0 ) {
 				continue;
@@ -2001,7 +2013,7 @@ function dwdc_money_by_year() {
 				$out[ $y ] = array( 'Stripe' => 0, 'PayPal' => 0, 'Upwork' => 0, 'Other' => 0, 'm' => array_fill( 0, 12, 0 ) );
 			}
 			$out[ $y ][ $src ] += $sign * $amt;
-			$mo = (int) substr( (string) $p['date'], 5, 2 );
+			$mo = (int) substr( dwdc_income_date( $p ), 5, 2 );
 			if ( $mo >= 1 && $mo <= 12 ) {
 				$out[ $y ]['m'][ $mo - 1 ] += $sign * $amt;
 			}
