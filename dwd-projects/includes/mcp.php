@@ -12,7 +12,8 @@
  * Lookups reuse the Ask assistant's (ask.php), so passwords, keys and tokens are left out the same way.
  * Changes reuse the Ask assistant's actions too (dwdc_ai_run_tool): rename or update a project or lead, add a
  * note, add / check off / reschedule a work to-do, create a lead, log a payment, log a Connects purchase.
- * Nothing can be deleted and no email can be sent through this link. Personal to-dos (Google Tasks) stay read-only.
+ * Personal to-dos can be added, checked off and changed (add_personal_todo / update_personal_todo).
+ * Nothing can be deleted and no email can be sent through this link.
  * Every project change made this way is written to that project's notes, so it can be seen and put back.
  */
 defined( 'ABSPATH' ) || exit;
@@ -91,6 +92,7 @@ function dwdmcp_todo_rows() {
 			'time' => (string) ( $t['time'] ?? '' ),
 			'list' => 'personal',
 			'kind' => ! empty( $t['gtask'] ) ? 'Google Task' : '',
+			'personal_id' => (string) ( $t['id'] ?? '' ),
 		);
 	}
 	usort( $rows, function ( $a, $b ) {
@@ -300,7 +302,137 @@ function dwdmcp_tools() {
 			'annotations' => array( 'title' => $w[0], 'readOnlyHint' => false, 'destructiveHint' => $w[1], 'idempotentHint' => $w[2], 'openWorldHint' => false ),
 		);
 	}
+	// Personal to-dos (Dream Desk's own list; ones linked to Google Tasks update there on the next sync).
+	$tools[] = array(
+		'name'        => 'add_personal_todo',
+		'title'       => 'Add a personal to-do',
+		'description' => 'Add a to-do or reminder to Michael\'s personal to-do list in Dream Desk (errands, appointments, calls, anything not tied to a client project). No due date means today. Use add_todo instead for client/project work.',
+		'inputSchema' => array( 'type' => 'object', 'properties' => array(
+			'text' => $s( 'The to-do, short and clear, e.g. "Call the vet"' ),
+			'due'  => $s( 'Due date YYYY-MM-DD (US Eastern). Leave out for today; "none" for no date.' ),
+			'time' => $s( 'Time if it has one, e.g. "11:00 AM"' ),
+			'note' => $s( 'Extra details: phone number, address, what to bring' ),
+			'tag'  => array( 'type' => 'string', 'enum' => array( 'urgent', 'important', 'errand', 'birthday', 'home', 'work', 'health', 'bills' ), 'description' => 'Optional category' ),
+		), 'required' => array( 'text' ) ),
+		'annotations' => array( 'title' => 'Add a personal to-do', 'readOnlyHint' => false, 'destructiveHint' => false, 'idempotentHint' => false, 'openWorldHint' => false ),
+	);
+	$tools[] = array(
+		'name'        => 'update_personal_todo',
+		'title'       => 'Check off or change a personal to-do',
+		'description' => 'Check off, reschedule, rename or add a note to one personal to-do. personal_id comes from get_todos (list personal) or get_today. due "none" removes the due date (takes it out of overdue). Give only what changes.',
+		'inputSchema' => array( 'type' => 'object', 'properties' => array(
+			'personal_id' => $s( 'The personal_id from get_todos' ),
+			'done'        => array( 'type' => 'boolean', 'description' => 'true to check it off, false to reopen it' ),
+			'text'        => $s( 'New wording' ),
+			'due'         => $s( 'New due date YYYY-MM-DD, or "none"' ),
+			'time'        => $s( 'New time, or "none"' ),
+			'note'        => $s( 'New note (replaces the old one)' ),
+		), 'required' => array( 'personal_id' ) ),
+		'annotations' => array( 'title' => 'Check off or change a personal to-do', 'readOnlyHint' => false, 'destructiveHint' => true, 'idempotentHint' => true, 'openWorldHint' => false ),
+	);
 	return $tools;
+}
+
+/**
+ * Add or change a personal to-do through Dream Desk's own save route (same rules as the to-do screen, so a
+ * Google-linked one is updated in Google Tasks on the next sync). Returns [ text, is_error ].
+ */
+function dwdmcp_personal( $name, $in ) {
+	$item = array();
+	$day  = function ( $v ) { $v = strtolower( trim( (string) $v ) ); return in_array( $v, array( 'none', 'no date', 'clear' ), true ) ? '' : ( preg_match( '/^\d{4}-\d{2}-\d{2}$/', $v ) ? $v : null ); };
+	if ( 'add_personal_todo' === $name ) {
+		$item['text'] = sanitize_text_field( (string) ( $in['text'] ?? '' ) );
+		if ( '' === $item['text'] ) {
+			return array( 'Say what the to-do is.', true );
+		}
+		if ( isset( $in['due'] ) && '' !== (string) $in['due'] ) {
+			$d = $day( $in['due'] );
+			if ( null === $d ) {
+				return array( 'The due date must be YYYY-MM-DD.', true );
+			}
+			$item['due'] = '' === $d ? '' : $d;
+		} else {
+			$item['due'] = wp_date( 'Y-m-d', null, new DateTimeZone( 'America/New_York' ) );
+		}
+		foreach ( array( 'time', 'note', 'tag' ) as $k ) {
+			if ( isset( $in[ $k ] ) ) {
+				$item[ $k ] = 'note' === $k ? sanitize_textarea_field( (string) $in[ $k ] ) : sanitize_text_field( (string) $in[ $k ] );
+			}
+		}
+		$item['id'] = strtolower( wp_generate_password( 10, false ) );
+		$none_due   = '' === $item['due'];
+	} else {
+		$id  = preg_replace( '/[^a-z0-9]/', '', (string) ( $in['personal_id'] ?? '' ) );
+		$cur = null;
+		foreach ( (array) ( dwdpe_get()['todos'] ?? array() ) as $t ) {
+			if ( $id && ( $t['id'] ?? '' ) === $id ) {
+				$cur = $t;
+			}
+		}
+		if ( ! $cur ) {
+			return array( 'No personal to-do with that id. Use get_todos with list personal to find it.', true );
+		}
+		$item = array( 'id' => $id );
+		if ( isset( $in['done'] ) ) {
+			$item['done'] = is_bool( $in['done'] ) ? $in['done'] : in_array( strtolower( (string) $in['done'] ), array( '1', 'true', 'yes', 'done' ), true );
+		}
+		if ( isset( $in['text'] ) && '' !== trim( (string) $in['text'] ) ) {
+			$item['text'] = sanitize_text_field( (string) $in['text'] );
+		}
+		if ( isset( $in['due'] ) ) {
+			$d = $day( $in['due'] );
+			if ( null === $d ) {
+				return array( 'The due date must be YYYY-MM-DD or "none".', true );
+			}
+			$item['due'] = $d;
+		}
+		if ( isset( $in['time'] ) ) {
+			$item['time'] = 'none' === strtolower( trim( (string) $in['time'] ) ) ? '' : sanitize_text_field( (string) $in['time'] );
+		}
+		if ( isset( $in['note'] ) ) {
+			$item['note'] = sanitize_textarea_field( (string) $in['note'] );
+		}
+		if ( 1 === count( $item ) ) {
+			return array( 'Nothing to change: give done, text, due, time or note.', true );
+		}
+		$none_due = false;
+	}
+	$owner = get_users( array( 'role' => 'administrator', 'number' => 1, 'orderby' => 'ID', 'order' => 'ASC', 'fields' => 'ID' ) );
+	if ( ! $owner ) {
+		return array( 'Dream Desk could not find the site owner account to save this under.', true );
+	}
+	$prev = get_current_user_id();
+	wp_set_current_user( (int) $owner[0] );
+	try {
+		$req = new WP_REST_Request( 'POST', '/dwd/v1/crm/personal' );
+		$req->set_header( 'content-type', 'application/json' );
+		$req->set_body( wp_json_encode( array( 'kind' => 'todos', 'item' => $item ) ) );
+		$res = rest_do_request( $req );
+		// No date asked for: the save route puts new to-dos on today, so clear it afterwards.
+		if ( ! $res->is_error() && ! empty( $none_due ) ) {
+			$req2 = new WP_REST_Request( 'POST', '/dwd/v1/crm/personal' );
+			$req2->set_header( 'content-type', 'application/json' );
+			$req2->set_body( wp_json_encode( array( 'kind' => 'todos', 'item' => array( 'id' => $item['id'], 'due' => '' ) ) ) );
+			rest_do_request( $req2 );
+		}
+	} finally {
+		wp_set_current_user( $prev );
+	}
+	if ( $res->is_error() ) {
+		$e = $res->as_error();
+		return array( $e->get_error_message(), true );
+	}
+	$saved = null;
+	foreach ( (array) ( dwdpe_get()['todos'] ?? array() ) as $t ) {
+		if ( ( $t['id'] ?? '' ) === $item['id'] ) {
+			$saved = $t;
+		}
+	}
+	if ( ! $saved ) {
+		return array( 'Dream Desk did not keep the change.', true );
+	}
+	$desc = '"' . $saved['text'] . '"' . ( $saved['due'] ? ', due ' . $saved['due'] : ', no due date' ) . ( $saved['time'] ? ' at ' . $saved['time'] : '' ) . ( ! empty( $saved['done'] ) ? ', checked off' : '' );
+	return array( ( 'add_personal_todo' === $name ? 'Added to the personal to-do list: ' : 'Personal to-do now: ' ) . $desc . ' (personal_id ' . $saved['id'] . ').', false );
 }
 
 /** The changes Claude can make: name => [ title, overwrites something, safe to repeat, extra guidance ]. */
@@ -309,8 +441,8 @@ function dwdmcp_write_tools() {
 	return array(
 		'update_project'        => array( 'Change a project or lead', true, true, 'To rename a project set ptitle (what the project lists show), and name as well when the name is generic. ' . $find . ' The change is logged in the project\'s notes.' ),
 		'add_note'              => array( 'Add a note to a project', false, false, $find ),
-		'add_todo'              => array( 'Add a work to-do', false, true, 'Work to-dos only: personal to-dos and Google Tasks cannot be added here.' ),
-		'update_todo'           => array( 'Check off or change a work to-do', true, true, 'todo_id comes from get_todos or get_today (work to-dos only; personal ones have no id and cannot be changed here).' ),
+		'add_todo'              => array( 'Add a work to-do', false, true, 'Work (client/project) to-dos only: for personal to-dos and reminders use add_personal_todo.' ),
+		'update_todo'           => array( 'Check off or change a work to-do', true, true, 'todo_id comes from get_todos or get_today (work to-dos only; for personal ones use update_personal_todo with personal_id).' ),
 		'create_lead'           => array( 'Create a lead', false, false, 'Check with search_desk that the lead is not there already.' ),
 		'log_payment'           => array( 'Log a payment', true, false, 'Only when Michael gives the project, the amount and how it was paid. It cannot be removed through Claude, so never log the same payment twice. ' . $find ),
 		'add_connects_purchase' => array( 'Log an Upwork Connects purchase', false, false, 'Only when Michael gives the amount.' ),
@@ -449,6 +581,9 @@ function dwdmcp_call( $name, $in ) {
 			}
 			$raw = (string) dwdc_ai_read( $name, $in );
 			return 0 === strpos( $raw, 'DATA: ' ) ? array( substr( $raw, 6 ), false ) : array( trim( (string) preg_replace( '/^Error:\s*/', '', $raw ) ), true );
+		case 'add_personal_todo':
+		case 'update_personal_todo':
+			return dwdmcp_personal( $name, $in );
 		default:
 			return isset( dwdmcp_write_tools()[ $name ] ) ? dwdmcp_write( $name, $in ) : null;
 	}
@@ -482,7 +617,7 @@ function dwdmcp_rpc( $m ) {
 				'protocolVersion' => in_array( $ask, $known, true ) ? $ask : '2025-06-18',
 				'capabilities'    => array( 'tools' => array( 'listChanged' => false ) ),
 				'serverInfo'      => array( 'name' => 'dream-desk', 'title' => 'Dream Desk', 'version' => defined( 'DWDP_VERSION' ) ? DWDP_VERSION : '1.0.0' ),
-				'instructions'    => 'Dream Desk is Michael Tarr\'s CRM, to-do list and calendar for Dream Web Digital, inside his WordPress site. When he asks what he has to do today or what is on his Dream Desk, call get_today and tell him the overdue and due-today to-dos first, then today\'s meetings and events, then anything else worth knowing. For one client or project, call search_desk to find its id, then get_project_details. You can also make changes when he asks for one: update_project (rename it, move it to another list, set the next step, deadline, price and so on), add_note, add_todo and update_todo (work to-dos), create_lead, log_payment and add_connects_purchase. Change only what he asked for, find the id first, ask if it is unclear which project he means or an amount is missing, and afterwards tell him in a line exactly what changed; say it was done only when the tool did not return an error. A project is named after the company or its website, never something generic like "Website redesign". Nothing can be deleted and no email can be sent from here, and personal to-dos (Google Tasks) cannot be changed: tell him to do those in Dream Desk. Dates are YYYY-MM-DD and times are US Eastern.',
+				'instructions'    => 'Dream Desk is Michael Tarr\'s CRM, to-do list and calendar for Dream Web Digital, inside his WordPress site. When he asks what he has to do today or what is on his Dream Desk, call get_today and tell him the overdue and due-today to-dos first, then today\'s meetings and events, then anything else worth knowing. For one client or project, call search_desk to find its id, then get_project_details. You can also make changes when he asks for one: update_project (rename it, move it to another list, set the next step, deadline, price and so on), add_note, add_todo and update_todo (work to-dos), add_personal_todo and update_personal_todo (his personal to-do list and reminders: errands, appointments, calls; anything not for a client project goes there), create_lead, log_payment and add_connects_purchase. Change only what he asked for, find the id first, ask if it is unclear which project he means or an amount is missing, and afterwards tell him in a line exactly what changed; say it was done only when the tool did not return an error. A project is named after the company or its website, never something generic like "Website redesign". Nothing can be deleted and no email can be sent from here. He often talks to you by voice from his phone, so the start of a message may be cut off: if a request is unclear, ask one short question. Keep answers short. Dates are YYYY-MM-DD and times are US Eastern.',
 			) );
 		case 'ping':
 			return $ok( (object) array() );
