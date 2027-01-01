@@ -122,8 +122,10 @@ function dwdpe_dedupe( $d ) {
 	// A Google copy of one of Dream Desk's own to-dos (similar title, a few days apart, or any copy of a
 	// repeating Dream Desk reminder within a month): hidden here. Calendar events stay in Google; a Google Task copy is removed.
 	list( $fz ) = dwdpe_fuzzy( $d['todos'] );
-	foreach ( array_keys( $fz ) as $i ) {
-		if ( in_array( $i, $drop, true ) ) {
+	foreach ( $fz as $i => $j ) {
+		// Skip when either side is already being removed: if Dream Desk's own copy was just dropped as the
+		// duplicate (above), the Google copy is the one that stays. Without this both went, and the Google Task was deleted.
+		if ( in_array( $i, $drop, true ) || in_array( $j, $drop, true ) ) {
 			continue;
 		}
 		$drop[] = $i;
@@ -924,5 +926,19 @@ add_action( 'rest_api_init', function () {
 			}
 			return array( 'reply' => sanitize_text_field( (string) ( $j['reply'] ?? '' ) ), 'tasks' => array_slice( $tasks, 0, 20 ) );
 		},
+	) );
+} );
+
+/** Admin: recent Google Tasks queued for deletion (GET), or take one off that queue (POST {gtask}). */
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'dwd/v1', '/crm/personal/gone', array(
+		array( 'methods' => 'GET', 'permission_callback' => function () { return current_user_can( 'manage_options' ); }, 'callback' => function () {
+			return array( 'gone' => array_slice( (array) get_option( 'dwdpe_gone', array() ), -15 ), 'sig' => array_slice( (array) get_option( 'dwdpe_gone_sig', array() ), -10 ) );
+		} ),
+		array( 'methods' => 'POST', 'permission_callback' => function () { return current_user_can( 'manage_options' ); }, 'callback' => function ( $r ) {
+			$g = (string) $r->get_param( 'gtask' );
+			update_option( 'dwdpe_gone', array_values( array_diff( (array) get_option( 'dwdpe_gone', array() ), array( $g ) ) ), false );
+			return array( 'ok' => true, 'gone' => array_slice( (array) get_option( 'dwdpe_gone', array() ), -15 ) );
+		} ),
 	) );
 } );
