@@ -57,23 +57,23 @@ function dwdfit_plan() {
 		'dinners' => 'January: 12 fish, 8 beef and 10 chicken dinners plus one burrito. Every plate gets 1 cup cooked rice and 1–2 cups vegetables, sauce on the side. Reorder fish on Jan 21 when 4–5 portions remain.',
 		'cutnote' => 'About 2,000–2,200 calories and 150 g protein a day. Count any extra oil or hibachi sauce. Waist shrinking? Keep the portions. No change in waist or 7-day average weight after three consistent weeks? Take out 100–150 calories a day: extra oil, sauce, or a smaller rice portion first.',
 		'buildnote' => 'The oats and extra rice add about 250 calories a day. If your weight is steady and your lifts keep improving, stay there. No need to force a bulk.',
-		// Planet Fitness machines (Smith machine, cables and selectorized machines). Third item: a setup tip.
+		// Planet Fitness machines (Smith machine and selectorized machines; no cables). Third item: a setup tip.
 		'workouts' => array(
 			array( 'day' => 1, 'dow' => 'Monday', 'name' => 'Upper + Glutes', 'ex' => array(
 				array( 'Smith machine hip thrust', '3×8–12', 'Back on a bench, pad on the bar across your hips.', 'Glute machine' ),
 				array( 'Chest press machine', '3×8–12', 'Handles at mid-chest height.' ),
 				array( 'Lat pulldown machine', '3×8–12', 'Pull the bar to your upper chest, elbows down.' ),
-				array( 'Cable lateral raise', '3×12–15', 'Low pulley, cable crossing in front of you, one arm at a time. Raise to shoulder height, leading with your elbow.', 'Dumbbell lateral raise' ),
+				array( 'Lateral raise machine', '3×12–15', 'Pads on the outside of your elbows. Raise to shoulder height, leading with your elbows.', 'Dumbbell lateral raise' ),
 				array( 'Biceps curl machine', '3×10–15', 'Elbows lined up with the machine’s pivot.' ),
-				array( 'Cable triceps pushdown', '3×10–15', 'Rope or straight bar, elbows pinned at your sides.' ),
+				array( 'Triceps press machine', '3×10–15', 'Seated dip machine: elbows close to your sides, press down until your arms are straight.' ),
 			) ),
 			array( 'day' => 3, 'dow' => 'Wednesday', 'name' => 'Legs + Back', 'ex' => array(
 				array( 'Smith machine Romanian deadlift', '3×8–10', 'Soft knees, push your hips back until you feel your hamstrings.' ),
 				array( 'Smith machine split squat', '2×8–12 per leg', 'Long stance, front heel planted.' ),
 				array( 'Seated row machine', '3×8–12', 'Chest on the pad, squeeze your shoulder blades.' ),
 				array( 'Shoulder press machine', '2×8–12', 'Handles start around chin height.' ),
-				array( 'Cable rope hammer curl', '2×10–15', 'Rope on the low pulley, thumbs up.' ),
-				array( 'Cable overhead triceps extension', '2×10–15', 'Rope on the low pulley, face away, elbows up.' ),
+				array( 'Biceps curl machine', '2×10–15', 'Elbows lined up with the machine’s pivot.' ),
+				array( 'Triceps extension machine', '2×10–15', 'Elbows on the pad, straighten your arms all the way.' ),
 				array( 'Ab crunch machine', '2×10–15', 'Curl your ribs toward your hips, don’t pull with your arms.' ),
 			) ),
 			array( 'day' => 5, 'dow' => 'Friday', 'name' => 'Legs + Arms', 'ex' => array(
@@ -81,9 +81,9 @@ function dwdfit_plan() {
 				array( 'Hip abductor machine', '2×12–20', 'Lean forward slightly for more glute.' ),
 				array( 'Smith machine incline press', '3×8–12', 'Incline bench under the Smith bar.', 'Incline press machine' ),
 				array( 'Lat pulldown machine (close grip)', '2×8–12', 'Use the V-handle if there is one.' ),
-				array( 'Cable lateral raise', '2×12–15', 'Low pulley, cable crossing in front of you, one arm at a time. Raise to shoulder height, leading with your elbow.', 'Dumbbell lateral raise' ),
-				array( 'Cable curl', '3×10–15', 'Straight bar on the low pulley.' ),
-				array( 'Cable triceps pushdown', '3×10–15', 'Rope or straight bar, elbows pinned at your sides.' ),
+				array( 'Lateral raise machine', '2×12–15', 'Pads on the outside of your elbows. Raise to shoulder height, leading with your elbows.', 'Dumbbell lateral raise' ),
+				array( 'Biceps curl machine', '3×10–15', 'Elbows lined up with the machine’s pivot.' ),
+				array( 'Triceps press machine', '3×10–15', 'Seated dip machine: elbows close to your sides, press down until your arms are straight.' ),
 				array( 'Captain’s chair knee raise', '2×10–15', 'Slow on the way down.', 'Ab crunch machine' ),
 			) ),
 		),
