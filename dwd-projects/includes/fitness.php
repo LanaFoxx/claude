@@ -182,10 +182,10 @@ function dwdfit_sync_todos( $force = false ) {
 		return;
 	}
 	$today = wp_date( 'Y-m-d', null, new DateTimeZone( 'America/New_York' ) );
-	if ( ! $force && get_option( 'dwdfit_gen11' ) === $today ) {
+	if ( ! $force && get_option( 'dwdfit_gen12' ) === $today ) {
 		return;
 	}
-	update_option( 'dwdfit_gen11', $today, false );
+	update_option( 'dwdfit_gen12', $today, false );
 	$P    = dwdfit_plan();
 	$made = (array) get_option( 'dwdfit_made', array() );
 	$all  = get_option( 'dwdpe_data', array() );
@@ -245,6 +245,7 @@ function dwdfit_sync_todos( $force = false ) {
 		array( 'qtw', 1, 'Show up for yourself this week', '“I’m curious to see what happens when I consistently show up for myself for an entire year.”', 'health', '2027-12-31' ),
 		array( 'mwr', 7, 'Fill out your weekly meditation review', 'On the Mindfulness page: a few words on where you are with this week’s sessions, how they went, and anything you want to share.', 'health', '' ),
 		array( 'flw', 3, 'Check the weather and schedule flight training', 'Look at the forecast for the coming days and book your next flight lesson.', 'important', '' ),
+		array( 'dpk', 7, 'Take the dogs to the dog park', 'Once a week, any day this week. Due Sunday.', 'home', '' ), // lands Monday, due Sunday: a full week before it's overdue
 	);
 	foreach ( $weekly as $wk ) {
 		for ( $i = 0; $i < 7; $i++ ) {
