@@ -144,7 +144,15 @@ function dwdc_contact( $post, $full = false ) {
 	$pays           = get_post_meta( $p->ID, '_dwdc_payments', true );
 	$c['last_paid'] = '';
 	$c['last_pay']  = null;
+	$c['paid_mo']   = 0; // paid by the client this month (Upwork: the day the client paid), for the Google Ads card
+	$dwdc_mo        = current_time( 'Y-m' );
 	foreach ( is_array( $pays ) ? $pays : array() as $x ) {
+		if ( in_array( $x['status'] ?? 'paid', array( 'paid', 'held', '' ), true ) && 0 === strpos( (string) ( ! empty( $x['earned'] ) ? $x['earned'] : ( $x['date'] ?? '' ) ), $dwdc_mo ) ) {
+			$c['paid_mo'] += (float) ( $x['amount'] ?? 0 );
+			if ( 'Upwork' === ( $x['source'] ?? '' ) ) {
+				$c['paid_mo_up'] = ( $c['paid_mo_up'] ?? 0 ) + (float) ( $x['amount'] ?? 0 );
+			}
+		}
 		if ( 'paid' === ( $x['status'] ?? '' ) && (string) ( $x['date'] ?? '' ) > $c['last_paid'] ) {
 			$c['last_paid'] = (string) $x['date'];
 			$c['last_pay']  = array( 'date' => (string) $x['date'], 'amount' => (string) ( $x['amount'] ?? '' ), 'source' => (string) ( $x['source'] ?? '' ), 'note' => (string) ( $x['note'] ?? '' ) );
