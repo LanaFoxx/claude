@@ -1640,15 +1640,15 @@
 				var lmKey = lmD.getFullYear() + '-' + ('0' + (lmD.getMonth() + 1)).slice(-2);
 				moreRows = '<a class="more dd-made dd-half" href="#money" data-month="' + lmKey + '"><span>Made in ' + lmD.toLocaleDateString('en-US', { month: 'short' }) + '</span><b>' + money(lmTot) + '</b></a>'
 					+ '<a class="more dd-made dd-half" href="#money"><span>Made in ' + yr + '</span><b>' + money(ytot) + '</b></a>'
-					+ '<a class="more dd-half dd-half2" href="#projects/active"><span>Active projects</span><b>' + by('active').length + '</b></a>'
-					+ '<a class="more dd-half dd-half2" href="#hosting"><span>Hosting clients</span><b>' + hosting().length + '</b></a>'
 					// Upwork: two boxes, this month only: spent on Connects, and money from Upwork jobs this month.
 					+ '<a class="more dd-half" href="#money" data-connmodal><span>Connects spent<small>' + mn + '</small></span><b>' + money(K.month || 0) + '</b></a>'
 					+ '<a class="more dd-half" href="#money"><span>Made from Upwork<small>' + mn + '</small></span><b>' + money(S.contacts.reduce(function (a, c) { return a + num(c && c.paid_mo_up); }, 0)) + '</b></a>'
 					// Google Ads: two boxes, this month only: spent on ads, and money clients from ads paid this month.
 					+ '<a class="more dd-half" href="#money" data-adsmodal><span>Ads spent<small>' + (G ? mn : 'Not connected') + '</small></span><b>' + (G ? money(G.month.cost) : '—') + '</b></a>'
 					+ '<a class="more dd-half" href="#money" data-adsmodal><span>Made from ads<small>' + mn + '</small></span><b>' + money(adsReturn().won.concat(adsReturn().pend).reduce(function (a, c) { return a + num(c.paid_mo); }, 0)) + '</b></a>'
-					+ (S.tax ? '<a class="more" href="#money"><span>Tax set-aside<small>' + (S.tax.held == null ? S.tax.pct + '% of Q' + S.tax.quarter + ' income' + (S.tax.next ? ' · due ' + fmt(S.tax.next.date) : '') : S.tax.held >= S.tax.need ? 'Covered · ' + money(S.tax.held) + ' set aside' : 'Short ' + money(S.tax.need - S.tax.held)) + '</small></span><b>' + money(S.tax.need) + '</b></a>' : '');
+					+ (S.tax ? '<a class="more" href="#money"><span>Tax set-aside<small>' + (S.tax.held == null ? S.tax.pct + '% of Q' + S.tax.quarter + ' income' + (S.tax.next ? ' · due ' + fmt(S.tax.next.date) : '') : S.tax.held >= S.tax.need ? 'Covered · ' + money(S.tax.held) + ' set aside' : 'Short ' + money(S.tax.need - S.tax.held)) + '</small></span><b>' + money(S.tax.need) + '</b></a>' : '')
+					+ '<a class="more dd-half dd-half2" href="#projects/active"><span>Active projects</span><b>' + by('active').length + '</b></a>'
+					+ '<a class="more dd-half dd-half2" href="#hosting"><span>Hosting clients</span><b>' + hosting().length + '</b></a>';
 				return moreRows;
 			})() + '</section>';
 		var rows = overdue.sort(function (a, b) { return a.t.due < b.t.due ? -1 : 1; }).concat(today), seenP = {};
