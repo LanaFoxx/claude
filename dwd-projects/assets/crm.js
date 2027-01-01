@@ -3490,6 +3490,7 @@
 	function connectionsView() {
 		S.pConnOpen = true;
 		return (S.health && S.health.items ? '<h2 class="dwdc-sech">Sync health</h2><section class="dd-card dd-healthall">' + healthList(S.health, true) + '</section>' : '')
+			+ '<h2 class="dwdc-sech">Claude · ask about Dream Desk from your phone</h2>' + claudeConn()
 			+ '<h2 class="dwdc-sech">Phone widget · Dream Desk on your Android home screen</h2>' + widgetConn()
 			+ '<h2 class="dwdc-sech">Site email · sending through Google Workspace</h2>' + mailConn()
 			+ '<h2 class="dwdc-sech">Google, bank &amp; AI</h2>' + connPanel().replace('<button class="dwdc-cardh dwdc-colh" data-pconnopen', '<div class="dwdc-cardh" data-x').replace(/<\/button>(<div class="dwdc-conns">)/, '</div>$1')
@@ -3498,6 +3499,17 @@
 			+ '<h2 class="dwdc-sech">Taxes · set-aside and CPA export</h2>' + taxConn()
 			+ '<h2 class="dwdc-sech">Zoom · meeting invites</h2>' + zoomConn()
 			+ '<h2 class="dwdc-sech">Payments &amp; Upwork</h2><section class="dwdc-card pad dwdc-mcard wide">' + connCard() + '</section>';
+	}
+	// Claude connector: the private, read-only link the Claude app uses to read Dream Desk directly (no browser needed).
+	function claudeConn() {
+		if (!S.clink && !S.clinkLoading) { S.clinkLoading = true; api('/claude-link').then(function (x) { S.clink = x; S.clinkLoading = false; render(); }).catch(function () { S.clinkLoading = false; }); }
+		var C = S.clink;
+		if (!C) { return '<section class="dd-card dd-drvc"><p class="dd-help">Loading…</p></section>'; }
+		return '<section class="dd-card dd-drvc dd-wgt"><ol class="dd-wgt-steps">'
+			+ '<li><b>Copy your private link.</b><div class="dd-wgt-link"><input readonly value="' + esc(C.url) + '" data-clinkval><button type="button" class="dd-btn secondary sm" data-clinkcopy>' + lu('copy', 14) + 'Copy link</button></div></li>'
+			+ '<li><b>Add it to Claude:</b> on claude.ai open Customize → Connectors → Add custom connector. Name it Dream Desk, paste the link as the server URL, pick “No sign-in” if it asks, and click Add. You only do this once, and it then works in the Claude app on your phone too.</li>'
+			+ '<li><b>Ask Claude</b> “What’s on my Dream Desk today?” It reads your to-dos, calendar, meetings, projects, clients, client emails and money pages straight from here, with your computer off.</li></ol>'
+			+ '<p class="dd-help">' + (C.last ? 'Claude last read Dream Desk on ' + esc(C.last) + '. ' : 'Claude has not read Dream Desk through this link yet. ') + 'The link only reads. It can’t change anything in Dream Desk, and passwords and keys are never sent. Anyone who has the link can read the same things without signing in, so keep it private. If it ever gets out, <button type="button" class="dd-lnk" data-clinknew>make a new link</button>. The old one stops working right away.</p></section>';
 	}
 	// Android widget: download the app and copy the private, read-only link it loads today's summary from.
 	function widgetConn() {
@@ -6356,6 +6368,8 @@
 		if ((el = t.closest('[data-tdseg]'))) { var tv = tdView(); tdSave(el.getAttribute('data-tdseg'), tv.q); render(); return; }
 		if ((el = t.closest('[data-tlane]'))) { S.tlane = el.getAttribute('data-tlane'); render(); return; }
 		if ((el = t.closest('[data-tfilt]'))) { ddSet('dreamdesk-todos-filter', el.getAttribute('data-tfilt')); render(); return; }
+		if (t.closest('[data-clinkcopy]')) { var cl = app.querySelector('[data-clinkval]'); if (cl) { (navigator.clipboard ? navigator.clipboard.writeText(cl.value) : Promise.reject()).then(function () { toast('Link copied'); }, function () { cl.select(); document.execCommand('copy'); toast('Link copied'); }); } return; }
+		if (t.closest('[data-clinknew]')) { if (confirm('Make a new Claude link? The old link stops working, so you will replace it in Claude’s connector settings.')) { api('/claude-link', 'POST', {}).then(function (x) { S.clink = x; render(); toast('New link made. Paste it into Claude.'); }).catch(fail); } return; }
 		if (t.closest('[data-wlinkcopy]')) { var wl = app.querySelector('[data-wlinkval]'); if (wl) { (navigator.clipboard ? navigator.clipboard.writeText(wl.value) : Promise.reject()).then(function () { toast('Link copied'); }, function () { wl.select(); document.execCommand('copy'); toast('Link copied'); }); } return; }
 		if (t.closest('[data-wlinknew]')) { if (confirm('Make a new widget link? The old link stops working, so you will paste the new one into the app.')) { api('/widget-link', 'POST', {}).then(function (x) { S.wlink = x; render(); toast('New link made. Copy it into the app.'); }).catch(fail); } return; }
 		if ((el = t.closest('[data-aptab]'))) { ddSet('dreamdesk-ap-tab', el.getAttribute('data-aptab')); render(); return; }
