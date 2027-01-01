@@ -463,3 +463,17 @@
 	.dd .dd-pp-more .dd-menu2 button { height: 46px; font-size: 16px; flex: none; }
 	body:has(.dd-pp-more.open) #dwdc-askfab { display: none; }
 }
+
+/* Compact money line under the project title (replaces the big Owed / Due / Client paid strip). */
+.dd-pmini{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:-6px 0 18px;font-size:13px;color:var(--dd-fg-2,#9aa3b2)}
+.dd-pmini i{font-style:normal;opacity:.5}
+.dd-pmini b{font-weight:600;color:var(--dd-fg-1,#e7eaf0)}
+.dd-pmini b.ow{color:#f5a524}
+.dd-pmini b.ok{color:#22c55e}
+.dd-pmini .late{color:#ef4444}
+/* A closed Emails/Texts box doesn't stretch to its neighbour's height; with one closed they stack full width. */
+.dd-mt2:has(> .dd-boxshut, > .dd-boxempty){grid-template-columns:1fr;grid-auto-rows:auto;grid-template-rows:none}
+.dd-mt2 > .dd-boxshut,.dd-mt2 > .dd-boxempty{align-self:start}
+.dd .dd-mt2 > .dd-card.dd-boxshut,.dd .dd-mt2 > .dd-card.dd-boxempty{height:auto !important}
+.dd .dd-mt2:has(> .dd-boxshut, > .dd-boxempty) > .dd-card:not(.dd-boxshut):not(.dd-boxempty){height:auto !important}
+.dd .dd-mt2:has(> .dd-boxshut, > .dd-boxempty) > .dd-card > .dd-txl{max-height:360px;flex:none}

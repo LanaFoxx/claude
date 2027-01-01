@@ -903,7 +903,8 @@
 			if (!hd || hd.classList.contains('dd-ntog') || sec.classList.contains('k-assets') || hd.querySelector('.dd-boxtog')) { return; }
 			var km = String(sec.className).match(/\bk-([a-z0-9]+)/), key = km ? km[1] : sec.classList.contains('dd-ptoday') ? 'today' : sec.classList.contains('dd-zoom') ? 'zoom' : '';
 			if (!key) { return; }
-			var shut = pboxGet(pid, key) === true;
+			// Summary, emails and website logins start closed; every other box starts open. Opening one by hand is remembered.
+			var shut = ['sum', 'mail', 'acc'].indexOf(key) > -1 ? pboxGet(pid, key) !== false : pboxGet(pid, key) === true;
 			// Meetings: closed unless a meeting with this client is coming up (opening it by hand lasts until you leave the page).
 			if (key === 'meet') { var pc = contact(+pid) || S.full[pid]; shut = !(nextMeetingFor(pc) || (S.meetBoxOpen || {})[pid]); }
 			sec.classList.toggle('dd-boxshut', shut);
@@ -4902,6 +4903,9 @@
 				+ '<div class="pd"><span class="l"><span class="dd-nomob">Client paid</span><span class="dd-mobonly">Paid</span></span><b>' + money(paid) + (payTot ? ' <em>of ' + money(payTot) + (c.pay_method === 'Upwork' && price && Math.abs(payTot - price) > 1 ? ' after Upwork fee' : '') + '</em>' : '') + '</b>'
 				+ (inUp ? '<small class="dd-strip-sub">' + (banked ? money(banked) + ' in your bank · ' : 'Nothing in your bank yet · ') + money(inUp) + ' still in Upwork' + (num(upP.pend) && upP.pnext ? ' (available ' + fmt(upP.pnext) + ')' : '') + '</small>' : '')
 				+ '<span class="dd-prog' + (pct >= 100 ? ' full' : '') + '"><i><s style="width:' + pct + '%"></s></i><small>' + pct + '%</small></span></div></div>';
+				// Compact: one small line under the title instead of the big three-box strip.
+				var dl = st === 'complete' ? (doneDate(c) ? 'Completed ' + fmt(doneDate(c)) : '') : c.deadline ? (function () { var n = dn(c.deadline); return '<span class="' + (n < 0 ? 'late' : '') + '">Due ' + fmt(c.deadline) + (n < 0 ? ' · ' + -n + 'd overdue' : '') + '</span>'; })() : '';
+				strip = '<div class="dd-pmini">' + [ow ? '<b class="ow">' + money(ow) + ' owed</b>' : (paid ? '<b class="ok">Paid in full</b>' : ''), (payTot || paid) ? money(paid) + ' of ' + money(payTot || price) + ' paid' : (price ? 'Price ' + money(price) : ''), inUp ? money(inUp) + ' still in Upwork' + (num(upP.pend) && upP.pnext ? ' (available ' + fmt(upP.pnext) + ')' : '') : '', dl].filter(Boolean).join('<i>·</i>') + '</div>';
 		}
 		var cardIc = { 'Staging & PinDrop': 'globe', Payments: 'dollar-sign', Details: 'file-text', Contacts: 'user', 'Project summary': 'sparkles' };
 		var card = function (cls, h, sum, right, body) { var hi = cardIc[String(h).replace(/\s*<[\s\S]*$/, '')]; return '<section class="dd-card dd-pc2 ' + cls + '"><header><h2>' + (hi ? lu(hi, 16) : '') + h + '</h2>' + (sum ? '<span class="sum">' + sum + '</span>' : '') + '<span class="dd-sp"></span>' + (right || '') + '</header>' + body + '</section>'; };
@@ -4970,6 +4974,14 @@
 			+ (c.markup ? '<a class="dd-btn ghost" href="' + esc(url(c.markup)) + '" target="_blank" rel="noopener">' + lu('external-link', 14) + '<span class="dd-nomob">Open their link</span><span class="dd-mobonly">Open</span></a>' : '<span class="dd-btn ghost off">' + lu('external-link', 14) + '<span class="dd-nomob">Open their link</span><span class="dd-mobonly">Open</span></span>') + (c.markup ? '<button type="button" class="dd-btn ghost" data-mksend>' + lu('mail', 14) + '<span class="dd-nomob">Email link to client</span><span class="dd-mobonly">Email</span></button>' : '<span class="dd-btn ghost off">' + lu('mail', 14) + '<span class="dd-nomob">Email link to client</span><span class="dd-mobonly">Email</span></span>') + '</div>'
 			+ (c.markup_sent ? '<p class="dd-help ok">' + lu('check', 14) + 'Sent to ' + esc(em || '') + ' on ' + fmt(c.markup_sent, true) + '</p>' : '') + '</form></div></div>');
 		var mkBox = ''; // now part of the Staging & Markup box above
+		// Quick buttons in Details instead of whole boxes: files and website access.
+		var nFiles = (c.assets || []).length + (c.form_files || []).length + ((driveFiles(c) || {}).files || []).length, azB = (S.azBusy || {})[c.id], aUp = (S.assetUp || {})[c.id];
+		var filesRow = full ? '<div class="dd-detob"><div><b>Files</b>' + (nFiles ? ' ' + ddPill(nFiles + ' file' + (nFiles === 1 ? '' : 's'), 'neutral') : '') + '<small>' + (nFiles ? 'Logos, photos and files from the client' : 'No files yet') + '</small></div><div class="dd-pbtns">'
+			+ (nFiles ? '<button type="button" class="dd-btn secondary" data-azip="' + c.id + '"' + (azB ? ' disabled' : '') + '>' + lu('download', 14) + (azB ? 'Zipping…' : 'Download all') + '</button>' : '')
+			+ '<label class="dd-btn ghost dd-aup">' + lu('upload', 14) + (aUp ? 'Uploading ' + aUp + '…' : 'Upload') + '<input type="file" multiple hidden data-aup="' + c.id + '"></label></div></div>' : '';
+		if (full && (S.acc || {})[c.id] === undefined) { S.acc = S.acc || {}; S.acc[c.id] = null; api('/contact/' + c.id + '/access').then(function (x) { S.acc[c.id] = x; render(); }).catch(function () {}); }
+		var accA = (S.acc || {})[c.id], accN = ((accA && accA.entries) || []).length, accSent = c.access_sent || (accA && accA.sent);
+		var accRow = full ? '<div class="dd-detob"><div><b>Website access</b>' + (accN ? ' ' + ddPill(accN + ' login' + (accN === 1 ? '' : 's'), 'success') : accSent ? ' ' + ddPill('Requested ' + fmt(accSent), 'info') : '') + '<small>' + (accN ? 'Their logins are in the Website access box' : 'Secure form: they add you as a user or share a login') + '</small></div><div class="dd-pbtns"><a href="#" class="dd-btn secondary" data-access="' + c.id + '">' + lu('lock', 14) + (accSent ? 'Send again' : 'Request access') + '</a></div></div>' : '';
 		// details
 		var opt = function (list, cur) { return (cur && list.indexOf(cur) < 0 ? ['<option selected>' + esc(cur) + '</option>'] : ['<option value="">—</option>']).concat(list.map(function (o) { return '<option' + (o === cur ? ' selected' : '') + '>' + o + '</option>'; })).join(''); };
 		var dr = function (kk, v) { return '<span>' + kk + '</span><div>' + (v || '<i>—</i>') + '</div>'; };
@@ -4979,7 +4991,7 @@
 			+ dr('Main contact', c.person || k.name ? '<b>' + esc(c.person || k.name) + '</b>' : '') + dr('Email', em ? '<a href="mailto:' + esc(em) + '">' + esc(em) + '</a>' : '') + dr('Phone', ph ? tel(ph) : '')
 			+ dr('Company', esc(c.company)) + dr('Website', site(c) ? '<a href="https://' + esc(site(c)) + '" target="_blank" rel="noopener">' + esc(site(c)) + '</a>' : '') + '</div>'
 			+ ((S.detOpen || {})[c.id] ? '<div class="dd-kv dd-kvmore">' + dr('Project', esc(c.job)) + dr('Lead source', isel('lead_source', SOURCES, c.lead_source)) + dr('Pays via', isel('pay_method', PAYS, c.pay_method)) + dr('Started', started ? fmt(started, true) : '') + '</div>' : '')
-			+ '<button type="button" class="dd-dettog" data-dettog="' + c.id + '" aria-expanded="' + !!(S.detOpen || {})[c.id] + '">' + ((S.detOpen || {})[c.id] ? 'Less' : 'More') + lu('chevron-down', 14) + '</button>' + driveRow + obRow);
+			+ '<button type="button" class="dd-dettog" data-dettog="' + c.id + '" aria-expanded="' + !!(S.detOpen || {})[c.id] + '">' + ((S.detOpen || {})[c.id] ? 'Less' : 'More') + lu('chevron-down', 14) + '</button>' + driveRow + obRow + filesRow + accRow);
 		// contacts
 		var ppl = peopleOf(c), pform = (peopleCard(c).match(/<form class="dwdc-pplf"[\s\S]*?<\/form>/) || [''])[0];
 		var contacts = card('k-ppl', 'Contacts', ppl.length ? String(ppl.length) : '', '<button type="button" class="dd-hlink" data-ppladd="1">+ Add</button>',
@@ -5009,7 +5021,9 @@
 		var hosting = num(c.hosting) ? hostCard(c) : '';
 		return '<div class="dd-pp">' + head + strip
 			+ (S.edit ? '<div class="dd-pp-edit" id="pv3-edit">' + details + peopleCard(c) + '</div>' : '')
-			+ '<div class="dd-pp-grid"><div class="dd-pp-col">' + (st === 'leads' ? '' : projTodayBox(c)) + sumBox + (full && ['active', 'hold', 'limbo', 'leads'].indexOf(st) > -1 ? readyBox(c) : '') + (full ? '<div class="dd-mt2">' + mailBox('p' + c.id, c.email || (clientOf(c) || {}).email || '', c.id) + textsBox(c) + '</div>' + meetBox(c) + assetsBox(c) : '') + stgBox + accessBox(c) + mkBox + formBox + (S.edit ? '' : '<div class="dd-pp-mob">' + details + '</div>') + '<div class="dd-tn">' + todos + notesBox + '</div>' + '</div><div class="dd-pp-col side">' + (S.edit ? '' : '<div class="dd-pp-desk">' + details + '</div>') + zoomBox('p' + c.id, [c.id]) + (S.edit ? '' : contacts) + paysBox + hosting + '</div></div></div>';
+			+ '<div class="dd-pp-grid"><div class="dd-pp-col">'
+				// Order: what Mike uses most first (staging + PinDrop), then build readiness, texts/emails, meetings; the rest closed below. No to-do boxes on projects.
+				+ (st === 'leads' ? formBox : stgBox) + (full && ['active', 'hold', 'limbo', 'leads'].indexOf(st) > -1 ? readyBox(c) : '') + (full ? '<div class="dd-mt2">' + textsBox(c) + mailBox('p' + c.id, c.email || (clientOf(c) || {}).email || '', c.id) + '</div>' + meetBox(c) : '') + sumBox + (st === 'leads' ? stgBox : formBox) + (accN ? accessBox(c) : '') + mkBox + (full ? assetsBox(c) : '') + (S.edit ? '' : '<div class="dd-pp-mob">' + details + '</div>') + '<div class="dd-tn">' + notesBox + '</div>' + '</div><div class="dd-pp-col side">' + (S.edit ? '' : '<div class="dd-pp-desk">' + details + '</div>') + zoomBox('p' + c.id, [c.id]) + (S.edit ? '' : contacts) + paysBox + hosting + '</div></div></div>';
 	}
 	// Ready to build (ready.php): what's in hand, what's missing from the client, and open questions, before AI Instructions.
 	function readyBox(c) {
