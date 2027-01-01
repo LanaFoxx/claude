@@ -1631,7 +1631,10 @@
 				var MM = S.madeM || { total: 0 }, mmParts = ['Upwork', 'PayPal', 'Stripe', 'Other'].filter(function (k) { return num(MM[k]); }).map(function (k) { return k + ' ' + money(MM[k]); }).join(' · ');
 				// Left: this month (opens the line items). Right: this year so far, same rules (Money page totals).
 				var yr = DWDC.today.slice(0, 4), YO = (S.money || {})[yr] || {}, ytot = ['Stripe', 'PayPal', 'Upwork', 'Other'].reduce(function (a, k) { return a + (+YO[k] || 0); }, 0);
-				moreRows = '<a class="more dd-made dd-half" href="#money" data-mademodal title="' + esc(mmParts) + '"><span>Made in ' + mn.slice(0, 3) + '</span><b>' + money(MM.total || 0) + '</b></a>'
+				// The header above already shows this month, so the first row is last month (same numbers as the Money page).
+				var lmD = new Date(+yr, +DWDC.today.slice(5, 7) - 2, 1), lmO = (S.money || {})[String(lmD.getFullYear())], lmTot = lmO && lmO.m ? Math.max(0, +lmO.m[lmD.getMonth()] || 0) : 0;
+				var lmKey = lmD.getFullYear() + '-' + ('0' + (lmD.getMonth() + 1)).slice(-2);
+				moreRows = '<a class="more dd-made dd-half" href="#money" data-month="' + lmKey + '"><span>Made in ' + lmD.toLocaleDateString('en-US', { month: 'short' }) + '</span><b>' + money(lmTot) + '</b></a>'
 					+ '<a class="more dd-made dd-half" href="#money"><span>Made in ' + yr + '</span><b>' + money(ytot) + '</b></a>'
 					+ '<a class="more dd-half dd-half2" href="#projects/active"><span>Active projects</span><b>' + by('active').length + '</b></a>'
 					+ '<a class="more dd-half dd-half2" href="#hosting"><span>Hosting clients</span><b>' + hosting().length + '</b></a>'
