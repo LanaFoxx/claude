@@ -12,13 +12,13 @@
 defined( 'ABSPATH' ) || exit;
 
 function dwdmi_kinds() {
-	return array( 'project', 'client', 'note', 'payment', 'work_todo', 'personal_todo', 'bill', 'money_log', 'connects', 'asset', 'hosting', 'workout_log', 'workout_done', 'meditation', 'meditation_review', 'goal', 'trip' );
+	return array( 'project', 'client', 'note', 'payment', 'work_todo', 'personal_todo', 'bill', 'money_log', 'connects', 'asset', 'hosting', 'workout_log', 'workout_done', 'meditation', 'meditation_review', 'goal', 'trip', 'grocery', 'fitness_phase' );
 }
 
 /** The four tools plus the trash, as Claude sees them. */
 function dwdmi_tools() {
 	$kind = array( 'type' => 'string', 'enum' => dwdmi_kinds(), 'description' => 'What kind of item' );
-	$help = 'Kinds: project (leads and projects on every list: leads, active (incl. onboarding), hold, limbo = waiting on client, complete, archive; list filter in filter.list), client, note (project_id), payment (project_id), work_todo, personal_todo (personal to-dos, reminders and calendar items; filter.from / filter.to dates, filter.calendar true for calendar events only), bill (bills and subscriptions), money_log (personal money log), connects (Upwork Connects and membership purchases), asset (files on a project page, project_id), hosting (projects that have a hosting fee; edit sets hosting / renewal), workout_log (exercise sets per day), workout_done (days a workout was done), meditation (sessions per day), meditation_review (weekly reviews), goal (yearly goals, filter.year), trip (Travel page trips).';
+	$help = 'Kinds: project (leads and projects on every list: leads, active (incl. onboarding), hold, limbo = waiting on client, complete, archive; list filter in filter.list), client, note (project_id), payment (project_id), work_todo, personal_todo (personal to-dos, reminders and calendar items; filter.from / filter.to dates, filter.calendar true for calendar events only), bill (bills and subscriptions), money_log (personal money log), connects (Upwork Connects and membership purchases), asset (files on a project page, project_id), hosting (projects that have a hosting fee; edit sets hosting / renewal), workout_log (exercise sets per day), workout_done (days a workout was done), meditation (sessions per day), meditation_review (weekly reviews), goal (yearly goals, filter.year), trip (Travel page trips), grocery (the Fitness grocery checklist: edit {checked true/false}; delete id "all" unticks everything), fitness_phase (cut or build: edit id "phase" {phase}).';
 	$obj  = array( 'type' => 'object', 'description' => 'Field names and values' );
 	$w    = function ( $t, $d, $dest, $idem ) { return array( 'title' => $t, 'readOnlyHint' => false, 'destructiveHint' => $dest, 'idempotentHint' => $idem, 'openWorldHint' => false ); };
 	return array(
@@ -49,6 +49,34 @@ function dwdmi_tools() {
 			'description' => 'Delete one item by its id (from list_items). It goes to the Dream Desk trash and can be put back with restore_item. Answers with exactly what was removed. Only when Michael asks to delete it; if it is unclear which one, list and ask first. A calendar item is also removed from Google Calendar on the next sync. payment: duplicate true keeps what the client owes the same.',
 			'inputSchema' => array( 'type' => 'object', 'properties' => array( 'kind' => $kind, 'id' => array( 'type' => 'string' ), 'project_id' => array( 'type' => 'integer' ), 'duplicate' => array( 'type' => 'boolean' ) ), 'required' => array( 'kind', 'id' ) ),
 			'annotations' => $w( 'Delete any kind of Dream Desk item', '', true, true ),
+		),
+		array(
+			'name'        => 'send_email',
+			'title'       => 'Send an email',
+			'description' => 'Send an email from Michael\'s work address (mike@dreamwebdigital.com) with his signature, the same as Dream Desk\'s Send email box. With project_id it is also saved to that project\'s notes. ALWAYS read the recipient, subject and message back to Michael and get a clear yes first, then call with confirm true. Never email passwords (use the secure access form).',
+			'inputSchema' => array( 'type' => 'object', 'properties' => array( 'to' => array( 'type' => 'string', 'description' => 'Email address' ), 'subject' => array( 'type' => 'string' ), 'text' => array( 'type' => 'string', 'description' => 'The message (plain text; the signature is added)' ), 'project_id' => array( 'type' => 'integer' ), 'confirm' => array( 'type' => 'boolean', 'description' => 'true only after Michael approved this exact email' ) ), 'required' => array( 'to', 'subject', 'text', 'confirm' ) ),
+			'annotations' => array( 'title' => 'Send an email', 'readOnlyHint' => false, 'destructiveHint' => false, 'idempotentHint' => false, 'openWorldHint' => true ),
+		),
+		array(
+			'name'        => 'get_upload_link',
+			'title'       => 'Link to upload files from the phone',
+			'description' => 'A private web link (works for 48 hours) that opens an upload page on the phone: Michael picks photos or files and they are saved to that project\'s Assets. Give him the link to tap. project_id required.',
+			'inputSchema' => array( 'type' => 'object', 'properties' => array( 'project_id' => array( 'type' => 'integer' ) ), 'required' => array( 'project_id' ) ),
+			'annotations' => array( 'title' => 'Link to upload files from the phone', 'readOnlyHint' => true, 'destructiveHint' => false, 'idempotentHint' => true, 'openWorldHint' => false ),
+		),
+		array(
+			'name'        => 'list_desk_actions',
+			'title'       => 'Every other Dream Desk action',
+			'description' => 'The full list of Dream Desk\'s own actions (the same ones its buttons use): settings and connections (Zoom, Google Drive, Fireflies, Quo phone, Plaid bank, taxes, house rules, widget), syncing and refreshing, the ready-made client emails (terms, go-live, Markup review, secure access form), bank subscription settings, Upwork, reviews, invites and more. Use it for anything the other tools do not cover, then run one with run_desk_action. search narrows the list.',
+			'inputSchema' => array( 'type' => 'object', 'properties' => array( 'search' => array( 'type' => 'string' ) ) ),
+			'annotations' => array( 'title' => 'Every other Dream Desk action', 'readOnlyHint' => true, 'destructiveHint' => false, 'idempotentHint' => true, 'openWorldHint' => false ),
+		),
+		array(
+			'name'        => 'run_desk_action',
+			'title'       => 'Run a Dream Desk action',
+			'description' => 'Run one action from list_desk_actions: method GET or POST, the path as listed (fill in numbers like the project id), and body (the fields it takes). GET reads; POST changes something. Deletes are not done here: use delete_item so they go to the trash. Anything that emails a client needs confirm true after Michael approved it. Tell him exactly what changed afterwards.',
+			'inputSchema' => array( 'type' => 'object', 'properties' => array( 'method' => array( 'type' => 'string', 'enum' => array( 'GET', 'POST' ) ), 'path' => array( 'type' => 'string', 'description' => 'e.g. /crm/zoom' ), 'body' => array( 'type' => 'object' ), 'confirm' => array( 'type' => 'boolean' ) ), 'required' => array( 'method', 'path' ) ),
+			'annotations' => array( 'title' => 'Run a Dream Desk action', 'readOnlyHint' => false, 'destructiveHint' => true, 'idempotentHint' => false, 'openWorldHint' => true ),
 		),
 		array(
 			'name'        => 'list_trash',
@@ -262,6 +290,19 @@ function dwdmi_list( $kind, $pid, $F ) {
 			return function_exists( 'dwdgoal_get' ) ? (array) ( dwdgoal_get( $y )['goals'] ?? array() ) : array();
 		case 'trip':
 			return function_exists( 'dwdtr_trips' ) ? dwdtr_trips() : array();
+		case 'grocery':
+			$s = (array) get_option( 'dwdfit_state', array() );
+			$g = (array) ( $s['groc'] ?? array() );
+			$o = array();
+			foreach ( (array) ( dwdfit_plan()['groceries'] ?? array() ) as $gi => $sec ) {
+				foreach ( (array) $sec[1] as $ii => $it ) {
+					$o[] = array( 'id' => 'g' . $gi . '_' . $ii, 'section' => $sec[0], 'item' => $it, 'checked' => ! empty( $g[ 'g' . $gi . '_' . $ii ] ) );
+				}
+			}
+			return $o;
+		case 'fitness_phase':
+			$s = (array) get_option( 'dwdfit_state', array() );
+			return array( array( 'id' => 'phase', 'phase' => ( $s['phase'] ?? 'cut' ) ) );
 	}
 	return null;
 }
@@ -568,6 +609,20 @@ function dwdmi_edit( $kind, $id, $pid, $f ) {
 			return new WP_Error( 'x', 'No trip with that id.' );
 		case 'workout_done':
 			return new WP_Error( 'x', 'A workout day is either done or not: add_item marks it done, delete_item unmarks it.' );
+		case 'grocery':
+			if ( ! preg_match( '/^g\d+_\d+$/', $id ) ) {
+				return new WP_Error( 'x', 'No grocery item with that id (list_items kind grocery).' );
+			}
+			$on = ! isset( $f['checked'] ) || ( true === $f['checked'] || in_array( strtolower( (string) $f['checked'] ), array( '1', 'true', 'yes' ), true ) );
+			$r  = dwdmi_fit( array( 'groc' => $id, 'on' => $on ? 1 : 0 ) );
+			return is_wp_error( $r ) ? $r : ( $on ? 'Ticked ' : 'Unticked ' ) . $id . ' on the grocery list.';
+		case 'fitness_phase':
+			$ph = 'build' === strtolower( (string) ( $f['phase'] ?? '' ) ) ? 'build' : ( 'cut' === strtolower( (string) ( $f['phase'] ?? '' ) ) ? 'cut' : '' );
+			if ( ! $ph ) {
+				return new WP_Error( 'x', 'phase must be cut or build.' );
+			}
+			$r = dwdmi_fit( array( 'phase' => $ph ) );
+			return is_wp_error( $r ) ? $r : 'Fitness phase is now ' . ( 'cut' === $ph ? 'cutting' : 'building' ) . '.';
 	}
 	return new WP_Error( 'x', 'Unknown kind.' );
 }
@@ -708,6 +763,22 @@ function dwdmi_delete( $kind, $id, $pid, $dup = false ) {
 				}
 			}
 			return new WP_Error( 'x', 'No goal with that id.' );
+		case 'grocery':
+			$s   = (array) get_option( 'dwdfit_state', array() );
+			$old = (array) ( $s['groc'] ?? array() );
+			if ( 'all' === $id ) {
+				dwdmi_fit( array( 'grocClear' => 1 ) );
+				$tid = dwdmi_trash_put( $kind, 'grocery ticks (' . count( $old ) . ')', array( 'groc' => $old ) );
+				return 'Unticked every grocery item (' . count( $old ) . '). It is in the trash (trash_id ' . $tid . ').';
+			}
+			if ( empty( $old[ $id ] ) ) {
+				return new WP_Error( 'x', 'That grocery item is not ticked. The grocery list itself comes from the plan; delete "all" unticks everything.' );
+			}
+			dwdmi_fit( array( 'groc' => $id, 'on' => 0 ) );
+			$tid = dwdmi_trash_put( $kind, 'grocery tick ' . $id, array( 'groc' => array( $id => 1 ) ) );
+			return 'Unticked ' . $id . '. It is in the trash (trash_id ' . $tid . ').';
+		case 'fitness_phase':
+			return new WP_Error( 'x', 'The phase is always cut or build: use edit_item.' );
 		case 'trip':
 			foreach ( dwdtr_trips() as $t ) {
 				if ( $t['id'] === $id ) {
@@ -823,6 +894,11 @@ function dwdmi_restore( $tid ) {
 			$data['goals'][] = (array) $d['g'];
 			dwdmi_rest( 'POST', '/crm/goals/' . $d['y'], array( 'data' => $data ) );
 			break;
+		case 'grocery':
+			foreach ( array_keys( (array) $d['groc'] ) as $k ) {
+				dwdmi_fit( array( 'groc' => $k, 'on' => 1 ) );
+			}
+			break;
 		case 'trip':
 			$t = (array) $d['t'];
 			if ( function_exists( 'dwdtr_save' ) ) {
@@ -844,6 +920,15 @@ function dwdmi_call( $name, $in ) {
 	$need = in_array( $kind, array( 'note', 'payment', 'asset' ), true );
 	$out  = function ( $r ) { return is_wp_error( $r ) ? array( $r->get_error_message(), true ) : array( is_string( $r ) ? $r : wp_json_encode( $r, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ), false ); };
 	switch ( $name ) {
+		case 'send_email':
+			return dwdmi_send_email( $in );
+		case 'get_upload_link':
+			$p = dwdmi_proj( $in['project_id'] ?? 0 );
+			return $p ? array( 'Upload link for "' . dwdmi_t( $p ) . '" (works for 48 hours): ' . dwdmi_up_url( $p ), false ) : array( 'No project with that id.', true );
+		case 'list_desk_actions':
+			return $out( dwdmi_actions( (string) ( $in['search'] ?? '' ) ) );
+		case 'run_desk_action':
+			return $out( dwdmi_run_action( $in ) );
 		case 'list_trash':
 			return $out( array_map( function ( $t ) { return array( 'trash_id' => $t['trash_id'], 'kind' => $t['kind'], 'what' => $t['what'], 'deleted' => $t['at'] ); }, array_reverse( dwdmi_trash_all() ) ) );
 		case 'restore_item':
@@ -899,3 +984,154 @@ add_action( 'rest_api_init', function () {
 		return array( 'removed' => $gone, 'left' => count( $keep ) );
 	} ) );
 } );
+
+
+/* ------------------------------------------------------------------ email */
+
+function dwdmi_send_email( $in ) {
+	$to = sanitize_email( (string) ( $in['to'] ?? '' ) );
+	if ( ! is_email( $to ) || '' === trim( (string) ( $in['subject'] ?? '' ) ) || '' === trim( (string) ( $in['text'] ?? '' ) ) ) {
+		return array( 'Need a valid address, a subject and the message.', true );
+	}
+	if ( true !== ( $in['confirm'] ?? null ) && 'true' !== (string) ( $in['confirm'] ?? '' ) ) {
+		return array( 'Not sent. Read it back to Michael (to ' . $to . ', subject "' . $in['subject'] . '") and call again with confirm true once he says yes.', true );
+	}
+	$r = dwdmi_rest( 'POST', '/crm/send-email', array( 'to' => $to, 'subject' => (string) $in['subject'], 'text' => (string) $in['text'], 'contact' => dwdmi_proj( $in['project_id'] ?? 0 ) ) );
+	if ( is_wp_error( $r ) ) {
+		return array( $r->get_error_message(), true );
+	}
+	return empty( $r['sent'] ) ? array( 'The site could not send it (mail error).', true ) : array( 'Sent to ' . $to . ': "' . $in['subject'] . '".', false );
+}
+
+/* ------------------------------------------------------------------ upload page for the phone */
+
+function dwdmi_up_sig( $pid, $exp ) {
+	return substr( hash_hmac( 'sha256', $pid . '|' . $exp, (string) get_option( 'dwdmcp_token', '' ) . wp_salt( 'auth' ) ), 0, 32 );
+}
+function dwdmi_up_url( $pid ) {
+	$exp = time() + 2 * DAY_IN_SECONDS;
+	return add_query_arg( array( 'dwd-up' => $pid, 'e' => $exp, 's' => dwdmi_up_sig( $pid, $exp ) ), home_url( '/' ) );
+}
+add_action( 'template_redirect', function () {
+	if ( empty( $_GET['dwd-up'] ) ) { // phpcs:ignore
+		return;
+	}
+	$pid = (int) $_GET['dwd-up']; // phpcs:ignore
+	$exp = (int) ( $_GET['e'] ?? 0 ); // phpcs:ignore
+	$sig = (string) ( $_GET['s'] ?? '' ); // phpcs:ignore
+	nocache_headers();
+	header( 'X-Robots-Tag: noindex, nofollow' );
+	$ok = dwdmi_proj( $pid ) && $exp > time() && hash_equals( dwdmi_up_sig( $pid, $exp ), $sig );
+	$msg = '';
+	if ( $ok && 'POST' === $_SERVER['REQUEST_METHOD'] && ! empty( $_FILES['f'] ) ) { // phpcs:ignore
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/media.php';
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+		$F   = $_FILES['f']; // phpcs:ignore
+		$n   = 0;
+		$ids = array_values( array_filter( array_map( 'intval', (array) get_post_meta( $pid, '_dwdc_assets', true ) ) ) );
+		foreach ( (array) $F['name'] as $i => $name ) {
+			if ( UPLOAD_ERR_OK !== (int) $F['error'][ $i ] ) {
+				continue;
+			}
+			$aid = dwdmi_owner_run( function () use ( $F, $i, $name, $pid ) {
+				add_filter( 'upload_mimes', 'dwdmi_up_mimes' );
+				$a = media_handle_sideload( array( 'name' => sanitize_file_name( $name ), 'tmp_name' => $F['tmp_name'][ $i ], 'size' => $F['size'][ $i ] ), $pid );
+				remove_filter( 'upload_mimes', 'dwdmi_up_mimes' );
+				return $a;
+			} );
+			if ( ! is_wp_error( $aid ) ) {
+				$ids[] = (int) $aid;
+				$n++;
+			}
+		}
+		update_post_meta( $pid, '_dwdc_assets', $ids );
+		$msg = $n ? $n . ' file' . ( 1 === $n ? '' : 's' ) . ' saved to ' . esc_html( dwdmi_t( $pid ) ) . '.' : 'Nothing was saved (that file type may not be allowed).';
+	}
+	echo '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Upload</title><style>body{font-family:system-ui,sans-serif;background:#0d1117;color:#e6edf3;margin:0;padding:28px 20px}h1{font-size:20px}p{color:#9da7b3}.b{display:block;width:100%;padding:16px;margin:14px 0;border-radius:12px;border:0;font-size:17px;font-weight:600}input[type=file]{background:#161b22;color:#e6edf3}.go{background:#13a6ee;color:#fff}.m{background:#12361f;color:#7ee2a8;padding:12px;border-radius:10px}</style></head><body>'; // phpcs:ignore
+	if ( ! $ok ) {
+		echo '<h1>This upload link has expired</h1><p>Ask Claude for a new one.</p></body></html>';
+		exit;
+	}
+	echo '<h1>Upload to ' . esc_html( dwdmi_t( $pid ) ) . '</h1><p>Photos and files go to this project’s Assets in Dream Desk.</p>' . ( $msg ? '<p class="m">' . $msg . '</p>' : '' ) . '<form method="post" enctype="multipart/form-data"><input class="b" type="file" name="f[]" multiple required><button class="b go" type="submit">Upload</button></form></body></html>'; // phpcs:ignore
+	exit;
+}, 0 );
+function dwdmi_up_mimes( $m ) {
+	return function_exists( 'dwda_mimes' ) ? dwda_mimes( $m ) : $m;
+}
+
+/* ------------------------------------------------------------------ every other Dream Desk action */
+
+/** Routes the connector never runs through run_desk_action. */
+function dwdmi_blocked( $method, $path, $body ) {
+	if ( 'DELETE' === $method ) {
+		return 'Deletes go through delete_item, so they land in the trash.';
+	}
+	if ( preg_match( '#^/(mcp|crm/claude-link|crm/claude-trash|personal-sync|client-mail|upwork-mail|crm/ask/key)#', $path ) ) {
+		return 'That one is not available from Claude (it would cut off this connection or is for the site itself).';
+	}
+	if ( 'POST' === $method && ( isset( $body['delete'] ) || isset( $body['remove'] ) ) ) {
+		return 'Deletes go through delete_item, so they land in the trash.';
+	}
+	return '';
+}
+function dwdmi_actions( $q ) {
+	$out = array();
+	foreach ( rest_get_server()->get_routes( 'dwd/v1' ) as $route => $handlers ) {
+		if ( 0 !== strpos( $route, '/dwd/v1/' ) ) {
+			continue;
+		}
+		$path = substr( $route, 7 );
+		$ms   = array();
+		foreach ( $handlers as $h ) {
+			foreach ( array_keys( (array) $h['methods'] ) as $m ) {
+				if ( in_array( $m, array( 'GET', 'POST' ), true ) && ! dwdmi_blocked( $m, preg_replace( '/\(\?P<[a-z]+>[^)]*\)/', '1', $path ), array() ) ) {
+					$ms[ $m ] = 1;
+				}
+			}
+		}
+		if ( ! $ms ) {
+			continue;
+		}
+		$nice = preg_replace( '/\(\?P<([a-z]+)>[^)]*\)/', '{$1}', $path );
+		if ( '' !== $q && false === stripos( $nice, $q ) ) {
+			continue;
+		}
+		$out[] = implode( '/', array_keys( $ms ) ) . ' ' . $nice;
+	}
+	sort( $out );
+	return array( 'count' => count( $out ), 'actions' => $out, 'how' => 'Fill in {id} with the project id. Most POST actions take the same field names Dream Desk shows. If unsure, run the GET first to see the current values.' );
+}
+function dwdmi_run_action( $in ) {
+	$m    = strtoupper( (string) ( $in['method'] ?? 'GET' ) );
+	$path = '/' . ltrim( (string) ( $in['path'] ?? '' ), '/' );
+	$path = preg_replace( '#^/?wp-json/dwd/v1#', '', $path );
+	$path = preg_replace( '#^/dwd/v1#', '', $path );
+	$body = (array) ( $in['body'] ?? array() );
+	if ( ! in_array( $m, array( 'GET', 'POST' ), true ) ) {
+		return new WP_Error( 'x', 'method must be GET or POST.' );
+	}
+	$why = dwdmi_blocked( $m, $path, $body );
+	if ( $why ) {
+		return new WP_Error( 'x', $why );
+	}
+	if ( 'POST' === $m && preg_match( '#(email|mail|send|invite|review)#', $path ) && true !== ( $in['confirm'] ?? null ) && 'true' !== (string) ( $in['confirm'] ?? '' ) ) {
+		return new WP_Error( 'x', 'This one sends something to a person. Tell Michael what will go out and to whom, then call again with confirm true.' );
+	}
+	$q = array();
+	if ( false !== strpos( $path, '?' ) ) {
+		list( $path, $qs ) = explode( '?', $path, 2 );
+		parse_str( $qs, $q );
+	}
+	if ( 'GET' === $m ) {
+		$q    = array_merge( $q, $body );
+		$body = null;
+	}
+	$r = dwdmi_rest( $m, $path, $body, $q );
+	if ( is_wp_error( $r ) ) {
+		return $r;
+	}
+	$j = wp_json_encode( $r, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
+	$j = preg_replace( '/"(secret|password|pass|pwd|token|key|api_key|access_token|refresh_token)"\s*:\s*"[^"]*"/i', '"$1":"(hidden)"', (string) $j );
+	return strlen( $j ) > 60000 ? substr( $j, 0, 60000 ) . '… (cut short)' : $j;
+}
