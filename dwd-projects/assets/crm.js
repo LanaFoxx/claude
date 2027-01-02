@@ -4238,7 +4238,8 @@
 			+ (ckL ? '<div class="dd-fit-cklast"><small>Last check-in · ' + esc(dlong(ckL.date || ckLast.date)) + '</small><div class="dd-ck-sum">' + [ckL.wt !== '' && ckL.wt != null ? ckL.wt + ' lb' : '', ckL.ws !== '' && ckL.ws != null ? ckL.ws + '" waist' : '', (ckL.photos || []).length ? ckL.photos.length + ' photo' + (ckL.photos.length === 1 ? '' : 's') : ''].filter(Boolean).map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</div>'
 				+ ((ckL.photos || []).length ? '<div class="dd-ck-ths">' + ckL.photos.map(function (pid) { return '<span class="dd-ck-th"><img src="' + location.origin + '/dwd-fit-photo/' + esc(pid) + '.jpg" alt="" loading="lazy"></span>'; }).join('') + '</div>' : '') + '<button type="button" class="dd-lnk sm" data-ckgo="' + esc(ckLast.id) + '">Edit</button></div>' : '')
 			+ '</section>';
-		return tabs + '<div class="dd-fitw">' + ckBox + head + wk + '</div>';
+		// Only while a check-in is due; once it's logged the box goes away until the next one comes due.
+		return tabs + '<div class="dd-fitw">' + (ckDue ? ckBox : '') + head + wk + '</div>';
 	}
 	function trJump() { if (!S.trFocus) { return; } var fid = S.trFocus; setTimeout(function () { var el = document.getElementById(fid); if (el) { S.trFocus = null; el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('dd-flash'); setTimeout(function () { el.classList.remove('dd-flash'); }, 2400); } }, 80); }
 	function travelView() { trJump();
