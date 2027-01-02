@@ -497,3 +497,8 @@
 .dd-ptl-x{position:absolute;top:18px;right:10px;opacity:0;border:0;background:none;color:var(--dd-fg-2,#9aa3b2);cursor:pointer;padding:2px}
 .dd-ptl-s:hover .dd-ptl-x{opacity:1}
 .dd-ptl-bf{padding:0 20px 16px}
+
+/* Fitness: "How it went" notes under Mark workout done. */
+.dd-fit-recap{margin:10px 0 4px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);font-size:14px}
+.dd-fit-recap b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--dd-fg-2,#9aa3b2);margin-bottom:4px}
+.dd-fit-recap p{margin:0 0 6px}

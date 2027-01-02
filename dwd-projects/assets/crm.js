@@ -3952,6 +3952,16 @@
 		var settle = function () { S.fitN--; if (S.fitN <= 0) { S.fitN = 0; if (S.fitLastX) { fitSet(S.fitLastX); S.fitLastX = null; } if (S.fitWantR) { S.fitWantR = false; render(); } } };
 		return fitQueue(function () { return api('/fitness', 'POST', body); }).then(function (x) { S.fitLastX = x; settle(); return x; }, function (er) { settle(); throw er; });
 	}
+	// Workout marked done (Fitness page or a to-do list): ask how it went.
+	function fitLogOpen(date) { S.modal = { type: 'fitlog', date: date }; render(); setTimeout(function () { var ta = document.querySelector('[data-fitlogform] textarea'); if (ta) { ta.focus(); } }, 50); }
+	document.addEventListener('submit', function (e) {
+		var f = e.target; if (!f.matches || !f.matches('[data-fitlogform]')) { return; }
+		e.preventDefault(); e.stopPropagation();
+		var fd = f.getAttribute('data-fitlogform'), tx = f.querySelector('textarea').value.trim();
+		if (S.fit) { S.fit.state.recap = S.fit.state.recap || {}; if (tx) { S.fit.state.recap[fd] = tx; } else { delete S.fit.state.recap[fd]; } }
+		S.modal = null; render();
+		fitPost({ recap: fd, t: tx }).then(function (ok) { if (ok) { toast(tx ? 'Workout notes saved 💪' : 'Workout done 💪'); } });
+	}, true);
 	function fitPost(body) { return fitSend(body, true).then(function () { return true; }, function (er) { fail(er); return false; }); }
 	function fitSyncText() { var n = fitPendN(); return n ? (S.fitFailed || !navigator.onLine ? 'Saved on this phone. It will sync when you’re back online.' : 'Saving…') : (S.fitSavedOnce ? 'All saved ✓' : ''); }
 	function fitSyncPaint() { var el = document.querySelector('[data-fitsync]'); if (el) { el.textContent = fitSyncText(); el.classList.toggle('pending', !!fitPendN() && (S.fitFailed || !navigator.onLine)); } }
@@ -4093,7 +4103,8 @@
 			var dx = fitDay(P, arg);
 			if (dx.kind !== 'lift') { return tabs + '<section class="dd-card dd-fit"><p class="dd-help">No workout on ' + esc(dlong(arg)) + '. <a href="#fitness">Back to the schedule</a></p></section>'; }
 			var DL = L[arg] || {}, dn = !!done[arg], SU = st.setup || {};
-			var doneBtn = '<button type="button" class="dwdc-btn dd-fit-donebtn' + (dn ? ' is-done' : '') + '" data-fitdone="' + arg + '">' + lu('circle-check', 16) + (dn ? 'Done · tap to undo' : 'Mark workout done') + '</button>';
+			var doneBtn = '<button type="button" class="dwdc-btn dd-fit-donebtn' + (dn ? ' is-done' : '') + '" data-fitdone="' + arg + '">' + lu('circle-check', 16) + (dn ? 'Done · tap to undo' : 'Mark workout done') + '</button>'
+				+ (function () { var rc = ((st.recap || {})[arg]) || ''; return rc ? '<div class="dd-fit-recap"><b>How it went</b><p>' + esc(rc).replace(/\n/g, '<br>') + '</p><button type="button" class="dd-lnk sm" data-fitlogedit="' + arg + '">Edit</button></div>' : dn ? '<button type="button" class="dd-lnk sm" data-fitlogedit="' + arg + '">+ How did it go?</button>' : ''; })();
 			var rows = dx.w.ex.map(function (e) {
 				var a = fitActive(e, arg, L), k = a.key, R = fitRange(dx.intro ? e[1].replace(/^\d+×/, '2×') : e[1]), cur = DL[k] || { s: [], n: '' }, last = fitLast(L, k, arg), sg = fitSuggest(a.name, R, L, arg);
 				var sets = '';
@@ -5446,6 +5457,14 @@
 			return '<div class="dwdc-overlay" data-close-modal></div><div class="dwdc-modal wide dd-sg-mod">' + head(esc(sxp[0]), esc(sxp.slice(1).join(' · ')), '') + sxb + '</div>';
 		}
 		// Remove a payment: was it a duplicate (owed stays) or money that didn't come through (back to owed)?
+			// Marked a workout done: write how it went (saved with that day's workout).
+			if (m.type === 'fitlog') {
+				var flD = new Date(m.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }), flV = ((S.fit && S.fit.state.recap) || {})[m.date] || '';
+				return '<div class="dwdc-overlay" data-close-modal></div><div class="dwdc-modal dd-mindlog" role="dialog" aria-label="How did the workout go"><button type="button" class="dwdc-mx" data-close-modal>' + ic('x', 20) + '</button>'
+					+ '<p class="dd-trvm-eb">' + lu('dumbbell', 15) + 'Workout · ' + esc(flD) + '</p><h2>How did it go? 💪</h2>'
+					+ '<form data-fitlogform="' + esc(m.date) + '" class="dd-mindlog-f"><label>Notes<textarea name="note" rows="5" placeholder="Energy, what felt strong, what hurt, anything to change next time…">' + esc(flV) + '</textarea></label>'
+					+ '<div class="dd-mindlog-b"><button type="button" class="dd-btn secondary" data-close-modal>Skip</button><button class="dd-btn primary">Save</button></div></form></div>';
+			}
 			// Ticked "Meditate" on a to-do list: log how long and a note for the session.
 			if (m.type === 'mindlog') {
 				var mlD = new Date(m.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
@@ -5891,8 +5910,9 @@
 			}).catch(function (er) { el.disabled = false; el.innerHTML = tlab; fail(er); });
 			return;
 		}
+		if ((el = t.closest('[data-fitlogedit]'))) { fitLogOpen(el.getAttribute('data-fitlogedit')); return; }
 		if ((el = t.closest('[data-fitphase]'))) { if (S.fit) { S.fit.state.phase = el.getAttribute('data-fitphase'); render(); } fitPost({ phase: el.getAttribute('data-fitphase') }); return; }
-		if ((el = t.closest('[data-fitdone]'))) { var fdd = el.getAttribute('data-fitdone'), fon = !(S.fit && S.fit.state.done && S.fit.state.done[fdd]); if (S.fit) { if (!S.fit.state.done || Array.isArray(S.fit.state.done)) { S.fit.state.done = {}; } if (fon) { S.fit.state.done[fdd] = 1; } else { delete S.fit.state.done[fdd]; } render(); } fitPost({ done: fdd, on: fon ? 1 : 0 }); if (fon) { toast('Workout done 💪'); } return; }
+		if ((el = t.closest('[data-fitdone]'))) { var fdd = el.getAttribute('data-fitdone'), fon = !(S.fit && S.fit.state.done && S.fit.state.done[fdd]); if (S.fit) { if (!S.fit.state.done || Array.isArray(S.fit.state.done)) { S.fit.state.done = {}; } if (fon) { S.fit.state.done[fdd] = 1; } else { delete S.fit.state.done[fdd]; } render(); } fitPost({ done: fdd, on: fon ? 1 : 0 }); if (fon) { fitLogOpen(fdd); } return; }
 		if ((el = t.closest('[data-fitalt]'))) { // switch machine: that day's sets and note move to the other machine's history
 			var amk = el.getAttribute('data-fitalt'), adt = el.getAttribute('data-fitdate'), aL = S.fit.state.log, aex = null;
 			S.fit.plan.workouts.forEach(function (w) { w.ex.forEach(function (x) { if (fitKey(x[0]) === amk && x[3]) { aex = x; } }); });
@@ -6293,6 +6313,8 @@
 			if (S.modal && S.modal.type === 'ptask') { S.modal = null; }
 			var mlm = ptd && ptd.done ? /^mind(\d{4})(\d\d)(\d\d)$/.exec(ptd.id) : null;
 			if (mlm) { S.modal = { type: 'mindlog', date: mlm[1] + '-' + mlm[2] + '-' + mlm[3] }; render(); setTimeout(function () { var mi = document.querySelector('.dd-mindlog [name=min]'); if (mi) { mi.focus(); } }, 50); }
+			var flm = ptd && ptd.done ? /^fit(\d{4})(\d\d)(\d\d)$/.exec(ptd.id) : null;
+			if (flm) { fitLogOpen(flm[1] + '-' + flm[2] + '-' + flm[3]); }
 			return;
 		}
 		if ((el = t.closest('[data-pdel]'))) {

@@ -378,6 +378,7 @@ function dwdfit_state() {
 		'checkin' => (object) ( is_array( $s['checkin'] ?? null ) ? $s['checkin'] : array() ),
 		'body'  => (object) ( is_array( $s['body'] ?? null ) ? $s['body'] : array() ),
 		'setup' => (object) ( is_array( $s['setup'] ?? null ) ? $s['setup'] : array() ),
+		'recap' => (object) ( is_array( $s['recap'] ?? null ) ? $s['recap'] : array() ),
 	);
 }
 
@@ -417,6 +418,18 @@ add_action( 'rest_api_init', function () {
 				ksort( $d );
 				$s['done'] = array_slice( $d, -400, null, true );
 				dwdfit_set_done( $p['done'], ! empty( $p['on'] ) );
+			}
+			// How the workout went, written when it's marked done: { 'YYYY-MM-DD': text }.
+			if ( isset( $p['recap'] ) && preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) $p['recap'] ) ) {
+				$rc = (array) ( $s['recap'] ?? array() );
+				$tx = mb_substr( sanitize_textarea_field( (string) ( $p['t'] ?? '' ) ), 0, 3000 );
+				if ( '' === trim( $tx ) ) {
+					unset( $rc[ $p['recap'] ] );
+				} else {
+					$rc[ $p['recap'] ] = $tx;
+				}
+				ksort( $rc );
+				$s['recap'] = array_slice( $rc, -400, null, true );
 			}
 			// A setup note per exercise (seat, pin, attachment) that stays with the machine.
 			if ( isset( $p['setup'] ) ) {
