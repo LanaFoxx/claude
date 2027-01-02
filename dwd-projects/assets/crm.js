@@ -4214,7 +4214,16 @@
 		var wk = '<section class="dd-card dd-fit"><h2 class="dd-fit-sub">' + lu('list-checks', 18) + 'The three workouts</h2><div class="dd-fit-days">' + P.workouts.map(function (w) {
 			return '<div class="dd-fit-day w' + w.day + (td.kind === 'lift' && td.w === w ? ' now' : '') + '"><h3>' + esc(w.name) + '<small>' + esc(String(w.dow || '').slice(0, 3)) + '</small></h3><ol class="dd-fit-ex">' + w.ex.map(function (e) { return '<li><span>' + esc(e[0]) + (e[2] ? '<small>' + esc(e[2]) + '</small>' : '') + '</span><b>' + esc(e[1]) + '</b></li>'; }).join('') + '</ol></div>';
 		}).join('') + '</div><ul class="dd-fit-rules">' + P.rules.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></section>';
-		return tabs + '<div class="dd-fitw">' + head + wk + '</div>';
+		// Check-ins (Day one on Jan 1, then monthly): the one due now or next, and the last one logged. Logged on the Progress tab.
+		var CKs = F.checks || [], CIs = st.checkin || {}, ckDue = null, ckNext = null, ckLast = null;
+		CKs.forEach(function (c) { if (CIs[c.id]) { ckLast = c; } else if (c.date <= T) { ckDue = ckDue || c; } else if (!ckNext) { ckNext = c; } });
+		var ckShow = ckDue || ckNext, ckL = ckLast ? CIs[ckLast.id] : null;
+		var ckBox = '<section class="dd-card dd-fit dd-fit-ckbox"><header class="dd-fit-h"><div><h2>' + lu('scale', 20) + 'Check-ins</h2><p>Weight, waist and photos on day one, then the 1st of every month.</p></div><a class="dd-hlink" href="#fitness/progress">All check-ins</a></header>'
+			+ (ckShow ? '<div class="dd-fit-ckrow' + (ckDue ? ' due' : '') + '"><div><small>' + (ckDue ? 'Due ' + (ckDue.date === T ? 'today' : 'since ' + esc(dlong(ckDue.date))) : 'Next · ' + esc(dlong(ckShow.date))) + '</small><b>' + esc(ckShow.title) + '</b></div><button type="button" class="' + (ckDue ? 'dwdc-btn' : 'dd-btn secondary') + '" data-ckgo="' + esc(ckShow.id) + '">' + lu('plus', 14) + 'Log check-in</button></div>' : '')
+			+ (ckL ? '<div class="dd-fit-cklast"><small>Last check-in · ' + esc(dlong(ckL.date || ckLast.date)) + '</small><div class="dd-ck-sum">' + [ckL.wt !== '' && ckL.wt != null ? ckL.wt + ' lb' : '', ckL.ws !== '' && ckL.ws != null ? ckL.ws + '" waist' : '', (ckL.photos || []).length ? ckL.photos.length + ' photo' + (ckL.photos.length === 1 ? '' : 's') : ''].filter(Boolean).map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</div>'
+				+ ((ckL.photos || []).length ? '<div class="dd-ck-ths">' + ckL.photos.map(function (pid) { return '<span class="dd-ck-th"><img src="' + location.origin + '/dwd-fit-photo/' + esc(pid) + '.jpg" alt="" loading="lazy"></span>'; }).join('') + '</div>' : '') + '<button type="button" class="dd-lnk sm" data-ckgo="' + esc(ckLast.id) + '">Edit</button></div>' : '')
+			+ '</section>';
+		return tabs + '<div class="dd-fitw">' + ckBox + head + wk + '</div>';
 	}
 	function trJump() { if (!S.trFocus) { return; } var fid = S.trFocus; setTimeout(function () { var el = document.getElementById(fid); if (el) { S.trFocus = null; el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('dd-flash'); setTimeout(function () { el.classList.remove('dd-flash'); }, 2400); } }, 80); }
 	function travelView() { trJump();
@@ -5910,6 +5919,7 @@
 			}).catch(function (er) { el.disabled = false; el.innerHTML = tlab; fail(er); });
 			return;
 		}
+		if ((el = t.closest('[data-ckgo]'))) { S.ckOpen = el.getAttribute('data-ckgo'); if (location.hash === '#fitness/progress') { render(); } else { location.hash = 'fitness/progress'; } setTimeout(function () { var f = document.querySelector('[data-ckform]'); if (f) { f.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, 400); return; }
 		if ((el = t.closest('[data-fitlogedit]'))) { fitLogOpen(el.getAttribute('data-fitlogedit')); return; }
 		if ((el = t.closest('[data-fitphase]'))) { if (S.fit) { S.fit.state.phase = el.getAttribute('data-fitphase'); render(); } fitPost({ phase: el.getAttribute('data-fitphase') }); return; }
 		if ((el = t.closest('[data-fitdone]'))) { var fdd = el.getAttribute('data-fitdone'), fon = !(S.fit && S.fit.state.done && S.fit.state.done[fdd]); if (S.fit) { if (!S.fit.state.done || Array.isArray(S.fit.state.done)) { S.fit.state.done = {}; } if (fon) { S.fit.state.done[fdd] = 1; } else { delete S.fit.state.done[fdd]; } render(); } fitPost({ done: fdd, on: fon ? 1 : 0 }); if (fon) { fitLogOpen(fdd); } return; }
