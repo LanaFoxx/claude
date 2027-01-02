@@ -516,3 +516,13 @@
 
 /* Check-in photos: the whole dashed box opens the photo picker (the input was only 21px in the middle). */
 .dd .dd-ck-add input[type=file]{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;min-height:0 !important;max-width:none !important;padding:0 !important;margin:0 !important;opacity:0 !important;cursor:pointer;z-index:2;font-size:0}
+
+/* Full-size photo viewer (check-in photos). */
+.dd-ck-th img{cursor:zoom-in}
+.dd-lbox{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;cursor:zoom-out}
+.dd-lbox img{max-width:94vw;max-height:90vh;object-fit:contain;border-radius:8px}
+.dd-lbox button{position:absolute;border:0;background:rgba(255,255,255,.12);color:#fff;width:44px;height:44px;border-radius:50%;font-size:28px;line-height:1;cursor:pointer}
+.dd-lbox .x{top:16px;right:16px}.dd-lbox .p{left:16px;top:50%;transform:translateY(-50%)}.dd-lbox .n{right:16px;top:50%;transform:translateY(-50%)}
+.dd-lbox span{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:#ddd;font-size:13px}
+/* Done check-ins: no strike-through, just a calm finished look. */
+.dd .dd-fit-ck.on b{text-decoration:none !important;opacity:.85}

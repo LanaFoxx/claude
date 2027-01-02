@@ -4090,6 +4090,19 @@
 		S.ckUploading = (S.ckUploading || 0) + files.length; toast('Uploading ' + files.length + ' photo' + (files.length === 1 ? '' : 's') + '…');
 		files.reduce(function (pr, f) { return pr.then(function () { var fd = new FormData(); fd.append('f', f); return fetch(DWDC.api + '/fitness-photo', { method: 'POST', credentials: 'same-origin', headers: { 'X-WP-Nonce': DWDC.nonce }, body: fd }).then(function (r) { return r.json().then(function (j) { if (!r.ok) { throw new Error(j.message || 'Upload failed'); } d.photos.push(j.id); }); }).catch(fail).then(function () { S.ckUploading--; }); }); }, Promise.resolve()).then(function () { if (S.ckOpen === id) { render(); } });
 	});
+	// Check-in photos: click a thumbnail to see it full size (click anywhere or press Esc to close; arrows step through that check-in's photos).
+	document.addEventListener('click', function (e) {
+		var im = e.target && e.target.closest && e.target.closest('.dd-ck-th img'); if (!im || e.target.closest('button')) { return; }
+		e.preventDefault(); e.stopPropagation();
+		var list = [].slice.call(im.closest('.dd-ck-ths').querySelectorAll('.dd-ck-th img')).map(function (x) { return x.src; }), i = list.indexOf(im.src);
+		var ov = document.createElement('div'); ov.className = 'dd-lbox'; document.body.appendChild(ov);
+		var show = function () { ov.innerHTML = '<img src="' + esc(list[i]) + '" alt="">' + (list.length > 1 ? '<button type="button" class="p" aria-label="Previous">‹</button><button type="button" class="n" aria-label="Next">›</button><span>' + (i + 1) + ' / ' + list.length + '</span>' : '') + '<button type="button" class="x" aria-label="Close">×</button>'; };
+		var close = function () { ov.remove(); document.removeEventListener('keydown', key); };
+		var step = function (d) { i = (i + d + list.length) % list.length; show(); };
+		var key = function (k) { if (k.key === 'Escape') { close(); } else if (k.key === 'ArrowLeft') { step(-1); } else if (k.key === 'ArrowRight') { step(1); } };
+		ov.addEventListener('click', function (k) { if (k.target.classList.contains('p')) { step(-1); } else if (k.target.classList.contains('n')) { step(1); } else { close(); } });
+		document.addEventListener('keydown', key); show();
+	}, true);
 	function fitView() {
 		var F = fitLoad();
 		if (!F) { return '<section class="dd-card dd-fit"><p class="dd-help">Loading…</p></section>'; }
@@ -4170,14 +4183,16 @@
 			var nextI = -1; CK.forEach(function (c, i) { if (nextI < 0 && !chk[c.id]) { nextI = i; } });
 			var CI = st.checkin || {}, home = location.origin;
 			var thumbs = function (ids, del) { return (ids || []).map(function (pid) { return '<span class="dd-ck-th"><img src="' + home + '/dwd-fit-photo/' + esc(pid) + '.jpg" alt="" loading="lazy">' + (del ? '<button type="button" data-ckphdel="' + esc(pid) + '" aria-label="Remove photo">' + ic('x', 12) + '</button>' : '') + '</span>'; }).join(''); };
+			// Clean list: check-ins already done or logged, plus only the next one (future dates stay hidden).
 			var ckl = CK.map(function (c, i) {
+				if (!chk[c.id] && !CI[c.id] && i !== nextI && S.ckOpen !== c.id) { return ''; }
 				var on = !!chk[c.id], ci = CI[c.id], open = S.ckOpen === c.id, dr = (S.ckDraft || {})[c.id] || (ci ? { date: ci.date, wt: ci.wt, ws: ci.ws, note: ci.note, photos: (ci.photos || []).slice() } : { date: T < c.date ? T : c.date, wt: '', ws: '', note: '', photos: [] });
 				var sum = ci ? '<div class="dd-ck-sum">' + [ci.wt !== '' ? ci.wt + ' lb' : '', ci.ws !== '' ? ci.ws + '" waist' : '', (ci.photos || []).length ? ci.photos.length + ' photo' + (ci.photos.length === 1 ? '' : 's') : ''].filter(Boolean).map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</div>' + ((ci.photos || []).length ? '<div class="dd-ck-ths">' + thumbs(ci.photos) + '</div>' : '') + (ci.note ? '<p class="dd-ck-note">' + esc(ci.note) + '</p>' : '') : '';
 				var form = open ? '<div class="dd-ck-form" data-ckform="' + esc(c.id) + '"><div class="dd-ck-row"><label><span>Date</span><input type="date" name="date" value="' + esc(dr.date) + '"></label><label><span>Weight</span><input type="number" inputmode="decimal" step="any" name="wt" value="' + esc(dr.wt) + '" placeholder="lb"></label><label><span>Waist</span><input type="number" inputmode="decimal" step="any" name="ws" value="' + esc(dr.ws) + '" placeholder="in"></label></div>'
 					+ '<div class="dd-ck-ph"><span class="dd-ck-lbl">Photos (front, side, back)</span><div class="dd-ck-ths">' + thumbs(dr.photos, true) + '<span class="dd-ck-add">' + lu('plus', 18) + '<input type="file" accept="image/*" multiple data-ckphoto="' + esc(c.id) + '"></span></div><small>Private: only you can see these, when signed in.</small></div>'
 					+ '<label><span>Notes</span><textarea name="note" rows="2" placeholder="How you feel, what changed, anything to adjust">' + esc(dr.note) + '</textarea></label>'
 					+ '<div class="dd-ck-act"><button type="button" class="dwdc-btn" data-cksave="' + esc(c.id) + '">' + lu('circle-check', 16) + 'Save check-in</button><button type="button" class="dd-btn secondary sm" data-ckopen="">Cancel</button></div></div>' : '';
-				return '<div class="dd-fit-ck' + (on ? ' on' : '') + (i === nextI ? ' next' : '') + (c.photo ? ' ph' : '') + '"><input type="checkbox" data-fitchk="' + esc(c.id) + '"' + (on ? ' checked' : '') + ' aria-label="Done"><span><small>' + esc(dlong(c.date)) + (i === nextI ? ' · up next' : '') + '</small><b>' + esc(c.title) + '</b>' + (c.photo ? '' : '<em>' + esc(c.detail) + '</em>') + sum
+				return '<div class="dd-fit-ck' + (on ? ' on' : '') + (i === nextI ? ' next' : '') + (c.photo ? ' ph' : '') + '"><input type="checkbox" data-fitchk="' + esc(c.id) + '"' + (on ? ' checked' : '') + ' aria-label="Done"><span><small>' + esc(dlong(c.date)) + (i === nextI ? ' · up next' : '') + '</small><b>' + esc(c.title) + '</b>' + (c.photo || on || ci ? '' : '<em>' + esc(c.detail) + '</em>') + sum
 					+ (open ? form : '<button type="button" class="dd-ck-open" data-ckopen="' + esc(c.id) + '">' + lu(ci ? 'pencil' : 'plus', 14) + (ci ? 'Edit check-in' : 'Log check-in') + '</button>') + '</span></div>';
 			}).join('');
 			var wd0 = bd.filter(function (d) { return body[d][0] !== ''; })[0], a0 = wd0 ? fitAvg7(body, wd0) : null, z0d = bd.filter(function (d) { return body[d][1] !== ''; })[0], z0 = z0d ? +body[z0d][1] : null;
